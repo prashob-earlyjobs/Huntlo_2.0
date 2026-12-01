@@ -1,6 +1,6 @@
 /**
- * Google Sheets reader for Vocallabs live-call sync.
- * Reuses GCS service-account credentials (key file or client email + private key).
+ * Google Sheets reader for Live AI Call sync.
+ * Prefers GCP_CREDENTIALS_JSON (prod), then GCS key file / email+key / ADC.
  * Share the sheet with that service-account email (Viewer is enough).
  */
 import fs from 'node:fs';
@@ -29,7 +29,29 @@ function resolveKeyFilePath(raw: string | undefined): string | null {
   return absolute;
 }
 
+function parseServiceAccountJson(raw: string, source: string): ServiceAccount {
+  let parsed: Record<string, unknown>;
+  try {
+    parsed = JSON.parse(raw) as Record<string, unknown>;
+  } catch {
+    throw new Error(`${source} is not valid JSON`);
+  }
+  const clientEmail = String(parsed.client_email || '').trim();
+  const privateKey = String(parsed.private_key || '').replace(/\\n/g, '\n').trim();
+  if (!clientEmail || !privateKey) {
+    throw new Error(`${source} is missing client_email or private_key`);
+  }
+  return { client_email: clientEmail, private_key: privateKey };
+}
+
+function readGcpCredentialsJson(): string {
+  const fromEnvSchema = getEnv().GCP_CREDENTIALS_JSON?.trim() || '';
+  if (fromEnvSchema) return fromEnvSchema;
+  return String(process.env.GCP_CREDENTIALS_JSON || '').trim();
+}
+
 export function isGoogleSheetsConfigured(): boolean {
+  if (readGcpCredentialsJson()) return true;
   const env = getEnv();
   if (env.GCS_KEY_FILE?.trim()) return true;
   if (env.GCS_CLIENT_EMAIL?.trim() && env.GCS_PRIVATE_KEY?.trim()) return true;
@@ -41,21 +63,41 @@ export function getGoogleSheetsServiceAccountEmail(): string | null {
   try {
     return loadServiceAccount().client_email || null;
   } catch {
+    // Still try to surface email from JSON even if private_key is incomplete.
+    const json = readGcpCredentialsJson();
+    if (json) {
+      try {
+        const parsed = JSON.parse(json) as { client_email?: string };
+        const email = String(parsed.client_email || '').trim();
+        if (email) return email;
+      } catch {
+        // ignore
+      }
+    }
+    const env = getEnv();
+    if (env.GCS_CLIENT_EMAIL?.trim()) return env.GCS_CLIENT_EMAIL.trim();
     return null;
   }
 }
 
+/** Permission / share hint for sync errors shown in the Live AI Call UI. */
+export function googleSheetsShareHint(): string {
+  const saEmail = getGoogleSheetsServiceAccountEmail();
+  return saEmail
+    ? `Share the Google Sheet with ${saEmail} as Viewer, then sync again.`
+    : 'Share the Google Sheet with the Huntlo service account as Viewer, then sync again.';
+}
+
 function loadServiceAccount(): ServiceAccount {
+  const gcpJson = readGcpCredentialsJson();
+  if (gcpJson) {
+    return parseServiceAccountJson(gcpJson, 'GCP_CREDENTIALS_JSON');
+  }
+
   const env = getEnv();
   const keyFile = resolveKeyFilePath(env.GCS_KEY_FILE);
   if (keyFile) {
-    const parsed = JSON.parse(fs.readFileSync(keyFile, 'utf8')) as Record<string, unknown>;
-    const clientEmail = String(parsed.client_email || '').trim();
-    const privateKey = String(parsed.private_key || '').replace(/\\n/g, '\n').trim();
-    if (!clientEmail || !privateKey) {
-      throw new Error('Service account JSON is missing client_email or private_key');
-    }
-    return { client_email: clientEmail, private_key: privateKey };
+    return parseServiceAccountJson(fs.readFileSync(keyFile, 'utf8'), 'GCS_KEY_FILE');
   }
 
   const clientEmail = env.GCS_CLIENT_EMAIL?.trim() || '';
@@ -67,15 +109,11 @@ function loadServiceAccount(): ServiceAccount {
   const adcPath = process.env.GOOGLE_APPLICATION_CREDENTIALS?.trim();
   if (adcPath) {
     const absolute = path.isAbsolute(adcPath) ? adcPath : path.resolve(process.cwd(), adcPath);
-    const parsed = JSON.parse(fs.readFileSync(absolute, 'utf8')) as Record<string, unknown>;
-    return {
-      client_email: String(parsed.client_email || '').trim(),
-      private_key: String(parsed.private_key || '').replace(/\\n/g, '\n').trim(),
-    };
+    return parseServiceAccountJson(fs.readFileSync(absolute, 'utf8'), 'GOOGLE_APPLICATION_CREDENTIALS');
   }
 
   throw new Error(
-    'Google Sheets is not configured. Set GCS_KEY_FILE or GCS_CLIENT_EMAIL + GCS_PRIVATE_KEY.'
+    'Google Sheets is not configured. Set GCP_CREDENTIALS_JSON (or GCS_KEY_FILE / GCS_CLIENT_EMAIL + GCS_PRIVATE_KEY).'
   );
 }
 
@@ -165,13 +203,19 @@ export async function readGoogleSheetValues(input: {
   });
   const body = (await response.json().catch(() => null)) as {
     values?: unknown[][];
-    error?: { message?: string };
+    error?: { message?: string; status?: string; code?: number };
   } | null;
 
   if (!response.ok) {
-    throw new Error(
-      body?.error?.message || `Google Sheets read failed (${response.status})`
-    );
+    const apiMessage = body?.error?.message || `Google Sheets read failed (${response.status})`;
+    if (
+      response.status === 403 ||
+      response.status === 404 ||
+      /permission|forbidden|not found|caller does not have/i.test(apiMessage)
+    ) {
+      throw new Error(`${apiMessage}. ${googleSheetsShareHint()}`);
+    }
+    throw new Error(apiMessage);
   }
 
   const values = Array.isArray(body?.values) ? body.values : [];
