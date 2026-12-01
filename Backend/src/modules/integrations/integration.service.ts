@@ -157,6 +157,7 @@ function catalogConfigured(provider: IntegrationProviderId): boolean {
     case 'smtp':
     case 'calendly':
     case 'zwayam-amplify':
+    case 'live-outbound':
       return true;
     case 'meta-whatsapp':
       return Boolean(process.env.META_WEBHOOK_VERIFY_TOKEN?.trim());
@@ -474,6 +475,32 @@ async function findOrCreateIntegration(input: {
   provider: IntegrationProviderId;
   email?: string | null;
 }): Promise<UserIntegrationDocument> {
+  // Live Outbound Voice is org-scoped: one connection shared across members.
+  if (input.provider === 'live-outbound') {
+    let orgDoc = await UserIntegrationModel.findOne({
+      organizationId: input.organizationId,
+      provider: 'live-outbound',
+      status: { $in: ['connected', 'needs_attention', 'testing', 'expired'] },
+    }).sort({ updatedAt: -1 });
+    if (!orgDoc) {
+      orgDoc = await UserIntegrationModel.findOne({
+        organizationId: input.organizationId,
+        provider: 'live-outbound',
+      }).sort({ updatedAt: -1 });
+    }
+    if (orgDoc) {
+      orgDoc.userId = input.userId as unknown as typeof orgDoc.userId;
+      return orgDoc;
+    }
+    return new UserIntegrationModel({
+      organizationId: input.organizationId,
+      userId: input.userId,
+      provider: input.provider,
+      category: PROVIDER_CATEGORY[input.provider],
+      status: 'disconnected',
+    });
+  }
+
   const filter: Record<string, unknown> = {
     organizationId: input.organizationId,
     userId: input.userId,
@@ -559,8 +586,27 @@ export const integrationsService = {
     }
     const items = docs.map(toSafeIntegration);
 
+    // Live Outbound Voice is org-scoped — surface another member's connection.
+    let orgLiveOutbound: ReturnType<typeof toSafeIntegration> | null = null;
+    const hasOwnLiveOutbound = items.some(
+      (row) =>
+        row.provider === 'live-outbound' &&
+        (row.status === 'connected' ||
+          row.status === 'needs_attention' ||
+          row.status === 'expired' ||
+          row.status === 'testing')
+    );
+    if (!hasOwnLiveOutbound) {
+      const orgDoc = await UserIntegrationModel.findOne({
+        organizationId,
+        provider: 'live-outbound',
+        status: { $in: ['connected', 'needs_attention', 'expired', 'testing'] },
+      }).sort({ updatedAt: -1 });
+      if (orgDoc) orgLiveOutbound = toSafeIntegration(orgDoc);
+    }
+
     const catalog = PROVIDER_CATALOG.map((item) => {
-      const connected = items.find(
+      let connected = items.find(
         (row) =>
           row.provider === item.id &&
           (row.status === 'connected' ||
@@ -568,6 +614,9 @@ export const integrationsService = {
             row.status === 'expired' ||
             row.status === 'testing')
       );
+      if (!connected && item.id === 'live-outbound' && orgLiveOutbound) {
+        connected = orgLiveOutbound;
+      }
       const google = item.id === 'gmail' ? getGoogleOAuthConfig() : null;
       return {
         ...item,
@@ -853,7 +902,15 @@ export const integrationsService = {
     if (!mongoose.Types.ObjectId.isValid(id)) {
       throw new AppError(400, 'INVALID_ID', 'Invalid integration id.');
     }
-    const doc = await UserIntegrationModel.findOne({ _id: id, organizationId, userId });
+    let doc = await UserIntegrationModel.findOne({ _id: id, organizationId, userId });
+    // Org-scoped Live Outbound Voice may have been connected by another member.
+    if (!doc) {
+      doc = await UserIntegrationModel.findOne({
+        _id: id,
+        organizationId,
+        provider: 'live-outbound',
+      });
+    }
     if (!doc) throw new AppError(404, 'INTEGRATION_NOT_FOUND', 'Integration not found.');
 
     const adapter = getProviderAdapter(doc.provider);
@@ -1012,7 +1069,14 @@ export const integrationsService = {
     if (!mongoose.Types.ObjectId.isValid(id)) {
       throw new AppError(400, 'INVALID_ID', 'Invalid integration id.');
     }
-    const doc = await UserIntegrationModel.findOne({ _id: id, organizationId, userId });
+    let doc = await UserIntegrationModel.findOne({ _id: id, organizationId, userId });
+    if (!doc) {
+      doc = await UserIntegrationModel.findOne({
+        _id: id,
+        organizationId,
+        provider: 'live-outbound',
+      });
+    }
     if (!doc) throw new AppError(404, 'INTEGRATION_NOT_FOUND', 'Integration not found.');
 
     const wasDefault = doc.isDefault;

@@ -92,7 +92,17 @@ export interface IntegrationProvider {
   usage: { label: string; value: string }[];
   connectionDetails: { label: string; value: string }[];
   isDefault: boolean;
-  configKind: "email" | "smtp" | "whatsapp" | "calendly" | "zwayam" | "generic" | "voice" | "payments" | "data";
+  configKind:
+    | "email"
+    | "smtp"
+    | "whatsapp"
+    | "calendly"
+    | "zwayam"
+    | "live-outbound"
+    | "generic"
+    | "voice"
+    | "payments"
+    | "data";
   /** Backend UserIntegration id when connected (live API). */
   integrationRecordId?: string;
   /** Public (non-secret) connection config from the API. */
@@ -290,6 +300,28 @@ export const INTEGRATION_PROVIDERS: IntegrationProvider[] = [
     ],
     isDefault: true,
     configKind: "voice",
+    serverConfigured: true,
+  },
+  {
+    id: "live-outbound",
+    name: "Live Outbound Voice",
+    description:
+      "Powers Live AI Call dialing for this workspace with your outbound voice account.",
+    category: "AI Voice",
+    status: "Not Connected",
+    connectedIdentity: null,
+    lastSynced: null,
+    docsLabel: "Live Outbound Voice docs",
+    initials: "LO",
+    accent: "info",
+    permissions: [
+      "Place Live AI Call outbound dials",
+      "Use workspace Client ID and Client Secret",
+    ],
+    usage: [],
+    connectionDetails: [],
+    isDefault: false,
+    configKind: "live-outbound",
     serverConfigured: true,
   },
   /* Scheduling */

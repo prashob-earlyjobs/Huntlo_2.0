@@ -123,7 +123,11 @@ function catalogToProvider(item: IntegrationCatalogItem): IntegrationProvider {
           ? ("zwayam" as const)
           : item.id === "calendly"
             ? ("calendly" as const)
-            : ("generic" as const),
+            : item.id === "live-outbound"
+              ? ("live-outbound" as const)
+              : item.id === "hunar"
+                ? ("voice" as const)
+                : ("generic" as const),
     } satisfies IntegrationProvider);
 
   const displayName =
@@ -177,6 +181,15 @@ function catalogToProvider(item: IntegrationCatalogItem): IntegrationProvider {
         value: [imapHost, imapPort].filter(Boolean).join(":"),
       });
     }
+  } else if (item.id === "live-outbound" || template.configKind === "live-outbound") {
+    const hint =
+      config.clientIdHint != null
+        ? String(config.clientIdHint)
+        : config.outboundAccountHint != null
+          ? String(config.outboundAccountHint)
+          : "";
+    if (hint) details.push({ label: "Client ID", value: hint });
+    details.push({ label: "Used for", value: "Live AI Call dialing" });
   } else {
     if (connection.scopes?.length) {
       details.push({
@@ -194,11 +207,21 @@ function catalogToProvider(item: IntegrationCatalogItem): IntegrationProvider {
     details.push({ label: "Error", value: connection.errorMessage });
   }
 
+  const liveOutboundIdentity =
+    item.id === "live-outbound"
+      ? String(
+          config.clientIdHint ||
+            config.outboundAccountHint ||
+            connection.displayName ||
+            "Live Outbound Voice"
+        )
+      : null;
+
   return {
     ...template,
     name: displayName,
     status: STATUS_UI[connection.status] || "Not Connected",
-    connectedIdentity: connection.connectedIdentity,
+    connectedIdentity: liveOutboundIdentity || connection.connectedIdentity,
     lastSynced: formatRelative(connection.lastSyncAt || connection.updatedAt),
     isDefault: connection.isDefault,
     connectionDetails: details.slice(0, 8),

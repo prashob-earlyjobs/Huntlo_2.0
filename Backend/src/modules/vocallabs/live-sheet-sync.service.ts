@@ -5,9 +5,11 @@ import {
   readGoogleSheetValues,
 } from '../../providers/google-sheets/google-sheets.client.js';
 import { createRyloTestContact, RyloRequestError } from '../../providers/rylo/index.js';
-import { getLiveAgent } from './live-agents.service.js';
-import { mapSheetValuesToLiveRows } from './live-sheet-mapping.js';
+import { runWithRyloCredentials } from '../../providers/rylo/rylo.auth-context.js';
 import { AppError } from '../../shared/errors/app-error.js';
+import { getLiveAgent } from './live-agents.service.js';
+import { resolveLiveOutboundCredentials } from './live-outbound-credentials.js';
+import { mapSheetValuesToLiveRows } from './live-sheet-mapping.js';
 import {
   getLiveRow,
   listPendingDialRows,
@@ -72,13 +74,20 @@ export async function dialPendingLiveRows(input: {
   let dialed = 0;
   let dialFailed = 0;
 
-  for (const row of pending) {
-    try {
-      const result = await createRyloTestContact({
+  const orgCredentials = await resolveLiveOutboundCredentials(input.organizationId);
+  const dialRow = async (row: (typeof pending)[number]) => {
+    const run = () =>
+      createRyloTestContact({
         agentId: input.sheet.agentId,
         phone: row.phone,
         values: valuesForDial(row, agent.requiredFields),
       });
+    return orgCredentials ? runWithRyloCredentials(orgCredentials, run) : run();
+  };
+
+  for (const row of pending) {
+    try {
+      const result = await dialRow(row);
       await markLiveRowDialInitiated({
         rowId: row.id,
         prospectId: result.prospectId,
@@ -130,11 +139,16 @@ export async function retryLiveRowDial(input: {
   }
 
   try {
-    const result = await createRyloTestContact({
-      agentId: sheet.agentId,
-      phone: row.phone,
-      values: valuesForDial(row, agent.requiredFields),
-    });
+    const orgCredentials = await resolveLiveOutboundCredentials(input.organizationId);
+    const run = () =>
+      createRyloTestContact({
+        agentId: sheet.agentId,
+        phone: row.phone,
+        values: valuesForDial(row, agent.requiredFields),
+      });
+    const result = orgCredentials
+      ? await runWithRyloCredentials(orgCredentials, run)
+      : await run();
     const updated = await markLiveRowDialInitiated({
       rowId: row.id,
       prospectId: result.prospectId,
