@@ -835,6 +835,80 @@ function CalendlyConfigPanel({
   );
 }
 
+function LiveOutboundConfigPanel({
+  onFeedback,
+  onConnected,
+}: {
+  onFeedback: (message: string, tone?: FlashTone) => void;
+  onConnected: () => void;
+}) {
+  const [clientId, setClientId] = useState("");
+  const [clientSecret, setClientSecret] = useState("");
+  const [busy, setBusy] = useState(false);
+
+  return (
+    <div className="space-y-3">
+      <h3 className="text-sm font-semibold text-foreground">
+        Live Outbound Voice configuration
+      </h3>
+      <p className="text-xs text-muted-foreground">
+        Powers Live AI Call dialing for this workspace. Use the Client ID and
+        Client Secret from your outbound voice account.
+      </p>
+      <Field label="Client ID" htmlFor="live-outbound-client-id">
+        <Input
+          id="live-outbound-client-id"
+          autoComplete="off"
+          value={clientId}
+          onChange={(event) => setClientId(event.target.value)}
+          placeholder="Client ID"
+        />
+      </Field>
+      <Field label="Client Secret" htmlFor="live-outbound-client-secret">
+        <Input
+          id="live-outbound-client-secret"
+          type="password"
+          autoComplete="new-password"
+          value={clientSecret}
+          onChange={(event) => setClientSecret(event.target.value)}
+          placeholder="Client Secret"
+        />
+      </Field>
+      <Button
+        size="sm"
+        className="w-full"
+        disabled={busy || !clientId.trim() || !clientSecret.trim()}
+        onClick={() => {
+          void (async () => {
+            setBusy(true);
+            try {
+              const result = await integrationsApi.connect("live-outbound", {
+                clientId: clientId.trim(),
+                clientSecret: clientSecret.trim(),
+              });
+              if (result.mode === "connected") {
+                onFeedback("Live Outbound Voice connected.", "success");
+                onConnected();
+              } else {
+                onFeedback(
+                  result.message || "Could not connect Live Outbound Voice.",
+                  "error"
+                );
+              }
+            } catch (error) {
+              onFeedback(getApiErrorMessage(error), "error");
+            } finally {
+              setBusy(false);
+            }
+          })();
+        }}
+      >
+        {busy ? "Connecting…" : "Connect Live Outbound Voice"}
+      </Button>
+    </div>
+  );
+}
+
 function ZwayamConfigPanel({
   onSave,
   onConnected,
@@ -1035,7 +1109,8 @@ function ConnectionDrawer({
     provider.configKind === "smtp" ||
     provider.configKind === "whatsapp" ||
     provider.configKind === "calendly" ||
-    provider.configKind === "zwayam";
+    provider.configKind === "zwayam" ||
+    provider.configKind === "live-outbound";
 
   async function handleDisconnect() {
     if (!provider?.integrationRecordId) {
@@ -1262,7 +1337,8 @@ function ConnectionDrawer({
           {provider.configKind === "smtp" ||
           provider.configKind === "whatsapp" ||
           provider.configKind === "calendly" ||
-          provider.configKind === "zwayam" ? (
+          provider.configKind === "zwayam" ||
+          provider.configKind === "live-outbound" ? (
             <div className="border-t border-border pt-4">
               <button
                 type="button"
@@ -1296,6 +1372,14 @@ function ConnectionDrawer({
                 ) : provider.configKind === "zwayam" ? (
                   <ZwayamConfigPanel
                     onSave={onFlash}
+                    onConnected={() => {
+                      setShowConfig(false);
+                      onRefresh();
+                    }}
+                  />
+                ) : provider.configKind === "live-outbound" ? (
+                  <LiveOutboundConfigPanel
+                    onFeedback={notify}
                     onConnected={() => {
                       setShowConfig(false);
                       onRefresh();
