@@ -29,13 +29,75 @@ function resolveKeyFilePath(raw: string | undefined): string | null {
   return absolute;
 }
 
-function parseServiceAccountJson(raw: string, source: string): ServiceAccount {
-  let parsed: Record<string, unknown>;
-  try {
-    parsed = JSON.parse(raw) as Record<string, unknown>;
-  } catch {
-    throw new Error(`${source} is not valid JSON`);
+function unwrapQuoted(value: string): string {
+  let s = value.trim();
+  if (
+    (s.startsWith("'") && s.endsWith("'") && s.length >= 2) ||
+    (s.startsWith('"') && s.endsWith('"') && s.length >= 2)
+  ) {
+    s = s.slice(1, -1).trim();
   }
+  return s;
+}
+
+function looksLikeFilePath(value: string): boolean {
+  if (!value || value.startsWith('{')) return false;
+  return (
+    value.endsWith('.json') ||
+    value.includes('/') ||
+    value.includes('\\') ||
+    value.startsWith('.')
+  );
+}
+
+function jsonShapeHint(value: string): string {
+  const trimmed = value.trim();
+  const head = trimmed.slice(0, 24).replace(/\s+/g, ' ');
+  const tail = trimmed.slice(-12).replace(/\s+/g, ' ');
+  return `len=${trimmed.length} starts=${JSON.stringify(head)} ends=${JSON.stringify(tail)}`;
+}
+
+function tryParseJsonObject(text: string): Record<string, unknown> | null {
+  try {
+    const parsed = JSON.parse(text) as unknown;
+    if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) return null;
+    return parsed as Record<string, unknown>;
+  } catch {
+    return null;
+  }
+}
+
+function parseServiceAccountJson(raw: string, source: string): ServiceAccount {
+  let text = unwrapQuoted(raw);
+
+  // Allow setting the env to a key-file path (common mix-up with GCS_KEY_FILE).
+  if (looksLikeFilePath(text)) {
+    const keyFile = resolveKeyFilePath(text);
+    if (keyFile) {
+      text = unwrapQuoted(fs.readFileSync(keyFile, 'utf8'));
+    }
+  }
+
+  let parsed = tryParseJsonObject(text);
+
+  // Some hosts store the SA as base64 of the JSON.
+  if (!parsed) {
+    try {
+      const decoded = Buffer.from(text, 'base64').toString('utf8').trim();
+      if (decoded.startsWith('{')) {
+        parsed = tryParseJsonObject(unwrapQuoted(decoded));
+      }
+    } catch {
+      // ignore
+    }
+  }
+
+  if (!parsed) {
+    throw new Error(
+      `${source} is not valid JSON (${jsonShapeHint(text)}). Use one-line raw JSON starting with {, or base64 of that JSON, or a .json file path.`
+    );
+  }
+
   const clientEmail = String(parsed.client_email || '').trim();
   const privateKey = String(parsed.private_key || '').replace(/\\n/g, '\n').trim();
   if (!clientEmail || !privateKey) {
