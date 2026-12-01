@@ -2,6 +2,7 @@ import { createRyloAuthToken } from './rylo.auth.js';
 import {
   getRyloClientId,
   getVocallabsAuthToken,
+  isRyloConfigured,
   RYLO_CREATE_AI_AGENT_URL,
   RYLO_LIST_CALL_TOKENS_URL,
   RYLO_LIST_VOICES_URL,
@@ -120,7 +121,8 @@ export async function withVocallabsAuth(run: (token: string) => Promise<Response
   const envToken = getVocallabsAuthToken();
   const starting = storedAuthToken || (envTokenRejected ? '' : envToken);
   if (!starting) {
-    if (!envToken && !envTokenRejected) {
+    // No bearer yet: mint from RYLO/VOCALLABS client credentials when available.
+    if (!envToken && !envTokenRejected && !isRyloConfigured()) {
       throw new RyloRequestError(
         'VOCALLABS_AUTH_TOKEN is not configured',
         503,

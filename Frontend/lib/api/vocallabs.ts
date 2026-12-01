@@ -58,6 +58,63 @@ export type CampaignContact = {
   call?: CampaignContactCall | null;
 };
 
+export type VocallabsLiveAgent = {
+  id: string;
+  agentId: string;
+  name: string;
+  requiredFields: string[];
+  enabledForLive: boolean;
+  status: "Active" | "Inactive";
+  sheetCount: number;
+  createdAt: string | null;
+};
+
+export type VocallabsLiveSheet = {
+  id: string;
+  displayName: string;
+  sheetUrl: string;
+  spreadsheetId: string;
+  sheetTabName: string;
+  agentId: string;
+  columnMapping: Array<{ field: string; column: string }>;
+  active: boolean;
+  lastSyncedAt: string | null;
+  lastSyncError: string;
+  createdAt: string | null;
+};
+
+export type VocallabsLiveSheetSync = {
+  sheetId: string;
+  inserted: number;
+  skippedDuplicates: number;
+  skippedInvalid: number;
+  dialed: number;
+  dialFailed: number;
+  error?: string;
+};
+
+export type VocallabsLiveCall = {
+  id: string;
+  sheetId: string;
+  agentId: string;
+  name: string;
+  phone: string;
+  email: string;
+  data: Record<string, string>;
+  sheetRowIndex: number | null;
+  callStatus: string;
+  callOutcome: string;
+  callId: string;
+  queueId: string;
+  prospectId: string;
+  callSummary: string;
+  callDurationSeconds: number | null;
+  callRecordingUrl: string;
+  callStartedAt: string | null;
+  dialSkippedReason: string;
+  createdAt: string | null;
+};
+
 export type VocallabsApi = {
   listAssignedAgents(): Promise<{ items: AssignedVocallabsAgent[] }>;
   listCampaigns(): Promise<{ items: VocallabsCampaign[] }>;
@@ -88,6 +145,51 @@ export type VocallabsApi = {
     id: string,
     input: { phone: string; values: Record<string, string> }
   ): Promise<{ prospectId: string }>;
+  listLiveAgents(): Promise<{ agents: VocallabsLiveAgent[] }>;
+  createLiveAgent(input: {
+    agentId: string;
+    name: string;
+    requiredFields?: string[];
+  }): Promise<{ agent: VocallabsLiveAgent }>;
+  updateLiveAgent(
+    agentId: string,
+    input: {
+      name?: string;
+      agentId?: string;
+      requiredFields?: string[];
+      enabledForLive?: boolean;
+    }
+  ): Promise<{ agent: VocallabsLiveAgent }>;
+  setLiveAgentEnabled(
+    agentId: string,
+    enabledForLive: boolean
+  ): Promise<{ agent: VocallabsLiveAgent }>;
+  deleteLiveAgent(agentId: string): Promise<{ deleted: true; deactivatedSheets: number }>;
+  listLiveSheets(): Promise<{ sheets: VocallabsLiveSheet[] }>;
+  createLiveSheet(input: {
+    displayName?: string;
+    sheetUrl: string;
+    sheetTabName: string;
+    agentId: string;
+    columnMapping: Array<{ field: string; column: string }>;
+  }): Promise<{ sheet: VocallabsLiveSheet; sync: VocallabsLiveSheetSync }>;
+  updateLiveSheet(
+    sheetId: string,
+    input: {
+      displayName?: string;
+      sheetUrl?: string;
+      sheetTabName?: string;
+      agentId?: string;
+      columnMapping?: Array<{ field: string; column: string }>;
+      active?: boolean;
+    }
+  ): Promise<{ sheet: VocallabsLiveSheet }>;
+  syncLiveSheet(sheetId: string): Promise<{ sync: VocallabsLiveSheetSync }>;
+  listLiveCalls(params?: {
+    sheetId?: string;
+    outcome?: string;
+  }): Promise<{ calls: VocallabsLiveCall[] }>;
+  retryLiveCall(rowId: string): Promise<{ call: VocallabsLiveCall; dialed: boolean }>;
 };
 
 const liveVocallabsApi: VocallabsApi = {
@@ -187,7 +289,88 @@ const liveVocallabsApi: VocallabsApi = {
     );
     return result.data;
   },
+  async listLiveAgents() {
+    const result = await apiClient.get<{ agents: VocallabsLiveAgent[] }>(
+      "/vocallabs/live/agents"
+    );
+    return result.data;
+  },
+  async createLiveAgent(input) {
+    const result = await apiClient.post<{ agent: VocallabsLiveAgent }>(
+      "/vocallabs/live/agents",
+      input
+    );
+    return result.data;
+  },
+  async updateLiveAgent(agentId, input) {
+    const result = await apiClient.patch<{ agent: VocallabsLiveAgent }>(
+      `/vocallabs/live/agents/${encodeURIComponent(agentId)}`,
+      input
+    );
+    return result.data;
+  },
+  async setLiveAgentEnabled(agentId, enabledForLive) {
+    const result = await apiClient.patch<{ agent: VocallabsLiveAgent }>(
+      `/vocallabs/live/agents/${encodeURIComponent(agentId)}`,
+      { enabledForLive }
+    );
+    return result.data;
+  },
+  async deleteLiveAgent(agentId) {
+    const result = await apiClient.delete<{ deleted: true; deactivatedSheets: number }>(
+      `/vocallabs/live/agents/${encodeURIComponent(agentId)}`
+    );
+    return result.data;
+  },
+  async listLiveSheets() {
+    const result = await apiClient.get<{ sheets: VocallabsLiveSheet[] }>(
+      "/vocallabs/live/sheets"
+    );
+    return result.data;
+  },
+  async createLiveSheet(input) {
+    const result = await apiClient.post<{
+      sheet: VocallabsLiveSheet;
+      sync: VocallabsLiveSheetSync;
+    }>("/vocallabs/live/sheets", input, { timeoutMs: 120_000 });
+    return result.data;
+  },
+  async updateLiveSheet(sheetId, input) {
+    const result = await apiClient.patch<{ sheet: VocallabsLiveSheet }>(
+      `/vocallabs/live/sheets/${encodeURIComponent(sheetId)}`,
+      input
+    );
+    return result.data;
+  },
+  async syncLiveSheet(sheetId) {
+    const result = await apiClient.post<{ sync: VocallabsLiveSheetSync }>(
+      `/vocallabs/live/sheets/${encodeURIComponent(sheetId)}/sync`,
+      undefined,
+      { timeoutMs: 120_000 }
+    );
+    return result.data;
+  },
+  async listLiveCalls(params) {
+    const result = await apiClient.get<{ calls: VocallabsLiveCall[] }>(
+      `/vocallabs/live/calls${buildQueryString({
+        sheetId: params?.sheetId,
+        outcome: params?.outcome,
+      })}`
+    );
+    return result.data;
+  },
+  async retryLiveCall(rowId) {
+    const result = await apiClient.post<{ row: VocallabsLiveCall; dialed: boolean }>(
+      `/vocallabs/live/calls/${encodeURIComponent(rowId)}/retry`,
+      undefined,
+      { timeoutMs: 60_000 }
+    );
+    return { call: result.data.row, dialed: result.data.dialed };
+  },
 };
+
+let mockLiveAgents: VocallabsLiveAgent[] = [];
+let mockLiveSheets: VocallabsLiveSheet[] = [];
 
 const mockVocallabsApi: VocallabsApi = {
   async listAssignedAgents() {
@@ -266,6 +449,182 @@ const mockVocallabsApi: VocallabsApi = {
   async testAssignedAgent(id) {
     await simulateMockLatency();
     return { prospectId: "prospect-test" };
+  },
+  async listLiveAgents() {
+    await simulateMockLatency();
+    return { agents: [...mockLiveAgents] };
+  },
+  async createLiveAgent(input) {
+    await simulateMockLatency();
+    if (mockLiveAgents.some((agent) => agent.agentId === input.agentId)) {
+      throw new Error("This agent id is already added for live calls.");
+    }
+    const agent: VocallabsLiveAgent = {
+      id: `mock-${input.agentId}`,
+      agentId: input.agentId,
+      name: input.name,
+      requiredFields: input.requiredFields ?? ["name", "phone"],
+      enabledForLive: true,
+      status: "Active",
+      sheetCount: 0,
+      createdAt: new Date().toISOString(),
+    };
+    mockLiveAgents = [agent, ...mockLiveAgents];
+    return { agent };
+  },
+  async updateLiveAgent(agentId, input) {
+    await simulateMockLatency();
+    const index = mockLiveAgents.findIndex((agent) => agent.agentId === agentId);
+    if (index < 0) throw new Error("Live agent not found");
+    const current = mockLiveAgents[index]!;
+    const nextAgentId = input.agentId?.trim() || current.agentId;
+    if (
+      nextAgentId !== current.agentId &&
+      mockLiveAgents.some((agent) => agent.agentId === nextAgentId)
+    ) {
+      throw new Error("This agent id is already added for live calls.");
+    }
+    const agent: VocallabsLiveAgent = {
+      ...current,
+      agentId: nextAgentId,
+      name: input.name ?? current.name,
+      requiredFields: input.requiredFields ?? current.requiredFields,
+      enabledForLive:
+        typeof input.enabledForLive === "boolean"
+          ? input.enabledForLive
+          : current.enabledForLive,
+    };
+    mockLiveAgents = mockLiveAgents.map((item, i) => (i === index ? agent : item));
+    return { agent };
+  },
+  async setLiveAgentEnabled(agentId, enabledForLive) {
+    return mockVocallabsApi.updateLiveAgent(agentId, { enabledForLive });
+  },
+  async deleteLiveAgent(agentId) {
+    await simulateMockLatency();
+    const before = mockLiveAgents.length;
+    mockLiveAgents = mockLiveAgents.filter((agent) => agent.agentId !== agentId);
+    if (mockLiveAgents.length === before) throw new Error("Live agent not found");
+    const deactivatedSheets = mockLiveSheets.filter(
+      (sheet) => sheet.agentId === agentId && sheet.active
+    ).length;
+    mockLiveSheets = mockLiveSheets.map((sheet) =>
+      sheet.agentId === agentId ? { ...sheet, active: false } : sheet
+    );
+    return { deleted: true as const, deactivatedSheets };
+  },
+  async listLiveSheets() {
+    await simulateMockLatency();
+    return { sheets: [...mockLiveSheets] };
+  },
+  async createLiveSheet(input) {
+    await simulateMockLatency();
+    const agent = mockLiveAgents.find((item) => item.agentId === input.agentId);
+    if (!agent) throw new Error("Add this agent for live calls first.");
+    if (!agent.enabledForLive || agent.status !== "Active") {
+      throw new Error("Turn this agent on for live calls first.");
+    }
+    const sheet: VocallabsLiveSheet = {
+      id: `mock-sheet-${Date.now()}`,
+      displayName: input.displayName?.trim() || "",
+      sheetUrl: input.sheetUrl,
+      spreadsheetId: "mock-spreadsheet",
+      sheetTabName: input.sheetTabName,
+      agentId: input.agentId,
+      columnMapping: input.columnMapping,
+      active: true,
+      lastSyncedAt: new Date().toISOString(),
+      lastSyncError: "",
+      createdAt: new Date().toISOString(),
+    };
+    mockLiveSheets = [sheet, ...mockLiveSheets];
+    mockLiveAgents = mockLiveAgents.map((item) =>
+      item.agentId === input.agentId
+        ? { ...item, sheetCount: item.sheetCount + 1 }
+        : item
+    );
+    return {
+      sheet,
+      sync: {
+        sheetId: sheet.id,
+        inserted: 0,
+        skippedDuplicates: 0,
+        skippedInvalid: 0,
+        dialed: 0,
+        dialFailed: 0,
+      },
+    };
+  },
+  async updateLiveSheet(sheetId, input) {
+    await simulateMockLatency();
+    const index = mockLiveSheets.findIndex((sheet) => sheet.id === sheetId);
+    if (index < 0) throw new Error("Live sheet not found");
+    const current = mockLiveSheets[index]!;
+    const sheet: VocallabsLiveSheet = {
+      ...current,
+      displayName: input.displayName ?? current.displayName,
+      sheetUrl: input.sheetUrl ?? current.sheetUrl,
+      sheetTabName: input.sheetTabName ?? current.sheetTabName,
+      agentId: input.agentId ?? current.agentId,
+      columnMapping: input.columnMapping ?? current.columnMapping,
+      active: typeof input.active === "boolean" ? input.active : current.active,
+    };
+    mockLiveSheets = mockLiveSheets.map((item, i) => (i === index ? sheet : item));
+    return { sheet };
+  },
+  async syncLiveSheet(sheetId) {
+    await simulateMockLatency();
+    const index = mockLiveSheets.findIndex((sheet) => sheet.id === sheetId);
+    if (index < 0) throw new Error("Live sheet not found");
+    const sheet = {
+      ...mockLiveSheets[index]!,
+      lastSyncedAt: new Date().toISOString(),
+      lastSyncError: "",
+    };
+    mockLiveSheets = mockLiveSheets.map((item, i) => (i === index ? sheet : item));
+    return {
+      sync: {
+        sheetId,
+        inserted: 0,
+        skippedDuplicates: 0,
+        skippedInvalid: 0,
+        dialed: 0,
+        dialFailed: 0,
+      },
+    };
+  },
+  async listLiveCalls() {
+    await simulateMockLatency();
+    return { calls: [] };
+  },
+  async retryLiveCall(rowId) {
+    await simulateMockLatency();
+    return {
+      call: {
+        id: rowId,
+        sheetId: "",
+        agentId: "",
+        name: "",
+        phone: "",
+        email: "",
+        data: {},
+        sheetRowIndex: null,
+        callStatus: "call initiated",
+        callOutcome: "",
+        callId: "",
+        queueId: "",
+        prospectId: "",
+        callSummary: "",
+        callDurationSeconds: null,
+        callRecordingUrl: "",
+        callStartedAt: new Date().toISOString(),
+        dialSkippedReason: "",
+        callAnswers: [],
+        callMessages: [],
+        createdAt: new Date().toISOString(),
+      },
+      dialed: true,
+    };
   },
 };
 

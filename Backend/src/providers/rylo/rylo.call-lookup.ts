@@ -214,7 +214,9 @@ export function readRyloCallLink(
     readText(call ?? {}, ['call_status', 'status']) ||
     readText(statusRecord ?? {}, ['call_status', 'status']) ||
     fallback.status.trim();
-  if (!campaignId || !phone || !status) return null;
+  // Live sheet dials often have no Vocallabs campaign_id; campaigns still send one.
+  if (!phone || !status) return null;
+  if (!campaignId && !fallback.callId.trim() && !readText(call ?? {}, ['id'])) return null;
 
   const details = call ?? {};
   return {

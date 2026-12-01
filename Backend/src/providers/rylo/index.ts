@@ -31,7 +31,11 @@ export {
   type RyloCreatedAgent,
   type RyloVoice,
 } from './rylo.agents.js';
-export { createRyloTestContact, testRyloAiAgent } from './rylo.calls.js';
+export {
+  createRyloTestContact,
+  initiateRyloCall,
+  testRyloAiAgent,
+} from './rylo.calls.js';
 export {
   activateRyloCampaign,
   attachRyloCampaignContactGroup,
