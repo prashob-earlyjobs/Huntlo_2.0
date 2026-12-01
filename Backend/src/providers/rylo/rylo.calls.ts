@@ -292,6 +292,12 @@ export async function createRyloTestContact(input: {
   const name = values.name.trim();
   if (!name) throw new RyloRequestError('Enter a name.', 400, 'VALIDATION_ERROR');
 
+  // Resolve/create a group owned by the current Vocallabs account.
+  // Do not use the hardcoded TEST_PROSPECT_GROUP_ID — prod/org credentials
+  // often belong to a different account and Vocallabs returns
+  // "prospect group not found or not owned by this account".
+  const groupId = await ensureTestGroup();
+
   const contact = await withVocallabsAuth((token) =>
     fetch(RYLO_CREATE_CONTACT_URL, {
       method: 'POST',
@@ -300,12 +306,16 @@ export async function createRyloTestContact(input: {
         Accept: 'application/json',
         Authorization: `Bearer ${token}`,
       },
-      body: JSON.stringify(testContactCreateBody({ name, phone })),
+      body: JSON.stringify({
+        name,
+        phone,
+        prospect_group_id: groupId,
+      }),
     })
   );
   const contactBody = await ryloJson(contact, 'create the test contact');
-  const prospectId = readContactId(contactBody, TEST_PROSPECT_GROUP_ID);
-  if (!prospectId || prospectId === TEST_PROSPECT_GROUP_ID) {
+  const prospectId = readContactId(contactBody, groupId);
+  if (!prospectId || prospectId === groupId) {
     throw new RyloRequestError('Vocallabs did not return a contact id', 502, 'RYLO_ERROR');
   }
 
