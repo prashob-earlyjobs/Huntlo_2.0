@@ -58,12 +58,17 @@ let storedAuthUserId = '';
 let refreshInFlight: Promise<string> | null = null;
 /** The env bearer was rejected, so later calls mint instead of sending it again. */
 let envTokenRejected = false;
+/** Per Client ID minted tokens when org credentials override the env account. */
+const overrideTokenCache = new Map<string, string>();
+const overrideRefreshInFlight = new Map<string, Promise<string>>();
 
 export function clearStoredVocallabsAuthToken(): void {
   storedAuthToken = '';
   storedAuthUserId = '';
   refreshInFlight = null;
   envTokenRejected = false;
+  overrideTokenCache.clear();
+  overrideRefreshInFlight.clear();
 }
 
 async function mintAuthToken(): Promise<string> {
@@ -83,6 +88,25 @@ async function mintAuthToken(): Promise<string> {
       });
   }
   return refreshInFlight;
+}
+
+async function mintOverrideAuthToken(clientId: string): Promise<string> {
+  const existing = overrideRefreshInFlight.get(clientId);
+  if (existing) return existing;
+  const pending = createRyloAuthToken()
+    .then((result) => {
+      const token = result.authToken.trim();
+      if (!token) {
+        throw new Error('Rylo auth response did not include auth_token');
+      }
+      overrideTokenCache.set(clientId, token);
+      return token;
+    })
+    .finally(() => {
+      overrideRefreshInFlight.delete(clientId);
+    });
+  overrideRefreshInFlight.set(clientId, pending);
+  return pending;
 }
 
 /** Account id sent as client_id when contacts are added to a group. */
@@ -118,6 +142,30 @@ function authFailure(error: unknown): RyloRequestError {
 }
 
 export async function withVocallabsAuth(run: (token: string) => Promise<Response>): Promise<Response> {
+  const { getRyloCredentialOverride } = await import('./rylo.auth-context.js');
+  const override = getRyloCredentialOverride();
+  if (override?.clientId && override.clientSecret) {
+    const key = override.clientId;
+    let starting = overrideTokenCache.get(key) || '';
+    if (!starting) {
+      try {
+        starting = await mintOverrideAuthToken(key);
+      } catch (error) {
+        throw authFailure(error);
+      }
+    }
+    const first = await run(starting);
+    if (first.status !== 401) return first;
+    overrideTokenCache.delete(key);
+    let freshToken = '';
+    try {
+      freshToken = await mintOverrideAuthToken(key);
+    } catch (error) {
+      throw authFailure(error);
+    }
+    return run(freshToken);
+  }
+
   const envToken = getVocallabsAuthToken();
   const starting = storedAuthToken || (envTokenRejected ? '' : envToken);
   if (!starting) {

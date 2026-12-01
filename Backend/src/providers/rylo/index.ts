@@ -15,6 +15,11 @@ export {
 
 export { createRyloAuthToken, type RyloAuthToken } from './rylo.auth.js';
 export {
+  runWithRyloCredentials,
+  getRyloCredentialOverride,
+  type RyloCredentialOverride,
+} from './rylo.auth-context.js';
+export {
   createRyloAiAgent,
   getRyloAiAgent,
   RyloRequestError,
