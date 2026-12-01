@@ -1,6 +1,6 @@
 /**
  * Google Sheets reader for Live AI Call sync.
- * Prefers GCP_CREDENTIALS_JSON (prod), then GCS key file / email+key / ADC.
+ * Prefers Backend/secrets/gcs-service-account.json, then GCS_KEY_FILE / env / ADC.
  * Share the sheet with that service-account email (Viewer is enough).
  */
 import fs from 'node:fs';
@@ -11,6 +11,10 @@ import { getEnv } from '../../config/env.js';
 
 const SHEETS_SCOPE = 'https://www.googleapis.com/auth/spreadsheets.readonly';
 const TOKEN_URL = 'https://oauth2.googleapis.com/token';
+const DEFAULT_SA_RELATIVE_PATHS = [
+  'secrets/gcs-service-account.json',
+  'Backend/secrets/gcs-service-account.json',
+] as const;
 
 type ServiceAccount = {
   client_email: string;
@@ -27,6 +31,17 @@ function resolveKeyFilePath(raw: string | undefined): string | null {
     throw new Error(`Google Sheets key file not found: ${absolute}`);
   }
   return absolute;
+}
+
+/** Live AI Call Sheets: use the SA JSON already present under secrets/. */
+function resolveDefaultSecretsKeyFile(): string | null {
+  for (const relative of DEFAULT_SA_RELATIVE_PATHS) {
+    const absolute = path.resolve(process.cwd(), relative);
+    if (fs.existsSync(absolute) && fs.statSync(absolute).isFile()) {
+      return absolute;
+    }
+  }
+  return null;
 }
 
 function unwrapQuoted(value: string): string {
@@ -113,6 +128,7 @@ function readGcpCredentialsJson(): string {
 }
 
 export function isGoogleSheetsConfigured(): boolean {
+  if (resolveDefaultSecretsKeyFile()) return true;
   if (readGcpCredentialsJson()) return true;
   const env = getEnv();
   if (env.GCS_KEY_FILE?.trim()) return true;
@@ -151,15 +167,25 @@ export function googleSheetsShareHint(): string {
 }
 
 function loadServiceAccount(): ServiceAccount {
-  const gcpJson = readGcpCredentialsJson();
-  if (gcpJson) {
-    return parseServiceAccountJson(gcpJson, 'GCP_CREDENTIALS_JSON');
+  // Prefer secrets/gcs-service-account.json (prod + local) so broken multi-line
+  // GCP_CREDENTIALS_JSON in .env cannot block Live AI Call Sheets sync.
+  const defaultSecrets = resolveDefaultSecretsKeyFile();
+  if (defaultSecrets) {
+    return parseServiceAccountJson(
+      fs.readFileSync(defaultSecrets, 'utf8'),
+      'secrets/gcs-service-account.json'
+    );
   }
 
   const env = getEnv();
   const keyFile = resolveKeyFilePath(env.GCS_KEY_FILE);
   if (keyFile) {
     return parseServiceAccountJson(fs.readFileSync(keyFile, 'utf8'), 'GCS_KEY_FILE');
+  }
+
+  const gcpJson = readGcpCredentialsJson();
+  if (gcpJson) {
+    return parseServiceAccountJson(gcpJson, 'GCP_CREDENTIALS_JSON');
   }
 
   const clientEmail = env.GCS_CLIENT_EMAIL?.trim() || '';
@@ -175,7 +201,7 @@ function loadServiceAccount(): ServiceAccount {
   }
 
   throw new Error(
-    'Google Sheets is not configured. Set GCP_CREDENTIALS_JSON (or GCS_KEY_FILE / GCS_CLIENT_EMAIL + GCS_PRIVATE_KEY).'
+    'Google Sheets is not configured. Place secrets/gcs-service-account.json under the Backend cwd (or set GCS_KEY_FILE).'
   );
 }
 
