@@ -89,6 +89,7 @@ import {
 import { publicUtmRouter } from './modules/utm/index.js';
 import { aiVoiceDemoRouter } from './modules/ai-voice-demo/index.js';
 import { vocallabsRouter } from './modules/vocallabs/vocallabs.routes.js';
+import { vocallabsLiveRouter } from './modules/vocallabs/vocallabs-live.routes.js';
 import {
   vocallabsPostWebhookRouter,
   vocallabsPreWebhookRouter,
@@ -183,6 +184,7 @@ export function createApp(): Express {
   app.use('/api/v1/screenings', screeningRouter);
   app.use('/api/v1/voice', voiceDefaultsRouter);
   app.use('/api/v1/vocallabs', vocallabsRouter);
+  app.use('/api/v1/vocallabs/live', vocallabsLiveRouter);
   app.use('/api/v1/assessments', assessmentsRouter);
   app.use('/api/v1/interviews', interviewsRouter);
   app.use('/api/v1/availability', availabilityRouter);

@@ -34,6 +34,8 @@ describe('createRyloAiAgent', () => {
     delete process.env.VOCALLABS_AUTH_TOKEN;
     delete process.env.RYLO_CLIENT_ID;
     delete process.env.RYLO_CLIENT_SECRET;
+    delete process.env.VOCALLABS_CLIENT_ID;
+    delete process.env.VOCALLABS_CLIENT_SECRET;
   });
 
   it('creates an agent with the env token', async () => {

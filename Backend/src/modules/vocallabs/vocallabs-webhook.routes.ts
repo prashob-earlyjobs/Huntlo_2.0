@@ -3,6 +3,7 @@ import { Router, type Request, type Response } from 'express';
 import { webhookBodyMiddleware } from '../../middleware/raw-body.js';
 import { emitAiCallUpdated } from '../../realtime/events.js';
 import { setCampaignContactCallStatus } from './campaign-contacts.js';
+import { setLiveRowCallStatus } from './live-rows.service.js';
 import { logRyloCall, readRyloCallLink } from '../../providers/rylo/rylo.call-lookup.js';
 import { asyncHandler } from '../../shared/http/async-handler.js';
 
@@ -50,8 +51,19 @@ function vocallabsLogRouter(label: string, options?: { loadCall?: boolean }): Ro
             status: readField(body, 'status'),
           });
           if (link) {
-            const updated = await setCampaignContactCallStatus(link);
-            if (updated) emitAiCallUpdated(updated);
+            if (link.campaignId) {
+              const updated = await setCampaignContactCallStatus(link);
+              if (updated) emitAiCallUpdated(updated);
+            }
+            const liveUpdated = await setLiveRowCallStatus(link);
+            if (liveUpdated) {
+              emitAiCallUpdated({
+                organizationId: liveUpdated.organizationId,
+                campaignId: liveUpdated.sheetId,
+                contactId: liveUpdated.rowId,
+                callStatus: liveUpdated.callStatus,
+              });
+            }
           }
         }
       }

@@ -9,6 +9,7 @@ export const BACKGROUND_JOB_TYPES = [
   'outreach.sync_email_replies',
   'outreach.retry_delivery',
   'screening.launch_calls',
+  'vocallabs.live_sheet_sync',
   'scheduling.sync_bookings',
   'scheduling.send_reminder',
   'usage.reset_period',
