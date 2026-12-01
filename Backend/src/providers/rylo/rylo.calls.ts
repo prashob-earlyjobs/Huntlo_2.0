@@ -71,6 +71,26 @@ function readContactId(body: unknown, groupId: string): string | null {
   return ranked.find((row) => row.hasPhone)?.id || ranked[0]?.id || null;
 }
 
+/** Prefer explicit call_id fields from initiate-call responses. */
+export function readRyloCallId(body: unknown): string {
+  for (const record of collectRecords(body)) {
+    const explicit = readText(record, ['call_id', 'callId']);
+    if (explicit) return explicit.slice(0, 80);
+  }
+  for (const record of collectRecords(body)) {
+    const id = readText(record, ['id']);
+    // Skip contact/prospect ids when a dedicated call id field was absent.
+    if (!id) continue;
+    if ('prospect_id' in record || 'phone' in record || 'prospect_group_id' in record) {
+      continue;
+    }
+    if ('call_status' in record || 'status' in record || 'call_queue_id' in record) {
+      return id.slice(0, 80);
+    }
+  }
+  return '';
+}
+
 function readCreatedId(body: unknown, hintKeys: string[]): string | null {
   const records = collectRecords(body);
   const hinted = records.find((record) => hintKeys.some((key) => key in record));
@@ -237,7 +257,7 @@ export async function createRyloTestContact(input: {
   agentId: string;
   phone: string;
   values: Record<string, string>;
-}): Promise<{ prospectId: string; call: unknown }> {
+}): Promise<{ prospectId: string; callId: string; call: unknown }> {
   const agentId = input.agentId.trim();
   if (!agentId) throw new RyloRequestError('Agent id is required', 400, 'VALIDATION_ERROR');
   const phone = normalizeTestPhone(input.phone);
@@ -261,11 +281,15 @@ export async function createRyloTestContact(input: {
     if (!name || !text) continue;
     values[name] = text.slice(0, 500);
   }
-  const missing = required.filter((key) => !values[key]);
-  if (missing.length) {
-    throw new RyloRequestError(`Enter ${missing.join(', ')}.`, 400, 'VALIDATION_ERROR');
+  // Live-sheet rows often only map name/phone. Fill remaining agent prompt
+  // variables the same way test calls do so dialing can proceed.
+  const contactName = values.name || 'Candidate';
+  for (const key of required) {
+    if (values[key]?.trim()) continue;
+    values[key] = sampleInputValue(key, phone, agent.name || contactName);
   }
-  const name = values.name || '';
+  if (!values.name?.trim()) values.name = contactName;
+  const name = values.name.trim();
   if (!name) throw new RyloRequestError('Enter a name.', 400, 'VALIDATION_ERROR');
 
   const contact = await withVocallabsAuth((token) =>
@@ -298,6 +322,29 @@ export async function createRyloTestContact(input: {
   );
   await ryloJson(updated, 'save the test contact details');
 
+  const startedAt = Date.now();
+  const callBody = await initiateRyloCall({ agentId, prospectId });
+  const callStatus = await readLatestCallStatus(phone, startedAt);
+  if (callStatus === 'fail') {
+    throw new RyloRequestError(
+      'Vocallabs could not connect this call. Set Call token to the owned number (+912269850574), save, turn DND off, then try again.',
+      400,
+      'VALIDATION_ERROR'
+    );
+  }
+  return { prospectId, callId: readRyloCallId(callBody), call: callBody };
+}
+
+/** Start a Vocallabs call for an existing prospect. */
+export async function initiateRyloCall(input: {
+  agentId: string;
+  prospectId: string;
+}): Promise<unknown> {
+  const agentId = input.agentId.trim();
+  const prospectId = input.prospectId.trim();
+  if (!agentId) throw new RyloRequestError('Agent id is required', 400, 'VALIDATION_ERROR');
+  if (!prospectId) throw new RyloRequestError('Prospect id is required', 400, 'VALIDATION_ERROR');
+
   const call = await withVocallabsAuth((token) =>
     fetch(RYLO_INITIATE_CALL_URL, {
       method: 'POST',
@@ -309,17 +356,7 @@ export async function createRyloTestContact(input: {
       body: JSON.stringify({ agentId, prospect_id: prospectId }),
     })
   );
-  const startedAt = Date.now();
-  const callBody = await ryloJson(call, 'start the test call');
-  const callStatus = await readLatestCallStatus(phone, startedAt);
-  if (callStatus === 'fail') {
-    throw new RyloRequestError(
-      'Vocallabs could not connect this call. Set Call token to the owned number (+912269850574), save, turn DND off, then try again.',
-      400,
-      'VALIDATION_ERROR'
-    );
-  }
-  return { prospectId, call: callBody };
+  return ryloJson(call, 'start the test call');
 }
 
 export async function testRyloAiAgent(input: { agentId: string; phone: string }): Promise<{
@@ -386,19 +423,8 @@ export async function testRyloAiAgent(input: { agentId: string; phone: string })
     await ryloJson(updated, 'save the test contact details');
   }
 
-  const call = await withVocallabsAuth((token) =>
-    fetch(RYLO_INITIATE_CALL_URL, {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        Accept: 'application/json',
-        Authorization: `Bearer ${token}`,
-      },
-      body: JSON.stringify({ agentId, prospect_id: prospectId }),
-    })
-  );
   const startedAt = Date.now();
-  const callBody = await ryloJson(call, 'start the test call');
+  const callBody = await initiateRyloCall({ agentId, prospectId });
   const callStatus = await readLatestCallStatus(phone, startedAt);
   if (callStatus === 'fail') {
     throw new RyloRequestError(

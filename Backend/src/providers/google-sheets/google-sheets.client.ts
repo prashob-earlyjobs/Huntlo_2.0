@@ -1,0 +1,181 @@
+/**
+ * Google Sheets reader for Vocallabs live-call sync.
+ * Reuses GCS service-account credentials (key file or client email + private key).
+ * Share the sheet with that service-account email (Viewer is enough).
+ */
+import fs from 'node:fs';
+import path from 'node:path';
+import { createSign } from 'node:crypto';
+
+import { getEnv } from '../../config/env.js';
+
+const SHEETS_SCOPE = 'https://www.googleapis.com/auth/spreadsheets.readonly';
+const TOKEN_URL = 'https://oauth2.googleapis.com/token';
+
+type ServiceAccount = {
+  client_email: string;
+  private_key: string;
+};
+
+let cachedToken: { accessToken: string; expiresAt: number } | null = null;
+
+function resolveKeyFilePath(raw: string | undefined): string | null {
+  const value = String(raw || '').trim();
+  if (!value) return null;
+  const absolute = path.isAbsolute(value) ? value : path.resolve(process.cwd(), value);
+  if (!fs.existsSync(absolute)) {
+    throw new Error(`Google Sheets key file not found: ${absolute}`);
+  }
+  return absolute;
+}
+
+export function isGoogleSheetsConfigured(): boolean {
+  const env = getEnv();
+  if (env.GCS_KEY_FILE?.trim()) return true;
+  if (env.GCS_CLIENT_EMAIL?.trim() && env.GCS_PRIVATE_KEY?.trim()) return true;
+  return Boolean(process.env.GOOGLE_APPLICATION_CREDENTIALS?.trim());
+}
+
+/** Service-account email that must be shared on the Google Sheet (Viewer is enough). */
+export function getGoogleSheetsServiceAccountEmail(): string | null {
+  try {
+    return loadServiceAccount().client_email || null;
+  } catch {
+    return null;
+  }
+}
+
+function loadServiceAccount(): ServiceAccount {
+  const env = getEnv();
+  const keyFile = resolveKeyFilePath(env.GCS_KEY_FILE);
+  if (keyFile) {
+    const parsed = JSON.parse(fs.readFileSync(keyFile, 'utf8')) as Record<string, unknown>;
+    const clientEmail = String(parsed.client_email || '').trim();
+    const privateKey = String(parsed.private_key || '').replace(/\\n/g, '\n').trim();
+    if (!clientEmail || !privateKey) {
+      throw new Error('Service account JSON is missing client_email or private_key');
+    }
+    return { client_email: clientEmail, private_key: privateKey };
+  }
+
+  const clientEmail = env.GCS_CLIENT_EMAIL?.trim() || '';
+  const privateKey = env.GCS_PRIVATE_KEY?.replace(/\\n/g, '\n').trim() || '';
+  if (clientEmail && privateKey) {
+    return { client_email: clientEmail, private_key: privateKey };
+  }
+
+  const adcPath = process.env.GOOGLE_APPLICATION_CREDENTIALS?.trim();
+  if (adcPath) {
+    const absolute = path.isAbsolute(adcPath) ? adcPath : path.resolve(process.cwd(), adcPath);
+    const parsed = JSON.parse(fs.readFileSync(absolute, 'utf8')) as Record<string, unknown>;
+    return {
+      client_email: String(parsed.client_email || '').trim(),
+      private_key: String(parsed.private_key || '').replace(/\\n/g, '\n').trim(),
+    };
+  }
+
+  throw new Error(
+    'Google Sheets is not configured. Set GCS_KEY_FILE or GCS_CLIENT_EMAIL + GCS_PRIVATE_KEY.'
+  );
+}
+
+function base64url(input: Buffer | string): string {
+  return Buffer.from(input)
+    .toString('base64')
+    .replace(/=/g, '')
+    .replace(/\+/g, '-')
+    .replace(/\//g, '_');
+}
+
+async function getAccessToken(): Promise<string> {
+  const now = Date.now();
+  if (cachedToken && cachedToken.expiresAt > now + 60_000) {
+    return cachedToken.accessToken;
+  }
+
+  const sa = loadServiceAccount();
+  const header = base64url(JSON.stringify({ alg: 'RS256', typ: 'JWT' }));
+  const claim = base64url(
+    JSON.stringify({
+      iss: sa.client_email,
+      scope: SHEETS_SCOPE,
+      aud: TOKEN_URL,
+      iat: Math.floor(now / 1000),
+      exp: Math.floor(now / 1000) + 3600,
+    })
+  );
+  const unsigned = `${header}.${claim}`;
+  const signer = createSign('RSA-SHA256');
+  signer.update(unsigned);
+  signer.end();
+  const signature = base64url(signer.sign(sa.private_key));
+  const assertion = `${unsigned}.${signature}`;
+
+  const response = await fetch(TOKEN_URL, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+    body: new URLSearchParams({
+      grant_type: 'urn:ietf:params:oauth:grant-type:jwt-bearer',
+      assertion,
+    }),
+  });
+  const body = (await response.json().catch(() => null)) as {
+    access_token?: string;
+    expires_in?: number;
+    error?: string;
+    error_description?: string;
+  } | null;
+  if (!response.ok || !body?.access_token) {
+    throw new Error(
+      body?.error_description || body?.error || `Google token exchange failed (${response.status})`
+    );
+  }
+  cachedToken = {
+    accessToken: body.access_token,
+    expiresAt: now + (body.expires_in ?? 3600) * 1000,
+  };
+  return body.access_token;
+}
+
+/** Clear cached token (tests). */
+export function clearGoogleSheetsTokenCache(): void {
+  cachedToken = null;
+}
+
+export async function readGoogleSheetValues(input: {
+  spreadsheetId: string;
+  sheetTabName: string;
+  range?: string;
+}): Promise<string[][]> {
+  const spreadsheetId = input.spreadsheetId.trim();
+  const tab = input.sheetTabName.trim();
+  if (!spreadsheetId || !tab) return [];
+
+  const a1 = input.range?.trim() || `'${tab.replace(/'/g, "''")}'`;
+  const url = new URL(
+    `https://sheets.googleapis.com/v4/spreadsheets/${encodeURIComponent(spreadsheetId)}/values/${encodeURIComponent(a1)}`
+  );
+  url.searchParams.set('majorDimension', 'ROWS');
+  url.searchParams.set('valueRenderOption', 'UNFORMATTED_VALUE');
+
+  const token = await getAccessToken();
+  const response = await fetch(url, {
+    method: 'GET',
+    headers: { Accept: 'application/json', Authorization: `Bearer ${token}` },
+  });
+  const body = (await response.json().catch(() => null)) as {
+    values?: unknown[][];
+    error?: { message?: string };
+  } | null;
+
+  if (!response.ok) {
+    throw new Error(
+      body?.error?.message || `Google Sheets read failed (${response.status})`
+    );
+  }
+
+  const values = Array.isArray(body?.values) ? body.values : [];
+  return values.map((row) =>
+    (Array.isArray(row) ? row : []).map((cell) => String(cell ?? '').trim())
+  );
+}
