@@ -576,6 +576,16 @@ export const MODULE_PAGES: Record<RouteKey, ModulePageData> = {
       description: "Campaigns you launch from an agent are saved here.",
     },
   },
+  liveAiCall: {
+    href: ROUTES.liveAiCall,
+    title: "Live AI Call",
+    description: "Monitor live AI voice calls from connected Google Sheets.",
+    metrics: [],
+    empty: {
+      title: "No live calls yet",
+      description: "Add a live G-Sheet and sync to see calls here.",
+    },
+  },
   screening: {
     href: ROUTES.screening,
     title: "AI Screening",
