@@ -1,6 +1,6 @@
 import { getLogger } from '../../config/logger.js';
 import {
-  getGoogleSheetsServiceAccountEmail,
+  googleSheetsShareHint,
   isGoogleSheetsConfigured,
   readGoogleSheetValues,
 } from '../../providers/google-sheets/google-sheets.client.js';
@@ -229,11 +229,11 @@ export async function syncLiveSheet(input: {
     return base;
   } catch (error) {
     let message = error instanceof Error ? error.message : 'Sheet sync failed';
-    if (/permission|not found|forbidden|403/i.test(message)) {
-      const saEmail = getGoogleSheetsServiceAccountEmail();
-      message = saEmail
-        ? `${message}. Share the Google Sheet with ${saEmail} as Viewer, then sync again.`
-        : `${message}. Share the Google Sheet with the Huntlo service account as Viewer, then sync again.`;
+    if (/permission|not found|forbidden|403|caller does not have/i.test(message)) {
+      const hint = googleSheetsShareHint();
+      if (!message.includes(hint) && !/@.+\.iam\.gserviceaccount\.com/i.test(message)) {
+        message = `${message} ${hint}`;
+      }
     }
     await markLiveSheetSynced({ sheetId: input.sheet.id, error: message });
     logger().warn({ sheetId: input.sheet.id, err: message }, 'live sheet sync failed');
