@@ -120,6 +120,10 @@ const envSchema = z.object({
   GCS_PROJECT_ID: z.string().optional(),
   /** Object key prefix, e.g. whatsapp-inbound */
   GCS_WHATSAPP_MEDIA_PREFIX: z.string().default('whatsapp-inbound'),
+  /**
+   * Full GCP service-account JSON string (prod). Also used for Live AI Call Sheets sync.
+   */
+  GCP_CREDENTIALS_JSON: z.string().optional(),
   /** Absolute or Backend-relative path to service account JSON. */
   GCS_KEY_FILE: z.string().optional(),
   /** Optional explicit service account (else key file / ADC). */

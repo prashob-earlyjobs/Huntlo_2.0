@@ -36,6 +36,27 @@ describe('readRyloCallLink', () => {
     });
   });
 
+  it('allows live dials that have no campaign_id', () => {
+    const link = readRyloCallLink(
+      {
+        details: {
+          id: 'live-call-1',
+          call_status: 'completed',
+          phone_to: '918714500637',
+          prospect: { phone: '+918714500637' },
+        },
+      },
+      { callId: 'live-call-1', queueId: '', status: 'completed' }
+    );
+
+    expect(link).toMatchObject({
+      callId: 'live-call-1',
+      campaignId: '',
+      phone: '+918714500637',
+      status: 'completed',
+    });
+  });
+
   it('keeps the summary, captured answers, and transcript', () => {
     const link = readRyloCallLink(
       {

@@ -31,12 +31,7 @@ export function homeOrganizationSoftwareGraphJsonLd() {
           "@type": "Person",
           name: "Saurav Kumar",
         },
-        parentOrganization: {
-          "@type": "Organization",
-          name: "EarlyJobs AI",
-          url: "https://www.earlyjobs.ai",
-        },
-        sameAs: ["https://www.linkedin.com/company/earlyjobs"],
+        sameAs: ["https://www.linkedin.com/company/huntlo-ai"],
         knowsAbout: [
           "Agentic AI",
           "AI Recruiting",
@@ -91,15 +86,11 @@ export function organizationJsonLd() {
     logo: `${SITE_URL}/huntlologo.png`,
     description:
       "Huntlo is agentic AI recruiting infrastructure that autonomously sources candidates, runs multi-channel outreach, conducts AI voice screening, and schedules interviews for modern hiring teams.",
-    sameAs: ["https://www.linkedin.com/company/huntlo"],
+    sameAs: ["https://www.linkedin.com/company/huntlo-ai"],
     contactPoint: {
       "@type": "ContactPoint",
       contactType: "sales",
       url: "https://calendly.com/huntlo-info/15min",
-    },
-    parentOrganization: {
-      "@type": "Organization",
-      name: "EarlyJobs",
     },
   };
 }
@@ -135,6 +126,50 @@ export function softwareApplicationJsonLd() {
   };
 }
 
+const HUNTLO_ORG = {
+  "@type": "Organization" as const,
+  name: "Huntlo AI",
+  url: "https://huntlo.ai",
+};
+
+export type FeatureSoftwareApplicationJsonLdInput = {
+  name: string;
+  description: string;
+  url: string;
+  featureList?: string[];
+};
+
+/** Per-feature SoftwareApplication markup for product/landing pages. */
+export function featureSoftwareApplicationJsonLd({
+  name,
+  description,
+  url,
+  featureList,
+}: FeatureSoftwareApplicationJsonLdInput) {
+  const pageUrl = url.startsWith("http") ? url : `${SITE_URL}${url}`;
+  return {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    name,
+    operatingSystem: "Web",
+    applicationCategory: "BusinessApplication",
+    applicationSubCategory: "Recruitment Software",
+    description,
+    url: pageUrl,
+    author: HUNTLO_ORG,
+    publisher: HUNTLO_ORG,
+    offers: {
+      "@type": "Offer",
+      price: "0",
+      priceCurrency: "USD",
+      availability: "https://schema.org/InStock",
+      description: "Custom pricing — free trial available",
+      url: pageUrl,
+    },
+    ...(featureList?.length ? { featureList } : {}),
+  };
+}
+
 export function webSiteJsonLd() {
   return {
     "@context": "https://schema.org",
@@ -151,12 +186,6 @@ export function webSiteJsonLd() {
     },
   };
 }
-
-const HUNTLO_ORG = {
-  "@type": "Organization" as const,
-  name: "Huntlo AI",
-  url: "https://huntlo.ai",
-};
 
 export function faqPageJsonLd(items: FaqSchemaItem[]) {
   return {

@@ -15,6 +15,11 @@ export {
 
 export { createRyloAuthToken, type RyloAuthToken } from './rylo.auth.js';
 export {
+  runWithRyloCredentials,
+  getRyloCredentialOverride,
+  type RyloCredentialOverride,
+} from './rylo.auth-context.js';
+export {
   createRyloAiAgent,
   getRyloAiAgent,
   RyloRequestError,
@@ -31,7 +36,11 @@ export {
   type RyloCreatedAgent,
   type RyloVoice,
 } from './rylo.agents.js';
-export { createRyloTestContact, testRyloAiAgent } from './rylo.calls.js';
+export {
+  createRyloTestContact,
+  initiateRyloCall,
+  testRyloAiAgent,
+} from './rylo.calls.js';
 export {
   activateRyloCampaign,
   attachRyloCampaignContactGroup,

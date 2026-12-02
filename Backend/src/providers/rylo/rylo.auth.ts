@@ -70,15 +70,22 @@ async function requestRyloAuthToken(clientId: string, clientSecret: string): Pro
 }
 
 /**
- * POST /b2b/createAuthToken/ with RYLO_CLIENT_ID and RYLO_CLIENT_SECRET.
- * Returns the bearer token used on later Rylo calls.
+ * POST /b2b/createAuthToken/ with client credentials.
+ * Uses explicit input, then AsyncLocalStorage override, then env.
  * A 502 from the token service is retried; bad credentials are not.
  */
-export async function createRyloAuthToken(): Promise<RyloAuthToken> {
-  const clientId = getRyloClientId();
-  const clientSecret = getRyloClientSecret();
+export async function createRyloAuthToken(input?: {
+  clientId?: string;
+  clientSecret?: string;
+}): Promise<RyloAuthToken> {
+  const { getRyloCredentialOverride } = await import('./rylo.auth-context.js');
+  const override = getRyloCredentialOverride();
+  const clientId = String(input?.clientId || override?.clientId || getRyloClientId()).trim();
+  const clientSecret = String(
+    input?.clientSecret || override?.clientSecret || getRyloClientSecret()
+  ).trim();
   if (!clientId || !clientSecret) {
-    throw new Error('RYLO_CLIENT_ID and RYLO_CLIENT_SECRET are not configured');
+    throw new Error('Outbound voice Client ID and Client Secret are not configured');
   }
 
   let lastError: unknown;

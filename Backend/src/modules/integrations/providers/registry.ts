@@ -8,6 +8,7 @@ import { metaWhatsAppProvider } from './meta-whatsapp.provider.js';
 import { gupshupProvider } from './gupshup.provider.js';
 import { huntloWhatsAppProvider } from './huntlo-whatsapp.provider.js';
 import { hunarProvider } from './hunar.provider.js';
+import { liveOutboundProvider } from './live-outbound.provider.js';
 import { calendlyProvider } from './calendly.provider.js';
 import { futureJobsProvider } from './future-jobs.provider.js';
 import { zwayamAmplifyProvider } from './zwayam-amplify.provider.js';
@@ -22,6 +23,7 @@ const PROVIDERS: Record<IntegrationProviderId, AnyIntegrationProvider> = {
   gupshup: gupshupProvider,
   'huntlo-whatsapp': huntloWhatsAppProvider,
   hunar: hunarProvider,
+  'live-outbound': liveOutboundProvider,
   calendly: calendlyProvider,
   'future-jobs': futureJobsProvider,
   'zwayam-amplify': zwayamAmplifyProvider,
@@ -109,6 +111,14 @@ export const PROVIDER_CATALOG: ProviderCatalogItem[] = [
     description: 'AI voice screening and outreach calls.',
     authModes: ['platform'],
     configured: false,
+  },
+  {
+    id: 'live-outbound',
+    name: 'Live Outbound Voice',
+    category: 'voice',
+    description: 'Powers Live AI Call dialing for this workspace.',
+    authModes: ['credentials'],
+    configured: true,
   },
   {
     id: 'calendly',

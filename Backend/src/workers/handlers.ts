@@ -170,6 +170,21 @@ const HANDLERS: Record<BackgroundJobType, JobHandler> = {
     };
   },
 
+  async 'vocallabs.live_sheet_sync'(ctx) {
+    const { syncAllActiveLiveSheets } = await import(
+      '../modules/vocallabs/live-sheet-sync.service.js'
+    );
+    const outcome = await syncAllActiveLiveSheets();
+    logger().debug(
+      { jobId: ctx.jobId, processed: outcome.processed },
+      'vocallabs.live_sheet_sync completed'
+    );
+    return {
+      result: outcome,
+      rescheduleInMs: Number(ctx.payload.intervalMs ?? 30_000),
+    };
+  },
+
   async 'scheduling.sync_bookings'(ctx) {
     const processed = await processDueSchedulingJobs(
       Number(ctx.payload.limit ?? 50)
@@ -305,6 +320,11 @@ export async function ensureRecurringSweepJobs(intervalMs: number): Promise<void
       type: 'screening.launch_calls',
       idempotencyKey: 'sweep:screening.launch_calls',
       intervalMs: Math.max(intervalMs, 15_000),
+    },
+    {
+      type: 'vocallabs.live_sheet_sync',
+      idempotencyKey: 'sweep:vocallabs.live_sheet_sync',
+      intervalMs: Math.max(intervalMs, 30_000),
     },
     {
       type: 'scheduling.sync_bookings',
