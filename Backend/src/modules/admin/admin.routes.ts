@@ -57,6 +57,7 @@ import {
   replaceVocallabsAgentAssignments,
 } from './vocallabs-agent-assignments.service.js';
 import { listAiVoiceDemoLeads } from '../ai-voice-demo/ai-voice-demo.service.js';
+import { listBlogLeads } from '../blog-leads/blog-lead.service.js';
 import {
   createRyloAiAgent,
   getRyloAiAgent,
@@ -393,6 +394,16 @@ adminConsoleRouter.get(
   asyncHandler(async (req, res) => {
     const query = adminListQuerySchema.parse(req.query);
     const data = await listAiVoiceDemoLeads(query);
+    successResponse(res, data, { meta: { requestId: getRequestId(req), pagination: data } });
+  })
+);
+adminConsoleRouter.get(
+  '/blog-leads',
+  ...adminAuth,
+  requireAdminPermission('admin:dashboard:read'),
+  asyncHandler(async (req, res) => {
+    const query = adminListQuerySchema.parse(req.query);
+    const data = await listBlogLeads(query);
     successResponse(res, data, { meta: { requestId: getRequestId(req), pagination: data } });
   })
 );

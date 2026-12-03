@@ -83,6 +83,12 @@ export const ADMIN_NAV_SECTIONS: AdminNavSection[] = [
         icon: PhoneCall,
         description: "Company, email, and mobile from the public demo form",
       },
+      {
+        title: "Blog Leads",
+        href: ADMIN_ROUTES.blogLeads,
+        icon: UsersRound,
+        description: "Name, email, and phone from the blog scroll popup",
+      },
     ],
   },
   {

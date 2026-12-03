@@ -458,6 +458,17 @@ export type AdminVoiceDemoLead = {
   createdAt: string | null;
 };
 
+export type AdminBlogLead = {
+  id: string;
+  name: string;
+  email: string;
+  phone: string;
+  blogSlug: string;
+  intent: "job" | "hiring" | "others";
+  intentLabel: string;
+  createdAt: string | null;
+};
+
 export type VocallabsAgentAssignment = {
   id: string;
   userId: string;
@@ -565,6 +576,11 @@ export interface AdminApi {
     q?: string;
     status?: string;
   }): Promise<Paginated<AdminVoiceDemoLead>>;
+  listBlogLeads(params?: {
+    page?: number;
+    limit?: number;
+    q?: string;
+  }): Promise<Paginated<AdminBlogLead>>;
   listBackgroundJobs(params?: { page?: number; limit?: number; status?: string }): Promise<Paginated<Record<string, unknown>>>;
   listPendingWorkerTasks(params?: {
     queue?: "all" | "background" | "outreach" | "campaign";
@@ -868,6 +884,12 @@ const liveAdminApi: AdminApi = {
   async listVoiceDemoLeads(params) {
     const result = await apiClient.get<Paginated<AdminVoiceDemoLead>>(
       `/admin/voice-demo-leads${buildQueryString(params)}`
+    );
+    return result.data;
+  },
+  async listBlogLeads(params) {
+    const result = await apiClient.get<Paginated<AdminBlogLead>>(
+      `/admin/blog-leads${buildQueryString(params)}`
     );
     return result.data;
   },
@@ -1648,6 +1670,18 @@ const mockAdminApi: AdminApi = {
     const limit = Math.min(100, Math.max(1, Number(params?.limit) || 20));
     return {
       items: [] as AdminVoiceDemoLead[],
+      total: 0,
+      page,
+      limit,
+      totalPages: 1,
+    };
+  },
+  async listBlogLeads(params) {
+    await simulateMockLatency();
+    const page = Math.max(1, Number(params?.page) || 1);
+    const limit = Math.min(100, Math.max(1, Number(params?.limit) || 20));
+    return {
+      items: [] as AdminBlogLead[],
       total: 0,
       page,
       limit,
