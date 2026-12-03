@@ -1,6 +1,7 @@
+import { getEnv } from '../../config/env.js';
+import { getLogger } from '../../config/logger.js';
 import { AppError } from '../../shared/errors/app-error.js';
-import { normalizePhone } from '../../shared/validation/phone.js';
-import { BlogLeadModel, type BlogLeadIntent } from './blog-lead.model.js';
+import type { BlogLeadIntent } from './blog-lead.model.js';
 import type { CreateBlogLeadInput } from './blog-lead.validation.js';
 
 const INTENT_LABELS: Record<BlogLeadIntent, string> = {
@@ -9,100 +10,80 @@ const INTENT_LABELS: Record<BlogLeadIntent, string> = {
   others: 'Others',
 };
 
-/** Prefer readable spacing for admin table (e.g. +91 8592929642). */
-function toDisplayPhone(phone: string): string {
-  if (phone.startsWith('+91') && phone.length > 3) {
-    return `+91 ${phone.slice(3)}`;
-  }
-  const match = phone.match(/^(\+[1-9]\d{0,3})(\d{6,})$/);
-  if (!match) return phone;
-  return `${match[1]} ${match[2]}`;
+const BLOG_LEAD_ORIGIN = 'huntlo';
+
+function log() {
+  return getLogger().child({ component: 'blog-leads' });
 }
 
-function toLeadDto(row: {
-  _id: unknown;
-  name: string;
-  email: string;
-  phone: string;
-  blogSlug: string;
-  intent: BlogLeadIntent;
-  createdAt?: Date;
-}) {
-  return {
-    id: String(row._id),
-    name: row.name,
-    email: row.email,
-    phone: toDisplayPhone(row.phone),
-    blogSlug: row.blogSlug,
-    intent: row.intent,
-    intentLabel: INTENT_LABELS[row.intent] ?? 'N/A',
-    createdAt: row.createdAt instanceof Date ? row.createdAt.toISOString() : null,
-  };
-}
-
+/**
+ * Forward lead to EarlyJobs portal. Does not store on Huntlo.
+ * Payload matches: POST /api/public/blog-leads
+ */
 export async function createBlogLead(input: CreateBlogLeadInput) {
-  let phone: string;
-  try {
-    phone = normalizePhone(input.phone);
-  } catch {
-    throw AppError.badRequest('Enter a valid phone number.');
-  }
-
-  const digits = phone.replace(/\D/g, '');
-  if (digits.length < 8 || digits.length > 15) {
-    throw AppError.badRequest('Enter a valid phone number.');
-  }
-
-  const record = await BlogLeadModel.create({
+  const url = getEnv().BLOG_LEADS_API_URL;
+  const payload = {
     name: input.name.trim(),
+    phoneCode: input.phoneCode.trim(),
+    phone: input.phone.trim(),
     email: input.email.trim().toLowerCase(),
-    phone,
-    phoneDigits: digits,
-    blogSlug: input.blogSlug.trim().toLowerCase(),
+    slug: input.slug.trim().toLowerCase(),
     intent: input.intent,
-  });
+    origin: BLOG_LEAD_ORIGIN,
+  };
 
-  return toLeadDto(record.toObject());
-}
-
-export async function listBlogLeads(query: {
-  page: number;
-  limit: number;
-  q?: string;
-}) {
-  const clauses: Record<string, unknown>[] = [];
-  const search = query.q?.trim();
-  if (search) {
-    const escaped = search.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-    const pattern = new RegExp(escaped, 'i');
-    clauses.push({
-      $or: [
-        { name: pattern },
-        { email: pattern },
-        { phone: pattern },
-        { blogSlug: pattern },
-        { intent: pattern },
-      ],
+  let response: Response;
+  try {
+    response = await fetch(url, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+      body: JSON.stringify(payload),
+    });
+  } catch (error) {
+    log().error({ err: error, url }, 'Blog lead upstream request failed');
+    throw new AppError(502, 'BLOG_LEADS_UPSTREAM_ERROR', 'Unable to save your details. Please try again.', {
+      cause: error,
     });
   }
 
-  const filter = clauses.length === 0 ? {} : clauses[0]!;
-  const page = query.page;
-  const limit = query.limit;
-  const [rows, total] = await Promise.all([
-    BlogLeadModel.find(filter)
-      .sort({ createdAt: -1 })
-      .skip((page - 1) * limit)
-      .limit(limit)
-      .lean(),
-    BlogLeadModel.countDocuments(filter),
-  ]);
+  const rawText = await response.text().catch(() => '');
+  let upstream: unknown = null;
+  if (rawText) {
+    try {
+      upstream = JSON.parse(rawText);
+    } catch {
+      upstream = rawText;
+    }
+  }
+
+  if (!response.ok) {
+    const message =
+      typeof upstream === 'object' &&
+      upstream &&
+      'message' in upstream &&
+      typeof (upstream as { message?: unknown }).message === 'string'
+        ? (upstream as { message: string }).message
+        : 'Unable to save your details. Please try again.';
+    log().warn(
+      { status: response.status, url, body: upstream },
+      'Blog lead upstream rejected request'
+    );
+    throw new AppError(
+      response.status >= 400 && response.status < 500 ? response.status : 502,
+      'BLOG_LEADS_UPSTREAM_ERROR',
+      message,
+      { meta: { status: response.status } }
+    );
+  }
 
   return {
-    items: rows.map((row) => toLeadDto(row)),
-    total,
-    page,
-    limit,
-    totalPages: Math.max(1, Math.ceil(total / limit)),
+    ok: true as const,
+    name: payload.name,
+    email: payload.email,
+    phone: `${payload.phoneCode} ${payload.phone}`,
+    blogSlug: payload.slug,
+    intent: payload.intent,
+    intentLabel: INTENT_LABELS[payload.intent],
+    origin: payload.origin,
   };
 }
