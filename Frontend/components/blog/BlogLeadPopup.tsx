@@ -1,16 +1,15 @@
 "use client";
 
-import { useEffect, useState, type FormEvent } from "react";
-import { XIcon } from "lucide-react";
+import { useEffect, useMemo, useRef, useState, type FormEvent } from "react";
+import { ChevronDownIcon, XIcon } from "lucide-react";
 
-import { submitBlogLead, type BlogLeadIntent } from "@/lib/api/blog-leads";
-import { getApiErrorMessage } from "@/lib/api/errors";
 import {
-  DEFAULT_PHONE_COUNTRY_ISO,
-  PHONE_COUNTRIES,
-  composeE164Mobile,
-  getPhoneCountry,
-} from "@/lib/phone-countries";
+  fetchBlogLeadCountries,
+  submitBlogLead,
+  type BlogLeadCountry,
+  type BlogLeadIntent,
+} from "@/lib/api/blog-leads";
+import { getApiErrorMessage } from "@/lib/api/errors";
 import { cn } from "@/lib/utils";
 
 const STORAGE_KEY = "huntlo-blog-lead-collected";
@@ -22,11 +21,13 @@ const INTENT_OPTIONS: { value: BlogLeadIntent; label: string }[] = [
   { value: "others", label: "Others" },
 ];
 
-function flagEmoji(iso: string): string {
-  return iso
-    .toUpperCase()
-    .replace(/./g, (char) => String.fromCodePoint(127397 + char.charCodeAt(0)));
-}
+const DEFAULT_COUNTRY: BlogLeadCountry = {
+  name: "India",
+  alpha2Code: "IN",
+  callingCode: "91",
+  phoneCode: "+91",
+  flag: "🇮🇳",
+};
 
 function hasCollectedLead(): boolean {
   if (typeof window === "undefined") return false;
@@ -55,8 +56,16 @@ function scrollProgress(): number {
   return scrollTop / scrollable;
 }
 
+function resolveBlogSlug(explicit?: string): string {
+  const fromProp = String(explicit || "").trim();
+  if (fromProp) return fromProp;
+  if (typeof window === "undefined") return "";
+  const match = window.location.pathname.match(/\/blog\/([^/?#]+)/i);
+  return match?.[1] ? decodeURIComponent(match[1]).trim() : "";
+}
+
 type Props = {
-  blogSlug: string;
+  blogSlug?: string;
 };
 
 export function BlogLeadPopup({ blogSlug }: Props) {
@@ -64,11 +73,19 @@ export function BlogLeadPopup({ blogSlug }: Props) {
   const [intent, setIntent] = useState<BlogLeadIntent | null>(null);
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
-  const [countryIso, setCountryIso] = useState(DEFAULT_PHONE_COUNTRY_ISO);
   const [email, setEmail] = useState("");
   const [error, setError] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
   const [done, setDone] = useState(false);
+
+  const [country, setCountry] = useState<BlogLeadCountry>(DEFAULT_COUNTRY);
+  const [countries, setCountries] = useState<BlogLeadCountry[]>([DEFAULT_COUNTRY]);
+  const [countryOpen, setCountryOpen] = useState(false);
+  const [countrySearch, setCountrySearch] = useState("");
+  const [countriesLoading, setCountriesLoading] = useState(false);
+  const countryWrapRef = useRef<HTMLDivElement | null>(null);
+
+  const resolvedSlug = useMemo(() => resolveBlogSlug(blogSlug), [blogSlug]);
 
   useEffect(() => {
     if (hasCollectedLead()) return;
@@ -109,14 +126,77 @@ export function BlogLeadPopup({ blogSlug }: Props) {
     };
   }, [open]);
 
+  useEffect(() => {
+    if (!open) return;
+    let cancelled = false;
+    setCountriesLoading(true);
+    fetchBlogLeadCountries({ search: "india", limit: 10 })
+      .then((rows) => {
+        if (cancelled) return;
+        const next = rows.length > 0 ? rows : [DEFAULT_COUNTRY];
+        setCountries(next);
+        const india = next.find((row) => row.alpha2Code === "IN") || next[0];
+        if (india) setCountry(india);
+      })
+      .catch(() => {
+        if (!cancelled) setCountries([DEFAULT_COUNTRY]);
+      })
+      .finally(() => {
+        if (!cancelled) setCountriesLoading(false);
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [open]);
+
+  useEffect(() => {
+    if (!countryOpen) return;
+    const query = countrySearch.trim();
+    let cancelled = false;
+    const timer = window.setTimeout(() => {
+      setCountriesLoading(true);
+      fetchBlogLeadCountries({ search: query || "india", limit: 20 })
+        .then((rows) => {
+          if (!cancelled) setCountries(rows.length > 0 ? rows : [DEFAULT_COUNTRY]);
+        })
+        .catch(() => {
+          if (!cancelled) setCountries([DEFAULT_COUNTRY]);
+        })
+        .finally(() => {
+          if (!cancelled) setCountriesLoading(false);
+        });
+    }, 250);
+    return () => {
+      cancelled = true;
+      window.clearTimeout(timer);
+    };
+  }, [countryOpen, countrySearch]);
+
+  useEffect(() => {
+    if (!countryOpen) return;
+    function onPointerDown(event: MouseEvent) {
+      if (!countryWrapRef.current?.contains(event.target as Node)) {
+        setCountryOpen(false);
+      }
+    }
+    document.addEventListener("mousedown", onPointerDown);
+    return () => document.removeEventListener("mousedown", onPointerDown);
+  }, [countryOpen]);
+
   function close() {
     setOpen(false);
+    setCountryOpen(false);
   }
 
   async function onSubmit(event: FormEvent) {
     event.preventDefault();
     setError(null);
 
+    const slug = resolveBlogSlug(blogSlug || resolvedSlug);
+    if (!slug) {
+      setError("Unable to detect this blog article. Refresh and try again.");
+      return;
+    }
     if (!intent) {
       setError("Please select an option above.");
       return;
@@ -130,15 +210,9 @@ export function BlogLeadPopup({ blogSlug }: Props) {
       return;
     }
 
-    const country = getPhoneCountry(countryIso);
     const national = phone.replace(/\D/g, "").replace(/^0+/, "");
-    if (national.length < 6) {
-      setError("Enter a valid phone number.");
-      return;
-    }
-    const e164 = composeE164Mobile(country.dialCode, national);
-    if (e164.replace(/\D/g, "").length < 8) {
-      setError("Enter a valid phone number.");
+    if (!/^\d{10}$/.test(national)) {
+      setError("Enter a 10-digit phone number.");
       return;
     }
 
@@ -147,9 +221,9 @@ export function BlogLeadPopup({ blogSlug }: Props) {
       await submitBlogLead({
         name: name.trim(),
         email: email.trim(),
-        phoneCode: `+${country.dialCode}`,
+        phoneCode: country.phoneCode,
         phone: national,
-        slug: blogSlug,
+        slug,
         intent,
       });
       markCollected();
@@ -238,21 +312,23 @@ export function BlogLeadPopup({ blogSlug }: Props) {
                 />
               </label>
 
-              <label className="block text-sm font-medium text-[#434654]">
+              <div className="block text-sm font-medium text-[#434654]">
                 Phone
-                <div className="mt-1.5 flex min-w-0 overflow-hidden rounded-xl border border-[#c3c6d6] focus-within:border-[#0050cb] focus-within:ring-2 focus-within:ring-[#0050cb]/20">
-                  <select
+                <div
+                  ref={countryWrapRef}
+                  className="relative mt-1.5 flex min-w-0 rounded-xl border border-[#c3c6d6] focus-within:border-[#0050cb] focus-within:ring-2 focus-within:ring-[#0050cb]/20"
+                >
+                  <button
+                    type="button"
+                    className="flex shrink-0 items-center gap-1 border-0 bg-transparent py-2.5 pr-1 pl-2.5 text-sm text-[#141b2b]"
                     aria-label="Country code"
-                    className="max-w-[7.5rem] shrink-0 border-0 bg-transparent py-2.5 pr-1 pl-2.5 text-sm text-[#141b2b] outline-none sm:max-w-none sm:pl-3"
-                    value={countryIso}
-                    onChange={(event) => setCountryIso(event.target.value)}
+                    aria-expanded={countryOpen}
+                    onClick={() => setCountryOpen((value) => !value)}
                   >
-                    {PHONE_COUNTRIES.map((country) => (
-                      <option key={country.iso} value={country.iso}>
-                        {flagEmoji(country.iso)} +{country.dialCode}
-                      </option>
-                    ))}
-                  </select>
+                    <span aria-hidden>{country.flag || "🏳️"}</span>
+                    <span>{country.phoneCode}</span>
+                    <ChevronDownIcon className="size-3.5 text-[#98a2b3]" aria-hidden />
+                  </button>
                   <span className="my-2 w-px shrink-0 bg-[#c3c6d6]/60" aria-hidden />
                   <input
                     className="min-w-0 flex-1 border-0 bg-transparent px-3 py-2.5 text-base text-[#141b2b] outline-none placeholder:text-[#c3c6d6] sm:text-sm"
@@ -261,11 +337,52 @@ export function BlogLeadPopup({ blogSlug }: Props) {
                     autoComplete="tel-national"
                     placeholder="Phone number"
                     value={phone}
-                    onChange={(event) => setPhone(event.target.value.replace(/\D/g, ""))}
+                    maxLength={10}
+                    onChange={(event) => setPhone(event.target.value.replace(/\D/g, "").slice(0, 10))}
                     required
                   />
+
+                  {countryOpen ? (
+                    <div className="absolute top-[calc(100%+0.35rem)] left-0 z-20 w-[min(100%,18rem)] overflow-hidden rounded-xl border border-[#c3c6d6] bg-white shadow-lg">
+                      <input
+                        autoFocus
+                        className="w-full border-0 border-b border-[#e4e7ec] px-3 py-2 text-sm text-[#141b2b] outline-none placeholder:text-[#98a2b3]"
+                        placeholder="Search country or code…"
+                        value={countrySearch}
+                        onChange={(event) => setCountrySearch(event.target.value)}
+                      />
+                      <ul className="max-h-48 overflow-y-auto py-1" role="listbox">
+                        {countriesLoading ? (
+                          <li className="px-3 py-2 text-sm text-[#667085]">Loading…</li>
+                        ) : countries.length === 0 ? (
+                          <li className="px-3 py-2 text-sm text-[#667085]">No countries found</li>
+                        ) : (
+                          countries.map((row) => (
+                            <li key={`${row.alpha2Code}-${row.callingCode}`}>
+                              <button
+                                type="button"
+                                className={cn(
+                                  "flex w-full items-center gap-2 px-3 py-2 text-left text-sm text-[#141b2b] hover:bg-[#eaf0ff]",
+                                  row.alpha2Code === country.alpha2Code && "bg-[#eaf0ff]"
+                                )}
+                                onClick={() => {
+                                  setCountry(row);
+                                  setCountryOpen(false);
+                                  setCountrySearch("");
+                                }}
+                              >
+                                <span aria-hidden>{row.flag || "🏳️"}</span>
+                                <span className="min-w-0 flex-1 truncate">{row.name}</span>
+                                <span className="tabular-nums text-[#667085]">{row.phoneCode}</span>
+                              </button>
+                            </li>
+                          ))
+                        )}
+                      </ul>
+                    </div>
+                  ) : null}
                 </div>
-              </label>
+              </div>
 
               <label className="block text-sm font-medium text-[#434654]">
                 Email
