@@ -131,7 +131,12 @@ export function BlogLeadPopup({ blogSlug }: Props) {
     }
 
     const country = getPhoneCountry(countryIso);
-    const e164 = composeE164Mobile(country.dialCode, phone);
+    const national = phone.replace(/\D/g, "").replace(/^0+/, "");
+    if (national.length < 6) {
+      setError("Enter a valid phone number.");
+      return;
+    }
+    const e164 = composeE164Mobile(country.dialCode, national);
     if (e164.replace(/\D/g, "").length < 8) {
       setError("Enter a valid phone number.");
       return;
@@ -142,8 +147,9 @@ export function BlogLeadPopup({ blogSlug }: Props) {
       await submitBlogLead({
         name: name.trim(),
         email: email.trim(),
-        phone: e164,
-        blogSlug,
+        phoneCode: `+${country.dialCode}`,
+        phone: national,
+        slug: blogSlug,
         intent,
       });
       markCollected();
