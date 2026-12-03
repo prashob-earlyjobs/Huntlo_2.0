@@ -1,5 +1,11 @@
 /* Landing page — ported from code.html */
 
+/* Self-hosted via @fontsource (no Google Fonts fetch at build time). */
+.landing-root {
+  --font-inter: Inter;
+  --font-epilogue: Epilogue;
+}
+
 .landing-page {
   --landing-primary: #0050cb;
   --landing-background: #faf9ff;
