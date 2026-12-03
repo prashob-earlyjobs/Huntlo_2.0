@@ -21,7 +21,7 @@ blogLeadRouter.get(
       ? Math.min(50, Math.max(1, Math.floor(limitRaw)))
       : 10;
 
-    const base = getEnv().EARLYJOBS_API_BASE_URL;
+    const base = getEnv().EARLYJOBS_API_BASE_URL || 'https://portal-bd-prod.earlyjobs.ai';
     const url = new URL(`${base}/api/global/countries`);
     if (search) url.searchParams.set('search', search);
     url.searchParams.set('limit', String(limit));

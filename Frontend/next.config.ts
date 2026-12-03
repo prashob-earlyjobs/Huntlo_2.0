@@ -7,11 +7,25 @@ const configDir =
     ? __dirname
     : path.dirname(fileURLToPath(import.meta.url));
 
+const EARLYJOBS_PORTAL_BASE = (
+  process.env.NEXT_PUBLIC_EARLYJOBS_API_BASE_URL ||
+  "https://portal-bd-prod.earlyjobs.ai"
+).replace(/\/$/, "");
+
 const nextConfig: NextConfig = {
   turbopack: {
     // Keep the workspace root pinned so a parent-directory lockfile
     // doesn't steal Turbopack's project root detection.
     root: configDir,
+  },
+  async rewrites() {
+    return [
+      {
+        // Blog lead countries + submission → EarlyJobs portal (same base as curl)
+        source: "/api/earlyjobs/:path*",
+        destination: `${EARLYJOBS_PORTAL_BASE}/api/:path*`,
+      },
+    ];
   },
   async redirects() {
     return [

@@ -20,8 +20,13 @@ function log() {
  * Forward lead to EarlyJobs portal. Does not store on Huntlo.
  * Payload matches: POST /api/public/blog-leads
  */
+/** EarlyJobs portal base for blog lead submit (same as countries). */
+function earlyJobsPortalBase(): string {
+  return getEnv().EARLYJOBS_API_BASE_URL || 'https://portal-bd-prod.earlyjobs.ai';
+}
+
 export async function createBlogLead(input: CreateBlogLeadInput) {
-  const url = `${getEnv().EARLYJOBS_API_BASE_URL}/api/public/blog-leads`;
+  const url = `${earlyJobsPortalBase()}/api/public/blog-leads`;
   const payload = {
     name: input.name.trim(),
     phoneCode: input.phoneCode.trim(),
