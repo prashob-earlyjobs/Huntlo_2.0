@@ -21,7 +21,7 @@ function log() {
  * Payload matches: POST /api/public/blog-leads
  */
 export async function createBlogLead(input: CreateBlogLeadInput) {
-  const url = getEnv().BLOG_LEADS_API_URL;
+  const url = `${getEnv().EARLYJOBS_API_BASE_URL}/api/public/blog-leads`;
   const payload = {
     name: input.name.trim(),
     phoneCode: input.phoneCode.trim(),
