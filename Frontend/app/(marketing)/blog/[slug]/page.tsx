@@ -150,7 +150,7 @@ export default async function BlogPostPage({ params }: PageProps) {
       </main>
 
       <LandingFooter />
-      <BlogLeadPopup blogSlug={post.slug} />
+      <BlogLeadPopup blogSlug={post.slug || slug} />
     </div>
   );
 }
