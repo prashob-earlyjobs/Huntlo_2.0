@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 
 import { BlogArticleBody } from "@/components/blog/BlogArticleBody";
+import { BlogLeadPopup } from "@/components/blog/BlogLeadPopup";
 import { BlogPostCard } from "@/components/blog/BlogPostCard";
 import { LandingFooter } from "@/components/landing/LandingFooter";
 import { LandingNav } from "@/components/landing/LandingNav";
@@ -149,6 +150,7 @@ export default async function BlogPostPage({ params }: PageProps) {
       </main>
 
       <LandingFooter />
+      <BlogLeadPopup blogSlug={post.slug} />
     </div>
   );
 }
