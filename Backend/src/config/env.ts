@@ -137,18 +137,16 @@ const envSchema = z.object({
     .default('')
     .transform((value) => value.replace(/\/$/, '')),
 
-  /** EarlyJobs API origin (countries + local blog-leads). */
+  /**
+   * EarlyJobs API origin — used for both:
+   * - GET  {base}/api/global/countries
+   * - POST {base}/api/public/blog-leads
+   */
   EARLYJOBS_API_BASE_URL: z
     .string()
     .url()
-    .default('http://localhost:5001')
+    .default('https://portal-bd-prod.earlyjobs.ai')
     .transform((value) => value.replace(/\/$/, '')),
-
-  /** EarlyJobs public blog-leads endpoint (Huntlo popup forwards here). */
-  BLOG_LEADS_API_URL: z
-    .string()
-    .url()
-    .default('https://portal-bd-prod.earlyjobs.ai/api/public/blog-leads'),
 });
 
 export type Env = z.infer<typeof envSchema>;
