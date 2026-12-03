@@ -136,6 +136,12 @@ const envSchema = z.object({
     .string()
     .default('')
     .transform((value) => value.replace(/\/$/, '')),
+
+  /** EarlyJobs public blog-leads endpoint (Huntlo popup forwards here). */
+  BLOG_LEADS_API_URL: z
+    .string()
+    .url()
+    .default('https://portal-bd-prod.earlyjobs.ai/api/public/blog-leads'),
 });
 
 export type Env = z.infer<typeof envSchema>;
