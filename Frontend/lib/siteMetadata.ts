@@ -16,6 +16,13 @@ export const OG_IMAGES = {
   documentation: "/og_image/Documentation.jpg",
   faqs: "/og_image/FAQs.jpg",
   login: "/og_image/Login.jpg",
+  home: "/og_image/home.jpg",
+  aiVoiceRecruiter: "/og_image/ai-voice-recruiter.jpg",
+  platformVoiceAi: "/og_image/platform-voice-ai.jpg",
+  capabilitiesAiVoiceInterviews: "/og_image/capabilities-ai-voice-interviews.jpg",
+  aiVoiceBpoRecruitment: "/og_image/ai-voice-bpo-recruitment.jpg",
+  joiningConfirmation: "/og_image/joining-confirmation.jpg",
+  compare: "/og_image/compare.jpg",
 } as const;
 
 /** Fallback when a page has no dedicated OG image in `public/og_image/`. */
@@ -25,7 +32,8 @@ export type OgImageKey = keyof typeof OG_IMAGES;
 
 export function absoluteUrl(path = ""): string {
   const normalized = path.startsWith("/") ? path : `/${path}`;
-  return normalized === "/" ? SITE_URL : `${SITE_URL}${normalized}`;
+  // Self-referencing home canonical uses a trailing slash (https://www.huntlo.ai/).
+  return normalized === "/" || normalized === "" ? `${SITE_URL}/` : `${SITE_URL}${normalized}`;
 }
 
 export function absoluteOgImage(ogImagePath: string): string {
@@ -45,6 +53,8 @@ type PageMetadataInput = {
   twitterDescription?: string;
   /** Defaults to `DEFAULT_OG_IMAGE` (`/og_image/Platform.jpg`). */
   ogImage?: string;
+  /** Open Graph / Twitter image alt — defaults to OG title. */
+  ogImageAlt?: string;
   /** Open Graph site_name — defaults to Huntlo. */
   siteName?: string;
   path?: string;
@@ -58,6 +68,7 @@ export function buildPageMetadata({
   twitterTitle,
   twitterDescription,
   ogImage,
+  ogImageAlt,
   siteName = "Huntlo",
   path = "",
 }: PageMetadataInput): Metadata {
@@ -68,6 +79,7 @@ export function buildPageMetadata({
   const ogDesc = ogDescription || description;
   const resolvedTwitterTitle = twitterTitle || title;
   const twitterDesc = twitterDescription || description;
+  const imageAlt = ogImageAlt || resolvedOgTitle;
 
   return {
     title: { absolute: title },
@@ -85,7 +97,7 @@ export function buildPageMetadata({
       url,
       siteName,
       type: "website",
-      images: [{ url: imageUrl, width: 1200, height: 626, alt: resolvedOgTitle }],
+      images: [{ url: imageUrl, width: 1200, height: 630, alt: imageAlt }],
     },
     twitter: {
       card: "summary_large_image",

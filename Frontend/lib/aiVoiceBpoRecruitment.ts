@@ -1,45 +1,61 @@
 import { buildPageMetadata, OG_IMAGES } from "@/lib/siteMetadata";
+import { p0VoiceLinksExcluding } from "@/lib/p0VoicePages";
 
 export const AI_VOICE_BPO_RECRUITMENT_PATH = "/in/ai-voice-bpo-recruitment";
 
 export const AI_VOICE_BPO_RECRUITMENT_SEO = {
-  title: "AI Voice Recruitment for BPO Hiring | Huntlo",
+  title: "AI Voice Screening for BPO Recruitment | Huntlo",
   description:
-    "Explore AI voice calling workflows for BPO and customer support recruitment, including candidate outreach, initial screening and interview coordination.",
-  ogTitle: "BPO Hiring Moves Fast. Candidate Conversations Still Take Time.",
-  ogDescription:
-    "AI voice recruitment for BPO hiring uses structured automated conversations to support candidate outreach, initial screening and routine coordination while maintaining a clear path to human recruiters.",
+    "Huntlo's AI voice agents screen BPO candidates 24/7 in Hindi and English, check communication skills, shifts and availability, then shortlist with full transcripts.",
 } as const;
 
 export function aiVoiceBpoRecruitmentMetadata() {
   return buildPageMetadata({
     title: AI_VOICE_BPO_RECRUITMENT_SEO.title,
     description: AI_VOICE_BPO_RECRUITMENT_SEO.description,
-    ogTitle: AI_VOICE_BPO_RECRUITMENT_SEO.ogTitle,
-    ogDescription: AI_VOICE_BPO_RECRUITMENT_SEO.ogDescription,
-    ogImage: OG_IMAGES.platform,
+    ogImage: OG_IMAGES.aiVoiceBpoRecruitment,
+    ogImageAlt: "AI Voice Screening for High-Volume BPO Hiring — Huntlo",
     path: AI_VOICE_BPO_RECRUITMENT_PATH,
   });
 }
 
 export const AI_VOICE_BPO_RECRUITMENT_GEO = {
-  askTopic: "Huntlo AI voice recruitment for BPO hiring",
+  askTopic: "Huntlo AI voice screening for BPO recruitment",
   askPrompt:
-    "What is AI voice recruitment for BPO hiring on Huntlo at /in/ai-voice-bpo-recruitment (https://www.huntlo.ai/in/ai-voice-bpo-recruitment)? How do structured automated conversations support candidate outreach, initial screening and interview coordination?",
+    "What is AI voice screening for BPO recruitment on Huntlo at /in/ai-voice-bpo-recruitment (https://www.huntlo.ai/in/ai-voice-bpo-recruitment)? How do Hindi and English AI voice agents check communication, shifts and availability with recruiters in charge?",
 } as const;
+
+export const BPO_VOICE_PROOF_POINTS = [
+  {
+    label: "Languages",
+    value: "Hindi, English & regional language support",
+  },
+  {
+    label: "Communication checks",
+    value: "Fluency and spoken clarity signals for BPO roles",
+  },
+  {
+    label: "Shift fit",
+    value: "Shift availability, notice period and joining timeline",
+  },
+  {
+    label: "High-volume concurrency",
+    value: "Parallel outbound screens for mass BPO hiring",
+  },
+] as const;
 
 export const BPO_VOICE_WORKFLOW_STAGES = [
   {
     stage: "01",
-    title: "Define the hiring requirement",
+    title: "Define the BPO hiring requirement",
     detail:
-      "Document the role, work location, shift expectations, essential criteria and approved candidate information.",
+      "Document the role, work location, shift expectations, language needs and approved candidate information.",
   },
   {
     stage: "02",
     title: "Prepare the screening conversation",
     detail:
-      "Create a concise, job-relevant set of questions that avoids inappropriate or discriminatory criteria.",
+      "Create a concise set of Hindi/English questions covering communication, shifts, notice period and interest.",
   },
   {
     stage: "03",
@@ -49,63 +65,68 @@ export const BPO_VOICE_WORKFLOW_STAGES = [
   },
   {
     stage: "04",
-    title: "Conduct initial engagement",
+    title: "Run high-volume AI voice screens",
     detail:
-      "Use an approved voice workflow to explain the opportunity and collect relevant responses.",
+      "AI voice agents call candidates 24/7, explain the opportunity and collect structured responses.",
   },
   {
     stage: "05",
     title: "Organize candidate outcomes",
     detail:
-      "Distinguish interested candidates, candidates requesting clarification, unavailable applicants and those who decline further contact.",
+      "Distinguish interested candidates, clarification requests, unavailable applicants and opt-outs — with full transcripts.",
   },
   {
     stage: "06",
     title: "Escalate to recruiters",
     detail:
-      "Provide relevant information for human review and next-stage coordination.",
+      "Recruiters stay in charge: review scores, transcripts and shortlists before interview decisions.",
   },
   {
     stage: "07",
     title: "Support interview follow-up",
     detail:
-      "Where supported, coordinate appropriate reminders or scheduling-related communication.",
+      "Where supported, coordinate reminders or scheduling-related communication after shortlisting.",
   },
 ] as const;
 
 export const BPO_VOICE_SCREENING_QUESTIONS = [
-  "Does the candidate understand the role?",
-  "Are they interested in the opportunity?",
+  "Does the candidate communicate clearly in Hindi and/or English?",
+  "Are they interested in the BPO / customer support opportunity?",
   "Is the work location suitable?",
-  "Can they work within the required schedule?",
+  "Can they work the required shifts?",
+  "What is their notice period / joining timeline?",
   "Are they available for the next recruitment stage?",
 ] as const;
 
 export const BPO_VOICE_INTERNAL_LINKS = [
-  { label: "AI Voice Candidate Screening", href: "/in/ai-voice-candidate-screening" },
-  { label: "AI Recruitment Calling for Staffing Agencies", href: "/in/ai-recruitment-calling-staffing-agencies" },
-  { label: "AI Voice Interview Scheduling", href: "/in/ai-voice-interview-scheduling" },
+  { label: "AI Voice Recruiter", href: "/ai-voice-recruiter" },
+  { label: "BPO Recruitment Solutions", href: "/solutions/bpo-recruitment" },
+  { label: "Voice AI Infrastructure", href: "/platform/voice-ai" },
+  ...p0VoiceLinksExcluding(AI_VOICE_BPO_RECRUITMENT_PATH)
+    .filter((link) => !["/ai-voice-recruiter", "/platform/voice-ai"].includes(link.href))
+    .slice(0, 3)
+    .map((link) => ({ label: link.label, href: link.href })),
 ] as const;
 
 export const AI_VOICE_BPO_RECRUITMENT_FAQS = [
   {
-    question: "How can AI voice be used in BPO recruitment?",
+    question: "How can AI voice screening help BPO recruitment?",
     answer:
-      "AI voice can support structured initial candidate conversations, interest checks, availability confirmation and selected recruitment follow-ups.",
+      "Huntlo's AI voice agents screen BPO candidates 24/7 in Hindi, English and regional languages — checking communication skills, shift availability, notice period and interest — then shortlist with full transcripts for recruiters.",
   },
   {
     question: "Can AI calling screen candidates for customer support roles?",
     answer:
-      "It can collect responses to approved job-related questions. Human recruiters should remain responsible for appropriate evaluation and hiring decisions.",
+      "Yes for structured first-round screens. It collects responses to approved job-related questions. Human recruiters remain responsible for evaluation and hiring decisions.",
   },
   {
-    question: "Can AI voice support shift-based hiring?",
+    question: "Can AI voice support shift-based high-volume hiring?",
     answer:
-      "A properly designed screening conversation can ask relevant questions about shift availability. Actual platform capabilities must be verified.",
+      "Yes. Screening conversations ask about shift fit and joining timelines, and concurrent outbound calling supports high-volume BPO hiring workflows.",
   },
   {
     question: "Does AI voice recruitment replace BPO recruiters?",
     answer:
-      "Its role is to support repetitive communication, not replace recruiters' responsibility for candidate assessment, relationships and hiring decisions.",
+      "No. Huntlo supports repetitive screening communication while recruiters stay in charge of assessment, relationships and hiring decisions.",
   },
 ] as const;

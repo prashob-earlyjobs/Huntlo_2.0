@@ -13,9 +13,9 @@ export function HaloHero() {
   return (
     <section id="top" className="container-x pt-14 pb-8 md:pt-20">
       <div className="animate-rise mx-auto max-w-3xl text-center">
-        <Eyebrow>Huntlo Voice AI · AI workforce agents</Eyebrow>
-        <h1 className="font-display-tight mt-6 text-[clamp(2.5rem,1.6rem+3.4vw,4.25rem)] text-foreground">AI agents that turn conversations <br className="hidden sm:block" />into workforce outcomes.</h1>
-        <p className="mx-auto mt-5 max-w-xl text-base leading-relaxed text-muted-foreground md:text-lg">Automate the conversations and workflows behind hiring, onboarding and employee engagement — with AI voice agents built for real business operations.</p>
+        <Eyebrow>Huntlo · Voice AI infrastructure</Eyebrow>
+        <h1 className="font-display-tight mt-6 text-[clamp(2.5rem,1.6rem+3.4vw,4.25rem)] text-foreground">Voice AI agents for hiring, onboarding and retention</h1>
+        <p className="mx-auto mt-5 max-w-xl text-base leading-relaxed text-muted-foreground md:text-lg">Huntlo is voice AI infrastructure for hiring, onboarding and retention — AI voice agents call, screen, schedule and follow up in Hindi, English and regional languages, with recruiters in charge.</p>
         <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
           <a
             href={V2_BOOK_DEMO_PATH}

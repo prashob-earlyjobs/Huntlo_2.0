@@ -34,14 +34,15 @@ export function HeroSection({ reduceMotion = false }: HeroSectionProps) {
           className="mx-auto max-w-3xl text-center lg:mx-0 lg:max-w-2xl lg:text-left"
         >
           <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#0050cb]">
-            AI Voice Recruiter · India
+            AI Voice Recruiter · Hindi &amp; English
           </p>
           <h1 className="mt-3 font-[family-name:var(--font-epilogue)] text-[2rem] font-bold leading-[1.1] tracking-tight text-[#141b2b] sm:text-[2.4rem] lg:text-[2.55rem]">
-            AI That Speaks Your Candidates&apos; Language.
+            AI Voice Recruiter for Hindi &amp; English phone screens
           </h1>
           <p className="mt-4 text-base leading-relaxed text-[#434654] sm:text-lg">
-            Automate phone screenings in Hindi, English &amp; more - 24/7. Every candidate gets a
-            personal screening call without tying up your team.
+            Huntlo&apos;s AI voice recruiter calls every applicant 24/7 in Hindi, English and
+            regional languages, then screens, scores and books interviews — with recruiters in
+            charge.
           </p>
 
           <div className="mt-6 flex justify-center lg:justify-start">
