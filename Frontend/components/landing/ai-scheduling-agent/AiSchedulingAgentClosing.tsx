@@ -69,6 +69,18 @@ export function AiSchedulingAgentEnterprise() {
               >
                 Integrations
               </Link>
+              <Link
+                href="/ai-voice-recruiter"
+                className="text-sm font-semibold text-[#8eb0ff] underline-offset-4 hover:underline"
+              >
+                AI Voice Recruiter
+              </Link>
+              <Link
+                href="/platform/voice-ai"
+                className="text-sm font-semibold text-[#8eb0ff] underline-offset-4 hover:underline"
+              >
+                Voice AI Platform
+              </Link>
             </div>
           </div>
         </div>

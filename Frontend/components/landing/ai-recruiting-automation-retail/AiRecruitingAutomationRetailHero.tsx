@@ -30,30 +30,28 @@ export function AiRecruitingAutomationRetailHero({
             United States
           </p>
           <h1 className="mt-5 max-w-xl text-[2rem] font-bold leading-[1.1] tracking-tight text-[#141b2b] sm:text-[2.45rem] md:text-[3.1rem] lg:text-[3.3rem]">
-            Every Store Needs People. Your Recruiting Process Needs to Keep Up.
+            AI recruiting automation for retail hiring
           </h1>
           <p className="mt-6 max-w-xl text-base leading-relaxed text-[#434654] md:text-lg">
-            A retail business is preparing for a busy hiring period. Several
-            stores need additional associates. Some locations require weekend
-            availability. Others need employees for evening shifts.
-            Applications begin arriving across different locations. Store
-            managers are focused on daily operations, while the central
-            recruiting team tries to coordinate candidate outreach, screening
-            and interviews.
+            Screen and schedule retail applicants fast with AI voice calls and texts that check
+            shifts, store location and availability, store by store.
           </p>
           <p className="mt-4 max-w-xl text-base leading-relaxed text-[#434654] md:text-lg">
-            One applicant is interested but prefers another store. Another has
-            the required availability but has not confirmed an interview. A
-            third applied to multiple positions and is receiving overlapping
-            communication. The company has candidates. The challenge is moving
-            those candidates through a coordinated hiring process.
-          </p>
-          <p className="mt-4 max-w-xl text-base leading-relaxed text-[#434654] md:text-lg">
-            AI recruiting automation for retail hiring helps organizations
-            structure recurring recruitment activities across stores, candidate
-            groups and hiring teams. The goal is to support a consistent
-            process while allowing local managers to make appropriate hiring
-            decisions.
+            Retail hiring runs on{" "}
+            <Link
+              href="/ai-voice-recruiter"
+              className="font-semibold text-[#0050cb] underline-offset-2 hover:underline"
+            >
+              AI Voice Recruiter
+            </Link>{" "}
+            and{" "}
+            <Link
+              href="/platform/voice-ai"
+              className="font-semibold text-[#0050cb] underline-offset-2 hover:underline"
+            >
+              Voice AI infrastructure
+            </Link>
+            for store-by-store screening and scheduling.
           </p>
 
           <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
@@ -83,9 +81,6 @@ export function AiRecruitingAutomationRetailHero({
                     Engagement → store routing → manager review
                   </p>
                 </div>
-                <span className="rounded-full border border-[#d7e3f4] bg-[#f0f5ff] px-2.5 py-1 text-[0.6rem] font-semibold uppercase tracking-[0.12em] text-[#0050cb]">
-                  Illustrative
-                </span>
               </div>
               <div className="mt-5 space-y-2">
                 {[1, 2, 3].map((index) => (

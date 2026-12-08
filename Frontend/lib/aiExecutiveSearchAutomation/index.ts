@@ -4,21 +4,17 @@ export const AI_EXECUTIVE_SEARCH_AUTOMATION_PATH =
   "/us/ai-executive-search-automation";
 
 export const AI_EXECUTIVE_SEARCH_AUTOMATION_SEO = {
-  title: "AI Recruiting Automation for Executive Search | Huntlo",
+  title: "AI Automation for Executive Search Firms | Huntlo",
   description:
-    "Explore AI-assisted executive search workflows for research coordination, candidate engagement, follow-ups, and confidential recruiting operations.",
-  ogTitle: "Executive Search Is Built on Relationships. The Workflow Around Those Relationships Can Be Better.",
-  ogDescription:
-    "AI executive search automation focuses on supporting the operational tasks surrounding leadership recruitment while preserving the human relationships and judgment that define executive search.",
+    "Support executive search with AI research coordination, candidate engagement and follow-ups, so partners spend time on relationships, not admin.",
 } as const;
 
 export function aiExecutiveSearchAutomationMetadata() {
   return buildPageMetadata({
     title: AI_EXECUTIVE_SEARCH_AUTOMATION_SEO.title,
     description: AI_EXECUTIVE_SEARCH_AUTOMATION_SEO.description,
-    ogTitle: AI_EXECUTIVE_SEARCH_AUTOMATION_SEO.ogTitle,
-    ogDescription: AI_EXECUTIVE_SEARCH_AUTOMATION_SEO.ogDescription,
-    ogImage: OG_IMAGES.platform,
+    ogImage: OG_IMAGES.usAiExecutiveSearchAutomation,
+    ogImageAlt: "AI Automation for Executive Search Firms — Huntlo",
     path: AI_EXECUTIVE_SEARCH_AUTOMATION_PATH,
   });
 }
@@ -75,13 +71,12 @@ export const EXECUTIVE_SEARCH_WORKFLOW_STAGES = [
 ] as const;
 
 export const EXECUTIVE_SEARCH_INTERNAL_LINKS = [
+  { label: "AI Voice Recruiter", href: "/ai-voice-recruiter" },
+  { label: "Voice AI Infrastructure", href: "/platform/voice-ai" },
+  { label: "AI Recruiting Agents", href: "/us/ai-recruiting-agents" },
   {
-    label: "AI Candidate Re-Engagement Automation",
-    href: "/us/ai-candidate-re-engagement-automation",
-  },
-  {
-    label: "AI Recruiting Agents",
-    href: "/us/ai-recruiting-agents",
+    label: "AI Candidate Re-Engagement",
+    href: "/us/ai-candidate-re-engagement",
   },
   { label: "AI Recruiting Workflow Orchestration", href: "/us/ai-recruiting-workflow-orchestration" },
 ] as const;

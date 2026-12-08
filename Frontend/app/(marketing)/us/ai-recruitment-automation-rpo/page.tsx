@@ -8,38 +8,31 @@ import {
   AI_RECRUITMENT_AUTOMATION_RPO_SEO,
   aiRecruitmentAutomationRpoMetadata,
 } from "@/lib/aiRecruitmentAutomationRpo";
-import { breadcrumbJsonLd, faqPageJsonLd, featureSoftwareApplicationJsonLd, webPageJsonLd } from "@/lib/jsonLd";
-import { absoluteUrl, OG_IMAGES } from "@/lib/siteMetadata";
+import { faqPageJsonLd, schemaDisplayName, voiceServiceGraphJsonLd } from "@/lib/jsonLd";
+import { absoluteUrl } from "@/lib/siteMetadata";
 
 export const metadata: Metadata = aiRecruitmentAutomationRpoMetadata();
 
 export default function AiRecruitmentAutomationRpoRoutePage() {
   const pageUrl = absoluteUrl(AI_RECRUITMENT_AUTOMATION_RPO_PATH);
+  const schemaName = schemaDisplayName(AI_RECRUITMENT_AUTOMATION_RPO_SEO.title);
 
   return (
     <>
       <JsonLd
         data={[
-          webPageJsonLd({
-            name: AI_RECRUITMENT_AUTOMATION_RPO_SEO.title,
-            description: AI_RECRUITMENT_AUTOMATION_RPO_SEO.description,
+          voiceServiceGraphJsonLd({
+            pageId: `${pageUrl}#webpage`,
             url: pageUrl,
-            primaryImageOfPage: OG_IMAGES.platform,
-            aboutName: "AI recruitment automation for RPO providers",
-            mainEntityName: "Huntlo AI Recruitment Automation for RPO",
-            aboutSoftware: true,
-          }),
-          breadcrumbJsonLd([
-            { name: "Home", href: "/" },
-            {
-              name: "AI Recruitment Automation for RPO Providers",
-              href: AI_RECRUITMENT_AUTOMATION_RPO_PATH,
-            },
-          ]),
-          featureSoftwareApplicationJsonLd({
-            name: "Huntlo AI Recruitment Automation for RPO",
+            name: schemaName,
             description: AI_RECRUITMENT_AUTOMATION_RPO_SEO.description,
-            url: pageUrl,
+            serviceType: "recruitment automation for RPO",
+            areaServed: "United States",
+            breadcrumbs: [
+              { name: "Home", item: absoluteUrl("/") },
+              { name: "United States", item: absoluteUrl("/us") },
+              { name: schemaName, item: pageUrl },
+            ],
           }),
           faqPageJsonLd([...AI_RECRUITMENT_AUTOMATION_RPO_FAQS]),
         ]}

@@ -21,8 +21,8 @@ export function CampaignFlowSection({ reduceMotion = false }: CampaignFlowSectio
             Day 1 email → Day 3 WhatsApp → Day 5 reminder
           </h2>
           <p className="mt-4 text-base leading-relaxed text-[#434654] md:text-lg">
-            Illustrative sequence timing. You define triggers and stop conditions; Huntlo executes
-            the touches until a reply or opt-out ends the flow.
+            You define triggers and stop conditions; Huntlo executes the touches until a reply or
+            opt-out ends the flow.
           </p>
         </div>
 

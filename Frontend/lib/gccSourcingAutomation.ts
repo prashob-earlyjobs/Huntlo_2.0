@@ -3,24 +3,30 @@ import { buildPageMetadata, OG_IMAGES } from "@/lib/siteMetadata";
 export const GCC_SOURCING_AUTOMATION_PATH = "/gcc-sourcing-automation";
 
 export const GCC_SOURCING_AUTOMATION_SEO = {
-  title: "GCC Sourcing Automation | AI Candidate Discovery Platform | Huntlo",
+  title: "GCC Sourcing Automation with AI | Huntlo",
   description:
-    "Automate candidate sourcing for Global Capability Centers with Huntlo. Discover talent faster, build intelligent talent pools, improve recruiter productivity, and reduce manual sourcing.",
-  ogTitle: "Stop Searching for Talent. Start Discovering It.",
-  ogDescription:
-    "Huntlo automates candidate discovery, talent intelligence, candidate engagement, and sourcing workflows — helping GCC recruiters focus on conversations instead of repetitive searches.",
+    "Automate GCC sourcing with AI that finds and ranks engineering and operations talent, then hands them to voice outreach.",
 } as const;
 
 export function gccSourcingAutomationMetadata() {
   return buildPageMetadata({
     title: GCC_SOURCING_AUTOMATION_SEO.title,
     description: GCC_SOURCING_AUTOMATION_SEO.description,
-    ogTitle: GCC_SOURCING_AUTOMATION_SEO.ogTitle,
-    ogDescription: GCC_SOURCING_AUTOMATION_SEO.ogDescription,
-    ogImage: OG_IMAGES.platform,
+    ogImage: OG_IMAGES.gccSourcingAutomation,
+    ogImageAlt: "GCC Sourcing Automation with AI — Huntlo",
     path: GCC_SOURCING_AUTOMATION_PATH,
   });
 }
+
+export const INTERNAL_LINKS = [
+  { label: "AI Voice Recruiter", href: "/ai-voice-recruiter" },
+  { label: "Voice AI Infrastructure", href: "/platform/voice-ai" },
+  { label: "GCC Hiring Platform", href: "/gcc-hiring-platform" },
+  { label: "AI Recruiting for GCCs", href: "/ai-recruiting-for-gccs" },
+  { label: "GCC Talent Intelligence", href: "/gcc-talent-intelligence" },
+  { label: "GCC Recruitment Software", href: "/gcc-recruitment-software" },
+  { label: "Global Capability Centers", href: "/solutions/global-capability-centers" },
+] as const;
 
 export const GCC_SOURCING_AUTOMATION_GEO = {
   askTopic: "Huntlo GCC Sourcing Automation",

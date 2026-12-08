@@ -71,10 +71,7 @@ export function AiVoiceCandidateFollowUpVoiceExperience() {
             <p className="text-sm leading-relaxed text-[#434654]">
               Yes, Thursday at 10 AM works for me.
             </p>
-            <p className="mt-6 text-xs text-[#8a93a8] italic">
-              Illustrative call transcript. Actual system behavior must be
-              verified.
-            </p>
+            
           </div>
         </div>
       </div>

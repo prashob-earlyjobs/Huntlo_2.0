@@ -346,7 +346,8 @@ export function huntloVsHumanlyMetadata() {
       title: HUNTLO_VS_HUMANLY_SEO.title,
       description: HUNTLO_VS_HUMANLY_SEO.description,
       path: HUNTLO_VS_HUMANLY_PATH,
-      ogImage: OG_IMAGES.solutions,
+      ogImage: OG_IMAGES.compare,
+      ogImageAlt: HUNTLO_VS_HUMANLY_SEO.title,
     }),
     keywords: [
       HUNTLO_VS_HUMANLY_SEO.primaryKeyword,

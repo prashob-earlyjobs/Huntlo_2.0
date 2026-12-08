@@ -2,40 +2,38 @@ import type { Metadata } from "next";
 
 import { PlatformModulePage } from "@/components/huntlo/platform/PlatformModulePage";
 import { JsonLd } from "@/components/seo/JsonLd";
-import { breadcrumbJsonLd, faqPageJsonLd, organizationJsonLd, webPageJsonLd } from "@/lib/jsonLd";
+import { faqPageJsonLd, schemaDisplayName, voiceProductGraphJsonLd } from "@/lib/jsonLd";
 import {
   PLATFORM_CONVERSATION_INTELLIGENCE,
   PLATFORM_CONVERSATION_INTELLIGENCE_SEO,
   platformConversationIntelligenceMetadata,
-  platformConversationIntelligencePageUrl,
 } from "@/lib/platform/conversationIntelligence";
-import { OG_IMAGES } from "@/lib/siteMetadata";
 
 export const metadata: Metadata = platformConversationIntelligenceMetadata();
 
+const schemaName = schemaDisplayName(PLATFORM_CONVERSATION_INTELLIGENCE_SEO.title);
+
 export default function PlatformConversationIntelligencePage() {
-  const pageUrl = platformConversationIntelligencePageUrl();
   const config = PLATFORM_CONVERSATION_INTELLIGENCE;
 
   return (
     <>
       <JsonLd
         data={[
-          organizationJsonLd(),
-          webPageJsonLd({
-            name: PLATFORM_CONVERSATION_INTELLIGENCE_SEO.title,
+          voiceProductGraphJsonLd({
+            pageId: "https://www.huntlo.ai/platform/conversation-intelligence#webpage",
+            url: "https://www.huntlo.ai/platform/conversation-intelligence",
+            name: schemaName,
             description: PLATFORM_CONVERSATION_INTELLIGENCE_SEO.description,
-            url: pageUrl,
-            primaryImageOfPage: OG_IMAGES.platform,
-            aboutName: config.aboutName,
-            mainEntityName: config.aboutName,
+            breadcrumbs: [
+              { name: "Home", item: "https://www.huntlo.ai/" },
+              { name: "Platform", item: "https://www.huntlo.ai/platform" },
+              {
+                name: schemaName,
+                item: "https://www.huntlo.ai/platform/conversation-intelligence",
+              },
+            ],
           }),
-          breadcrumbJsonLd(
-            config.breadcrumbs.map((item) => ({
-              name: item.name,
-              href: item.href,
-            })),
-          ),
           faqPageJsonLd([...config.faqs]),
         ]}
       />

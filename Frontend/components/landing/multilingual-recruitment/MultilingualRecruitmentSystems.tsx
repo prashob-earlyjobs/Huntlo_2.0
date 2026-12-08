@@ -111,18 +111,12 @@ export function MultilingualRecruitmentSystems({
         <div className="mx-auto max-w-6xl">
           <div className="rounded-2xl border border-[#0050cb]/20 bg-[#f1f3ff] p-6 md:p-10">
             <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#0050cb]">
-              Illustrative example
+              Example
             </p>
             <h2 className="mt-5 text-[1.5rem] font-bold leading-tight tracking-tight text-[#141b2b] md:text-[2rem]">
               High-volume field hiring across two states
             </h2>
-            <p className="mt-4 max-w-3xl text-base leading-relaxed text-[#434654] md:text-lg">
-              An organization needed to hire 500 field agents across two states. They gathered phone
-              contacts via local centers, sent a Hindi WhatsApp audio message describing the job,
-              then placed automated follow-up calls. Within 48 hours, the AI had confirmed 120
-              interested candidates for recruiter follow-up - an illustrative workflow, not a
-              verified customer result.
-            </p>
+            
           </div>
         </div>
       </section>

@@ -1,5 +1,4 @@
 import { EMPLOYEE_PULSE_SURVEYS_PATH } from "@/lib/agents/employeePulseSurveys";
-import { NEW_HIRE_CHECK_IN_SURVEYS_PATH } from "@/lib/agents/newHireCheckInSurveys";
 import type { PlatformModuleConfig } from "@/lib/platform/moduleTypes";
 import { absoluteUrl, buildPageMetadata, OG_IMAGES } from "@/lib/siteMetadata";
 import { V2_HOME_PATH } from "@/lib/v2Nav";
@@ -7,9 +6,9 @@ import { V2_HOME_PATH } from "@/lib/v2Nav";
 export const AI_RETENTION_AGENTS_PATH = "/solutions/ai-retention-agents";
 
 export const AI_RETENTION_AGENTS_SEO = {
-  title: "AI Employee Retention & Check-in Agents | Huntlo",
+  title: "AI Retention Agents for Employee Check-ins | Huntlo",
   description:
-    "Explore structured employee check-ins, feedback routing and responsible HR follow-up.",
+    "AI voice agents run employee check-ins, pulse surveys and retention calls, surfacing issues early with transcripts for HR.",
 } as const;
 
 export const AI_RETENTION_AGENTS: PlatformModuleConfig = {
@@ -21,9 +20,9 @@ export const AI_RETENTION_AGENTS: PlatformModuleConfig = {
     { name: "AI Retention Agents", href: AI_RETENTION_AGENTS_PATH },
   ],
   eyebrow: "Huntlo · AI Retention Agents",
-  h1: "The first sign of a problem is often a conversation.",
+  h1: "Voice agents for retention.",
   heroBody:
-    "Structured employee check-ins can help teams hear concerns and route them to authorised HR reviewers, without pretending AI can predict resignations.",
+    "AI voice agents run employee check-ins, pulse surveys and retention calls, surfacing issues early with transcripts for HR — while people teams stay in charge.",
   heroPills: [
     { icon: "headphones", label: "Check-in" },
     { icon: "clipboard", label: "Feedback" },
@@ -121,11 +120,10 @@ export const AI_RETENTION_AGENTS: PlatformModuleConfig = {
   finalCtaBody:
     "Share your check-in cadence, feedback routing or HR follow-up workflow and discuss verified product capabilities with the Huntlo team.",
   related: [
-    { label: "Identify employee concerns", href: "/solutions/concern-identification" },
-    { label: "HR Follow-Ups", href: "/solutions/hr-follow-ups" },
-    { label: "AI Survey Agent", href: "/agents/ai-survey-agent" },
+    { label: "AI Voice Recruiter", href: "/ai-voice-recruiter" },
+    { label: "Huntlo Voice AI", href: "/platform/voice-ai" },
+    { label: "AI Voice Interviews", href: "/capabilities/ai-voice-interviews" },
     { label: "Employee Pulse Surveys", href: EMPLOYEE_PULSE_SURVEYS_PATH },
-    { label: "New Hire Check-ins", href: NEW_HIRE_CHECK_IN_SURVEYS_PATH },
   ],
   aboutName: "Huntlo AI Retention Agents",
 };
@@ -135,7 +133,8 @@ export function aiRetentionAgentsMetadata() {
     title: AI_RETENTION_AGENTS_SEO.title,
     description: AI_RETENTION_AGENTS_SEO.description,
     path: AI_RETENTION_AGENTS_PATH,
-    ogImage: OG_IMAGES.solutions,
+    ogImage: OG_IMAGES.aiRetentionAgents,
+    ogImageAlt: "AI Retention Agents for Employee Check-ins — Huntlo",
   });
 }
 

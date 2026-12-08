@@ -3,16 +3,17 @@ import { buildPageMetadata, OG_IMAGES } from "@/lib/siteMetadata";
 export const CANDIDATE_OUTREACH_PATH = "/candidate-outreach";
 
 export const CANDIDATE_OUTREACH_SEO = {
-  title: "AI Candidate Outreach & Engagement Platform | Huntlo",
+  title: "AI Candidate Outreach: Voice, WhatsApp & Email | Huntlo",
   description:
-    "Automate recruiting outreach with Huntlo: personalized email and WhatsApp sequences, timed follow-ups, and reply tracking in one recruiter-led engagement workflow.",
+    "Reach candidates on the channel they answer: AI voice calls, WhatsApp and email sequences with timed follow-ups, reply tracking and recruiter handoff.",
 } as const;
 
 export function candidateOutreachMetadata() {
   return buildPageMetadata({
     title: CANDIDATE_OUTREACH_SEO.title,
     description: CANDIDATE_OUTREACH_SEO.description,
-    ogImage: OG_IMAGES.platform,
+    ogImage: OG_IMAGES.candidateOutreach,
+    ogImageAlt: "AI Candidate Outreach: Voice, WhatsApp & Email — Huntlo",
     path: CANDIDATE_OUTREACH_PATH,
   });
 }
@@ -26,23 +27,23 @@ export const CANDIDATE_OUTREACH_GEO = {
 export const CANDIDATE_OUTREACH_SOFTWARE = {
   name: "Huntlo Automated Candidate Outreach",
   description:
-    "Multi-channel recruiting outreach across Email and WhatsApp with personalized sequences, automated follow-ups, reply tracking, and recruiter oversight in one workflow.",
+    "Reach candidates on the channel they answer: AI voice calls, WhatsApp and email sequences with timed follow-ups, reply tracking and recruiter handoff.",
   featureList: [
-    "Email Campaigns",
+    "AI Voice Calls",
     "WhatsApp Messaging",
+    "Email Campaigns",
     "Automated Follow-ups",
-    "AI Personalization",
     "Unified Reply Tracking",
-    "Campaign Analytics",
+    "Recruiter Handoff",
   ],
 } as const;
 
 export const CANDIDATE_OUTREACH_FEATURES = [
   {
-    title: "Email Automation",
+    title: "AI Voice Calls",
     description:
-      "Design multi-step email sequences with dynamic templates that reference each candidate’s name, role context, and background.",
-    icon: "mail",
+      "Reach candidates with AI voice screening and follow-up calls in Hindi, English and regional languages — with transcripts and recruiters in charge.",
+    icon: "phone",
   },
   {
     title: "WhatsApp Messaging",
@@ -51,21 +52,21 @@ export const CANDIDATE_OUTREACH_FEATURES = [
     icon: "chat",
   },
   {
+    title: "Email Automation",
+    description:
+      "Design multi-step email sequences with dynamic templates that reference each candidate’s name, role context, and background.",
+    icon: "mail",
+  },
+  {
     title: "Automated Follow-ups",
     description:
       "Set timing rules and stop conditions. Huntlo continues the sequence until a reply, opt-out, or recruiter stop ends the campaign.",
     icon: "refresh",
   },
   {
-    title: "AI Personalization",
-    description:
-      "Use placeholders and sourced profile context so messages feel 1:1 - not like a spreadsheet blast.",
-    icon: "spark",
-  },
-  {
     title: "Unified Tracking",
     description:
-      "See opens, replies, and conversation status in one place so recruiters can step in or let the sequence continue.",
+      "See opens, replies, voice outcomes and conversation status in one place so recruiters can step in or let the sequence continue.",
     icon: "inbox",
   },
   {
@@ -79,8 +80,8 @@ export const CANDIDATE_OUTREACH_FEATURES = [
 export const CANDIDATE_OUTREACH_CAMPAIGN_FLOW = [
   {
     day: "Day 1",
-    title: "Personalized email",
-    description: "Opening message with candidate context and a clear next step.",
+    title: "AI voice or email open",
+    description: "Start on the channel they answer — AI voice call or personalized email with a clear next step.",
   },
   {
     day: "Day 3",
@@ -89,8 +90,8 @@ export const CANDIDATE_OUTREACH_CAMPAIGN_FLOW = [
   },
   {
     day: "Day 5",
-    title: "Reminder email",
-    description: "A final reminder or closing message runs on schedule unless a stop condition is met.",
+    title: "Voice or email reminder",
+    description: "A follow-up call or closing message runs on schedule unless a stop condition is met.",
   },
 ] as const;
 
@@ -113,10 +114,10 @@ export const CANDIDATE_OUTREACH_WORKFLOW = [
 ] as const;
 
 export const CANDIDATE_OUTREACH_INTERNAL_LINKS = [
-  { label: "Integrations", href: "/integrations", note: "Connect email, WhatsApp & calendar" },
-  { label: "Hiring Workflows", href: "/hiring-workflows", note: "Engage workflows & orchestration" },
-  { label: "Huntlo 360", href: "/huntlo360", note: "End-to-end hiring operations" },
-  { label: "Book a Demo", href: "https://calendly.com/huntlo-info/15min", note: "See outreach in your workflow" },
+  { label: "AI Voice Recruiter", href: "/ai-voice-recruiter", note: "Primary voice outreach channel" },
+  { label: "Voice AI Infrastructure", href: "/platform/voice-ai", note: "Calls, transcripts & telephony" },
+  { label: "AI Voice Interviews", href: "/capabilities/ai-voice-interviews", note: "Structured voice screens" },
+  { label: "Integrations", href: "/integrations", note: "ATS, WhatsApp, calendars & telephony" },
 ] as const;
 
 export const CANDIDATE_OUTREACH_RELATED = [
@@ -126,14 +127,14 @@ export const CANDIDATE_OUTREACH_RELATED = [
     note: "Product capability deep-dive",
   },
   {
-    label: "Conversation Intelligence™",
-    href: "/outreach-engine",
-    note: "Category view of hiring conversations",
-  },
-  {
     label: "AI Sourcing",
     href: "/sourcing",
     note: "Find talent before you enroll",
+  },
+  {
+    label: "AI Engagement",
+    href: "/platform/ai-engagement",
+    note: "Follow-ups and recruiter handoffs",
   },
 ] as const;
 
@@ -141,7 +142,7 @@ export const CANDIDATE_OUTREACH_FAQS = [
   {
     question: "Which channels does Huntlo support?",
     answer:
-      "Huntlo currently supports Email and WhatsApp for candidate outreach. WhatsApp messages use Meta-approved templates. Additional channels may be added over time.",
+      "Huntlo supports AI voice calls, WhatsApp and email for candidate outreach. Voice agents can screen in Hindi, English and regional languages with transcripts; WhatsApp uses Meta-approved templates; recruiters own handoffs.",
   },
   {
     question: "How are messages personalized?",

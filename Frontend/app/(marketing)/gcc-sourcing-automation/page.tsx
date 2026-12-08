@@ -8,30 +8,29 @@ import {
   GCC_SOURCING_AUTOMATION_SEO,
   gccSourcingAutomationMetadata,
 } from "@/lib/gccSourcingAutomation";
-import { breadcrumbJsonLd, faqPageJsonLd, webPageJsonLd } from "@/lib/jsonLd";
-import { absoluteUrl, OG_IMAGES } from "@/lib/siteMetadata";
+import { faqPageJsonLd, schemaDisplayName, voiceProductGraphJsonLd } from "@/lib/jsonLd";
+import { absoluteUrl } from "@/lib/siteMetadata";
 
 export const metadata: Metadata = gccSourcingAutomationMetadata();
 
 export default function GccSourcingAutomationRoutePage() {
   const pageUrl = absoluteUrl(GCC_SOURCING_AUTOMATION_PATH);
+  const schemaName = schemaDisplayName(GCC_SOURCING_AUTOMATION_SEO.title);
 
   return (
     <>
       <JsonLd
         data={[
-          webPageJsonLd({
-            name: GCC_SOURCING_AUTOMATION_SEO.title,
-            description: GCC_SOURCING_AUTOMATION_SEO.description,
+          voiceProductGraphJsonLd({
+            pageId: `${pageUrl}#webpage`,
             url: pageUrl,
-            primaryImageOfPage: OG_IMAGES.platform,
-            aboutName: "GCC Sourcing Automation",
-            mainEntityName: "Huntlo GCC Sourcing Automation",
+            name: schemaName,
+            description: GCC_SOURCING_AUTOMATION_SEO.description,
+            breadcrumbs: [
+              { name: "Home", item: absoluteUrl("/") },
+              { name: schemaName, item: pageUrl },
+            ],
           }),
-          breadcrumbJsonLd([
-            { name: "Home", href: "/" },
-            { name: "GCC Sourcing Automation", href: GCC_SOURCING_AUTOMATION_PATH },
-          ]),
           faqPageJsonLd([...GCC_SOURCING_AUTOMATION_FAQS]),
         ]}
       />

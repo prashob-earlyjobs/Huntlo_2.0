@@ -6,8 +6,8 @@ import {
   Inbox,
   Mail,
   MessageCircle,
+  Phone,
   RefreshCw,
-  Sparkles,
   type LucideIcon,
 } from "lucide-react";
 
@@ -18,10 +18,10 @@ type FeaturesGridProps = {
 };
 
 const ICON_MAP: Record<(typeof CANDIDATE_OUTREACH_FEATURES)[number]["icon"], LucideIcon> = {
+  phone: Phone,
   mail: Mail,
   chat: MessageCircle,
   refresh: RefreshCw,
-  spark: Sparkles,
   inbox: Inbox,
   chart: BarChart3,
 };
@@ -35,10 +35,11 @@ export function FeaturesGrid({ reduceMotion = false }: FeaturesGridProps) {
             Key features
           </p>
           <h2 className="mt-4 font-[family-name:var(--font-epilogue)] text-[1.75rem] font-bold leading-tight tracking-tight text-[#141b2b] md:text-[2.35rem]">
-            Multi-channel sequences with visibility built in
+            Voice, WhatsApp and email with visibility built in
           </h2>
           <p className="mt-4 text-base leading-relaxed text-[#434654] md:text-lg">
-            Connect Email, WhatsApp messaging, and scheduling context in one outreach workflow.
+            Reach candidates on the channel they answer — AI voice calls, WhatsApp and email — with
+            follow-ups and recruiter handoff in one workflow.
           </p>
         </div>
 

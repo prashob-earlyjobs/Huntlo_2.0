@@ -4,21 +4,17 @@ export const AI_CANDIDATE_RELATIONSHIP_MANAGEMENT_PATH =
   "/us/ai-candidate-relationship-management";
 
 export const AI_CANDIDATE_RELATIONSHIP_MANAGEMENT_SEO = {
-  title: "AI Candidate Relationship Management Software | Huntlo",
+  title: "AI Candidate Relationship Management (CRM) | Huntlo",
   description:
-    "Explore AI candidate relationship management workflows for maintaining talent relationships, organizing engagement, and coordinating relevant recruiting conversations.",
-  ogTitle: "A Candidate Relationship Shouldn't Disappear When a Vacancy Closes.",
-  ogDescription:
-    "AI candidate relationship management focuses on using AI-assisted processes to organize candidate context, support relevant engagement, and maintain continuity across recruitment opportunities.",
+    "Keep candidate relationships alive after a role closes: AI organises history, calls and messages so recruiters re-engage the right people later.",
 } as const;
 
 export function aiCandidateRelationshipManagementMetadata() {
   return buildPageMetadata({
     title: AI_CANDIDATE_RELATIONSHIP_MANAGEMENT_SEO.title,
     description: AI_CANDIDATE_RELATIONSHIP_MANAGEMENT_SEO.description,
-    ogTitle: AI_CANDIDATE_RELATIONSHIP_MANAGEMENT_SEO.ogTitle,
-    ogDescription: AI_CANDIDATE_RELATIONSHIP_MANAGEMENT_SEO.ogDescription,
-    ogImage: OG_IMAGES.platform,
+    ogImage: OG_IMAGES.usAiCandidateRelationshipManagement,
+    ogImageAlt: "AI Candidate Relationship Management (CRM) — Huntlo",
     path: AI_CANDIDATE_RELATIONSHIP_MANAGEMENT_PATH,
   });
 }
@@ -178,6 +174,8 @@ export const AI_CANDIDATE_RELATIONSHIP_MANAGEMENT_FAQS = [
 ] as const;
 
 export const INTERNAL_LINKS = [
+  { label: "AI Voice Recruiter", href: "/ai-voice-recruiter" },
+  { label: "Voice AI Infrastructure", href: "/platform/voice-ai" },
   { label: "AI Candidate Re-Engagement Automation", href: "/us/ai-candidate-re-engagement" },
   { label: "AI Passive Candidate Engagement", href: "/us/ai-passive-candidate-engagement" },
   { label: "AI Candidate Response Intelligence", href: "/us/ai-candidate-response-intelligence" },

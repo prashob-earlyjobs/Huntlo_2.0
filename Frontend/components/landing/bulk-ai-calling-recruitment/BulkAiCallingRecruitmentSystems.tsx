@@ -150,9 +150,7 @@ export function BulkAiCallingRecruitmentSystems({
             <h2 className="mt-4 text-[1.75rem] font-bold leading-tight tracking-tight text-[#141b2b] md:text-[2.5rem]">
               Consent and handoff cues in a short first call
             </h2>
-            <p className="mt-4 text-sm text-[#434654]">
-              Illustrative transcript - not a live recording or guaranteed script.
-            </p>
+            
           </div>
 
           <div className="mt-8 max-w-3xl space-y-3 rounded-3xl border border-[#c3c6d6]/35 bg-white p-5 md:p-8">

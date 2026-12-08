@@ -8,10 +8,12 @@ import {
   AI_RECRUITING_AUTOMATION_MANUFACTURING_SEO,
   aiRecruitingAutomationManufacturingMetadata,
 } from "@/lib/aiRecruitingAutomationManufacturing";
-import { breadcrumbJsonLd, faqPageJsonLd, featureSoftwareApplicationJsonLd, webPageJsonLd } from "@/lib/jsonLd";
-import { absoluteUrl, OG_IMAGES } from "@/lib/siteMetadata";
+import { faqPageJsonLd, schemaDisplayName, voiceServiceGraphJsonLd } from "@/lib/jsonLd";
+import { absoluteUrl } from "@/lib/siteMetadata";
 
 export const metadata: Metadata = aiRecruitingAutomationManufacturingMetadata();
+
+const schemaName = schemaDisplayName(AI_RECRUITING_AUTOMATION_MANUFACTURING_SEO.title);
 
 export default function AiRecruitingAutomationManufacturingRoutePage() {
   const pageUrl = absoluteUrl(AI_RECRUITING_AUTOMATION_MANUFACTURING_PATH);
@@ -20,26 +22,18 @@ export default function AiRecruitingAutomationManufacturingRoutePage() {
     <>
       <JsonLd
         data={[
-          webPageJsonLd({
-            name: AI_RECRUITING_AUTOMATION_MANUFACTURING_SEO.title,
-            description: AI_RECRUITING_AUTOMATION_MANUFACTURING_SEO.description,
+          voiceServiceGraphJsonLd({
+            pageId: `${pageUrl}#webpage`,
             url: pageUrl,
-            primaryImageOfPage: OG_IMAGES.platform,
-            aboutName: "AI recruiting automation for manufacturing hiring",
-            mainEntityName: "Huntlo AI Recruiting Automation for Manufacturing Hiring",
-            aboutSoftware: true,
-          }),
-          breadcrumbJsonLd([
-            { name: "Home", href: "/" },
-            {
-              name: "AI Recruiting Automation for Manufacturing Hiring",
-              href: AI_RECRUITING_AUTOMATION_MANUFACTURING_PATH,
-            },
-          ]),
-          featureSoftwareApplicationJsonLd({
-            name: "Huntlo AI Recruiting Automation for Manufacturing Hiring",
+            name: schemaName,
             description: AI_RECRUITING_AUTOMATION_MANUFACTURING_SEO.description,
-            url: pageUrl,
+            serviceType: "recruiting automation for manufacturing",
+            areaServed: "United States",
+            breadcrumbs: [
+              { name: "Home", item: absoluteUrl("/") },
+              { name: "United States", item: absoluteUrl("/us") },
+              { name: schemaName, item: pageUrl },
+            ],
           }),
           faqPageJsonLd([...AI_RECRUITING_AUTOMATION_MANUFACTURING_FAQS]),
         ]}

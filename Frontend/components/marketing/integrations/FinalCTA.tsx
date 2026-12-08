@@ -23,7 +23,8 @@ export function FinalCTA() {
             <span className="text-blue-400">Your Recruiting Stack.</span>
           </h2>
           <p className="text-lg md:text-xl text-slate-300 mb-10 max-w-2xl leading-relaxed">
-            Connect email, WhatsApp, and scheduling tools — then run outreach from one place.
+            Connect your ATS, WhatsApp, Gmail, Calendly and phone numbers — then sync AI voice
+            calls, transcripts and outcomes from one place.
           </p>
           <div className="flex flex-col sm:flex-row items-center gap-4">
             <Link

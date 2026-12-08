@@ -8,30 +8,29 @@ import {
   AI_SOURCING_AGENT_SEO,
   aiSourcingAgentMetadata,
 } from "@/lib/aiSourcingAgent";
-import { breadcrumbJsonLd, faqPageJsonLd, webPageJsonLd } from "@/lib/jsonLd";
-import { absoluteUrl, OG_IMAGES } from "@/lib/siteMetadata";
+import { faqPageJsonLd, schemaDisplayName, voiceProductGraphJsonLd } from "@/lib/jsonLd";
+import { absoluteUrl } from "@/lib/siteMetadata";
 
 export const metadata: Metadata = aiSourcingAgentMetadata();
 
 export default function AiSourcingAgentRoutePage() {
   const pageUrl = absoluteUrl(AI_SOURCING_AGENT_PATH);
+  const schemaName = schemaDisplayName(AI_SOURCING_AGENT_SEO.title);
 
   return (
     <>
       <JsonLd
         data={[
-          webPageJsonLd({
-            name: AI_SOURCING_AGENT_SEO.title,
-            description: AI_SOURCING_AGENT_SEO.description,
+          voiceProductGraphJsonLd({
+            pageId: `${pageUrl}#webpage`,
             url: pageUrl,
-            primaryImageOfPage: OG_IMAGES.platform,
-            aboutName: "AI Talent Discovery Agents™",
-            mainEntityName: "Huntlo AI Talent Discovery Agents™",
+            name: schemaName,
+            description: AI_SOURCING_AGENT_SEO.description,
+            breadcrumbs: [
+              { name: "Home", item: absoluteUrl("/") },
+              { name: schemaName, item: pageUrl },
+            ],
           }),
-          breadcrumbJsonLd([
-            { name: "Home", href: "/" },
-            { name: "AI Talent Discovery Agents™", href: AI_SOURCING_AGENT_PATH },
-          ]),
           faqPageJsonLd([...AI_SOURCING_AGENT_FAQS]),
         ]}
       />

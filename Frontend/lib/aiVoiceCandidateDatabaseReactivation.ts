@@ -4,21 +4,17 @@ export const AI_VOICE_CANDIDATE_DATABASE_REACTIVATION_PATH =
   "/in/ai-voice-candidate-database-reactivation";
 
 export const AI_VOICE_CANDIDATE_DATABASE_REACTIVATION_SEO = {
-  title: "AI Voice Candidate Database Reactivation | Huntlo",
+  title: "Reactivate Candidate Database with AI Voice Calls | Huntlo",
   description:
-    "Reactivate your talent database with AI voice calls: confirm interest and availability, capture replies, and route warm candidates back to recruiters for review.",
-  ogTitle: "Your Recruitment Database Is Full of Candidates. How Many Are Still Available?",
-  ogDescription:
-    "AI voice candidate database reactivation workflows that use structured automated conversations to reconnect with previous candidates, confirm current interest, and organize relevant responses for recruiter review.",
+    "Re-engage past applicants with AI voice calls in Hindi and English. Check availability and interest, then move warm candidates back into active pipelines.",
 } as const;
 
 export function aiVoiceCandidateDatabaseReactivationMetadata() {
   return buildPageMetadata({
     title: AI_VOICE_CANDIDATE_DATABASE_REACTIVATION_SEO.title,
     description: AI_VOICE_CANDIDATE_DATABASE_REACTIVATION_SEO.description,
-    ogTitle: AI_VOICE_CANDIDATE_DATABASE_REACTIVATION_SEO.ogTitle,
-    ogDescription: AI_VOICE_CANDIDATE_DATABASE_REACTIVATION_SEO.ogDescription,
-    ogImage: OG_IMAGES.platform,
+    ogImage: OG_IMAGES.inAiVoiceCandidateDatabaseReactivation,
+    ogImageAlt: "Reactivate Candidate Database with AI Voice Calls — Huntlo",
     path: AI_VOICE_CANDIDATE_DATABASE_REACTIVATION_PATH,
   });
 }
@@ -216,8 +212,9 @@ export const PRIVACY_POINTS = [
 ] as const;
 
 export const INTERNAL_LINKS = [
-  { label: "AI Voice Candidate Follow-Up Automation", href: "/in/ai-voice-candidate-follow-up" },
-  { label: "AI Recruitment Call Management Software", href: "/in/ai-recruitment-call-management" },
+  { label: "AI Voice Recruiter", href: "/ai-voice-recruiter" },
+  { label: "Huntlo Voice AI", href: "/platform/voice-ai" },
+  { label: "AI Voice Interviews", href: "/capabilities/ai-voice-interviews" },
   { label: "AI Voice Candidate Screening", href: "/in/ai-voice-candidate-screening" },
 ] as const;
 

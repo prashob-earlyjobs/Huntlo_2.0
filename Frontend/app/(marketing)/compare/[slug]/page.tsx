@@ -42,7 +42,8 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     ogDescription: page.ogDescription,
     twitterDescription: page.twitterDescription,
     siteName: page.layout === "verified" ? undefined : page.ogSiteName,
-    ogImage: OG_IMAGES.solutions,
+    ogImage: OG_IMAGES.compare,
+    ogImageAlt: page.metaTitle,
     path: `/compare/${slug}`,
   });
 }
@@ -74,7 +75,7 @@ export default async function CompareSlugPage({ params }: PageProps) {
         name: page.webPageName,
         url: pageUrl,
         description: page.webPageDescription,
-        primaryImageOfPage: absoluteOgImage(OG_IMAGES.solutions),
+        primaryImageOfPage: absoluteOgImage(OG_IMAGES.compare),
         aboutName: `Huntlo and ${page.name}`,
         dateModified: page.lastReviewed,
       })
@@ -98,7 +99,7 @@ export default async function CompareSlugPage({ params }: PageProps) {
           name: page.webPageName,
           url: pageUrl,
           description: page.webPageDescription,
-          primaryImageOfPage: absoluteOgImage(OG_IMAGES.solutions),
+          primaryImageOfPage: absoluteOgImage(OG_IMAGES.compare),
           aboutName: category,
         })
       );

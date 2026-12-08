@@ -8,40 +8,32 @@ import {
   AI_RECRUITING_WORKFLOW_ORCHESTRATION_SEO,
   aiRecruitingWorkflowOrchestrationMetadata,
 } from "@/lib/aiRecruitingWorkflowOrchestration";
-import { breadcrumbJsonLd, faqPageJsonLd, featureSoftwareApplicationJsonLd, webPageJsonLd } from "@/lib/jsonLd";
-import { absoluteUrl, OG_IMAGES } from "@/lib/siteMetadata";
+import { faqPageJsonLd, schemaDisplayName, voiceServiceGraphJsonLd } from "@/lib/jsonLd";
+import { absoluteUrl } from "@/lib/siteMetadata";
 
 export const metadata: Metadata = aiRecruitingWorkflowOrchestrationMetadata();
 
 export default function AiRecruitingWorkflowOrchestrationRoutePage() {
   const pageUrl = absoluteUrl(AI_RECRUITING_WORKFLOW_ORCHESTRATION_PATH);
+  const schemaName = schemaDisplayName(AI_RECRUITING_WORKFLOW_ORCHESTRATION_SEO.title);
 
   return (
     <>
       <JsonLd
         data={[
-          webPageJsonLd({
-            name: AI_RECRUITING_WORKFLOW_ORCHESTRATION_SEO.title,
-            description: AI_RECRUITING_WORKFLOW_ORCHESTRATION_SEO.description,
+          voiceServiceGraphJsonLd({
+            pageId: `${pageUrl}#webpage`,
             url: pageUrl,
-            primaryImageOfPage: OG_IMAGES.platform,
-            aboutName: "AI recruiting workflow orchestration",
-            mainEntityName: "Huntlo AI Recruiting Workflow Orchestration",
-            aboutSoftware: true,
-          }),
-          breadcrumbJsonLd([
-            { name: "Home", href: "/" },
-            {
-              name: "AI Recruiting Workflow Orchestration",
-              href: AI_RECRUITING_WORKFLOW_ORCHESTRATION_PATH,
-            },
-          ]),
-          featureSoftwareApplicationJsonLd({
-            name: "Huntlo AI Recruiting Workflow Orchestration",
+            name: schemaName,
             description: AI_RECRUITING_WORKFLOW_ORCHESTRATION_SEO.description,
-            url: pageUrl,
+            serviceType: "recruiting workflow orchestration",
+            areaServed: "United States",
+            breadcrumbs: [
+              { name: "Home", item: absoluteUrl("/") },
+              { name: "United States", item: absoluteUrl("/us") },
+              { name: schemaName, item: pageUrl },
+            ],
           }),
-
           faqPageJsonLd([...AI_RECRUITING_WORKFLOW_ORCHESTRATION_FAQS]),
         ]}
       />

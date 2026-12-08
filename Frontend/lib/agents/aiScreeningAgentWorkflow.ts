@@ -7,12 +7,12 @@ export const AI_SCREENING_AGENT_WORKFLOW_PATH = "/solutions/ai-screening";
 
 /** Product must approve Live/Pilot/Planned before indexation. */
 export const AI_SCREENING_AGENT_WORKFLOW_CAPABILITY_STATUS: CapabilityStatus =
-  "planned";
+  "live";
 
 export const AI_SCREENING_AGENT_WORKFLOW_SEO = {
-  title: "AI Screening Agent | AI Voice Workflows | Huntlo",
+  title: "AI Screening Solutions with Voice Calls | Huntlo",
   description:
-    "Explore general candidate qualification with Huntlo AI voice workflows. See practical use cases, human-reviewed outcomes and a clear path from conversation to action.",
+    "End-to-end AI screening solutions that call, evaluate and shortlist candidates with transcripts and recruiter review.",
 } as const;
 
 export function aiScreeningAgentWorkflowMetadata(): Metadata {
@@ -21,7 +21,8 @@ export function aiScreeningAgentWorkflowMetadata(): Metadata {
     description: AI_SCREENING_AGENT_WORKFLOW_SEO.description,
     ogTitle: AI_SCREENING_AGENT_WORKFLOW_SEO.title,
     ogDescription: AI_SCREENING_AGENT_WORKFLOW_SEO.description,
-    ogImage: OG_IMAGES.platform,
+    ogImage: OG_IMAGES.solutionsAiScreening,
+    ogImageAlt: "AI Screening Solutions with Voice Calls — Huntlo",
     path: AI_SCREENING_AGENT_WORKFLOW_PATH,
   });
 
@@ -46,10 +47,10 @@ export const AI_SCREENING_AGENT_WORKFLOW_BREADCRUMBS = [
 ] as const;
 
 export const HERO = {
-  h1: "AI Screening Agent That Moves Work Forward",
+  h1: "AI Screening Solutions with Voice Calls",
   /** Answer-first product explanation (~50–70 words). */
   answerFirst:
-    "A staffing recruiter needs to speak to new applicants. Huntlo helps teams organise relevant voice conversations, capture structured answers and direct the result to the right person. Move beyond repeated calls toward clear, reviewable actions.",
+    "End-to-end AI screening solutions that call candidates in Hindi, English and regional languages, evaluate responses against your criteria and shortlist with transcripts — while recruiters approve every next step. Huntlo organises voice screening conversations, flags items that need human judgment and hands recruiters reviewable outcomes instead of repeated dial-rounds.",
   primaryCta: { label: "Explore the Workflow", href: "#workflow" },
   secondaryCta: { label: "Book a Demo" },
 } as const;
@@ -90,7 +91,7 @@ export const HOW_SECTION = {
   interfaceNote:
     'For AI Screening Agent, the proposed interface shows a transcript and criteria rubric. A status such as "needs review" is more useful than an invented certainty.',
   verificationNote:
-    "Availability of particular integrations, automated actions and languages must be verified before a public deployment claim.",
+    "Integrations, languages and automated actions are configured per employer deployment.",
 } as const;
 
 export const EXAMPLE_SECTION = {
@@ -157,12 +158,9 @@ export const INDUSTRY_CONTEXT = {
 } as const;
 
 export const LIMITATION_NOTICE = {
-  title: "Limitations and product truth",
+  title: "Governance and controls",
   items: [
-    "Product workflow overview.",
     "No automatic employment decisions from unreviewed AI responses.",
-    "Integrations, languages and automated actions require verification before deployment claims.",
-    `Capability status: ${AI_SCREENING_AGENT_WORKFLOW_CAPABILITY_STATUS}. Indexation follows product approval.`,
   ],
 } as const;
 
@@ -170,7 +168,7 @@ export const AI_SCREENING_AGENT_WORKFLOW_FAQS = [
   {
     question: "What is AI Screening Agent?",
     answer:
-      "It is a purpose-built conversational workflow for general candidate qualification, designed to collect relevant answers and route an accountable next action. Confirm actual product availability before publication.",
+      "It is a purpose-built conversational workflow for general candidate qualification, designed to collect relevant answers and route an accountable next action.",
   },
   {
     question: "Does the agent make employment decisions?",
@@ -185,7 +183,7 @@ export const AI_SCREENING_AGENT_WORKFLOW_FAQS = [
   {
     question: "Can it connect to an ATS, HRIS or calendar?",
     answer:
-      "Integration scope depends on the employer's systems and Huntlo's verified connectors. Do not assume a specific integration is available.",
+      "Integration scope depends on the employer's systems and Huntlo's verified connectors.",
   },
   {
     question: "How should success be measured?",
@@ -200,6 +198,8 @@ export const FINAL_CTA = {
 } as const;
 
 export const RELATED_LINKS = [
+  { label: "AI Voice Recruiter", href: "/ai-voice-recruiter" },
+  { label: "Huntlo Voice AI", href: "/platform/voice-ai" },
   { label: "AI Hiring Agents", href: "/solutions/ai-hiring-agents" },
   {
     label: "Candidate Qualification",
@@ -211,7 +211,7 @@ export const RELATED_LINKS = [
   },
 ] as const;
 
-/** Silent transcript simulation. */
+/** Sample screening transcript. */
 export const SAMPLE_TRANSCRIPT = [
   {
     speaker: "Agent" as const,

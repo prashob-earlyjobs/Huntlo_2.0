@@ -30,14 +30,25 @@ export function AgenticAiRecruitingSoftwareHero({ reduceMotion }: AgenticAiRecru
             US Market
           </p>
           <h1 className="mt-5 max-w-xl text-[2rem] font-bold leading-[1.1] tracking-tight text-[#141b2b] sm:text-[2.45rem] md:text-[3.1rem] lg:text-[3.3rem]">
-            Recruiting needs more than another AI tool.
-            <span className="mt-2 block text-[#141b2b]/75">It needs a workflow that moves.</span>
+            Agentic AI recruiting software with voice agents
           </h1>
           <p className="mt-6 max-w-xl text-base leading-relaxed text-[#434654] md:text-lg">
-            Recruiting teams have more technology than ever — ATS, sourcing platforms, email automation, candidate databases, scheduling tools. Yet a surprising amount of recruiting work still depends on someone remembering what happens next.
+            Huntlo&apos;s US-focused agentic AI recruiting software puts voice agents on
+            screening and follow-up calls while recruiters approve every step. Transcripts
+            and outcomes stay on one timeline, so talent teams connect sourcing, outreach,
+            and interviews without losing control.
           </p>
           <p className="mt-4 max-w-xl text-base leading-relaxed text-[#434654] md:text-lg">
-            Agentic AI recruiting connects these steps into workflows that respond to events, carry out permitted actions, and involve a recruiter when human judgment is required.
+            Agentic workflows respond to candidate replies, carry out permitted actions, and
+            escalate exceptions to recruiters. Explore{" "}
+            <Link href="/ai-voice-recruiter" className="font-semibold text-[#0050cb] underline-offset-2 hover:underline">
+              AI Voice Recruiter
+            </Link>{" "}
+            and{" "}
+            <Link href="/platform/voice-ai" className="font-semibold text-[#0050cb] underline-offset-2 hover:underline">
+              Voice AI infrastructure
+            </Link>{" "}
+            for the full calling stack.
           </p>
 
           <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:flex-wrap">

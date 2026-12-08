@@ -8,10 +8,12 @@ import {
   AI_VOICE_INTERVIEW_SCHEDULING_SEO,
   aiVoiceInterviewSchedulingMetadata,
 } from "@/lib/aiVoiceInterviewScheduling";
-import { breadcrumbJsonLd, faqPageJsonLd, featureSoftwareApplicationJsonLd, webPageJsonLd } from "@/lib/jsonLd";
-import { absoluteUrl, OG_IMAGES } from "@/lib/siteMetadata";
+import { faqPageJsonLd, schemaDisplayName, voiceServiceGraphJsonLd } from "@/lib/jsonLd";
+import { absoluteUrl } from "@/lib/siteMetadata";
 
 export const metadata: Metadata = aiVoiceInterviewSchedulingMetadata();
+
+const schemaName = schemaDisplayName(AI_VOICE_INTERVIEW_SCHEDULING_SEO.title);
 
 export default function AiVoiceInterviewSchedulingRoutePage() {
   const pageUrl = absoluteUrl(AI_VOICE_INTERVIEW_SCHEDULING_PATH);
@@ -20,26 +22,19 @@ export default function AiVoiceInterviewSchedulingRoutePage() {
     <>
       <JsonLd
         data={[
-          webPageJsonLd({
-            name: AI_VOICE_INTERVIEW_SCHEDULING_SEO.title,
-            description: AI_VOICE_INTERVIEW_SCHEDULING_SEO.description,
+          voiceServiceGraphJsonLd({
+            pageId: `${pageUrl}#webpage`,
             url: pageUrl,
-            primaryImageOfPage: OG_IMAGES.platform,
-            aboutName: "AI voice interview scheduling for recruitment",
-            mainEntityName: "Huntlo AI Voice Interview Scheduling",
-            aboutSoftware: true,
-          }),
-          breadcrumbJsonLd([
-            { name: "Home", href: "/" },
-            {
-              name: "AI Voice Interview Scheduling",
-              href: AI_VOICE_INTERVIEW_SCHEDULING_PATH,
-            },
-          ]),
-          featureSoftwareApplicationJsonLd({
-            name: "Huntlo AI Voice Interview Scheduling",
+            name: schemaName,
             description: AI_VOICE_INTERVIEW_SCHEDULING_SEO.description,
-            url: pageUrl,
+            serviceType: "AI interview scheduling with voice confirmations",
+            areaServed: "India",
+            availableLanguage: ["en", "hi"],
+            breadcrumbs: [
+              { name: "Home", item: absoluteUrl("/") },
+              { name: "India", item: absoluteUrl("/in") },
+              { name: schemaName, item: pageUrl },
+            ],
           }),
           faqPageJsonLd([...AI_VOICE_INTERVIEW_SCHEDULING_FAQS]),
         ]}

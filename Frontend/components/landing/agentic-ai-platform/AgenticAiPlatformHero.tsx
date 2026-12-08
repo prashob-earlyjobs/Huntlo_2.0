@@ -29,24 +29,18 @@ export function AgenticAiPlatformHero({ reduceMotion }: AgenticAiPlatformHeroPro
             Agentic AI Recruiting Platform
           </p>
           <h1 className="mt-5 max-w-xl text-[2rem] font-bold leading-[1.1] tracking-tight sm:text-[2.45rem] md:text-[3.1rem] lg:text-[3.3rem]">
-            Hiring doesn&apos;t need better automation.
-            <span className="mt-2 block text-white/75">It needs agentic intelligence.</span>
+            Agentic AI Recruiting Platform
+            <span className="mt-2 block text-white/75">with Voice Agents</span>
           </h1>
           <p className="mt-6 max-w-xl text-base leading-relaxed text-white/70 md:text-lg">
-            Modern organizations don&apos;t struggle because hiring workflows don&apos;t exist. They
-            struggle because candidate experiences, hiring conversations, business priorities, and
-            hiring decisions remain disconnected across multiple systems and AI tools.
+            An agentic AI recruiting platform where voice agents screen and follow up in Hindi,
+            English and regional languages, sourcing agents find talent, and recruiters approve
+            every step. Transcripts and outcomes stay on one record so teams scale without losing
+            control.
           </p>
           <p className="mt-4 max-w-xl text-base leading-relaxed text-white/70 md:text-lg">
-            Great hiring shouldn&apos;t just automate interviews, reminders, and hiring stages. It
-            should intelligently orchestrate people, context, conversations, workflows, and business
-            outcomes with autonomous AI agents.
-          </p>
-          <p className="mt-8 text-lg font-semibold tracking-tight md:text-xl">
-            Welcome to the Agentic AI Recruiting Platform.
-            <span className="mt-1 block text-base font-medium text-[#8eb0ff] md:text-lg">
-              Built for the future of Human + AI Hiring.
-            </span>
+            Huntlo orchestrates discovery, conversations, workflows and business outcomes with
+            autonomous agents — built for Human + AI Hiring at scale.
           </p>
 
           <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:flex-wrap">

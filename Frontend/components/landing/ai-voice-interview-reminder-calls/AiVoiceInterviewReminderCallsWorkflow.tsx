@@ -98,11 +98,6 @@ export function AiVoiceInterviewReminderCallsWorkflow({
             ))}
           </div>
         </motion.div>
-
-        <p className="mt-8 max-w-3xl text-sm leading-relaxed text-[#8a93a8]">
-          This is an illustrative workflow and must be matched to actual Huntlo
-          functionality before publication.
-        </p>
       </div>
     </section>
   );

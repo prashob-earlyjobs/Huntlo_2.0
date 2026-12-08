@@ -8,30 +8,29 @@ import {
   GCC_HIRING_PLATFORM_SEO,
   gccHiringPlatformMetadata,
 } from "@/lib/gccHiringPlatform";
-import { breadcrumbJsonLd, faqPageJsonLd, webPageJsonLd } from "@/lib/jsonLd";
-import { absoluteUrl, OG_IMAGES } from "@/lib/siteMetadata";
+import { faqPageJsonLd, schemaDisplayName, voiceProductGraphJsonLd } from "@/lib/jsonLd";
+import { absoluteUrl } from "@/lib/siteMetadata";
 
 export const metadata: Metadata = gccHiringPlatformMetadata();
 
 export default function GccHiringPlatformRoutePage() {
   const pageUrl = absoluteUrl(GCC_HIRING_PLATFORM_PATH);
+  const schemaName = schemaDisplayName(GCC_HIRING_PLATFORM_SEO.title);
 
   return (
     <>
       <JsonLd
         data={[
-          webPageJsonLd({
-            name: GCC_HIRING_PLATFORM_SEO.title,
-            description: GCC_HIRING_PLATFORM_SEO.description,
+          voiceProductGraphJsonLd({
+            pageId: `${pageUrl}#webpage`,
             url: pageUrl,
-            primaryImageOfPage: OG_IMAGES.platform,
-            aboutName: "GCC Hiring Platform",
-            mainEntityName: "Huntlo GCC Hiring Platform",
+            name: schemaName,
+            description: GCC_HIRING_PLATFORM_SEO.description,
+            breadcrumbs: [
+              { name: "Home", item: absoluteUrl("/") },
+              { name: schemaName, item: pageUrl },
+            ],
           }),
-          breadcrumbJsonLd([
-            { name: "Home", href: "/" },
-            { name: "GCC Hiring Platform", href: GCC_HIRING_PLATFORM_PATH },
-          ]),
           faqPageJsonLd([...GCC_HIRING_PLATFORM_FAQS]),
         ]}
       />

@@ -2,12 +2,8 @@ import type { Metadata } from "next";
 
 import { TalentOperationsPage } from "@/components/landing/talent-operations/TalentOperationsPage";
 import { JsonLd } from "@/components/seo/JsonLd";
-import {
-  breadcrumbJsonLd,
-  faqPageJsonLd,
-  webPageJsonLd,
-} from "@/lib/jsonLd";
-import { absoluteUrl, OG_IMAGES } from "@/lib/siteMetadata";
+import { faqPageJsonLd, schemaDisplayName, voiceProductGraphJsonLd } from "@/lib/jsonLd";
+import { absoluteUrl } from "@/lib/siteMetadata";
 import {
   TALENT_OPERATIONS_FAQS,
   TALENT_OPERATIONS_PATH,
@@ -19,26 +15,22 @@ export const metadata: Metadata = talentOperationsMetadata();
 
 export default function TalentOperationsRoutePage() {
   const pageUrl = absoluteUrl(TALENT_OPERATIONS_PATH);
+  const schemaName = schemaDisplayName(TALENT_OPERATIONS_SEO.title);
 
   return (
     <>
       <JsonLd
         data={[
-          webPageJsonLd({
-            name: TALENT_OPERATIONS_SEO.title,
-            description: TALENT_OPERATIONS_SEO.description,
+          voiceProductGraphJsonLd({
+            pageId: `${pageUrl}#webpage`,
             url: pageUrl,
-            primaryImageOfPage: OG_IMAGES.platform,
-            aboutName: "Hiring Operations Intelligence™",
-            mainEntityName: "Huntlo Hiring Operations Intelligence™",
+            name: schemaName,
+            description: TALENT_OPERATIONS_SEO.description,
+            breadcrumbs: [
+              { name: "Home", item: absoluteUrl("/") },
+              { name: schemaName, item: pageUrl },
+            ],
           }),
-          breadcrumbJsonLd([
-            { name: "Home", href: "/" },
-            {
-              name: "Hiring Operations Intelligence™",
-              href: TALENT_OPERATIONS_PATH,
-            },
-          ]),
           faqPageJsonLd([...TALENT_OPERATIONS_FAQS]),
         ]}
       />

@@ -9,7 +9,7 @@ import { LearnSection, learnTheme, learnToneAt } from "@/components/landing/lear
 import { MaterialIcon } from "@/components/landing/MaterialIcon";
 import { CenteredFaq } from "@/components/landing/product-ui/CenteredFaq";
 import { JsonLd } from "@/components/seo/JsonLd";
-import { breadcrumbJsonLd, collectionPageJsonLd, faqPageJsonLd } from "@/lib/jsonLd";
+import { collectionPageGraphJsonLd, faqPageJsonLd, schemaDisplayName } from "@/lib/jsonLd";
 import { formatLearnDate, plainText } from "@/lib/learnPages";
 import { RESEARCH_PATH, RESEARCH_REPORTS, researchPath } from "@/lib/researchPages";
 import {
@@ -22,11 +22,14 @@ import {
   toolPath,
   toolsMetadata,
 } from "@/lib/toolsPages";
+import { absoluteUrl } from "@/lib/siteMetadata";
 
 export const metadata: Metadata = toolsMetadata();
 
 export default function ToolsHubPage() {
   const lastUpdated = TOOL_PAGES.map((tool) => tool.lastUpdated).sort().at(-1) ?? "";
+  const pageUrl = absoluteUrl(TOOLS_PATH);
+  const schemaName = schemaDisplayName(TOOLS_SEO.title);
 
   const toolsTone = learnToneAt(0);
   const tools = learnTheme(toolsTone);
@@ -38,13 +41,20 @@ export default function ToolsHubPage() {
     <>
       <JsonLd
         data={[
-          collectionPageJsonLd({
-            name: "Recruitment Tools & Calculators",
+          collectionPageGraphJsonLd({
+            pageId: `${pageUrl}#webpage`,
+            url: pageUrl,
+            name: schemaName,
             description: TOOLS_SEO.description,
-            url: TOOLS_PATH,
-            items: TOOL_PAGES.map((tool) => ({ name: tool.title, href: toolPath(tool.slug) })),
+            items: TOOL_PAGES.map((tool) => ({
+              name: tool.name,
+              url: absoluteUrl(toolPath(tool.slug)),
+            })),
+            breadcrumbs: [
+              { name: "Home", item: absoluteUrl("/") },
+              { name: "Tools", item: pageUrl },
+            ],
           }),
-          breadcrumbJsonLd(toolBreadcrumbs()),
           faqPageJsonLd(TOOLS_HUB_FAQS.map((faq) => ({ question: faq.question, answer: plainText(faq.answer) }))),
         ]}
       />
@@ -54,9 +64,9 @@ export default function ToolsHubPage() {
           <EditorialHero
             breadcrumbs={toolBreadcrumbs()}
             eyebrow="Tools · Free recruitment calculators"
-            title="Recruitment Tools & Calculators"
+            title="Free AI Hiring Calculators & Tools"
             answerLabel="What these are"
-            answer="Free calculators for recruiting teams. Each one shows its formula and every assumption on the page, runs entirely in your browser, and gives an estimate you can check by hand, not a guaranteed saving."
+            answer="Free tools for recruiters on this page: a cost-per-hire calculator using the ANSI/SHRM formula and a recruitment automation ROI calculator for screening and follow-up work. Each tool shows its formula and assumptions on the page, runs in your browser, and needs no sign-up; results are estimates you can check by hand, not guaranteed savings."
             chips={[
               { icon: "calculate", label: `${TOOL_PAGES.length} calculators` },
               { icon: "lock", label: "No sign-up; inputs stay in your browser" },

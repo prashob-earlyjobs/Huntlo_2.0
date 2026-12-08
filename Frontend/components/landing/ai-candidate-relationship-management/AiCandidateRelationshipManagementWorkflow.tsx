@@ -21,10 +21,6 @@ export function AiCandidateRelationshipManagementWorkflow({
           <h2 className="mt-4 text-[1.75rem] font-bold leading-tight tracking-tight text-[#141b2b] md:text-[2.5rem]">
             Seven steps to maintain relationships that last beyond one role.
           </h2>
-          <p className="mt-5 text-base leading-relaxed text-[#434654] md:text-lg">
-            This is an illustrative workflow. Specific Huntlo CRM functionality and
-            integrations must be verified.
-          </p>
         </div>
 
         <div className="mt-12 space-y-6">

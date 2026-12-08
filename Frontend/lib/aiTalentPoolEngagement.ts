@@ -3,22 +3,17 @@ import { buildPageMetadata, OG_IMAGES } from "@/lib/siteMetadata";
 export const AI_TALENT_POOL_ENGAGEMENT_PATH = "/us/ai-talent-pool-engagement";
 
 export const AI_TALENT_POOL_ENGAGEMENT_SEO = {
-  title: "AI Talent Pool Engagement Automation | Huntlo",
+  title: "AI Talent Pool Engagement Software | Huntlo",
   description:
-    "Explore AI talent pool engagement workflows for maintaining relevant candidate relationships, organizing communication, and supporting future hiring.",
-  ogTitle:
-    "A Talent Pool Is More Valuable When the Relationships Remain Relevant.",
-  ogDescription:
-    "AI talent pool engagement uses AI-assisted workflows to support relevant communication, organize candidate preferences, and coordinate future recruitment conversations.",
+    "Keep your talent pool warm with AI voice and WhatsApp outreach that re-engages passive candidates when roles open.",
 } as const;
 
 export function aiTalentPoolEngagementMetadata() {
   return buildPageMetadata({
     title: AI_TALENT_POOL_ENGAGEMENT_SEO.title,
     description: AI_TALENT_POOL_ENGAGEMENT_SEO.description,
-    ogTitle: AI_TALENT_POOL_ENGAGEMENT_SEO.ogTitle,
-    ogDescription: AI_TALENT_POOL_ENGAGEMENT_SEO.ogDescription,
-    ogImage: OG_IMAGES.platform,
+    ogImage: OG_IMAGES.usAiTalentPoolEngagement,
+    ogImageAlt: "AI Talent Pool Engagement Software — Huntlo",
     path: AI_TALENT_POOL_ENGAGEMENT_PATH,
   });
 }
@@ -152,6 +147,8 @@ export const TALENT_POOL_PRINCIPLES = [
 ] as const;
 
 export const TALENT_POOL_INTERNAL_LINKS = [
+  { label: "AI Voice Recruiter", href: "/ai-voice-recruiter" },
+  { label: "Voice AI Infrastructure", href: "/platform/voice-ai" },
   {
     label: "AI Candidate Relationship Management",
     href: "/us/ai-candidate-relationship-management",

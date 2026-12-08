@@ -27,39 +27,48 @@ export function CandidateEngagementHero({ reduceMotion }: CandidateEngagementHer
           transition={{ duration: 0.55 }}
         >
           <p className="text-xs font-semibold uppercase tracking-[0.24em] text-[#8eb0ff]">
-            Candidate Relationship Intelligence™
+            AI Candidate Engagement
           </p>
           <h1 className="mt-5 max-w-xl text-[2rem] font-bold leading-[1.1] tracking-tight sm:text-[2.45rem] md:text-[3.1rem] lg:text-[3.3rem]">
-            Exceptional candidates don&apos;t remember follow-ups.
-            <span className="mt-2 block text-white/75">
-              They remember exceptional experiences.
-            </span>
+            AI Candidate Engagement with
+            <span className="mt-2 block text-white/75">Voice &amp; WhatsApp</span>
           </h1>
           <p className="mt-6 max-w-xl text-base leading-relaxed text-white/70 md:text-lg">
-            Modern organizations don&apos;t lose exceptional talent because they fail to send
-            another follow-up email. They lose talent because hiring experiences become fragmented,
-            transactional, and disconnected across conversations and workflows.
+            Keep candidates moving with outreach that answers back. Huntlo runs AI voice calls,
+            WhatsApp messages and email sequences that follow up, handle replies and hand warm
+            conversations to recruiters with full context — so no one sits in a silent nurture queue.
           </p>
           <p className="mt-4 max-w-xl text-base leading-relaxed text-white/70 md:text-lg">
-            Great hiring doesn&apos;t optimize candidate engagement campaigns, follow-up sequences,
-            or nurture workflows. It optimizes candidate relationships, hiring momentum, meaningful
-            conversations, and hiring outcomes.
-          </p>
-          <p className="mt-8 text-lg font-semibold tracking-tight md:text-xl">
-            Welcome to Candidate Relationship Intelligence™.
-            <span className="mt-1 block text-base font-medium text-[#8eb0ff] md:text-lg">
-              Built for the future of Human + AI Hiring.
-            </span>
+            Timed touchpoints adapt when a candidate responds on another channel, and transcripts stay
+            attached for the next step in{" "}
+            <Link href="/screening" className="text-[#8eb0ff] underline-offset-2 hover:underline">
+              screening
+            </Link>
+            . Voice engagement runs in Hindi, English and regional languages through the{" "}
+            <Link
+              href="/ai-voice-recruiter"
+              className="text-[#8eb0ff] underline-offset-2 hover:underline"
+            >
+              AI voice recruiter
+            </Link>{" "}
+            and{" "}
+            <Link
+              href="/platform/voice-ai"
+              className="text-[#8eb0ff] underline-offset-2 hover:underline"
+            >
+              voice AI platform
+            </Link>
+            .
           </p>
 
           <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-            <BookDemoLink className={primaryCtaClass}>Book Enterprise Demo</BookDemoLink>
+            <Link href="/ai-voice-recruiter" className={primaryCtaClass}>
+              AI Voice Recruiter
+            </Link>
             <Link href="#candidate-relationships" className={secondaryCtaClass}>
-              Explore Candidate Relationships
+              Explore Engagement
             </Link>
-            <Link href="/demo" className={ghostCtaClass}>
-              See Huntlo In Action
-            </Link>
+            <BookDemoLink className={ghostCtaClass}>Book Demo</BookDemoLink>
           </div>
         </motion.div>
 

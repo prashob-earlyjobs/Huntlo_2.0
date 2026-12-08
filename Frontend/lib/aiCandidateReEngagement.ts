@@ -3,21 +3,17 @@ import { buildPageMetadata, OG_IMAGES } from "@/lib/siteMetadata";
 export const AI_CANDIDATE_RE_ENGAGEMENT_PATH = "/us/ai-candidate-re-engagement";
 
 export const AI_CANDIDATE_RE_ENGAGEMENT_SEO = {
-  title: "AI Candidate Re-Engagement Automation | Huntlo",
+  title: "AI Candidate Re-Engagement with Voice Agents | Huntlo",
   description:
-    "Explore AI-assisted candidate re-engagement workflows that help recruiting teams reconnect with previous applicants and manage follow-ups.",
-  ogTitle: "Your Database Already Has Your Next Great Candidate",
-  ogDescription:
-    "AI-assisted candidate re-engagement workflows that identify relevant previous applicants, coordinate outreach, and help recruiters manage responses — without sending mass emails.",
+    "US-focused AI candidate re-engagement where voice agents revive dormant talent and follow up while recruiters approve every step.",
 } as const;
 
 export function aiCandidateReEngagementMetadata() {
   return buildPageMetadata({
     title: AI_CANDIDATE_RE_ENGAGEMENT_SEO.title,
     description: AI_CANDIDATE_RE_ENGAGEMENT_SEO.description,
-    ogTitle: AI_CANDIDATE_RE_ENGAGEMENT_SEO.ogTitle,
-    ogDescription: AI_CANDIDATE_RE_ENGAGEMENT_SEO.ogDescription,
-    ogImage: OG_IMAGES.platform,
+    ogImage: OG_IMAGES.usAiCandidateReEngagement,
+    ogImageAlt: "AI Candidate Re-Engagement with Voice Agents — Huntlo",
     path: AI_CANDIDATE_RE_ENGAGEMENT_PATH,
   });
 }
@@ -109,6 +105,8 @@ export const USE_CASES = [
 ] as const;
 
 export const INTERNAL_LINKS = [
+  { label: "AI Voice Recruiter", href: "/ai-voice-recruiter" },
+  { label: "Voice AI Infrastructure", href: "/platform/voice-ai" },
   { label: "Automated Candidate Follow-Up", href: "/automated-candidate-follow-up" },
   { label: "Agentic AI Recruiting Software", href: "/us/agentic-ai-recruiting-software" },
   { label: "Recruiting Workflow Automation", href: "/recruiting-workflow-automation" },

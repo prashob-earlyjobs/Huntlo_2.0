@@ -3,21 +3,17 @@ import { buildPageMetadata, OG_IMAGES } from "@/lib/siteMetadata";
 export const ASSESSMENT_ENGINE_PATH = "/assessment-engine";
 
 export const ASSESSMENT_ENGINE_SEO = {
-  title: "Capability Intelligence™ | Assessment Engine | Huntlo",
+  title: "AI Assessment Engine for Hiring | Huntlo",
   description:
-    "Great hiring doesn't measure performance — it understands capability. Huntlo Capability Intelligence™ helps organizations understand candidate capabilities, learning potential, and hiring outcomes beyond scores and tests.",
-  ogTitle: "Great Hiring Doesn't Measure Skills. It Understands Capability.",
-  ogDescription:
-    "Welcome to Capability Intelligence™ — built for the future of Human + AI Hiring.",
+    "Measure job capability with role-based tests and voice-based communication checks, scored automatically and attached to each candidate's profile.",
 } as const;
 
 export function assessmentEngineMetadata() {
   return buildPageMetadata({
     title: ASSESSMENT_ENGINE_SEO.title,
     description: ASSESSMENT_ENGINE_SEO.description,
-    ogTitle: ASSESSMENT_ENGINE_SEO.ogTitle,
-    ogDescription: ASSESSMENT_ENGINE_SEO.ogDescription,
-    ogImage: OG_IMAGES.platform,
+    ogImage: OG_IMAGES.assessmentEngine,
+    ogImageAlt: "AI Assessment Engine for Hiring — Huntlo",
     path: ASSESSMENT_ENGINE_PATH,
   });
 }

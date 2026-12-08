@@ -48,7 +48,7 @@ export type SurfaceBlock =
   | { type: "note"; text: string; tone?: "review" | "info" }
   | { type: "actions"; items: { label: string; primary?: boolean }[] };
 
-/** An illustrative Huntlo working surface, rendered as product UI rather than an abstract diagram. */
+/** A Huntlo working surface rendered as product UI rather than an abstract diagram. */
 export type ProductSurface = {
   /** Workspace context shown in the window header, e.g. "Senior Backend Engineer". */
   workspace: string;
@@ -70,6 +70,6 @@ export type ProductEvidence = {
   /** Annotations explaining what the surface shows. */
   points: { title: string; body: string }[];
   surface: ProductSurface;
-  /** Overrides the default "illustrative workspace" caption. */
+  /** Overrides the default workspace caption shown beneath the surface. */
   disclaimer?: string;
 };

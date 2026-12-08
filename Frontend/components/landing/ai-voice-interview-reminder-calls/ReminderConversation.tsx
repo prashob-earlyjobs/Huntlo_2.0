@@ -36,7 +36,7 @@ export function ReminderConversation({ reduceMotion }: ReminderConversationProps
             transition={{ duration: 0.5 }}
           >
             <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#0050cb]">
-              Illustrative conversation
+              Conversation
             </p>
             <h2 className="mt-4 text-[1.75rem] font-bold leading-[1.2] tracking-tight text-[#141b2b] md:text-[2.25rem]">
               Confirmation Is One Outcome, Not the Only One.
@@ -60,18 +60,15 @@ export function ReminderConversation({ reduceMotion }: ReminderConversationProps
             transition={{ duration: 0.5, delay: reduceMotion ? 0 : 0.1 }}
             className="overflow-hidden rounded-2xl border border-[#d7e3f4] bg-white shadow-[0_24px_60px_-40px_rgba(0,80,203,0.25)]"
           >
-            <div className="flex items-center justify-between gap-3 border-b border-[#e8eef7] bg-[#fafbfd] px-5 py-4">
+            <div className="border-b border-[#e8eef7] bg-[#fafbfd] px-5 py-4">
               <div>
                 <p className="text-[0.65rem] font-semibold uppercase tracking-[0.18em] text-[#0050cb]">
-                  Sample reminder call
+                  Reminder call
                 </p>
                 <p className="mt-0.5 text-sm font-semibold text-[#141b2b]">
                   Attendance confirmed, question captured
                 </p>
               </div>
-              <span className="rounded-full border border-[#d7e3f4] bg-white px-2.5 py-1 text-[0.55rem] font-semibold uppercase tracking-[0.1em] text-[#8a93a8]">
-                Not a recording
-              </span>
             </div>
             <div className="space-y-4 p-5">
               {TURNS.map((turn, index) => (
@@ -98,12 +95,6 @@ export function ReminderConversation({ reduceMotion }: ReminderConversationProps
                   </p>
                 </motion.div>
               ))}
-            </div>
-            <div className="border-t border-[#e8eef7] px-5 py-3">
-              <p className="text-[0.7rem] text-[#8a93a8]">
-                Illustrative transcript. Actual call design, consent, and
-                recording practices require verification before publication.
-              </p>
             </div>
           </motion.div>
         </div>

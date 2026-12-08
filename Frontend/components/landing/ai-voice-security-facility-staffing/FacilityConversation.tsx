@@ -36,7 +36,7 @@ export function FacilityConversation({ reduceMotion }: FacilityConversationProps
             transition={{ duration: 0.5 }}
             className="overflow-hidden rounded-2xl border border-[#d7e3f4] bg-white shadow-[0_24px_60px_-40px_rgba(0,80,203,0.25)]"
           >
-            <div className="flex items-center justify-between gap-3 border-b border-[#e8eef7] bg-[#fafbfd] px-5 py-4">
+            <div className="border-b border-[#e8eef7] bg-[#fafbfd] px-5 py-4">
               <div>
                 <p className="text-[0.65rem] font-semibold uppercase tracking-[0.18em] text-[#0050cb]">
                   Sample site availability call
@@ -45,9 +45,6 @@ export function FacilityConversation({ reduceMotion }: FacilityConversationProps
                   Location constraint captured
                 </p>
               </div>
-              <span className="rounded-full border border-[#d7e3f4] bg-white px-2.5 py-1 text-[0.55rem] font-semibold uppercase tracking-[0.1em] text-[#8a93a8]">
-                Not a recording
-              </span>
             </div>
             <div className="space-y-4 p-5">
               {TURNS.map((turn, index) => (
@@ -74,12 +71,6 @@ export function FacilityConversation({ reduceMotion }: FacilityConversationProps
                   </p>
                 </motion.div>
               ))}
-            </div>
-            <div className="border-t border-[#e8eef7] px-5 py-3">
-              <p className="text-[0.7rem] text-[#8a93a8]">
-                Illustrative transcript. Consent, recording, and channel
-                practices must be verified before publication.
-              </p>
             </div>
           </motion.div>
 

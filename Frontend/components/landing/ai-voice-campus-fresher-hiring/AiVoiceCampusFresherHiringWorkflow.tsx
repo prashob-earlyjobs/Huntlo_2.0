@@ -27,10 +27,7 @@ export function AiVoiceCampusFresherHiringWorkflow({
           <h2 className="max-w-3xl text-[1.75rem] font-bold leading-[1.2] tracking-tight text-[#141b2b] md:text-[2.25rem] lg:text-[2.5rem]">
             A Campus Voice Recruitment Workflow
           </h2>
-          <p className="mt-5 max-w-3xl text-base leading-relaxed text-[#434654] md:text-lg">
-            This is a proposed workflow model. Specific Huntlo capabilities must
-            be verified.
-          </p>
+          
         </motion.div>
 
         <motion.div
@@ -60,17 +57,7 @@ export function AiVoiceCampusFresherHiringWorkflow({
           ))}
         </motion.div>
 
-        <motion.div
-          initial={reduceMotion ? false : { opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.55, delay: reduceMotion ? 0 : 0.1 }}
-          className="mt-10 p-6 rounded-2xl bg-white border border-[#d7e3f4]"
-        >
-          <p className="text-sm text-[#5b6478]">
-            <strong className="text-[#141b2b]">Note:</strong> This is a proposed
-            workflow model. Specific Huntlo capabilities must be verified.
-          </p>
-        </motion.div>
+        
       </div>
     </section>
   );

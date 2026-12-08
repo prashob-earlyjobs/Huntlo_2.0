@@ -36,9 +36,9 @@ export function HeroSection() {
             transition={{ duration: 0.5, delay: 0.1 }}
             className="text-4xl sm:text-5xl md:text-[56px] lg:text-[72px] leading-[1.1] font-black text-slate-900 tracking-tight"
           >
-            Assess Skills.
+            AI Candidate Assessments
             <br />
-            <span className="text-blue-600">Hire With Confidence.</span>
+            <span className="text-blue-600">& Skill Scoring</span>
           </motion.h1>
 
           <motion.p
@@ -47,8 +47,14 @@ export function HeroSection() {
             transition={{ duration: 0.5, delay: 0.2 }}
             className="text-lg md:text-xl text-slate-500 leading-relaxed max-w-xl"
           >
-            Run role-based assessments, score candidates consistently, and advance qualified talent
-            into interviews with clear skill signals.
+            After an{" "}
+            <Link href="/screening" className="font-semibold text-blue-600 hover:underline">
+              AI voice screen
+            </Link>
+            , run role-based assessments on the same rubric your team uses in Huntlo. Score
+            technical and role-fit signals consistently, layer in voice-based fluency and
+            communication checks from the screen, and advance qualified talent into interviews with
+            clear skill breakdowns recruiters can share with hiring managers.
           </motion.p>
 
           <motion.div
@@ -68,6 +74,17 @@ export function HeroSection() {
               Book Demo
             </BookDemoLink>
           </motion.div>
+          <div className="flex flex-wrap gap-3 pt-2 text-sm">
+            <Link href="/screening" className="font-semibold text-blue-600 hover:underline">
+              AI Voice Screening
+            </Link>
+            <Link href="/ai-voice-recruiter" className="font-semibold text-blue-600 hover:underline">
+              AI Voice Recruiter
+            </Link>
+            <Link href="/platform/voice-ai" className="font-semibold text-blue-600 hover:underline">
+              Platform Voice AI
+            </Link>
+          </div>
         </div>
 
         <div className="w-full lg:w-[45%] relative">

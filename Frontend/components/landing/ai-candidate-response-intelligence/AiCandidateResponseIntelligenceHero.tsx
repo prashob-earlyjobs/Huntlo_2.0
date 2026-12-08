@@ -34,29 +34,29 @@ export function AiCandidateResponseIntelligenceHero({
             United States
           </p>
           <h1 className="mt-5 max-w-xl text-[2rem] font-bold leading-[1.1] tracking-tight text-[#141b2b] sm:text-[2.45rem] md:text-[3.1rem] lg:text-[3.3rem]">
-            A Candidate Reply Is More Than a Message. It Is a Signal About What
-            Should Happen Next.
+            AI candidate response intelligence
           </h1>
           <p className="mt-6 max-w-xl text-base leading-relaxed text-[#434654] md:text-lg">
-            A recruiter sends outreach to a group of relevant candidates.
-            Responses begin arriving. One candidate is interested and asks for
-            the job description. Another wants to know whether remote work is
-            possible. A third requests a callback next week. Someone else
-            declines the opportunity. These replies contain different kinds of
-            information. But in many recruiting workflows, they are treated
-            primarily as messages that someone must read and manually process.
-            The recruiter opens each conversation, interprets the response,
-            updates the candidate record, and decides what action to take. When
-            the volume increases, this work becomes difficult to coordinate.
+            Turn candidate replies and call answers into next steps: AI reads intent, flags urgency
+            and routes follow-ups, with recruiters in control of decisions.
           </p>
           <p className="mt-4 max-w-xl text-base leading-relaxed text-[#434654] md:text-lg">
-            <strong className="font-semibold text-[#141b2b]">
-              AI candidate response intelligence
-            </strong>{" "}
-            is the use of AI-assisted analysis to help recruiting teams
-            understand candidate communications and identify relevant next
-            steps. Its value comes from turning unstructured responses into
-            useful operational context without removing human oversight.
+            Response intelligence works alongside{" "}
+            <Link
+              href="/ai-voice-recruiter"
+              className="font-semibold text-[#0050cb] underline-offset-2 hover:underline"
+            >
+              AI Voice Recruiter
+            </Link>{" "}
+            and{" "}
+            <Link
+              href="/platform/voice-ai"
+              className="font-semibold text-[#0050cb] underline-offset-2 hover:underline"
+            >
+              Voice AI infrastructure
+            </Link>{" "}
+            so answers from calls and messages feed the same routing layer — recruiters review,
+            override, and approve before anything moves forward.
           </p>
 
           <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
@@ -79,8 +79,8 @@ export function AiCandidateResponseIntelligenceHero({
         >
           <div className="relative mx-auto w-full max-w-[460px]" aria-hidden>
             <div className="overflow-hidden rounded-2xl border border-[#d7e3f4] bg-white shadow-[0_24px_60px_-40px_rgba(0,80,203,0.35)]">
-              <div className="flex items-center justify-between gap-3 border-b border-[#e8eef7] bg-[#fafbfd] px-5 py-4">
-                <div>
+              <div className="border-b border-[#e8eef7] bg-[#fafbfd] px-5 py-4">
+              <div>
                   <p className="text-[0.65rem] font-semibold uppercase tracking-[0.18em] text-[#0050cb]">
                     Candidate conversation
                   </p>
@@ -88,10 +88,7 @@ export function AiCandidateResponseIntelligenceHero({
                     Inbox with an interpretation layer
                   </p>
                 </div>
-                <span className="rounded-full border border-[#d7e3f4] bg-[#f0f5ff] px-2.5 py-1 text-[0.6rem] font-semibold uppercase tracking-[0.12em] text-[#0050cb]">
-                  Illustrative
-                </span>
-              </div>
+            </div>
               <div className="space-y-3 px-5 py-5">
                 <motion.div
                   initial={reduceMotion ? false : { opacity: 0, x: -8 }}

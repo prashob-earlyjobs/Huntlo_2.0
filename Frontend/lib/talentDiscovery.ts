@@ -3,21 +3,17 @@ import { buildPageMetadata, OG_IMAGES } from "@/lib/siteMetadata";
 export const TALENT_DISCOVERY_PATH = "/talent-discovery";
 
 export const TALENT_DISCOVERY_SEO = {
-  title: "Talent Discovery Intelligence™ | Huntlo",
+  title: "AI Talent Discovery for Passive Candidates | Huntlo",
   description:
-    "Exceptional talent isn't found — it's intelligently discovered. Huntlo Talent Discovery Intelligence™ helps teams understand who matters, when conversations should begin, and what creates exceptional hiring outcomes.",
-  ogTitle: "The Future Of Hiring Doesn't Begin With Search. It Begins With Understanding Talent.",
-  ogDescription:
-    "Welcome to Talent Discovery Intelligence™ — built for Human + AI Hiring.",
+    "Discover passive talent before they apply. Huntlo surfaces signals and queues the best matches for AI voice outreach.",
 } as const;
 
 export function talentDiscoveryMetadata() {
   return buildPageMetadata({
     title: TALENT_DISCOVERY_SEO.title,
     description: TALENT_DISCOVERY_SEO.description,
-    ogTitle: TALENT_DISCOVERY_SEO.ogTitle,
-    ogDescription: TALENT_DISCOVERY_SEO.ogDescription,
-    ogImage: OG_IMAGES.platform,
+    ogImage: OG_IMAGES.talentDiscovery,
+    ogImageAlt: "AI Talent Discovery for Passive Candidates — Huntlo",
     path: TALENT_DISCOVERY_PATH,
   });
 }

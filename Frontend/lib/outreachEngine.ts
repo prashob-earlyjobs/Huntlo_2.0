@@ -3,21 +3,17 @@ import { buildPageMetadata, OG_IMAGES } from "@/lib/siteMetadata";
 export const OUTREACH_ENGINE_PATH = "/outreach-engine";
 
 export const OUTREACH_ENGINE_SEO = {
-  title: "Conversation Intelligence™ | Outreach Engine | Huntlo",
+  title: "AI Outreach Engine: Voice, WhatsApp & Email | Huntlo",
   description:
-    "Great hiring doesn't begin with outreach — it begins with meaningful conversations. Huntlo Conversation Intelligence™ helps organizations optimize conversations, candidate experiences, hiring momentum, and outcomes.",
-  ogTitle: "Candidates Don't Respond To Outreach. They Respond To Great Conversations.",
-  ogDescription:
-    "Welcome to Conversation Intelligence™ — built for the future of Human + AI Hiring.",
+    "Run multi-channel outreach at scale. AI voice, WhatsApp and email sequences with reply handling and recruiter handoff.",
 } as const;
 
 export function outreachEngineMetadata() {
   return buildPageMetadata({
     title: OUTREACH_ENGINE_SEO.title,
     description: OUTREACH_ENGINE_SEO.description,
-    ogTitle: OUTREACH_ENGINE_SEO.ogTitle,
-    ogDescription: OUTREACH_ENGINE_SEO.ogDescription,
-    ogImage: OG_IMAGES.platform,
+    ogImage: OG_IMAGES.outreachEngine,
+    ogImageAlt: "AI Outreach Engine: Voice, WhatsApp & Email — Huntlo",
     path: OUTREACH_ENGINE_PATH,
   });
 }

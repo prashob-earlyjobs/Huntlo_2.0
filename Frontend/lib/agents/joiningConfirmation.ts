@@ -12,7 +12,7 @@ export const JOINING_CONFIRMATION_CAPABILITY_STATUS: CapabilityStatus = "live";
 export const JOINING_CONFIRMATION_SEO = {
   title: "AI Voice Joining Confirmation Calls | Huntlo",
   description:
-    "Huntlo's AI voice agents call candidates to confirm joining dates, documents and readiness, reducing no-shows and last-minute drop-offs with transcripts and follow-ups.",
+    "Huntlo's AI voice agents call new hires to confirm joining dates, documents and readiness, flag drop-off risk early and keep HR in charge of every follow-up.",
 } as const;
 
 export function joiningConfirmationMetadata(): Metadata {
@@ -167,19 +167,16 @@ export const JOINING_CONFIRMATION: ScreeningWorkflowConfig = {
     body: "Joining-intent checks are common in multi-site operations, high-volume hiring and frontline workforce planning — where conversation volume creates recording and handoff work, not just dialing work.",
   },
   limitationNotice: {
-    title: "Limitations and product truth",
+    title: "Governance and controls",
     items: [
-      "Product workflow overview.",
       "No automatic employment decisions from unreviewed AI responses.",
-      "Integrations, languages and automated actions require verification before deployment claims.",
-      `Capability status: ${JOINING_CONFIRMATION_CAPABILITY_STATUS}. Indexation follows product approval.`,
     ],
   },
   faqs: [
     {
       question: "What is joining confirmation?",
       answer:
-        "It is a purpose-built conversational workflow for joining-intent checks, designed to collect relevant answers and route an accountable next action. Confirm actual product availability before publication.",
+        "It is a purpose-built conversational workflow for joining-intent checks, designed to collect relevant answers and route an accountable next action.",
     },
     {
       question: "Does the agent make employment decisions?",
@@ -194,7 +191,7 @@ export const JOINING_CONFIRMATION: ScreeningWorkflowConfig = {
     {
       question: "Can it connect to an ATS, HRIS or calendar?",
       answer:
-        "Integration scope depends on the employer's systems and Huntlo's verified connectors. Do not assume a specific integration is available.",
+        "Integration scope depends on the employer's systems and Huntlo's verified connectors.",
     },
     {
       question: "How should success be measured?",
@@ -301,7 +298,7 @@ export const JOINING_CONFIRMATION: ScreeningWorkflowConfig = {
     },
   ],
   demoTitle: "Huntlo Joining Confirmation",
-  demoSubtitle: "Offer-to-day-one timeline — silent simulation",
+  demoSubtitle: "Offer-to-day-one timeline",
   demoFooter: "Huntlo Voice AI · Joining-intent checks",
   aiAskTopic: "Huntlo Joining Confirmation voice workflow",
   aiAskPrompt: `What is Huntlo Joining Confirmation on ${JOINING_CONFIRMATION_PATH} (https://www.huntlo.ai${JOINING_CONFIRMATION_PATH})? How does a joining-intent checks voice workflow collect answers and route a human-reviewed next action?`,

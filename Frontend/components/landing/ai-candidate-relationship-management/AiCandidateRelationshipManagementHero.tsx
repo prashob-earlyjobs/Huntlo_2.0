@@ -34,19 +34,25 @@ export function AiCandidateRelationshipManagementHero({
             US Market
           </p>
           <h1 className="mt-5 max-w-xl text-[2rem] font-bold leading-[1.1] tracking-tight text-[#141b2b] sm:text-[2.45rem] md:text-[3.1rem] lg:text-[3.3rem]">
-            A Candidate Relationship Shouldn&apos;t Disappear When a Vacancy Closes.
+            AI candidate relationship management (CRM)
           </h1>
           <p className="mt-6 max-w-xl text-base leading-relaxed text-[#434654] md:text-lg">
-            A candidate completes an interview process. The conversation goes well,
-            but the organization selects someone else. The recruiter thanks the
-            candidate and closes the requirement.
+            Keep candidate relationships alive after a role closes: AI organises
+            history, calls and messages so recruiters re-engage the right people
+            later. Preferences, prior conversations and consent stay attached to
+            the person—not buried in a closed req—so the next opening starts
+            from context instead of a cold search.
           </p>
           <p className="mt-4 max-w-xl text-base leading-relaxed text-[#434654] md:text-lg">
-            Months later, another relevant position opens. The recruiting team begins
-            searching for candidates again. The previous candidate may still be a
-            strong potential match. But the team may not remember the earlier
-            conversation, the candidate&apos;s preferences, or the context of the previous
-            process.
+            Capture ongoing calls and outreach through{" "}
+            <Link href="/ai-voice-recruiter" className="font-semibold text-[#0050cb] underline-offset-2 hover:underline">
+              AI Voice Recruiter
+            </Link>{" "}
+            and{" "}
+            <Link href="/platform/voice-ai" className="font-semibold text-[#0050cb] underline-offset-2 hover:underline">
+              Voice AI
+            </Link>{" "}
+            so relationship history stays complete across roles and recruiters.
           </p>
 
           <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
@@ -78,9 +84,6 @@ export function AiCandidateRelationshipManagementHero({
                     Continuity across opportunities
                   </p>
                 </div>
-                <span className="rounded-full border border-[#d7e3f4] bg-[#f0f5ff] px-2.5 py-1 text-[0.6rem] font-semibold uppercase tracking-[0.12em] text-[#0050cb]">
-                  Illustrative
-                </span>
               </div>
               <ol className="mt-5 space-y-0">
                 {PROBLEM_STATEMENTS.slice(0, 4).map((area, index) => (

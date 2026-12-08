@@ -104,7 +104,7 @@ export const DORMANT_CANDIDATE_REACTIVATION: ScreeningWorkflowConfig = {
     interfaceNote:
       'For dormant candidate reactivation, the proposed interface shows a previous-versus-current talent profile. A status such as "needs review" is more useful than an invented certainty.',
     verificationNote:
-      "Availability of particular integrations, automated actions and languages must be verified before a public deployment claim.",
+      "Integrations, languages and automated actions are configured per employer deployment.",
   },
   example: {
     id: "operational-example",
@@ -176,19 +176,16 @@ export const DORMANT_CANDIDATE_REACTIVATION: ScreeningWorkflowConfig = {
     body: "Past applicant outreach is common when talent pools age faster than openings fill — in high-volume hiring, staffing agencies and employers with recurring similar roles — where prior applications create outreach volume that still needs recording and handoff work.",
   },
   limitationNotice: {
-    title: "Limitations and product truth",
+    title: "Governance and controls",
     items: [
-      "Product workflow overview.",
       "No automatic employment decisions from unreviewed AI responses.",
-      "Integrations, languages and automated actions require verification before deployment claims.",
-      `Capability status: ${DORMANT_CANDIDATE_REACTIVATION_CAPABILITY_STATUS}. Indexation follows product approval.`,
     ],
   },
   faqs: [
     {
       question: "What is dormant candidate reactivation?",
       answer:
-        "It is a purpose-built conversational workflow for past applicant outreach, designed to collect relevant answers and route an accountable next action. Confirm actual product availability before publication.",
+        "It is a purpose-built conversational workflow for past applicant outreach, designed to collect relevant answers and route an accountable next action.",
     },
     {
       question: "Does the agent make employment decisions?",
@@ -203,7 +200,7 @@ export const DORMANT_CANDIDATE_REACTIVATION: ScreeningWorkflowConfig = {
     {
       question: "Can it connect to an ATS, HRIS or calendar?",
       answer:
-        "Integration scope depends on the employer's systems and Huntlo's verified connectors. Do not assume a specific integration is available.",
+        "Integration scope depends on the employer's systems and Huntlo's verified connectors.",
     },
     {
       question: "How should success be measured?",
@@ -314,7 +311,7 @@ export const DORMANT_CANDIDATE_REACTIVATION: ScreeningWorkflowConfig = {
     },
   ],
   demoTitle: "Huntlo Dormant Candidate Reactivation",
-  demoSubtitle: "Previous vs current talent profile — silent simulation",
+  demoSubtitle: "Previous vs current talent profile",
   demoFooter:
     "Huntlo Voice AI · Past applicant outreach",
   aiAskTopic: "Huntlo Dormant Candidate Reactivation voice workflow",

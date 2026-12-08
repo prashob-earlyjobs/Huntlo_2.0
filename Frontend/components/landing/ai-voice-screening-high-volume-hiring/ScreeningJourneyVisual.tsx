@@ -52,7 +52,7 @@ export function ScreeningJourneyVisual({ reduceMotion }: ScreeningJourneyVisualP
         </ol>
 
         <p className="mt-4 text-[0.65rem] leading-relaxed text-[#434654]/80">
-          Illustrative preview - not a talking avatar or live call UI.
+          Preview - not a talking avatar or live call UI.
         </p>
       </div>
     </div>

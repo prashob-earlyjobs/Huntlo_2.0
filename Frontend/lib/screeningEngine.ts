@@ -3,21 +3,17 @@ import { buildPageMetadata, OG_IMAGES } from "@/lib/siteMetadata";
 export const SCREENING_ENGINE_PATH = "/screening-engine";
 
 export const SCREENING_ENGINE_SEO = {
-  title: "Hiring Confidence Intelligence™ | Screening Engine | Huntlo",
+  title: "AI Screening Engine: Voice + Rubric Scoring | Huntlo",
   description:
-    "Great hiring doesn't screen better — it makes better hiring decisions. Huntlo Hiring Confidence Intelligence™ helps organizations understand candidate context, intent, momentum, and outcomes beyond resumes and rankings.",
-  ogTitle: "Great Hiring Doesn't Begin With Screening. It Begins With Hiring Confidence.",
-  ogDescription:
-    "Welcome to Hiring Confidence Intelligence™ — built for the future of Human + AI Hiring.",
+    "Screen every applicant with AI voice calls and rubric-based scoring, so recruiters review a ranked shortlist with transcripts, not a pile of CVs.",
 } as const;
 
 export function screeningEngineMetadata() {
   return buildPageMetadata({
     title: SCREENING_ENGINE_SEO.title,
     description: SCREENING_ENGINE_SEO.description,
-    ogTitle: SCREENING_ENGINE_SEO.ogTitle,
-    ogDescription: SCREENING_ENGINE_SEO.ogDescription,
-    ogImage: OG_IMAGES.platform,
+    ogImage: OG_IMAGES.screeningEngine,
+    ogImageAlt: "AI Screening Engine: Voice + Rubric Scoring — Huntlo",
     path: SCREENING_ENGINE_PATH,
   });
 }

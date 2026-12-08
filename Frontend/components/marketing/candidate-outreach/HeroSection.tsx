@@ -38,13 +38,13 @@ export function HeroSection({ reduceMotion = false }: HeroSectionProps) {
               Automated Candidate Outreach
             </p>
             <h1 className="mt-4 font-[family-name:var(--font-epilogue)] text-[2.15rem] font-bold leading-[1.08] tracking-tight text-[#141b2b] sm:text-[2.75rem] md:text-[3.25rem]">
-              Automated, AI-Powered Candidate Outreach
+              AI Candidate Outreach: Voice, WhatsApp &amp; Email
             </h1>
             <p className="mt-6 max-w-xl text-lg leading-relaxed text-[#434654] md:text-xl">
-              Engage candidates at scale without losing the personal touch. Huntlo runs
-              personalized Email and WhatsApp sequences, automates follow-ups, and tracks replies
-              in one place - so your team jumps to live conversations instead of endless one-off
-              messages.
+              Reach candidates on the channel they answer. Huntlo runs AI voice calls, WhatsApp and
+              email sequences with timed follow-ups, reply tracking and clean recruiter handoffs —
+              including Hindi, English and regional-language screens with transcripts so your team
+              jumps to live conversations, not one-off messages.
             </p>
 
             <div className="mt-9 flex flex-col items-stretch gap-3 sm:flex-row sm:items-center">
@@ -139,9 +139,6 @@ export function HeroSection({ reduceMotion = false }: HeroSectionProps) {
                 </div>
               </div>
             </div>
-            <p className="mt-3 text-center text-[11px] text-[#8a8fa3]">
-              Conceptual workflow illustration - not a live product screenshot
-            </p>
           </motion.div>
         </div>
       </div>

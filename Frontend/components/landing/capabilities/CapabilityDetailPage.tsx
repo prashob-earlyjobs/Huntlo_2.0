@@ -297,7 +297,7 @@ export function CapabilityDetailPage({ page }: CapabilityDetailPageProps) {
                 id="capability-hero-title"
                 className="mt-4 text-[2rem] font-bold leading-[1.12] tracking-tight text-white sm:text-[2.75rem] lg:text-[3.25rem]"
               >
-                {page.name}
+                {page.h1 ?? page.name}
               </h1>
               <p className="mt-5 max-w-xl text-base leading-relaxed text-white/70 sm:text-lg">
                 {page.hero.summary}

@@ -1,5 +1,4 @@
 import { JOINING_CONFIRMATION_PATH } from "@/lib/agents/joiningConfirmation";
-import { PRE_JOINING_ENGAGEMENT_PATH } from "@/lib/agents/preJoiningEngagement";
 import type { PlatformModuleConfig } from "@/lib/platform/moduleTypes";
 import { absoluteUrl, buildPageMetadata, OG_IMAGES } from "@/lib/siteMetadata";
 import { V2_HOME_PATH } from "@/lib/v2Nav";
@@ -7,8 +6,9 @@ import { V2_HOME_PATH } from "@/lib/v2Nav";
 export const AI_ONBOARDING_AGENTS_PATH = "/solutions/ai-onboarding-agents";
 
 export const AI_ONBOARDING_AGENTS_SEO = {
-  title: "AI Employee Onboarding Agents | Huntlo",
-  description: "Explore joining confirmation, Day 1 readiness and HR follow-up workflows.",
+  title: "AI Onboarding Agents with Voice Confirmation | Huntlo",
+  description:
+    "AI voice agents confirm joining dates, collect documents and reduce no-shows with automated onboarding calls and transcripts.",
 } as const;
 
 export const AI_ONBOARDING_AGENTS: PlatformModuleConfig = {
@@ -20,9 +20,9 @@ export const AI_ONBOARDING_AGENTS: PlatformModuleConfig = {
     { name: "AI Onboarding Agents", href: AI_ONBOARDING_AGENTS_PATH },
   ],
   eyebrow: "Huntlo · AI Onboarding Agents",
-  h1: "The offer is accepted. The joining journey is just beginning.",
+  h1: "Voice-powered onboarding agents.",
   heroBody:
-    "Help new hires understand joining details, confirm intentions and raise questions that need HR attention.",
+    "AI voice agents confirm joining dates, collect documents and reduce no-shows with automated onboarding calls and transcripts — while HR stays in charge.",
   heroPills: [
     { icon: "clipboard", label: "Instructions" },
     { icon: "userCheck", label: "Confirmation" },
@@ -126,10 +126,10 @@ export const AI_ONBOARDING_AGENTS: PlatformModuleConfig = {
   finalCtaBody:
     "Share your joining volume, document checklist or Day 1 follow-up workflow and discuss verified product capabilities with the Huntlo team.",
   related: [
-    { label: "HR Coordination", href: "/solutions/hr-coordination" },
-    { label: "AI Onboarding Agent", href: "/agents/ai-onboarding-agent" },
+    { label: "AI Voice Recruiter", href: "/ai-voice-recruiter" },
+    { label: "Huntlo Voice AI", href: "/platform/voice-ai" },
+    { label: "AI Voice Interviews", href: "/capabilities/ai-voice-interviews" },
     { label: "Joining Confirmation", href: JOINING_CONFIRMATION_PATH },
-    { label: "Pre-joining Engagement", href: PRE_JOINING_ENGAGEMENT_PATH },
   ],
   aboutName: "Huntlo AI Onboarding Agents",
 };
@@ -139,7 +139,8 @@ export function aiOnboardingAgentsMetadata() {
     title: AI_ONBOARDING_AGENTS_SEO.title,
     description: AI_ONBOARDING_AGENTS_SEO.description,
     path: AI_ONBOARDING_AGENTS_PATH,
-    ogImage: OG_IMAGES.solutions,
+    ogImage: OG_IMAGES.aiOnboardingAgents,
+    ogImageAlt: "AI Onboarding Agents with Voice Confirmation — Huntlo",
   });
 }
 

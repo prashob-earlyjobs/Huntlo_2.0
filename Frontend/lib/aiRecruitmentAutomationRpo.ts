@@ -5,19 +5,15 @@ export const AI_RECRUITMENT_AUTOMATION_RPO_PATH = "/us/ai-recruitment-automation
 export const AI_RECRUITMENT_AUTOMATION_RPO_SEO = {
   title: "AI Recruitment Automation for RPO Providers | Huntlo",
   description:
-    "Explore agentic recruitment workflows for RPO teams managing candidate engagement, process coordination and multiple hiring programs.",
-  ogTitle: "When You Recruit for Multiple Clients, Workflow Consistency Becomes a Competitive Advantage.",
-  ogDescription:
-    "AI recruitment workflow automation for RPO providers coordinates repetitive recruitment activities across client programs while preserving program-specific rules and human accountability.",
+    "Run consistent screening calls, follow-ups and scheduling across every RPO client program with AI voice agents and per-client workflows.",
 } as const;
 
 export function aiRecruitmentAutomationRpoMetadata() {
   return buildPageMetadata({
     title: AI_RECRUITMENT_AUTOMATION_RPO_SEO.title,
     description: AI_RECRUITMENT_AUTOMATION_RPO_SEO.description,
-    ogTitle: AI_RECRUITMENT_AUTOMATION_RPO_SEO.ogTitle,
-    ogDescription: AI_RECRUITMENT_AUTOMATION_RPO_SEO.ogDescription,
-    ogImage: OG_IMAGES.platform,
+    ogImage: OG_IMAGES.usAiRecruitmentAutomationRpo,
+    ogImageAlt: "AI Recruitment Automation for RPO Providers — Huntlo",
     path: AI_RECRUITMENT_AUTOMATION_RPO_PATH,
   });
 }
@@ -108,6 +104,8 @@ export const RPO_EVALUATION_AREAS = [
 ] as const;
 
 export const RPO_INTERNAL_LINKS = [
+  { label: "AI Voice Recruiter", href: "/ai-voice-recruiter" },
+  { label: "Voice AI Infrastructure", href: "/platform/voice-ai" },
   { label: "AI Recruiting Workflow Orchestration", href: "/us/ai-recruiting-workflow-orchestration" },
   { label: "AI Recruiting for Staffing Agencies", href: "/ai-recruiting-staffing-agencies" },
   { label: "AI Recruiting Agents", href: "/us/ai-recruiting-agents" },

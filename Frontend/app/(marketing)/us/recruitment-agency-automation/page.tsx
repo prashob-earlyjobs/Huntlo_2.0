@@ -8,8 +8,8 @@ import {
   RECRUITMENT_AGENCY_AUTOMATION_SEO,
   RecruitmentAgencyAutomationMetadata,
 } from "@/lib/recruitmentAgencyAutomation";
-import { breadcrumbJsonLd, faqPageJsonLd, featureSoftwareApplicationJsonLd, webPageJsonLd } from "@/lib/jsonLd";
-import { absoluteUrl, OG_IMAGES } from "@/lib/siteMetadata";
+import { faqPageJsonLd, voiceProductGraphJsonLd } from "@/lib/jsonLd";
+import { absoluteUrl } from "@/lib/siteMetadata";
 
 export const metadata: Metadata = RecruitmentAgencyAutomationMetadata();
 
@@ -20,27 +20,15 @@ export default function RecruitmentAgencyAutomationRoutePage() {
     <>
       <JsonLd
         data={[
-          webPageJsonLd({
+          voiceProductGraphJsonLd({
+            pageId: `${pageUrl}#webpage`,
+            url: pageUrl,
             name: RECRUITMENT_AGENCY_AUTOMATION_SEO.title,
-            description:
-              RECRUITMENT_AGENCY_AUTOMATION_SEO.description,
-            url: pageUrl,
-            primaryImageOfPage: OG_IMAGES.platform,
-            aboutName: "Recruitment agency automation",
-            mainEntityName: "Huntlo Recruitment Agency Automation",
-            aboutSoftware: true,
-          }),
-          breadcrumbJsonLd([
-            { name: "Home", href: "/" },
-            {
-              name: "Recruitment Agency Automation",
-              href: RECRUITMENT_AGENCY_AUTOMATION_PATH,
-            },
-          ]),
-          featureSoftwareApplicationJsonLd({
-            name: "Huntlo Recruitment Agency Automation",
             description: RECRUITMENT_AGENCY_AUTOMATION_SEO.description,
-            url: pageUrl,
+            breadcrumbs: [
+              { name: "Home", item: absoluteUrl("/") },
+              { name: "Recruitment Agency Automation", item: pageUrl },
+            ],
           }),
           faqPageJsonLd([...RECRUITMENT_AGENCY_AUTOMATION_FAQS]),
         ]}

@@ -32,21 +32,25 @@ export function RecruitmentAgencyAutomationHero({
             United States · Recruitment agencies
           </p>
           <h1 className="mt-5 max-w-xl text-[2rem] font-bold leading-[1.12] tracking-tight text-[#141b2b] sm:text-[2.4rem] md:text-[3rem]">
-            Every Mandate, Candidate, and Client Update Shouldn&apos;t Need Its
-            Own Manual System.
+            Recruitment agency automation with voice agents
           </h1>
           <p className="mt-6 max-w-xl text-base leading-relaxed text-[#5b6478] md:text-lg">
-            An agency runs several client mandates at once. Recruiters move
-            between requirements, candidates, and submission deadlines. The
-            information exists — in inboxes, notes, and spreadsheets — but the
-            coordination between them still depends on people remembering what
-            happened last.
+            US-focused recruitment agency automation where voice agents handle candidate
+            screening and follow-up calls while recruiters approve every step. Huntlo
+            coordinates mandates, submissions, and client updates with call transcripts
+            on one timeline instead of scattered inbox threads.
           </p>
           <p className="mt-4 max-w-xl text-base leading-relaxed text-[#5b6478] md:text-lg">
             <strong className="font-semibold text-[#141b2b]">
-              Recruitment agency automation focuses on coordinating the
-              operational work between client requirements, candidate
-              conversations, submissions, and placement decisions.
+              Explore{" "}
+              <Link href="/ai-voice-recruiter" className="text-[#0050cb] underline-offset-2 hover:underline">
+                AI Voice Recruiter
+              </Link>{" "}
+              and{" "}
+              <Link href="/platform/voice-ai" className="text-[#0050cb] underline-offset-2 hover:underline">
+                Voice AI
+              </Link>{" "}
+              for agency calling workflows.
             </strong>{" "}
             It supports the agency&apos;s process; it does not replace the
             recruiter&apos;s judgment about who to put forward.
@@ -79,9 +83,6 @@ export function RecruitmentAgencyAutomationHero({
                     Client → role → next operational step
                   </p>
                 </div>
-                <span className="rounded-full border border-[#d7e3f4] bg-[#f0f5ff] px-2.5 py-1 text-[0.6rem] font-semibold uppercase tracking-[0.12em] text-[#0050cb]">
-                  Illustrative
-                </span>
               </div>
 
               <div className="mt-5 space-y-2">

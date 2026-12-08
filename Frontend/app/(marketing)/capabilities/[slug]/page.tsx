@@ -5,8 +5,14 @@ import { CapabilityDetailPage } from "@/components/landing/capabilities/Capabili
 import { JsonLd } from "@/components/seo/JsonLd";
 import { CAPABILITIES_PATH } from "@/lib/capabilities";
 import { CAPABILITY_PAGES, capabilityPath, getCapabilityPage } from "@/lib/capabilityPages";
-import { breadcrumbJsonLd, faqPageJsonLd, voiceProductGraphJsonLd, webPageJsonLd } from "@/lib/jsonLd";
-import { absoluteOgImage, absoluteUrl, OG_IMAGES, SITE_URL } from "@/lib/siteMetadata";
+import {
+  breadcrumbJsonLd,
+  faqPageJsonLd,
+  schemaDisplayName,
+  voiceProductGraphJsonLd,
+  webPageJsonLd,
+} from "@/lib/jsonLd";
+import { absoluteOgImage, absoluteUrl, OG_IMAGES } from "@/lib/siteMetadata";
 
 type PageProps = {
   params: Promise<{ slug: string }>;
@@ -33,8 +39,8 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       canonical: url,
     },
     robots: {
-      index: true,
-      follow: true,
+      index: process.env.NEXT_PUBLIC_ALLOW_INDEXING !== "false",
+      follow: process.env.NEXT_PUBLIC_ALLOW_INDEXING !== "false",
     },
     openGraph: {
       title: page.seo.ogTitle,
@@ -55,7 +61,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       card: "summary_large_image",
       title: page.seo.ogTitle,
       description: page.seo.ogDescription,
-      images: [imageUrl],
+      images: [{ url: imageUrl, alt: imageAlt }],
     },
   };
 }
@@ -71,41 +77,54 @@ export default async function CapabilityPage({ params }: PageProps) {
   const pageUrl = absoluteUrl(path);
   const imagePath = page.seo.ogImage || OG_IMAGES.platform;
 
-  const jsonLdBlocks: Record<string, unknown>[] =
-    slug === "ai-voice-interviews"
-      ? [
-          voiceProductGraphJsonLd({
-            pageId: `${SITE_URL}/capabilities/ai-voice-interviews#webpage`,
-            url: `${SITE_URL}/capabilities/ai-voice-interviews`,
-            name: "AI Voice Interviews for Candidate Screening",
-            description: page.seo.description,
-            breadcrumbs: [
-              { name: "Home", item: `${SITE_URL}/` },
-              { name: "Capabilities", item: `${SITE_URL}/capabilities` },
-              {
-                name: "AI Voice Interviews for Candidate Screening",
-                item: `${SITE_URL}/capabilities/ai-voice-interviews`,
-              },
-            ],
-          }),
-          faqPageJsonLd(page.faqs),
-        ]
-      : [
-          webPageJsonLd({
-            name: page.seo.title,
-            description: page.seo.description,
-            url: pageUrl,
-            primaryImageOfPage: imagePath,
-            aboutName: page.name,
-            aboutSoftware: true,
-          }),
-          breadcrumbJsonLd([
-            { name: "Home", href: "/" },
-            { name: "Capabilities", href: CAPABILITIES_PATH },
-            { name: page.name, href: path },
-          ]),
-          faqPageJsonLd(page.faqs),
-        ];
+  const useVoiceProductGraph =
+    slug === "ai-voice-interviews" ||
+    slug === "ai-candidate-screening" ||
+    slug === "ai-candidate-outreach" ||
+    slug === "ai-candidate-sourcing" ||
+    slug === "vibe-sourcing" ||
+    slug === "ai-candidate-matching" ||
+    slug === "ai-candidate-engagement" ||
+    slug === "ai-interview-scheduling" ||
+    slug === "ai-recruitment-assessments" ||
+    slug === "ai-recruitment-crm" ||
+    slug === "ai-talent-pool-management" ||
+    slug === "ai-recruitment-analytics" ||
+    slug === "recruitment-workflow-automation";
+
+  const schemaName = schemaDisplayName(page.seo.title);
+
+  const jsonLdBlocks: Record<string, unknown>[] = useVoiceProductGraph
+    ? [
+        voiceProductGraphJsonLd({
+          pageId: `${pageUrl}#webpage`,
+          url: pageUrl,
+          name: schemaName,
+          description: page.seo.description,
+          breadcrumbs: [
+            { name: "Home", item: absoluteUrl("/") },
+            { name: "Capabilities", item: absoluteUrl(CAPABILITIES_PATH) },
+            { name: schemaName, item: pageUrl },
+          ],
+        }),
+        faqPageJsonLd(page.faqs),
+      ]
+    : [
+        webPageJsonLd({
+          name: page.seo.title,
+          description: page.seo.description,
+          url: pageUrl,
+          primaryImageOfPage: imagePath,
+          aboutName: page.name,
+          aboutSoftware: true,
+        }),
+        breadcrumbJsonLd([
+          { name: "Home", href: "/" },
+          { name: "Capabilities", href: CAPABILITIES_PATH },
+          { name: page.name, href: path },
+        ]),
+        faqPageJsonLd(page.faqs),
+      ];
 
   return (
     <>

@@ -4,21 +4,17 @@ export const AI_CANDIDATE_RESPONSE_INTELLIGENCE_PATH =
   "/us/ai-candidate-response-intelligence";
 
 export const AI_CANDIDATE_RESPONSE_INTELLIGENCE_SEO = {
-  title: "AI Candidate Response Intelligence Software | Huntlo",
+  title: "AI Candidate Response Intelligence | Huntlo",
   description:
-    "Turn candidate replies into clear next steps: AI response intelligence organizes intent, flags urgency, and guides follow-ups—with recruiters in control of every handoff.",
-  ogTitle: "A Candidate Reply Is More Than a Message. It Is a Signal.",
-  ogDescription:
-    "AI candidate response intelligence helps recruiting teams interpret candidate replies, organize intent, and identify appropriate next steps — with human oversight throughout.",
+    "Turn candidate replies and call answers into next steps: AI reads intent, flags urgency and routes follow-ups, with recruiters in control of decisions.",
 } as const;
 
 export function aiCandidateResponseIntelligenceMetadata() {
   return buildPageMetadata({
     title: AI_CANDIDATE_RESPONSE_INTELLIGENCE_SEO.title,
     description: AI_CANDIDATE_RESPONSE_INTELLIGENCE_SEO.description,
-    ogTitle: AI_CANDIDATE_RESPONSE_INTELLIGENCE_SEO.ogTitle,
-    ogDescription: AI_CANDIDATE_RESPONSE_INTELLIGENCE_SEO.ogDescription,
-    ogImage: OG_IMAGES.platform,
+    ogImage: OG_IMAGES.usAiCandidateResponseIntelligence,
+    ogImageAlt: "AI Candidate Response Intelligence — Huntlo",
     path: AI_CANDIDATE_RESPONSE_INTELLIGENCE_PATH,
   });
 }
@@ -183,6 +179,8 @@ export const DESIGN_PILLARS = [
 ] as const;
 
 export const AI_CANDIDATE_RESPONSE_INTELLIGENCE_INTERNAL_LINKS = [
+  { label: "AI Voice Recruiter", href: "/ai-voice-recruiter" },
+  { label: "Voice AI Infrastructure", href: "/platform/voice-ai" },
   { label: "Agentic AI Recruiting Software", href: "/us/agentic-ai-recruiting-software" },
   { label: "Automated Candidate Follow-Up", href: "/automated-candidate-follow-up" },
   {

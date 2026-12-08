@@ -26,9 +26,7 @@ export function TranscriptVisual() {
           </li>
         ))}
       </ul>
-      <p className="border-t border-[#c3c6d6]/30 px-5 py-3 text-[0.65rem] text-[#434654]/80">
-        Illustrative dialogue for a customer support hiring context - not a recorded call.
-      </p>
+      
     </div>
   );
 }

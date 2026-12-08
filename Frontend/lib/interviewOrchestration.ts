@@ -3,21 +3,17 @@ import { buildPageMetadata, OG_IMAGES } from "@/lib/siteMetadata";
 export const INTERVIEW_ORCHESTRATION_PATH = "/interview-orchestration";
 
 export const INTERVIEW_ORCHESTRATION_SEO = {
-  title: "Interview Intelligence™ | Interview Orchestration | Huntlo",
+  title: "Interview Orchestration Software | Huntlo",
   description:
-    "Great hiring doesn't conduct better interviews — it creates better hiring decisions. Huntlo Interview Intelligence™ continuously understands candidate context, interviewer insights, confidence, and outcomes.",
-  ogTitle: "Great Interviews Don't Create Great Hiring. Great Hiring Decisions Do.",
-  ogDescription:
-    "Welcome to Interview Intelligence™ — built for the future of Human + AI Hiring.",
+    "Orchestrate every interview step: AI voice confirmations, reminders, panel coordination and structured feedback that turns interviews into decisions.",
 } as const;
 
 export function interviewOrchestrationMetadata() {
   return buildPageMetadata({
     title: INTERVIEW_ORCHESTRATION_SEO.title,
     description: INTERVIEW_ORCHESTRATION_SEO.description,
-    ogTitle: INTERVIEW_ORCHESTRATION_SEO.ogTitle,
-    ogDescription: INTERVIEW_ORCHESTRATION_SEO.ogDescription,
-    ogImage: OG_IMAGES.platform,
+    ogImage: OG_IMAGES.interviewOrchestration,
+    ogImageAlt: "Interview Orchestration Software — Huntlo",
     path: INTERVIEW_ORCHESTRATION_PATH,
   });
 }

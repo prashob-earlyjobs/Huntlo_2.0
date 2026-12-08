@@ -2,40 +2,36 @@ import type { Metadata } from "next";
 
 import { PlatformModulePage } from "@/components/huntlo/platform/PlatformModulePage";
 import { JsonLd } from "@/components/seo/JsonLd";
-import { breadcrumbJsonLd, faqPageJsonLd, organizationJsonLd, webPageJsonLd } from "@/lib/jsonLd";
+import { faqPageJsonLd, schemaDisplayName, voiceProductGraphJsonLd } from "@/lib/jsonLd";
 import {
   PLATFORM_AI_ENGAGEMENT,
   PLATFORM_AI_ENGAGEMENT_SEO,
   platformAiEngagementMetadata,
   platformAiEngagementPageUrl,
 } from "@/lib/platform/aiEngagement";
-import { OG_IMAGES } from "@/lib/siteMetadata";
+import { absoluteUrl } from "@/lib/siteMetadata";
 
 export const metadata: Metadata = platformAiEngagementMetadata();
 
 export default function PlatformAiEngagementPage() {
   const pageUrl = platformAiEngagementPageUrl();
   const config = PLATFORM_AI_ENGAGEMENT;
+  const schemaName = schemaDisplayName(PLATFORM_AI_ENGAGEMENT_SEO.title);
 
   return (
     <>
       <JsonLd
         data={[
-          organizationJsonLd(),
-          webPageJsonLd({
-            name: PLATFORM_AI_ENGAGEMENT_SEO.title,
-            description: PLATFORM_AI_ENGAGEMENT_SEO.description,
+          voiceProductGraphJsonLd({
+            pageId: `${pageUrl}#webpage`,
             url: pageUrl,
-            primaryImageOfPage: OG_IMAGES.platform,
-            aboutName: config.aboutName,
-            mainEntityName: config.aboutName,
+            name: schemaName,
+            description: PLATFORM_AI_ENGAGEMENT_SEO.description,
+            breadcrumbs: [
+              { name: "Home", item: absoluteUrl("/") },
+              { name: schemaName, item: pageUrl },
+            ],
           }),
-          breadcrumbJsonLd(
-            config.breadcrumbs.map((item) => ({
-              name: item.name,
-              href: item.href,
-            })),
-          ),
           faqPageJsonLd([...config.faqs]),
         ]}
       />

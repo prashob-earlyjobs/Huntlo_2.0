@@ -28,16 +28,19 @@ export function Huntlo360Hero({ reduceMotion }: Huntlo360HeroProps) {
           transition={{ duration: 0.55 }}
         >
           <p className="text-xs font-semibold uppercase tracking-[0.24em] text-[#8eb0ff]">
-            Huntlo360 · Hiring Operating System
+            Huntlo360
           </p>
           <h1 className="mt-5 max-w-xl text-[2rem] font-bold leading-[1.1] tracking-tight sm:text-[2.5rem] md:text-[3.15rem] lg:text-[3.35rem]">
-            Huntlo360: the operating system
-            <span className="mt-2 block text-white/75">for Human + AI hiring.</span>
+            Huntlo360: AI Native Hiring
+            <span className="mt-2 block text-white/75">Operating System</span>
           </h1>
           <p className="mt-6 max-w-xl text-base leading-relaxed text-white/70 md:text-lg">
-            Connect candidate discovery, conversations, screening, workflow intelligence and
-            recruiting agents in one operating system built around recruiter control and shared
-            hiring context.
+            Huntlo360 is the AI native hiring OS that connects voice agents, sourcing, screening and
+            workflows with recruiters approving every decision.
+          </p>
+          <p className="mt-4 max-w-xl text-base leading-relaxed text-white/70 md:text-lg">
+            AI voice calls in Hindi, English and regional languages feed transcripts, scores, and
+            status into one timeline — from first outreach through offer.
           </p>
           <p className="mt-4 max-w-xl text-sm leading-relaxed text-white/55">
             New to the category?{" "}
@@ -47,13 +50,13 @@ export function Huntlo360Hero({ reduceMotion }: Huntlo360HeroProps) {
           </p>
 
           <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-            <BookDemoLink className={primaryCtaClass}>{CTA.demo}</BookDemoLink>
-            <Link href={CTA.product.href} className={secondaryCtaClass}>
-              {CTA.product.label}
+            <Link href="/ai-voice-recruiter" className={primaryCtaClass}>
+              AI Voice Recruiter
             </Link>
-            <Link href="#huntlo360" className={ghostCtaClass}>
-              Explore Huntlo360
+            <Link href="/platform/voice-ai" className={secondaryCtaClass}>
+              Voice AI Platform
             </Link>
+            <BookDemoLink className={ghostCtaClass}>{CTA.demo}</BookDemoLink>
           </div>
         </motion.div>
 

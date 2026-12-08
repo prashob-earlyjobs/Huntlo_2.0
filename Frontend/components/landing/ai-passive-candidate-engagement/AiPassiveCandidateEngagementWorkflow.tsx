@@ -24,10 +24,6 @@ export function AiPassiveCandidateEngagementWorkflow({
           <h2 className="mt-4 text-[1.75rem] font-bold leading-tight tracking-tight text-[#141b2b] md:text-[2.5rem]">
             From talent requirement to preserved relationship context.
           </h2>
-          <p className="mt-5 text-base leading-relaxed text-[#434654] md:text-lg">
-            This is an illustrative workflow model. The precise actions
-            available in Huntlo must be confirmed.
-          </p>
         </div>
 
         <div className="mt-12 relative">

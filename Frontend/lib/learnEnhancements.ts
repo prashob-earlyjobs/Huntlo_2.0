@@ -75,7 +75,7 @@ export const LEARN_PRODUCT_VIEWS: Record<string, LearnProductView> = {
       "Summary routed to the recruiter for a decision",
     ],
     surface: CAPABILITY_SURFACES["ai-voice-interviews"],
-    link: { label: "AI Voice Interviews", href: "/capabilities/ai-voice-interviews" },
+    link: { label: "Conversation Intelligence", href: "/platform/conversation-intelligence" },
   },
   "ai-hiring-orchestration": {
     title: "How orchestration looks in Huntlo",

@@ -3,22 +3,17 @@ import { buildPageMetadata, OG_IMAGES } from "@/lib/siteMetadata";
 export const GCC_RECRUITMENT_SOFTWARE_PATH = "/gcc-recruitment-software";
 
 export const GCC_RECRUITMENT_SOFTWARE_SEO = {
-  title:
-    "GCC Recruitment Software | AI Recruiting Platform for Global Capability Centers | Huntlo",
+  title: "GCC Recruitment Software with AI Voice Screening | Huntlo",
   description:
-    "Modern AI recruitment software built for Global Capability Centers. Source candidates, automate screening, build talent pools, improve recruiter productivity, and hire faster with Huntlo.",
-  ogTitle: "AI Recruitment Software Built for Global Capability Centers",
-  ogDescription:
-    "Source candidates, automate recruiter workflows, build talent intelligence, and hire faster through one AI-powered platform.",
+    "Build GCC teams faster with AI sourcing, voice screening and governed workflows for engineering, data and operations roles.",
 } as const;
 
 export function gccRecruitmentSoftwareMetadata() {
   return buildPageMetadata({
     title: GCC_RECRUITMENT_SOFTWARE_SEO.title,
     description: GCC_RECRUITMENT_SOFTWARE_SEO.description,
-    ogTitle: GCC_RECRUITMENT_SOFTWARE_SEO.ogTitle,
-    ogDescription: GCC_RECRUITMENT_SOFTWARE_SEO.ogDescription,
-    ogImage: OG_IMAGES.platform,
+    ogImage: OG_IMAGES.gccRecruitmentSoftware,
+    ogImageAlt: "GCC Recruitment Software with AI Voice Screening — Huntlo",
     path: GCC_RECRUITMENT_SOFTWARE_PATH,
   });
 }

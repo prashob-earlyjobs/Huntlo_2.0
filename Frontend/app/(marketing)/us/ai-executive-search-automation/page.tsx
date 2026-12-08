@@ -8,10 +8,12 @@ import {
   AI_EXECUTIVE_SEARCH_AUTOMATION_SEO,
   aiExecutiveSearchAutomationMetadata,
 } from "@/lib/aiExecutiveSearchAutomation";
-import { breadcrumbJsonLd, faqPageJsonLd, featureSoftwareApplicationJsonLd, webPageJsonLd } from "@/lib/jsonLd";
-import { absoluteUrl, OG_IMAGES } from "@/lib/siteMetadata";
+import { faqPageJsonLd, schemaDisplayName, voiceServiceGraphJsonLd } from "@/lib/jsonLd";
+import { absoluteUrl } from "@/lib/siteMetadata";
 
 export const metadata: Metadata = aiExecutiveSearchAutomationMetadata();
+
+const schemaName = schemaDisplayName(AI_EXECUTIVE_SEARCH_AUTOMATION_SEO.title);
 
 export default function AiExecutiveSearchAutomationRoutePage() {
   const pageUrl = absoluteUrl(AI_EXECUTIVE_SEARCH_AUTOMATION_PATH);
@@ -20,26 +22,18 @@ export default function AiExecutiveSearchAutomationRoutePage() {
     <>
       <JsonLd
         data={[
-          webPageJsonLd({
-            name: AI_EXECUTIVE_SEARCH_AUTOMATION_SEO.title,
-            description: AI_EXECUTIVE_SEARCH_AUTOMATION_SEO.description,
+          voiceServiceGraphJsonLd({
+            pageId: `${pageUrl}#webpage`,
             url: pageUrl,
-            primaryImageOfPage: OG_IMAGES.platform,
-            aboutName: "AI executive search automation",
-            mainEntityName: "Huntlo AI Executive Search Automation",
-            aboutSoftware: true,
-          }),
-          breadcrumbJsonLd([
-            { name: "Home", href: "/" },
-            {
-              name: "AI Recruiting Automation for Executive Search",
-              href: AI_EXECUTIVE_SEARCH_AUTOMATION_PATH,
-            },
-          ]),
-          featureSoftwareApplicationJsonLd({
-            name: "Huntlo AI Executive Search Automation",
+            name: schemaName,
             description: AI_EXECUTIVE_SEARCH_AUTOMATION_SEO.description,
-            url: pageUrl,
+            serviceType: "executive search automation",
+            areaServed: "United States",
+            breadcrumbs: [
+              { name: "Home", item: absoluteUrl("/") },
+              { name: "United States", item: absoluteUrl("/us") },
+              { name: schemaName, item: pageUrl },
+            ],
           }),
           faqPageJsonLd([...AI_EXECUTIVE_SEARCH_AUTOMATION_FAQS]),
         ]}

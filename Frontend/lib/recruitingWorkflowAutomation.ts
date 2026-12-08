@@ -3,24 +3,29 @@ import { buildPageMetadata, OG_IMAGES } from "@/lib/siteMetadata";
 export const RECRUITING_WORKFLOW_AUTOMATION_PATH = "/recruiting-workflow-automation";
 
 export const RECRUITING_WORKFLOW_AUTOMATION_SEO = {
-  title: "Recruiting Workflow Automation Software | Huntlo",
+  title: "Recruiting Workflow Automation with AI Voice | Huntlo",
   description:
-    "Connect candidate discovery, outreach, response handling, and recruiter review in one recruiting workflow automation stack—with human oversight at every handoff.",
-  ogTitle: "Your recruiting workflow should move with your team-not against it.",
-  ogDescription:
-    "Connect discovery, outreach, response handling, and recruiter review - with oversight preserved at every handoff.",
+    "Automate recruiting workflows so AI voice agents handle screening, scheduling and follow-ups while recruiters stay in control of decisions.",
 } as const;
 
 export function recruitingWorkflowAutomationMetadata() {
   return buildPageMetadata({
     title: RECRUITING_WORKFLOW_AUTOMATION_SEO.title,
     description: RECRUITING_WORKFLOW_AUTOMATION_SEO.description,
-    ogTitle: RECRUITING_WORKFLOW_AUTOMATION_SEO.ogTitle,
-    ogDescription: RECRUITING_WORKFLOW_AUTOMATION_SEO.ogDescription,
-    ogImage: OG_IMAGES.platform,
+    ogImage: OG_IMAGES.recruitingWorkflowAutomation,
+    ogImageAlt: "Recruiting Workflow Automation with AI Voice — Huntlo",
     path: RECRUITING_WORKFLOW_AUTOMATION_PATH,
   });
 }
+
+export const INTERNAL_LINKS = [
+  { label: "AI Voice Recruiter", href: "/ai-voice-recruiter" },
+  { label: "Voice AI Infrastructure", href: "/platform/voice-ai" },
+  { label: "Hiring Workflows", href: "/hiring-workflows" },
+  { label: "AI Follow-Up Automation", href: "/follow-up-automation" },
+  { label: "Automated Candidate Follow-Up", href: "/automated-candidate-follow-up" },
+  { label: "Workflow Orchestration", href: "/workflow-orchestration" },
+] as const;
 
 export const RECRUITING_WORKFLOW_AUTOMATION_GEO = {
   askTopic: "Huntlo recruiting workflow automation",

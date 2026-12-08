@@ -3,15 +3,15 @@ import type { LearnCard, LearnFaq, LearnLink, LearnSource, LearnTable } from "@/
 import { buildPageMetadata, OG_IMAGES } from "@/lib/siteMetadata";
 
 export const RESEARCH_PATH = "/research";
-export const RESEARCH_OG_IMAGE = OG_IMAGES.resources;
+export const RESEARCH_OG_IMAGE = OG_IMAGES.researchHub;
 
 export const RESEARCH_SEO = {
   title: "AI Hiring Research & Recruitment Benchmarks | Huntlo",
   description:
-    "Original Huntlo research on AI recruiting, candidate engagement and hiring operations, with each study's methodology, sample, period and limitations published.",
-  ogTitle: "Hiring Intelligence Research",
+    "Original research on AI voice screening, candidate response rates and recruitment benchmarks for India, the US and GCC hiring teams.",
+  ogTitle: "AI Hiring Research & Recruitment Benchmarks",
   ogDescription:
-    "How Huntlo researches AI recruitment: open methodology, defined metrics and clear data status for every study and benchmark.",
+    "Original research on AI voice screening, candidate response rates and recruitment benchmarks for India, the US and GCC hiring teams.",
 } as const;
 
 export function researchMetadata() {

@@ -97,6 +97,37 @@ const nextConfig: NextConfig = {
         destination: "/solutions/workforce-feedback",
         permanent: true,
       },
+      // India breadcrumb + audit short aliases → live canonicals
+      {
+        source: "/in",
+        destination: "/in/ai-recruiting-agent",
+        permanent: true,
+      },
+      {
+        source: "/in/ai-voice-security-facilities",
+        destination: "/in/ai-voice-security-facility-staffing",
+        permanent: true,
+      },
+      {
+        source: "/in/ai-recruitment-calling-system",
+        destination: "/in/ai-recruitment-calling-staffing-agencies",
+        permanent: true,
+      },
+      {
+        source: "/in/ai-voice-logistics-warehouse",
+        destination: "/in/ai-voice-logistics-warehouse-hiring",
+        permanent: true,
+      },
+      {
+        source: "/in/ai-voice-campus-freshers",
+        destination: "/in/ai-voice-campus-fresher-hiring",
+        permanent: true,
+      },
+      {
+        source: "/in/ai-voice-retail-frontline",
+        destination: "/in/ai-voice-retail-frontline-hiring",
+        permanent: true,
+      },
     ];
   },
 };

@@ -5,9 +5,9 @@ import { V2_HOME_PATH } from "@/lib/v2Nav";
 export const PLATFORM_AI_SOURCING_PATH = "/platform/ai-sourcing";
 
 export const PLATFORM_AI_SOURCING_SEO = {
-  title: "AI Candidate Sourcing Platform | Huntlo",
+  title: "AI Sourcing That Starts the Conversation | Huntlo",
   description:
-    "Discover relevant profiles, build shortlists and connect candidate sourcing to engagement with Huntlo.",
+    "Find relevant profiles, build shortlists and trigger AI voice or WhatsApp outreach in the same flow, so sourced candidates get a call, not just a save.",
 } as const;
 
 export const PLATFORM_AI_SOURCING: PlatformModuleConfig = {
@@ -19,21 +19,21 @@ export const PLATFORM_AI_SOURCING: PlatformModuleConfig = {
     { name: "AI Sourcing", href: PLATFORM_AI_SOURCING_PATH },
   ],
   eyebrow: "Huntlo · AI Sourcing",
-  h1: "Find relevant candidates. Keep the hiring conversation moving.",
+  h1: "AI Sourcing That Starts the Conversation",
   heroBody:
-    "Search should lead somewhere. Huntlo AI Sourcing helps teams move from role requirements to candidate discovery, focused shortlists and meaningful outreach.",
+    "Find relevant profiles, build shortlists and trigger AI voice or WhatsApp outreach in the same flow — so sourced candidates get a call in Hindi, English or regional languages, not just a save. Transcripts stay on one record and recruiters approve who advances.",
   heroPills: [
     { icon: "search", label: "Discover" },
     { icon: "users", label: "Shortlist" },
-    { icon: "userCheck", label: "Engage" },
+    { icon: "userCheck", label: "Call" },
   ],
   problemBody:
-    "When role requirements, candidate discovery and outreach sit in different tools, talent teams spend more time reconstructing why a profile was shortlisted than moving the conversation forward. A clearer sourcing workflow keeps the search purpose, the evidence captured, and the next responsible action visible — without inventing performance metrics.",
+    "When role requirements, candidate discovery and outreach sit in different tools, talent teams spend more time reconstructing why a profile was shortlisted than moving the conversation forward. A clearer sourcing workflow keeps the search purpose, the evidence captured, and the next responsible action — including an AI voice call — visible.",
   answerH2: "What is AI Sourcing?",
   answerBody:
-    "AI Sourcing is presented here as a candidate discovery and shortlisting capability. Exact operational capabilities must match the live product and be confirmed before publishing.",
+    "AI Sourcing finds relevant profiles, builds shortlists and starts the conversation with AI voice or WhatsApp outreach in the same flow, so every sourced candidate can move to a screening call with recruiter oversight.",
   answerNote:
-    "Verified first-party sourcing context remains available on the AI Sourcing capability page. This module page focuses on the workflow from role definition to engagement handoff.",
+    "Verified first-party sourcing context remains available on the AI Sourcing capability page. This module page focuses on the workflow from role definition to voice-ready engagement.",
   howStages: [
     {
       title: "Define role",
@@ -54,9 +54,9 @@ export const PLATFORM_AI_SOURCING: PlatformModuleConfig = {
       owner: "Recruiter decides who advances",
     },
     {
-      title: "Engage",
+      title: "Call or engage",
       source: "Shortlisted candidates",
-      captured: "Outreach intent and response tracking",
+      captured: "AI voice or WhatsApp outreach with transcripts",
       owner: "Recruiter owns conversation follow-up",
     },
   ],
@@ -91,7 +91,7 @@ export const PLATFORM_AI_SOURCING: PlatformModuleConfig = {
     {
       question: "What is AI Sourcing?",
       answer:
-        "Search should lead somewhere. Huntlo AI Sourcing helps teams move from role requirements to candidate discovery, focused shortlists and meaningful outreach.",
+        "Find relevant profiles, build shortlists and trigger AI voice or WhatsApp outreach in the same flow, so sourced candidates get a call — not just a save — with recruiters approving every advance.",
     },
     {
       question: "Does the website include a live voice demo?",
@@ -112,9 +112,10 @@ export const PLATFORM_AI_SOURCING: PlatformModuleConfig = {
   finalCtaBody:
     "Share your role volume, sourcing workflow or shortlist process and review verified product capabilities with the Huntlo team.",
   related: [
+    { label: "AI Voice Recruiter", href: "/ai-voice-recruiter" },
+    { label: "Voice AI Infrastructure", href: "/platform/voice-ai" },
+    { label: "AI Voice Interviews", href: "/capabilities/ai-voice-interviews" },
     { label: "AI Sourcing (verified)", href: "/sourcing" },
-    { label: "AI Engagement", href: "/platform/ai-engagement" },
-    { label: "Huntlo Voice AI", href: "/platform/voice-ai" },
   ],
   aboutName: "Huntlo AI Sourcing",
 };
@@ -124,7 +125,8 @@ export function platformAiSourcingMetadata() {
     title: PLATFORM_AI_SOURCING_SEO.title,
     description: PLATFORM_AI_SOURCING_SEO.description,
     path: PLATFORM_AI_SOURCING_PATH,
-    ogImage: OG_IMAGES.platform,
+    ogImage: OG_IMAGES.platformAiSourcing,
+    ogImageAlt: "AI Sourcing That Starts the Conversation — Huntlo",
   });
 }
 

@@ -3,21 +3,17 @@ import { buildPageMetadata, OG_IMAGES } from "@/lib/siteMetadata";
 export const FOLLOW_UP_AUTOMATION_PATH = "/follow-up-automation";
 
 export const FOLLOW_UP_AUTOMATION_SEO = {
-  title: "Hiring Momentum Intelligence & Follow-up Automation | Huntlo",
+  title: "AI Follow-Up Automation with Voice Calls | Huntlo",
   description:
-    "Huntlo Hiring Momentum Intelligence helps recruiting teams keep hiring moving — combining conversation intelligence, readiness, and engagement so candidate experiences stay seamless and hiring velocity improves.",
-  ogTitle: "Great Hiring Doesn't Slow Down. Great Hiring Maintains Momentum.",
-  ogDescription:
-    "Hiring doesn't break because of talent. It breaks because momentum is lost. Explore Huntlo Hiring Momentum Intelligence.",
+    "Automated AI voice calls, WhatsApp and email follow-ups that keep candidates moving and reduce drop-offs between stages.",
 } as const;
 
 export function followUpAutomationMetadata() {
   return buildPageMetadata({
     title: FOLLOW_UP_AUTOMATION_SEO.title,
     description: FOLLOW_UP_AUTOMATION_SEO.description,
-    ogTitle: FOLLOW_UP_AUTOMATION_SEO.ogTitle,
-    ogDescription: FOLLOW_UP_AUTOMATION_SEO.ogDescription,
-    ogImage: OG_IMAGES.platform,
+    ogImage: OG_IMAGES.followUpAutomation,
+    ogImageAlt: "AI Follow-Up Automation with Voice Calls — Huntlo",
     path: FOLLOW_UP_AUTOMATION_PATH,
   });
 }

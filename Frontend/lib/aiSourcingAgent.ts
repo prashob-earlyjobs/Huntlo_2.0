@@ -3,24 +3,27 @@ import { buildPageMetadata, OG_IMAGES } from "@/lib/siteMetadata";
 export const AI_SOURCING_AGENT_PATH = "/ai-sourcing-agent";
 
 export const AI_SOURCING_AGENT_SEO = {
-  title: "AI Talent Discovery Agents™ | AI Sourcing Agent | Huntlo",
+  title: "AI Sourcing Agent for Recruiters | Huntlo",
   description:
-    "Exceptional talent isn't searched — it's intelligently discovered. Huntlo AI Talent Discovery Agents™ continuously understand talent signals, candidate context, priorities, and hiring outcomes.",
-  ogTitle: "Exceptional Talent Isn't Searched. It's Intelligently Discovered.",
-  ogDescription:
-    "Welcome to AI Talent Discovery Agents™ — built for Human + AI Hiring.",
+    "An AI sourcing agent that searches continuously, ranks candidates against your role and passes the best ones to AI voice outreach automatically.",
 } as const;
 
 export function aiSourcingAgentMetadata() {
   return buildPageMetadata({
     title: AI_SOURCING_AGENT_SEO.title,
     description: AI_SOURCING_AGENT_SEO.description,
-    ogTitle: AI_SOURCING_AGENT_SEO.ogTitle,
-    ogDescription: AI_SOURCING_AGENT_SEO.ogDescription,
-    ogImage: OG_IMAGES.platform,
+    ogImage: OG_IMAGES.aiSourcingAgent,
+    ogImageAlt: "AI Sourcing Agent for Recruiters — Huntlo",
     path: AI_SOURCING_AGENT_PATH,
   });
 }
+
+export const INTERNAL_LINKS = [
+  { label: "AI Voice Recruiter", href: "/ai-voice-recruiter" },
+  { label: "Voice AI Infrastructure", href: "/platform/voice-ai" },
+  { label: "AI Outreach Agent", href: "/ai-outreach-agent" },
+  { label: "AI Screening Agent", href: "/ai-screening-agent" },
+] as const;
 
 export const AI_SOURCING_AGENT_GEO = {
   askTopic: "Huntlo AI Talent Discovery Agents™",

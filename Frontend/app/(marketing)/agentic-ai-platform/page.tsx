@@ -7,40 +7,31 @@ import {
   AGENTIC_AI_PLATFORM_PATH,
   AGENTIC_AI_PLATFORM_SEO,
   agenticAiPlatformMetadata,
-  agenticAiPlatformSoftwareJsonLd,
 } from "@/lib/agenticAiPlatform";
-import {
-  breadcrumbJsonLd,
-  faqPageJsonLd,
-  webPageJsonLd,
-} from "@/lib/jsonLd";
-import { absoluteUrl, OG_IMAGES } from "@/lib/siteMetadata";
+import { faqPageJsonLd, schemaDisplayName, voiceProductGraphJsonLd } from "@/lib/jsonLd";
+import { absoluteUrl } from "@/lib/siteMetadata";
 
 export const metadata: Metadata = agenticAiPlatformMetadata();
 
 export default function AgenticAiPlatformRoutePage() {
   const pageUrl = absoluteUrl(AGENTIC_AI_PLATFORM_PATH);
+  const schemaName = schemaDisplayName(AGENTIC_AI_PLATFORM_SEO.title);
 
   return (
     <>
       <JsonLd
         data={[
-          webPageJsonLd({
-            name: AGENTIC_AI_PLATFORM_SEO.title,
-            description: AGENTIC_AI_PLATFORM_SEO.description,
+          voiceProductGraphJsonLd({
+            pageId: `${pageUrl}#webpage`,
             url: pageUrl,
-            primaryImageOfPage: OG_IMAGES.platform,
-            aboutName: "Agentic AI Recruiting Platform",
-            mainEntityName: "Huntlo Agentic Recruiting Platform",
-            aboutSoftware: true,
+            name: schemaName,
+            description: AGENTIC_AI_PLATFORM_SEO.description,
+            breadcrumbs: [
+              { name: "Home", item: absoluteUrl("/") },
+              { name: schemaName, item: pageUrl },
+            ],
           }),
-          breadcrumbJsonLd([
-            { name: "Home", href: "/" },
-            { name: "Platform", href: "/platform" },
-            { name: "Agentic AI Recruiting Platform", href: AGENTIC_AI_PLATFORM_PATH },
-          ]),
           faqPageJsonLd([...AGENTIC_AI_PLATFORM_FAQS]),
-          agenticAiPlatformSoftwareJsonLd(),
         ]}
       />
       <AgenticAiPlatformPage />

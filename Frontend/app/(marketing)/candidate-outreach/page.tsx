@@ -6,60 +6,31 @@ import {
   CANDIDATE_OUTREACH_FAQS,
   CANDIDATE_OUTREACH_PATH,
   CANDIDATE_OUTREACH_SEO,
-  CANDIDATE_OUTREACH_SOFTWARE,
   candidateOutreachMetadata,
 } from "@/lib/candidateOutreach";
-import { breadcrumbJsonLd, faqPageJsonLd, webPageJsonLd } from "@/lib/jsonLd";
-import { absoluteUrl, OG_IMAGES, SITE_URL } from "@/lib/siteMetadata";
+import { faqPageJsonLd, schemaDisplayName, voiceProductGraphJsonLd } from "@/lib/jsonLd";
+import { absoluteUrl } from "@/lib/siteMetadata";
 
 export const metadata: Metadata = candidateOutreachMetadata();
 
-function candidateOutreachSoftwareJsonLd() {
-  return {
-    "@context": "https://schema.org",
-    "@type": "SoftwareApplication",
-    name: CANDIDATE_OUTREACH_SOFTWARE.name,
-    applicationCategory: "BusinessApplication",
-    applicationSubCategory: "Recruitment Software",
-    operatingSystem: "Web",
-    description: CANDIDATE_OUTREACH_SOFTWARE.description,
-    url: absoluteUrl(CANDIDATE_OUTREACH_PATH),
-    featureList: [...CANDIDATE_OUTREACH_SOFTWARE.featureList],
-    publisher: {
-      "@type": "Organization",
-      name: "Huntlo AI",
-      url: SITE_URL,
-    },
-    offers: {
-      "@type": "Offer",
-      price: "0",
-      priceCurrency: "USD",
-      description: "Free trial available",
-    },
-  };
-}
-
 export default function CandidateOutreachPage() {
   const pageUrl = absoluteUrl(CANDIDATE_OUTREACH_PATH);
+  const schemaName = schemaDisplayName(CANDIDATE_OUTREACH_SEO.title);
 
   return (
     <>
       <JsonLd
         data={[
-          webPageJsonLd({
-            name: CANDIDATE_OUTREACH_SEO.title,
-            description: CANDIDATE_OUTREACH_SEO.description,
+          voiceProductGraphJsonLd({
+            pageId: `${pageUrl}#webpage`,
             url: pageUrl,
-            primaryImageOfPage: OG_IMAGES.platform,
-            aboutName: "Automated Candidate Outreach",
-            mainEntityName: CANDIDATE_OUTREACH_SOFTWARE.name,
-            aboutSoftware: true,
+            name: schemaName,
+            description: CANDIDATE_OUTREACH_SEO.description,
+            breadcrumbs: [
+              { name: "Home", item: absoluteUrl("/") },
+              { name: schemaName, item: pageUrl },
+            ],
           }),
-          breadcrumbJsonLd([
-            { name: "Home", href: "/" },
-            { name: "Automated Candidate Outreach", href: CANDIDATE_OUTREACH_PATH },
-          ]),
-          candidateOutreachSoftwareJsonLd(),
           faqPageJsonLd([...CANDIDATE_OUTREACH_FAQS]),
         ]}
       />

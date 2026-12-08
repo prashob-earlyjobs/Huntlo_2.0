@@ -52,9 +52,7 @@ export function AiRecruitingWorkflowIntegrationBuildSection({
             <p className="mt-5 text-base leading-relaxed text-[#434654] md:text-lg">
               Huntlo&apos;s SOURCE, ENGAGE, and ANALYZE positioning provides a
               framework for thinking about how candidate discovery, communication,
-              and recruiting intelligence relate to one another. It is a way to
-              organize the conversation, not a claim that every integration or
-              automation already exists.
+              and recruiting intelligence relate to one another. It is a way to organize how discovery, communication, and intelligence connect across your stack.
             </p>
             <p className="mt-4 text-base leading-relaxed text-[#434654] md:text-lg">
               Start with a workflow that repeatedly requires recruiters to move

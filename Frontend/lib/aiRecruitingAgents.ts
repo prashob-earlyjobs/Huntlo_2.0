@@ -3,21 +3,17 @@ import { buildPageMetadata, OG_IMAGES } from "@/lib/siteMetadata";
 export const AI_RECRUITING_AGENTS_PATH = "/us/ai-recruiting-agents";
 
 export const AI_RECRUITING_AGENTS_SEO = {
-  title: "AI Recruiting Agents Software | Huntlo",
+  title: "AI Recruiting Agents with Voice Agents | Huntlo",
   description:
-    "AI recruiting agents coordinate candidate engagement, follow-ups, and workflow handoffs inside approved boundaries—so talent teams reduce tool-to-tool friction with human oversight.",
-  ogTitle: "What If Your Recruiting Tools Could Coordinate the Work Between Them?",
-  ogDescription:
-    "AI recruiting agents interpret relevant information and perform permitted recruitment tasks within defined workflows — keeping recruiters in control.",
+    "US-focused AI recruiting agents where voice agents handle screening and follow-ups while recruiters approve every step.",
 } as const;
 
 export function aiRecruitingAgentsMetadata() {
   return buildPageMetadata({
     title: AI_RECRUITING_AGENTS_SEO.title,
     description: AI_RECRUITING_AGENTS_SEO.description,
-    ogTitle: AI_RECRUITING_AGENTS_SEO.ogTitle,
-    ogDescription: AI_RECRUITING_AGENTS_SEO.ogDescription,
-    ogImage: OG_IMAGES.platform,
+    ogImage: OG_IMAGES.usAiRecruitingAgents,
+    ogImageAlt: "AI Recruiting Agents with Voice Agents — Huntlo",
     path: AI_RECRUITING_AGENTS_PATH,
   });
 }
@@ -82,6 +78,8 @@ export const EVALUATION_QUESTIONS = [
 ] as const;
 
 export const INTERNAL_LINKS = [
+  { label: "AI Voice Recruiter", href: "/ai-voice-recruiter" },
+  { label: "Voice AI Infrastructure", href: "/platform/voice-ai" },
   { label: "Agentic AI Recruiting Software", href: "/us/agentic-ai-recruiting-software" },
   { label: "AI Recruiting Workflow Orchestration", href: "/us/ai-recruiting-workflow-orchestration" },
   { label: "AI Candidate Re-Engagement", href: "/us/ai-candidate-re-engagement" },

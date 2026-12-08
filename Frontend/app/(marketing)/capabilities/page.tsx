@@ -25,8 +25,12 @@ import {
 import { CAPABILITY_EVIDENCE, CAPABILITY_STAGES } from "@/lib/capabilityEvidence";
 import { capabilityPath, getCapabilityLink, getCapabilityPage } from "@/lib/capabilityPages";
 import { CTA } from "@/lib/ctaLabels";
-import { breadcrumbJsonLd, collectionPageJsonLd, faqPageJsonLd, webPageJsonLd } from "@/lib/jsonLd";
-import { absoluteUrl, OG_IMAGES } from "@/lib/siteMetadata";
+import {
+  collectionPageGraphJsonLd,
+  faqPageJsonLd,
+  schemaDisplayName,
+} from "@/lib/jsonLd";
+import { absoluteUrl } from "@/lib/siteMetadata";
 
 export const metadata: Metadata = capabilitiesMetadata();
 
@@ -41,34 +45,32 @@ const STAGES = CAPABILITY_STAGES.map((stage) => ({
 
 export default function CapabilitiesPage() {
   const pageUrl = absoluteUrl(CAPABILITIES_PATH);
-
-  const jsonLdBlocks = [
-    webPageJsonLd({
-      name: CAPABILITIES_SEO.title,
-      description: CAPABILITIES_SEO.description,
-      url: pageUrl,
-      primaryImageOfPage: OG_IMAGES.platform,
-      aboutName: "AI Hiring Capabilities",
-      aboutSoftware: true,
-    }),
-    collectionPageJsonLd({
-      name: "AI Hiring Capabilities",
-      description: CAPABILITIES_SEO.description,
-      url: CAPABILITIES_PATH,
-      items: STAGES.flatMap((stage) =>
-        stage.capabilities.map((capability) => ({ name: capability.name, href: capabilityPath(capability.slug) })),
-      ),
-    }),
-    breadcrumbJsonLd([
-      { name: "Home", href: "/" },
-      { name: "Capabilities", href: CAPABILITIES_PATH },
-    ]),
-    faqPageJsonLd([...CAPABILITIES_HUB_FAQS]),
-  ];
+  const schemaName = schemaDisplayName(CAPABILITIES_SEO.title);
+  const childItems = STAGES.flatMap((stage) =>
+    stage.capabilities.map((capability) => ({
+      name: capability.name,
+      url: absoluteUrl(capabilityPath(capability.slug)),
+    })),
+  );
 
   return (
     <div className="landing-page min-h-screen bg-[#faf9ff] text-[#141b2b] selection:bg-[#0050cb] selection:text-[#c1cfff]">
-      <JsonLd data={jsonLdBlocks} />
+      <JsonLd
+        data={[
+          collectionPageGraphJsonLd({
+            pageId: `${pageUrl}#webpage`,
+            url: pageUrl,
+            name: schemaName,
+            description: CAPABILITIES_SEO.description,
+            items: childItems,
+            breadcrumbs: [
+              { name: "Home", item: absoluteUrl("/") },
+              { name: schemaName, item: pageUrl },
+            ],
+          }),
+          faqPageJsonLd([...CAPABILITIES_HUB_FAQS]),
+        ]}
+      />
       <LandingNav />
       <main>
         <section aria-labelledby="capabilities-hero-title" className="relative overflow-hidden bg-[#02050c] text-white">
@@ -187,9 +189,9 @@ export default function CapabilitiesPage() {
             </div>
             <ul className="mt-8 grid gap-3 sm:grid-cols-3">
               {[
-                { href: "/agentic-ai-platform", title: "Huntlo Platform", body: "How the capabilities connect into one system." },
-                { href: "/industries", title: "AI Hiring Solutions", body: "Capabilities configured by industry and hiring model." },
-                { href: "/human-ai-hiring", title: "Human + AI Hiring", body: "Which work AI runs and which decisions stay human." },
+                { href: "/ai-voice-recruiter", title: "AI Voice Recruiter", body: "Hindi and English phone screens with recruiters in charge." },
+                { href: "/platform/voice-ai", title: "Voice AI Infrastructure", body: "Platform depth for hiring and HR voice agents." },
+                { href: "/capabilities/ai-voice-interviews", title: "AI Voice Interviews", body: "Structured voice screens, transcripts and shortlists." },
               ].map((link) => (
                 <li key={link.href}>
                   <Link

@@ -32,12 +32,24 @@ export function AiInterviewSchedulingAutomationHero({
             AI interview scheduling · US
           </p>
           <h1 className="mt-5 max-w-xl text-[2rem] font-bold leading-[1.12] tracking-tight text-[#141b2b] sm:text-[2.4rem] md:text-[3rem]">
-            The Interview Is Important. The Scheduling Work Shouldn&apos;t Take Over the Day.
+            AI interview scheduling with voice agents
           </h1>
           <p className="mt-6 max-w-xl text-base leading-relaxed text-[#5b6478] md:text-lg">
-            AI-assisted interview scheduling automation helps teams organize the repetitive
-            coordination surrounding interviews while preserving human control over exceptions and
-            important decisions.
+            US-focused AI interview scheduling where voice agents confirm times and send
+            reminders by phone while recruiters approve every step. Huntlo keeps panel
+            coordination, reschedules, and candidate questions on one workflow with full
+            transcripts.
+          </p>
+          <p className="mt-4 max-w-xl text-base leading-relaxed text-[#5b6478] md:text-lg">
+            See{" "}
+            <Link href="/ai-voice-recruiter" className="font-semibold text-[#0050cb] underline-offset-2 hover:underline">
+              AI Voice Recruiter
+            </Link>{" "}
+            and{" "}
+            <Link href="/platform/voice-ai" className="font-semibold text-[#0050cb] underline-offset-2 hover:underline">
+              Voice AI
+            </Link>{" "}
+            for how calling fits your interview stack.
           </p>
           <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
             <Link href="/ai-scheduling-agent" className={primaryCtaClass}>
