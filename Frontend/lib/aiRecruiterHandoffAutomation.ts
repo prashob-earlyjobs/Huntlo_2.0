@@ -4,22 +4,17 @@ export const AI_RECRUITER_HANDOFF_AUTOMATION_PATH =
   "/us/ai-recruiter-handoff-automation";
 
 export const AI_RECRUITER_HANDOFF_AUTOMATION_SEO = {
-  title: "AI Recruiter Handoff Automation Software | Huntlo",
+  title: "AI Recruiter Handoff Automation | Huntlo",
   description:
-    "Pass candidates between recruiters without losing context: AI handoff automation packages conversation history, next actions, and ownership for clean ATS-ready transitions.",
-  ogTitle:
-    "Candidate Conversations Shouldn't Lose Context When They Move Between Recruiters.",
-  ogDescription:
-    "AI recruiter handoff automation focuses on coordinating the transfer of relevant candidate context, responsibilities, and next actions between recruitment team members.",
+    "Automate clean handoffs from AI voice agents to recruiters with full context, transcripts and next-step recommendations.",
 } as const;
 
 export function aiRecruiterHandoffAutomationMetadata() {
   return buildPageMetadata({
     title: AI_RECRUITER_HANDOFF_AUTOMATION_SEO.title,
     description: AI_RECRUITER_HANDOFF_AUTOMATION_SEO.description,
-    ogTitle: AI_RECRUITER_HANDOFF_AUTOMATION_SEO.ogTitle,
-    ogDescription: AI_RECRUITER_HANDOFF_AUTOMATION_SEO.ogDescription,
-    ogImage: OG_IMAGES.platform,
+    ogImage: OG_IMAGES.usAiRecruiterHandoffAutomation,
+    ogImageAlt: "AI Recruiter Handoff Automation — Huntlo",
     path: AI_RECRUITER_HANDOFF_AUTOMATION_PATH,
   });
 }
@@ -161,6 +156,8 @@ export const CONTINUITY_PRINCIPLES = [
 ] as const;
 
 export const HANDOFF_INTERNAL_LINKS = [
+  { label: "AI Voice Recruiter", href: "/ai-voice-recruiter" },
+  { label: "Voice AI Infrastructure", href: "/platform/voice-ai" },
   {
     label: "AI Recruiting Operations Automation",
     href: "/us/ai-recruiting-operations-automation",

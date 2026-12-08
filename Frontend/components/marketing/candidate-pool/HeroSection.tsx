@@ -26,9 +26,9 @@ export function HeroSection() {
             transition={{ duration: 0.5, delay: 0.1 }}
             className="text-4xl sm:text-5xl md:text-[56px] lg:text-[72px] leading-[1.1] font-black text-slate-900 tracking-tight"
           >
-            Organize Talent.
+            Candidate Pool Management
             <br />
-            <span className="text-blue-600">Build Pipelines.</span>
+            <span className="text-blue-600">with AI Voice</span>
           </motion.h1>
 
           <motion.p
@@ -37,8 +37,9 @@ export function HeroSection() {
             transition={{ duration: 0.5, delay: 0.2 }}
             className="text-lg md:text-xl text-slate-500 leading-relaxed max-w-xl"
           >
-            Save candidates from search sessions, organize talent across roles, and keep every
-            pipeline ready for outreach and campaigns.
+            Build and manage a living candidate pool in Huntlo. Save talent from sourcing and
+            screening, organize pipelines by role and tag, and keep people warm with AI voice and
+            WhatsApp outreach so qualified candidates are ready the moment a requisition opens.
           </motion.p>
 
           <motion.div
@@ -58,6 +59,20 @@ export function HeroSection() {
               Book Demo
             </BookDemoLink>
           </motion.div>
+          <div className="flex flex-wrap gap-3 pt-2 text-sm">
+            <Link href="/ai-voice-recruiter" className="font-semibold text-blue-600 hover:underline">
+              AI Voice Recruiter
+            </Link>
+            <Link href="/platform/voice-ai" className="font-semibold text-blue-600 hover:underline">
+              Platform Voice AI
+            </Link>
+            <Link href="/screening" className="font-semibold text-blue-600 hover:underline">
+              AI Voice Screening
+            </Link>
+            <Link href="/candidate-outreach" className="font-semibold text-blue-600 hover:underline">
+              Candidate Outreach
+            </Link>
+          </div>
         </div>
 
         <div className="w-full lg:w-[45%]">

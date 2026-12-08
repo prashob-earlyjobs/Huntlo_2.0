@@ -3,21 +3,17 @@ import { buildPageMetadata, OG_IMAGES } from "@/lib/siteMetadata";
 export const PEOPLE_SCOUT_PATH = "/people-scout";
 
 export const PEOPLE_SCOUT_SEO = {
-  title: "People Scout — AI Talent Discovery Intelligence | Huntlo",
+  title: "People Scout: AI Passive Talent Discovery | Huntlo",
   description:
-    "People Scout is AI-native Talent Discovery Intelligence for Human + AI hiring — continuously understanding talent signals, candidate context, and hiring intent before conversations begin.",
-  ogTitle: "Great Hiring Doesn't Begin With More Candidates. It Begins With Discovering The Right Talent.",
-  ogDescription:
-    "Welcome to People Scout — built for the future of Talent Discovery Intelligence.",
+    "People Scout finds passive candidates before they apply, reads talent signals across sources and queues the best fits for AI voice or WhatsApp outreach.",
 } as const;
 
 export function peopleScoutMetadata() {
   return buildPageMetadata({
     title: PEOPLE_SCOUT_SEO.title,
     description: PEOPLE_SCOUT_SEO.description,
-    ogTitle: PEOPLE_SCOUT_SEO.ogTitle,
-    ogDescription: PEOPLE_SCOUT_SEO.ogDescription,
-    ogImage: OG_IMAGES.platform,
+    ogImage: OG_IMAGES.peopleScout,
+    ogImageAlt: "People Scout: AI Passive Talent Discovery — Huntlo",
     path: PEOPLE_SCOUT_PATH,
   });
 }

@@ -27,37 +27,51 @@ export function WorkflowOrchestrationHero({ reduceMotion }: WorkflowOrchestratio
           transition={{ duration: 0.55 }}
         >
           <p className="text-xs font-semibold uppercase tracking-[0.24em] text-[#8eb0ff]">
-            Hiring Intelligence Orchestration™
+            Workflow Orchestration
           </p>
           <h1 className="mt-5 max-w-xl text-[2rem] font-bold leading-[1.1] tracking-tight sm:text-[2.45rem] md:text-[3.1rem] lg:text-[3.3rem]">
-            Hiring doesn&apos;t need better workflows.
-            <span className="mt-2 block text-white/75">It needs better intelligence.</span>
+            Workflow orchestration
+            <span className="mt-2 block text-white/75">for AI hiring</span>
           </h1>
           <p className="mt-6 max-w-xl text-base leading-relaxed text-white/70 md:text-lg">
-            Modern organizations don&apos;t struggle because hiring workflows don&apos;t exist. They
-            struggle because candidate experiences, hiring conversations, business priorities, and
-            hiring decisions remain disconnected across multiple systems.
+            Orchestrate multi-step hiring workflows with AI voice agents so screening, scheduling
+            and follow-ups run automatically under recruiter rules. One workflow can trigger a
+            screen call, wait for a transcript, schedule the next conversation, and escalate to a
+            human when the agent hits an edge case.
           </p>
           <p className="mt-4 max-w-xl text-base leading-relaxed text-white/70 md:text-lg">
-            Great hiring shouldn&apos;t orchestrate interviews, reminders, and hiring stages. It
-            should intelligently orchestrate people, context, conversations, workflows, and business
-            outcomes.
-          </p>
-          <p className="mt-8 text-lg font-semibold tracking-tight md:text-xl">
-            Welcome to Hiring Intelligence Orchestration™.
-            <span className="mt-1 block text-base font-medium text-[#8eb0ff] md:text-lg">
-              Built for the future of Human + AI Hiring.
-            </span>
+            Steps connect through the{" "}
+            <Link
+              href="/platform/voice-ai"
+              className="font-semibold text-[#8eb0ff] underline-offset-2 hover:underline"
+            >
+              Voice AI platform
+            </Link>
+            ; recruiters set approval gates before candidates advance. Pair orchestration with{" "}
+            <Link
+              href="/screening"
+              className="font-semibold text-[#8eb0ff] underline-offset-2 hover:underline"
+            >
+              screening
+            </Link>{" "}
+            and your{" "}
+            <Link
+              href="/ai-voice-recruiter"
+              className="font-semibold text-[#8eb0ff] underline-offset-2 hover:underline"
+            >
+              AI voice recruiter
+            </Link>{" "}
+            so voice work stays in sync across every stage.
           </p>
 
           <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
             <Link href="#workflow-intelligence" className={primaryCtaClass}>
-              Explore Workflow Intelligence
+              Explore Orchestration
             </Link>
-            <BookDemoLink className={secondaryCtaClass}>Book Enterprise Demo</BookDemoLink>
-            <Link href="/demo" className={ghostCtaClass}>
-              See Huntlo In Action
+            <Link href="/platform/voice-ai" className={secondaryCtaClass}>
+              Voice AI Platform
             </Link>
+            <BookDemoLink className={ghostCtaClass}>Book Demo</BookDemoLink>
           </div>
         </motion.div>
 

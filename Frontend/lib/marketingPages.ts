@@ -20,10 +20,11 @@ export const MARKETING_PAGES = {
   contact: {
     path: "/contact",
     eyebrow: "Company",
-    title: "Contact Huntlo | Sales, Support & General Enquiries",
+    title: "Contact Huntlo | AI Voice Agents for Hiring",
     description:
-      "Contact Huntlo for product enquiries, AI voice solutions, partnerships, demos and general questions. Connect with our team.",
-    ogImage: OG_IMAGES.platform,
+      "Contact Huntlo to see AI voice agents for screening, scheduling and follow-ups. Book a demo or start a free trial.",
+    ogImage: OG_IMAGES.contactVoice,
+    useTitleAsIs: true,
   },
   faqs: {
     path: "/faqs",
@@ -36,18 +37,20 @@ export const MARKETING_PAGES = {
   documentation: {
     path: "/docs",
     eyebrow: "Resources",
-    title: "Documentation",
+    title: "Huntlo Documentation | AI Voice Agents",
     description:
-      "Product guides and reference for Huntlo sourcing, campaigns, outreach, and integrations.",
+      "Documentation for Huntlo AI voice agents, integrations, workflows and admin settings.",
     ogImage: OG_IMAGES.documentation,
+    robots: { index: false, follow: true },
+    useTitleAsIs: true,
   },
   resources: {
     path: "/resources",
-    eyebrow: "Huntlo · Resources Hub",
-    title: "Resources Hub | Huntlo",
+    eyebrow: "Huntlo · Resources",
+    title: "AI Hiring Resources & Guides | Huntlo",
     description:
-      "Explore Huntlo resources hub workflows, use cases and responsible next steps.",
-    ogImage: OG_IMAGES.resources,
+      "Guides, research and resources on AI voice agents, agentic hiring and building modern recruitment operations.",
+    ogImage: OG_IMAGES.resourcesAiHiring,
   },
   solutions: {
     path: "/solutions",
@@ -383,13 +386,19 @@ export type MarketingPageKey = keyof typeof MARKETING_PAGES;
 
 export function marketingPageMetadata(key: MarketingPageKey) {
   const page = MARKETING_PAGES[key];
-  const title = /\|\s*Huntlo\s*$/i.test(page.title.trim())
-    ? page.title.trim()
-    : `${page.title} | Huntlo`;
-  return buildPageMetadata({
+  const rawTitle = page.title.trim();
+  // Keep exact audit titles that already include a pipe (e.g. "Huntlo Documentation | AI Voice Agents").
+  const title = /\|/.test(rawTitle)
+    ? rawTitle
+    : `${rawTitle} | Huntlo`;
+  const base = buildPageMetadata({
     title,
     description: page.description,
     ogImage: page.ogImage,
     path: page.path,
   });
+  if ("robots" in page && page.robots) {
+    return { ...base, robots: page.robots };
+  }
+  return base;
 }

@@ -139,9 +139,6 @@ export function HeroSection({ reduceMotion = false }: HeroSectionProps) {
                 </div>
               </div>
             </div>
-            <p className="mt-3 text-center text-[11px] text-[#8a8fa3]">
-              Conceptual workflow illustration - not a live product screenshot
-            </p>
           </motion.div>
         </div>
       </div>

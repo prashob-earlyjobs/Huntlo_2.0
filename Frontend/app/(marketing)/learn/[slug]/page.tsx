@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 
 import { LearnArticlePage } from "@/components/landing/learn/LearnArticlePage";
 import { JsonLd } from "@/components/seo/JsonLd";
-import { articleGraphJsonLd, faqPageJsonLd } from "@/lib/jsonLd";
+import { articleGraphJsonLd, faqPageJsonLd, schemaDisplayName } from "@/lib/jsonLd";
 import {
   getLearnPage,
   LEARN_PAGES,
@@ -27,6 +27,24 @@ const LEARN_SCHEMA_OVERRIDES: Record<
     definedTermDescription: string;
   }
 > = {
+  "what-is-ai-hiring-intelligence": {
+    breadcrumbName: "What Is AI Hiring Intelligence?",
+    definedTermName: "AI Hiring Intelligence",
+    definedTermDescription:
+      "AI hiring intelligence combines candidate, call and pipeline data so recruiters make better decisions faster.",
+  },
+  "what-is-candidate-intelligence": {
+    breadcrumbName: "What Is Candidate Intelligence?",
+    definedTermName: "Candidate Intelligence",
+    definedTermDescription:
+      "Candidate intelligence turns every interaction — especially AI voice calls — into structured signals about skills, availability and intent.",
+  },
+  "ai-hiring-orchestration": {
+    breadcrumbName: "What Is AI Hiring Orchestration?",
+    definedTermName: "AI Hiring Orchestration",
+    definedTermDescription:
+      "AI hiring orchestration connects sourcing, screening, scheduling and follow-ups so each stage triggers the next automatically.",
+  },
   "what-is-agentic-hiring": {
     breadcrumbName: "What Is Agentic Hiring?",
     definedTermName: "Agentic Hiring",
@@ -94,7 +112,7 @@ export default async function LearnGuidePage({ params }: PageProps) {
 
   const url = absoluteUrl(learnPath(page.slug));
   const schemaOverride = LEARN_SCHEMA_OVERRIDES[slug];
-  const headline = page.seo.ogTitle;
+  const headline = schemaDisplayName(page.seo.title);
   const breadcrumbName = schemaOverride?.breadcrumbName ?? page.title;
   const definedTermName = schemaOverride?.definedTermName ?? page.name;
   const definedTermDescription =
@@ -109,6 +127,8 @@ export default async function LearnGuidePage({ params }: PageProps) {
             url,
             headline,
             description: page.seo.description,
+            authorName: page.author?.name,
+            datePublished: page.published,
             definedTerm: page.definedTerm
               ? {
                   name: definedTermName,

@@ -27,37 +27,50 @@ export function TalentPipelineHero({ reduceMotion }: TalentPipelineHeroProps) {
           transition={{ duration: 0.55 }}
         >
           <p className="text-xs font-semibold uppercase tracking-[0.24em] text-[#8eb0ff]">
-            Talent Intelligence Networks™
+            Talent Pipeline
           </p>
           <h1 className="mt-5 max-w-xl text-[2rem] font-bold leading-[1.1] tracking-tight sm:text-[2.45rem] md:text-[3.1rem] lg:text-[3.3rem]">
-            Great talent doesn&apos;t live inside pipelines.
-            <span className="mt-2 block text-white/75">It lives inside relationships.</span>
+            Talent pipeline management
+            <span className="mt-2 block text-white/75">with AI voice outreach</span>
           </h1>
           <p className="mt-6 max-w-xl text-base leading-relaxed text-white/70 md:text-lg">
-            Modern organizations don&apos;t lose exceptional talent because they lack candidate
-            databases. They lose talent because hiring remains transactional, disconnected, and
-            fragmented across systems.
+            Build and maintain a talent pipeline for roles you hire often or might open later. Tag
+            passive candidates by skills and interest, then let AI voice outreach keep them engaged
+            until the right job appears—without manual check-in spreadsheets.
           </p>
           <p className="mt-4 max-w-xl text-base leading-relaxed text-white/70 md:text-lg">
-            Great hiring shouldn&apos;t manage talent pools, candidate pipelines, and recruitment
-            databases. It should intelligently understand talent relationships, candidate intent,
-            hiring momentum, and business outcomes.
-          </p>
-          <p className="mt-8 text-lg font-semibold tracking-tight md:text-xl">
-            Welcome to Talent Intelligence Networks™.
-            <span className="mt-1 block text-base font-medium text-[#8eb0ff] md:text-lg">
-              Built for the future of Human + AI Hiring.
-            </span>
+            Voice follow-ups run through your{" "}
+            <Link
+              href="/ai-voice-recruiter"
+              className="font-semibold text-[#8eb0ff] underline-offset-2 hover:underline"
+            >
+              AI voice recruiter
+            </Link>{" "}
+            on the{" "}
+            <Link
+              href="/platform/voice-ai"
+              className="font-semibold text-[#8eb0ff] underline-offset-2 hover:underline"
+            >
+              Voice AI platform
+            </Link>
+            ; recruiters see transcripts and choose when to re-engage or move someone into active{" "}
+            <Link
+              href="/screening"
+              className="font-semibold text-[#8eb0ff] underline-offset-2 hover:underline"
+            >
+              screening
+            </Link>{" "}
+            for a live opening.
           </p>
 
           <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
             <Link href="#talent-intelligence" className={primaryCtaClass}>
-              Explore Talent Intelligence
+              Explore Talent Pipeline
             </Link>
-            <BookDemoLink className={secondaryCtaClass}>Book Enterprise Demo</BookDemoLink>
-            <Link href="/demo" className={ghostCtaClass}>
-              See Huntlo In Action
+            <Link href="/ai-voice-recruiter" className={secondaryCtaClass}>
+              AI Voice Recruiter
             </Link>
+            <BookDemoLink className={ghostCtaClass}>Book Demo</BookDemoLink>
           </div>
         </motion.div>
 

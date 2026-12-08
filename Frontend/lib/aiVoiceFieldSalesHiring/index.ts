@@ -4,21 +4,17 @@ export const AI_VOICE_FIELD_SALES_HIRING_PATH =
   "/in/ai-voice-field-sales-hiring";
 
 export const AI_VOICE_FIELD_SALES_HIRING_SEO = {
-  title: "AI Voice Recruitment for Field Sales Hiring | Huntlo",
+  title: "AI Voice Hiring for Field Sales Teams | Huntlo",
   description:
-    "Explore AI voice calling workflows for field sales recruitment, including candidate outreach, territory availability, and initial screening in India.",
-  ogTitle: "Field Sales Hiring Begins With Finding People Who Can Work in the Right Territory.",
-  ogDescription:
-    "AI voice recruitment for field sales hiring focuses on structured automated calling to support candidate interest checks, territory-related screening, and routine recruitment coordination.",
+    "AI calls screen field sales candidates for territory, two-wheeler, language and availability, then schedule interviews with your sales managers.",
 } as const;
 
 export function aiVoiceFieldSalesHiringMetadata() {
   return buildPageMetadata({
     title: AI_VOICE_FIELD_SALES_HIRING_SEO.title,
     description: AI_VOICE_FIELD_SALES_HIRING_SEO.description,
-    ogTitle: AI_VOICE_FIELD_SALES_HIRING_SEO.ogTitle,
-    ogDescription: AI_VOICE_FIELD_SALES_HIRING_SEO.ogDescription,
-    ogImage: OG_IMAGES.platform,
+    ogImage: OG_IMAGES.inAiVoiceFieldSalesHiring,
+    ogImageAlt: "AI Voice Hiring for Field Sales Teams with voice waveform — Huntlo",
     path: AI_VOICE_FIELD_SALES_HIRING_PATH,
   });
 }
@@ -75,6 +71,8 @@ export const FIELD_SALES_WORKFLOW_STAGES = [
 ] as const;
 
 export const FIELD_SALES_INTERNAL_LINKS = [
+  { label: "AI Voice Recruiter", href: "/ai-voice-recruiter" },
+  { label: "Voice AI Infrastructure", href: "/platform/voice-ai" },
   {
     label: "AI Voice Candidate Screening",
     href: "/in/ai-voice-candidate-screening",

@@ -17,7 +17,7 @@ export function CallingConsoleVisual({ reduceMotion }: CallingConsoleVisualProps
   return (
     <div className="relative mx-auto w-full max-w-[460px]" aria-hidden>
       <p className="mb-3 text-center text-[0.65rem] font-semibold uppercase tracking-[0.16em] text-[#0050cb]/75">
-        Illustrative calling console
+        Calling console
       </p>
 
       <motion.div
@@ -36,7 +36,7 @@ export function CallingConsoleVisual({ reduceMotion }: CallingConsoleVisualProps
             </p>
           </div>
           <span className="rounded-full bg-[#0050cb]/10 px-2.5 py-1 text-[0.6rem] font-semibold text-[#0050cb]">
-            Live · Illustrative
+            Live 
           </span>
         </div>
 

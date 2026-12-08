@@ -3,21 +3,17 @@ import { buildPageMetadata, OG_IMAGES } from "@/lib/siteMetadata";
 export const WORKFLOW_ORCHESTRATION_PATH = "/workflow-orchestration";
 
 export const WORKFLOW_ORCHESTRATION_SEO = {
-  title: "Hiring Intelligence Orchestration™ | Huntlo",
+  title: "Workflow Orchestration for AI Hiring | Huntlo",
   description:
-    "Hiring doesn't need better workflows — it needs better intelligence. Huntlo Hiring Intelligence Orchestration™ continuously connects people, context, conversations, workflows, and outcomes for Human + AI Hiring.",
-  ogTitle: "Great Hiring Doesn't Orchestrate Tasks. It Orchestrates Intelligence.",
-  ogDescription:
-    "Welcome to Hiring Intelligence Orchestration™ — built for the future of Human + AI Hiring.",
+    "Orchestrate multi-step hiring workflows with AI voice agents, so screening, scheduling and follow-ups run automatically under recruiter rules.",
 } as const;
 
 export function workflowOrchestrationMetadata() {
   return buildPageMetadata({
     title: WORKFLOW_ORCHESTRATION_SEO.title,
     description: WORKFLOW_ORCHESTRATION_SEO.description,
-    ogTitle: WORKFLOW_ORCHESTRATION_SEO.ogTitle,
-    ogDescription: WORKFLOW_ORCHESTRATION_SEO.ogDescription,
-    ogImage: OG_IMAGES.platform,
+    ogImage: OG_IMAGES.workflowOrchestration,
+    ogImageAlt: "Workflow Orchestration for AI Hiring — Huntlo",
     path: WORKFLOW_ORCHESTRATION_PATH,
   });
 }

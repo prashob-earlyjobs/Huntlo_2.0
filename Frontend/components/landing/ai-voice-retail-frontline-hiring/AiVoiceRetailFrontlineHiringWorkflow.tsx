@@ -24,10 +24,6 @@ export function AiVoiceRetailFrontlineHiringWorkflow({
           <h2 className="mt-4 text-[1.75rem] font-bold leading-tight tracking-tight text-[#141b2b] md:text-[2.5rem]">
             From store requirement to interview follow-up.
           </h2>
-          <p className="mt-5 text-base leading-relaxed text-[#434654] md:text-lg">
-            This workflow is illustrative and should not be represented as a
-            confirmed Huntlo feature set.
-          </p>
         </div>
 
         <div className="mt-12 relative">

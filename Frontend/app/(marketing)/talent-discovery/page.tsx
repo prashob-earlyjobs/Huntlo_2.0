@@ -2,12 +2,8 @@ import type { Metadata } from "next";
 
 import { TalentDiscoveryPage } from "@/components/landing/talent-discovery/TalentDiscoveryPage";
 import { JsonLd } from "@/components/seo/JsonLd";
-import {
-  breadcrumbJsonLd,
-  faqPageJsonLd,
-  webPageJsonLd,
-} from "@/lib/jsonLd";
-import { absoluteUrl, OG_IMAGES } from "@/lib/siteMetadata";
+import { faqPageJsonLd, schemaDisplayName, voiceProductGraphJsonLd } from "@/lib/jsonLd";
+import { absoluteUrl } from "@/lib/siteMetadata";
 import {
   TALENT_DISCOVERY_FAQS,
   TALENT_DISCOVERY_PATH,
@@ -19,26 +15,22 @@ export const metadata: Metadata = talentDiscoveryMetadata();
 
 export default function TalentDiscoveryRoutePage() {
   const pageUrl = absoluteUrl(TALENT_DISCOVERY_PATH);
+  const schemaName = schemaDisplayName(TALENT_DISCOVERY_SEO.title);
 
   return (
     <>
       <JsonLd
         data={[
-          webPageJsonLd({
-            name: TALENT_DISCOVERY_SEO.title,
-            description: TALENT_DISCOVERY_SEO.description,
+          voiceProductGraphJsonLd({
+            pageId: `${pageUrl}#webpage`,
             url: pageUrl,
-            primaryImageOfPage: OG_IMAGES.platform,
-            aboutName: "Talent Discovery Intelligence™",
-            mainEntityName: "Huntlo Talent Discovery Intelligence™",
+            name: schemaName,
+            description: TALENT_DISCOVERY_SEO.description,
+            breadcrumbs: [
+              { name: "Home", item: absoluteUrl("/") },
+              { name: schemaName, item: pageUrl },
+            ],
           }),
-          breadcrumbJsonLd([
-            { name: "Home", href: "/" },
-            {
-              name: "Talent Discovery Intelligence™",
-              href: TALENT_DISCOVERY_PATH,
-            },
-          ]),
           faqPageJsonLd([...TALENT_DISCOVERY_FAQS]),
         ]}
       />

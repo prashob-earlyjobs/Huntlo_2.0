@@ -8,40 +8,29 @@ import {
   RECRUITING_WORKFLOW_AUTOMATION_SEO,
   recruitingWorkflowAutomationMetadata,
 } from "@/lib/recruitingWorkflowAutomation";
-import { breadcrumbJsonLd, faqPageJsonLd, featureSoftwareApplicationJsonLd, webPageJsonLd } from "@/lib/jsonLd";
-import { absoluteUrl, OG_IMAGES } from "@/lib/siteMetadata";
+import { faqPageJsonLd, schemaDisplayName, voiceProductGraphJsonLd } from "@/lib/jsonLd";
+import { absoluteUrl } from "@/lib/siteMetadata";
 
 export const metadata: Metadata = recruitingWorkflowAutomationMetadata();
 
 export default function RecruitingWorkflowAutomationRoutePage() {
   const pageUrl = absoluteUrl(RECRUITING_WORKFLOW_AUTOMATION_PATH);
+  const schemaName = schemaDisplayName(RECRUITING_WORKFLOW_AUTOMATION_SEO.title);
 
   return (
     <>
       <JsonLd
         data={[
-          webPageJsonLd({
-            name: RECRUITING_WORKFLOW_AUTOMATION_SEO.title,
-            description: RECRUITING_WORKFLOW_AUTOMATION_SEO.description,
+          voiceProductGraphJsonLd({
+            pageId: `${pageUrl}#webpage`,
             url: pageUrl,
-            primaryImageOfPage: OG_IMAGES.platform,
-            aboutName: "Recruiting workflow automation",
-            mainEntityName: "Huntlo Recruiting Workflow Automation",
-            aboutSoftware: true,
-          }),
-          breadcrumbJsonLd([
-            { name: "Home", href: "/" },
-            {
-              name: "Recruiting Workflow Automation",
-              href: RECRUITING_WORKFLOW_AUTOMATION_PATH,
-            },
-          ]),
-          featureSoftwareApplicationJsonLd({
-            name: "Huntlo Recruiting Workflow Automation",
+            name: schemaName,
             description: RECRUITING_WORKFLOW_AUTOMATION_SEO.description,
-            url: pageUrl,
+            breadcrumbs: [
+              { name: "Home", item: absoluteUrl("/") },
+              { name: schemaName, item: pageUrl },
+            ],
           }),
-
           faqPageJsonLd([...RECRUITING_WORKFLOW_AUTOMATION_FAQS]),
         ]}
       />

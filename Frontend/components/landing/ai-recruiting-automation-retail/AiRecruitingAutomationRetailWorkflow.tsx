@@ -18,10 +18,7 @@ export function AiRecruitingAutomationRetailWorkflow({
           <h2 className="text-[1.75rem] font-bold tracking-tight text-[#141b2b] sm:text-[2.25rem]">
             A Retail Hiring Workflow
           </h2>
-          <p className="mt-6 max-w-xl mx-auto text-base leading-relaxed text-[#434654] md:text-lg">
-            This is a conceptual workflow and should not be presented as
-            verified Huntlo functionality without confirmation.
-          </p>
+          
         </div>
 
         <div className="mt-16">

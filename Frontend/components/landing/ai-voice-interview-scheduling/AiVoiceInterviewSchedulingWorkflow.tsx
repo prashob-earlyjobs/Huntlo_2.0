@@ -21,10 +21,7 @@ export function AiVoiceInterviewSchedulingWorkflow({
           <h2 className="mt-4 text-[1.75rem] font-bold leading-tight tracking-tight text-[#141b2b] md:text-[2.5rem]">
             From availability check to confirmed interview, with recruiter oversight.
           </h2>
-          <p className="mt-5 text-base leading-relaxed text-[#434654] md:text-lg">
-            This represents a proposed operational design, not a claim that
-            every step is currently automated within Huntlo.
-          </p>
+          
         </div>
 
         <div className="mt-12 relative">

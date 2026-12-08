@@ -28,12 +28,16 @@ export function legacySolutionMetadata(slug: string): Metadata {
   const ogImageBySlug: Record<string, string> = {
     "staffing-agencies": OG_IMAGES.staffingAgencies,
     "enterprise-hiring": OG_IMAGES.enterpriseHiring,
+    "recruitment-firms": OG_IMAGES.solutionsRecruitmentFirms,
+    startups: OG_IMAGES.solutionsStartups,
   };
   const ogImage = ogImageBySlug[slug] ?? OG_IMAGES.solutions;
 
   const ogImageAltBySlug: Record<string, string> = {
     "staffing-agencies": "Voice AI Hiring for Staffing Agencies — Huntlo",
     "enterprise-hiring": "Enterprise Voice AI for High-Volume Hiring — Huntlo",
+    "recruitment-firms": "AI Hiring Infrastructure for Recruitment Firms — Huntlo",
+    startups: "AI Hiring for Startups Without a Recruiting Team — Huntlo",
   };
 
   return buildPageMetadata({
@@ -87,11 +91,11 @@ export function LegacySolutionPage({ slug }: { slug: string }) {
         "Enterprise-grade AI voice agents for high-volume hiring: multilingual screening, scheduling and onboarding calls with security, audit trails and ATS sync.",
     },
     "recruitment-firms": {
-      serviceName: "Agentic AI Hiring Infrastructure for Recruitment Firms",
+      serviceName: "AI Hiring Infrastructure for Recruitment Firms",
       serviceDescription:
-        "Huntlo AI helps recruitment firms automate sourcing, outreach, AI voice interviews, AI video interviews, recruiter collaboration and placement workflows across contingency and permanent desks while keeping recruiters in control.",
+        "Automate sourcing, AI voice screening and follow-ups for recruitment firms, so consultants spend time on clients and closes.",
       webPageDescription:
-        "Huntlo AI provides Agentic AI Hiring Infrastructure for recruitment firms by automating sourcing, outreach, AI interviews and placement workflows.",
+        "Automate sourcing, AI voice screening and follow-ups for recruitment firms, so consultants spend time on clients and closes.",
     },
     "staffing-agencies": {
       serviceName: "Voice AI Hiring for Staffing Agencies",
@@ -101,36 +105,52 @@ export function LegacySolutionPage({ slug }: { slug: string }) {
         "AI voice agents screen and follow up with candidates for every client requirement, beside your ATS, so agencies fill more roles per recruiter.",
     },
     startups: {
-      serviceName: "Agentic AI Hiring Infrastructure for Startups",
+      serviceName: "AI Hiring for Startups Without a Recruiting Team",
       serviceDescription:
-        "Huntlo AI helps startups automate sourcing, outreach, AI voice interviews, AI video interviews, hiring manager collaboration and recruiting workflows so lean teams can hire fast without a dedicated recruiting function.",
+        "Hire fast without a recruiting team: Huntlo sources, screens by AI voice call and schedules interviews so founders only meet the best candidates.",
       webPageDescription:
-        "Huntlo AI provides Agentic AI Hiring Infrastructure for startups by automating sourcing, outreach, AI interviews and founder-led hiring workflows.",
+        "Hire fast without a recruiting team: Huntlo sources, screens by AI voice call and schedules interviews so founders only meet the best candidates.",
+    },
+  };
+
+  const voiceGraphBySlug: Record<
+    string,
+    { name: string; serviceType: string }
+  > = {
+    "staffing-agencies": {
+      name: "Voice AI Hiring for Staffing Agencies",
+      serviceType: "staffing agency software",
+    },
+    "enterprise-hiring": {
+      name: "Enterprise Voice AI for High-Volume Hiring",
+      serviceType: "enterprise hiring software",
+    },
+    "recruitment-firms": {
+      name: "AI Hiring Infrastructure for Recruitment Firms",
+      serviceType: "recruitment firm software",
+    },
+    startups: {
+      name: "AI Hiring for Startups Without a Recruiting Team",
+      serviceType: "startup hiring",
     },
   };
 
   const schema = solutionSchemas[slug];
-  if ((slug === "staffing-agencies" || slug === "enterprise-hiring") && schema) {
+  const voiceGraph = voiceGraphBySlug[slug];
+  if (voiceGraph) {
     jsonLdBlocks.length = 0;
-    const schemaName =
-      slug === "staffing-agencies"
-        ? "Voice AI Hiring for Staffing Agencies"
-        : "Enterprise Voice AI for High-Volume Hiring";
     jsonLdBlocks.push(
       voiceServiceGraphJsonLd({
         pageId: `${pageUrl}#webpage`,
         url: pageUrl,
-        name: schemaName,
+        name: voiceGraph.name,
         description: page.metaDescription,
-        serviceType:
-          slug === "staffing-agencies"
-            ? "staffing agency software"
-            : "enterprise hiring software",
+        serviceType: voiceGraph.serviceType,
         breadcrumbs: [
           { name: "Home", item: "https://www.huntlo.ai/" },
           { name: "Solutions", item: "https://www.huntlo.ai/solutions" },
           {
-            name: schemaName,
+            name: voiceGraph.name,
             item: pageUrl,
           },
         ],

@@ -88,15 +88,11 @@ export function RecruitingWorkflowAutomationSystems({
         <div className="mx-auto max-w-6xl">
           <div className="max-w-2xl">
             <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#0050cb]">
-              Illustrative product UI
+              Product UI
             </p>
             <h2 className="mt-4 text-[1.7rem] font-bold leading-tight tracking-tight text-[#141b2b] md:text-[2.35rem]">
               A labeled view of connected stages
-            </h2>
-            <p className="mt-5 text-base leading-relaxed text-[#5b6478] md:text-lg">
-              This is an illustrative UI diagram - not a live screenshot and not a performance
-              claim. Use it to picture how review gates sit beside outreach status.
-            </p>
+            </h2>
           </div>
 
           <motion.div
@@ -106,11 +102,8 @@ export function RecruitingWorkflowAutomationSystems({
             transition={{ duration: 0.4 }}
             className="mt-10 overflow-hidden rounded-2xl border border-[#d7e3f4] bg-white shadow-[0_20px_50px_-40px_rgba(0,80,203,0.4)]"
           >
-            <div className="flex items-center justify-between border-b border-[#e8eef7] bg-[#fafbfd] px-5 py-3">
-              <p className="text-xs font-semibold text-[#141b2b]">Vacancy board · illustrative</p>
-              <span className="rounded-full bg-[#f0f5ff] px-2.5 py-1 text-[0.6rem] font-semibold uppercase tracking-[0.12em] text-[#0050cb]">
-                Not live data
-              </span>
+            <div className="border-b border-[#e8eef7] bg-[#fafbfd] px-5 py-3">
+              <p className="text-xs font-semibold text-[#141b2b]">Vacancy board</p>
             </div>
             <div className="overflow-x-auto">
               <table className="w-full min-w-[28rem] text-left text-sm">

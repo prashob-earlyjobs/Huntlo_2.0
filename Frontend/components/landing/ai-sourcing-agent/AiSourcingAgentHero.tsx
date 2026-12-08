@@ -27,23 +27,32 @@ export function AiSourcingAgentHero({ reduceMotion }: AiSourcingAgentHeroProps) 
           transition={{ duration: 0.55 }}
         >
           <p className="text-xs font-semibold uppercase tracking-[0.24em] text-[#8eb0ff]">
-            AI Talent Discovery Agents™
+            AI Sourcing Agent
           </p>
           <h1 className="mt-5 max-w-xl text-[2rem] font-bold leading-[1.1] tracking-tight sm:text-[2.45rem] md:text-[3.1rem] lg:text-[3.3rem]">
-            Exceptional Talent Isn&apos;t Searched.
-            <span className="mt-2 block text-white/75">It&apos;s Intelligently Discovered.</span>
+            AI sourcing agent
+            <span className="mt-2 block text-white/75">for recruiters</span>
           </h1>
           <p className="mt-6 max-w-xl text-base leading-relaxed text-white/70 md:text-lg">
-            The future of hiring isn&apos;t about finding more candidates. It&apos;s about
-            continuously understanding who matters most, which conversations should begin, when
-            hiring momentum should accelerate, and what creates exceptional hiring outcomes.
+            An AI sourcing agent that searches continuously, ranks candidates against your role and
+            passes the best ones to AI voice outreach automatically.
           </p>
           <p className="mt-4 max-w-xl text-base leading-relaxed text-white/70 md:text-lg">
-            AI Talent Discovery Agents™ continuously understand talent signals, candidate context,
-            hiring priorities, and business outcomes before recruiters ever begin searching.
-          </p>
-          <p className="mt-8 text-lg font-semibold tracking-tight text-[#8eb0ff] md:text-xl">
-            Built for Human + AI Hiring.
+            Pair sourcing with{" "}
+            <Link
+              href="/ai-voice-recruiter"
+              className="font-semibold text-[#8eb0ff] underline-offset-2 hover:underline"
+            >
+              AI Voice Recruiter
+            </Link>{" "}
+            and{" "}
+            <Link
+              href="/platform/voice-ai"
+              className="font-semibold text-[#8eb0ff] underline-offset-2 hover:underline"
+            >
+              Voice AI infrastructure
+            </Link>{" "}
+            to connect continuous search with AI voice outreach.
           </p>
 
           <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:flex-wrap">

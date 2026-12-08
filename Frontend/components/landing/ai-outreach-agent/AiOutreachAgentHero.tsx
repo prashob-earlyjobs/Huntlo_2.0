@@ -27,28 +27,32 @@ export function AiOutreachAgentHero({ reduceMotion }: AiOutreachAgentHeroProps) 
           transition={{ duration: 0.5 }}
         >
           <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#8eb0ff]">
-            Candidate Conversation Intelligence
+            AI Outreach Agent
           </p>
           <h1 className="mt-5 max-w-xl text-[2rem] font-bold leading-[1.12] tracking-tight sm:text-[2.35rem] md:text-[3rem] lg:text-[3.25rem]">
-            Great candidates don&apos;t respond to automation.
-            <span className="mt-2 block text-white/75">
-              They respond to meaningful conversations.
-            </span>
+            AI outreach agent for
+            <span className="mt-2 block text-white/75">candidate calls &amp; messages</span>
           </h1>
           <p className="mt-6 max-w-xl text-base leading-relaxed text-white/70 md:text-lg">
-            Modern recruiting teams don&apos;t struggle because candidates aren&apos;t receiving
-            enough messages. They struggle because candidate conversations often begin without
-            context, timing, or relevance.
+            An AI outreach agent that calls, messages and follows up with candidates in context,
+            adapts to replies and books the next step without recruiter chasing.
           </p>
           <p className="mt-4 max-w-xl text-base leading-relaxed text-white/70 md:text-lg">
-            The future of recruiting isn&apos;t becoming outreach driven. It&apos;s becoming
-            conversation driven.
-          </p>
-          <p className="mt-8 text-lg font-semibold tracking-tight md:text-xl">
-            Welcome to Candidate Conversation Intelligence.
-            <span className="mt-1 block text-base font-medium text-[#8eb0ff] md:text-lg">
-              Built for the future of Human + AI Hiring.
-            </span>
+            Calls and messages run on{" "}
+            <Link
+              href="/ai-voice-recruiter"
+              className="font-semibold text-[#8eb0ff] underline-offset-2 hover:underline"
+            >
+              AI Voice Recruiter
+            </Link>{" "}
+            and{" "}
+            <Link
+              href="/platform/voice-ai"
+              className="font-semibold text-[#8eb0ff] underline-offset-2 hover:underline"
+            >
+              Voice AI infrastructure
+            </Link>{" "}
+            so outreach stays tied to your voice AI stack.
           </p>
 
           <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:flex-wrap">

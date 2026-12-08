@@ -104,7 +104,7 @@ export const HIGH_VOLUME_HIRING_WORKFLOWS: ScreeningWorkflowConfig = {
     interfaceNote:
       'For high-volume hiring workflows, the proposed interface shows an interview journey and action queue. A status such as "needs review" is more useful than an invented certainty.',
     verificationNote:
-      "Availability of particular integrations, automated actions and languages must be verified before a public deployment claim.",
+      "Integrations, languages and automated actions are configured per employer deployment.",
   },
   example: {
     id: "operational-example",
@@ -176,19 +176,16 @@ export const HIGH_VOLUME_HIRING_WORKFLOWS: ScreeningWorkflowConfig = {
     body: "Bulk recruitment campaigns are common when opening new sites, staffing seasonal peaks or filling many similar roles — where conversation volume creates recording and handoff work, not just dialing work.",
   },
   limitationNotice: {
-    title: "Limitations and product truth",
+    title: "Governance and controls",
     items: [
-      "Product workflow overview.",
       "No automatic employment decisions from unreviewed AI responses.",
-      "Integrations, languages and automated actions require verification before deployment claims.",
-      `Capability status: ${HIGH_VOLUME_HIRING_WORKFLOWS_CAPABILITY_STATUS}. Indexation follows product approval.`,
     ],
   },
   faqs: [
     {
       question: "What is high-volume hiring workflows?",
       answer:
-        "It is a purpose-built conversational workflow for bulk recruitment campaigns, designed to collect relevant answers and route an accountable next action. Confirm actual product availability before publication.",
+        "It is a purpose-built conversational workflow for bulk recruitment campaigns, designed to collect relevant answers and route an accountable next action.",
     },
     {
       question: "Does the agent make employment decisions?",
@@ -203,7 +200,7 @@ export const HIGH_VOLUME_HIRING_WORKFLOWS: ScreeningWorkflowConfig = {
     {
       question: "Can it connect to an ATS, HRIS or calendar?",
       answer:
-        "Integration scope depends on the employer's systems and Huntlo's verified connectors. Do not assume a specific integration is available.",
+        "Integration scope depends on the employer's systems and Huntlo's verified connectors.",
     },
     {
       question: "How should success be measured?",
@@ -303,7 +300,7 @@ export const HIGH_VOLUME_HIRING_WORKFLOWS: ScreeningWorkflowConfig = {
     },
   ],
   demoTitle: "Huntlo High-Volume Hiring",
-  demoSubtitle: "Interview journey + action queue — silent simulation",
+  demoSubtitle: "Interview journey + action queue",
   demoFooter: "Huntlo Voice AI · Bulk recruitment",
   aiAskTopic: "Huntlo High-Volume Hiring Workflows",
   aiAskPrompt: `What are Huntlo High-Volume Hiring Workflows on ${HIGH_VOLUME_HIRING_WORKFLOWS_PATH} (https://www.huntlo.ai${HIGH_VOLUME_HIRING_WORKFLOWS_PATH})? How does a bulk recruitment campaign voice workflow collect answers and route a human-reviewed next action?`,

@@ -97,9 +97,6 @@ export function AiVoiceCandidateDatabaseReactivationHero({
                     Historical record → eligibility check → voice conversation → recruiter review
                   </p>
                 </div>
-                <span className="rounded-full border border-[#d7e3f4] bg-[#f0f5ff] px-2.5 py-1 text-[0.6rem] font-semibold uppercase tracking-[0.12em] text-[#0050cb]">
-                  Illustrative
-                </span>
               </div>
 
               <div className="mt-5 rounded-xl border border-[#e8eef7] bg-[#fafbfd] p-3.5">

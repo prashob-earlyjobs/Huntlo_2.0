@@ -81,8 +81,8 @@ export function AiVoiceDeliveryPartnerHiringHero({
             aria-label="Conceptual local delivery hiring voice workflow with service-area cards"
           >
             <div className="overflow-hidden rounded-2xl border border-[#e2e8f0] bg-white shadow-[0_24px_60px_-40px_rgba(37,99,235,0.35)]">
-              <div className="flex items-center justify-between gap-3 border-b border-[#e8eef7] bg-[#fafbfd] px-5 py-4">
-                <div>
+              <div className="border-b border-[#e8eef7] bg-[#fafbfd] px-5 py-4">
+              <div>
                   <p className="text-[0.65rem] font-semibold uppercase tracking-[0.18em] text-[#2563eb]">
                     Hyperlocal hiring
                   </p>
@@ -90,10 +90,7 @@ export function AiVoiceDeliveryPartnerHiringHero({
                     Three service areas, three different needs
                   </p>
                 </div>
-                <span className="rounded-full border border-[#e2e8f0] bg-white px-2.5 py-1 text-[0.6rem] font-semibold uppercase tracking-[0.12em] text-[#2563eb]">
-                  Illustrative
-                </span>
-              </div>
+            </div>
 
               <div className="space-y-3 px-5 py-5">
                 {SERVICE_AREAS.map((area, index) => (

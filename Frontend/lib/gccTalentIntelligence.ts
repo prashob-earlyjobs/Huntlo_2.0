@@ -3,25 +3,30 @@ import { buildPageMetadata, OG_IMAGES } from "@/lib/siteMetadata";
 export const GCC_TALENT_INTELLIGENCE_PATH = "/gcc-talent-intelligence";
 
 export const GCC_TALENT_INTELLIGENCE_SEO = {
-  title:
-    "GCC Talent Intelligence Platform | AI Talent Intelligence for Enterprise Hiring | Huntlo",
+  title: "GCC Talent Intelligence Platform | Huntlo",
   description:
-    "Transform hiring decisions with AI-powered talent intelligence. Discover skills, candidate intent, pipeline health, recruiter productivity, and workforce insights with Huntlo.",
-  ogTitle: "Talent Intelligence That Helps Recruiters Make Better Hiring Decisions",
-  ogDescription:
-    "Huntlo gives GCC hiring teams a real-time view of talent availability, candidate engagement, recruiter productivity, and hiring performance through one AI-powered intelligence platform.",
+    "Get talent intelligence for GCC hiring: candidate signals, call insights and market data to build engineering and operations teams faster.",
 } as const;
 
 export function gccTalentIntelligenceMetadata() {
   return buildPageMetadata({
     title: GCC_TALENT_INTELLIGENCE_SEO.title,
     description: GCC_TALENT_INTELLIGENCE_SEO.description,
-    ogTitle: GCC_TALENT_INTELLIGENCE_SEO.ogTitle,
-    ogDescription: GCC_TALENT_INTELLIGENCE_SEO.ogDescription,
-    ogImage: OG_IMAGES.platform,
+    ogImage: OG_IMAGES.gccTalentIntelligence,
+    ogImageAlt: "GCC Talent Intelligence Platform — Huntlo",
     path: GCC_TALENT_INTELLIGENCE_PATH,
   });
 }
+
+export const INTERNAL_LINKS = [
+  { label: "AI Voice Recruiter", href: "/ai-voice-recruiter" },
+  { label: "Voice AI Infrastructure", href: "/platform/voice-ai" },
+  { label: "GCC Hiring Platform", href: "/gcc-hiring-platform" },
+  { label: "AI Recruiting for GCCs", href: "/ai-recruiting-for-gccs" },
+  { label: "GCC Sourcing Automation", href: "/gcc-sourcing-automation" },
+  { label: "GCC Recruitment Software", href: "/gcc-recruitment-software" },
+  { label: "Global Capability Centers", href: "/solutions/global-capability-centers" },
+] as const;
 
 export const GCC_TALENT_INTELLIGENCE_GEO = {
   askTopic: "Huntlo GCC Talent Intelligence",

@@ -68,7 +68,7 @@ export const HUNTLO_VS_TENZO_AI: CompareVsCompetitorContent = {
         { label: "Joining readiness", value: "30 days" },
       ],
       nextAction: "Review role-specific responses",
-      note: "Conceptual comparison — not a product screenshot.",
+      note: "Sample workflow view for side-by-side comparison.",
     },
   },
   directAnswer: {

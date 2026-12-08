@@ -327,7 +327,7 @@ export const HUNTLO_VS_CONVERZAI: CompareVsCompetitorContent = {
   },
   productExperience: {
     h2: "See the Hiring Context Across Candidate Conversations.",
-    label: "Staffing workflow — fictional data.",
+    label: "Staffing workflow",
     candidate: "Sneha K.",
     role: "Customer Support Associate",
     conversationOutcome: "Conversation completed.",

@@ -34,18 +34,23 @@ export function AiVoiceInsideSalesHiringHero({
             India Market
           </p>
           <h1 className="mt-5 max-w-xl text-[2rem] font-bold leading-[1.1] tracking-tight text-[#141b2b] sm:text-[2.45rem] md:text-[3.1rem] lg:text-[3.3rem]">
-            Inside Sales Hiring Needs More Than a Resume. It Starts With a Conversation.
+            AI voice hiring for inside sales &amp; telecallers
           </h1>
           <p className="mt-6 max-w-xl text-base leading-relaxed text-[#434654] md:text-lg">
-            A company is expanding its inside sales team. The recruitment requirement
-            includes candidates who can communicate clearly, understand the role, and
-            work within the organization&apos;s expectations.
+            Screen inside sales and telecaller candidates with AI voice calls that check
+            communication, language and shift availability—so recruiters focus human time on
+            candidates who fit the role and schedule.
           </p>
           <p className="mt-4 max-w-xl text-base leading-relaxed text-[#434654] md:text-lg">
-            Applications begin arriving. Some candidates have prior sales experience.
-            Others are interested in entering sales for the first time. The recruiting
-            team needs to establish initial interest and determine which candidates
-            should proceed to a human screening conversation.
+            See{" "}
+            <Link href="/ai-voice-recruiter" className="font-semibold text-[#0050cb] underline-offset-2 hover:underline">
+              AI Voice Recruiter
+            </Link>{" "}
+            and{" "}
+            <Link href="/platform/voice-ai" className="font-semibold text-[#0050cb] underline-offset-2 hover:underline">
+              Voice AI
+            </Link>{" "}
+            for high-volume inside sales calling with transcripts and recruiter approval.
           </p>
 
           <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
@@ -77,9 +82,6 @@ export function AiVoiceInsideSalesHiringHero({
                     Repetitive first-contact calls
                   </p>
                 </div>
-                <span className="rounded-full border border-[#d7e3f4] bg-[#f0f5ff] px-2.5 py-1 text-[0.6rem] font-semibold uppercase tracking-[0.12em] text-[#0050cb]">
-                  Illustrative
-                </span>
               </div>
               <ol className="mt-5 space-y-0">
                 {PROBLEM_STATEMENTS.slice(0, 4).map((area, index) => (

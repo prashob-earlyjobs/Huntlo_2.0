@@ -111,7 +111,6 @@ export function AiRecruitmentCallingStaffingAgenciesStory({
               <p className="text-[0.65rem] font-semibold uppercase tracking-[0.16em] text-[#0050cb]">
                 Sample conversation
               </p>
-              <span className="text-[0.6rem] font-semibold text-[#8a93a8]">Illustrative</span>
             </div>
             <ul className="space-y-3 p-4">
               {AGENCY_TRANSCRIPT.map((turn) => (

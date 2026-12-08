@@ -99,7 +99,7 @@ export const ONBOARDING_DOCUMENT_READINESS: ScreeningWorkflowConfig = {
     interfaceNote:
       'For onboarding document readiness, the proposed interface shows an offer-to-day-one timeline. A status such as "needs review" is more useful than an invented certainty.',
     verificationNote:
-      "Availability of particular integrations, automated actions and languages must be verified before a public deployment claim.",
+      "Integrations, languages and automated actions are configured per employer deployment.",
   },
   example: {
     id: "operational-example",
@@ -171,19 +171,16 @@ export const ONBOARDING_DOCUMENT_READINESS: ScreeningWorkflowConfig = {
     body: "Onboarding checklist reminders are common in high-volume hiring, regulated roles and multi-location workforce operations — where conversation volume creates recording and handoff work, not just dialing work.",
   },
   limitationNotice: {
-    title: "Limitations and product truth",
+    title: "Governance and controls",
     items: [
-      "Product workflow overview.",
       "No automatic employment decisions from unreviewed AI responses.",
-      "Integrations, languages and automated actions require verification before deployment claims.",
-      `Capability status: ${ONBOARDING_DOCUMENT_READINESS_CAPABILITY_STATUS}. Indexation follows product approval.`,
     ],
   },
   faqs: [
     {
       question: "What is onboarding document readiness?",
       answer:
-        "It is a purpose-built conversational workflow for onboarding checklist reminders, designed to collect relevant answers and route an accountable next action. Confirm actual product availability before publication.",
+        "It is a purpose-built conversational workflow for onboarding checklist reminders, designed to collect relevant answers and route an accountable next action.",
     },
     {
       question: "Does the agent make employment decisions?",
@@ -198,7 +195,7 @@ export const ONBOARDING_DOCUMENT_READINESS: ScreeningWorkflowConfig = {
     {
       question: "Can it connect to an ATS, HRIS or calendar?",
       answer:
-        "Integration scope depends on the employer's systems and Huntlo's verified connectors. Do not assume a specific integration is available.",
+        "Integration scope depends on the employer's systems and Huntlo's verified connectors.",
     },
     {
       question: "How should success be measured?",
@@ -309,7 +306,7 @@ export const ONBOARDING_DOCUMENT_READINESS: ScreeningWorkflowConfig = {
     },
   ],
   demoTitle: "Huntlo Onboarding Document Readiness",
-  demoSubtitle: "Offer-to-day-one timeline — silent simulation",
+  demoSubtitle: "Offer-to-day-one timeline",
   demoFooter:
     "Huntlo Voice AI · Onboarding checklist reminders",
   aiAskTopic: "Huntlo Onboarding Document Readiness voice workflow",

@@ -23,10 +23,7 @@ export function SchedulingCalendarVisual({ reduceMotion }: SchedulingCalendarVis
               Interview coordination
             </p>
             <p className="mt-0.5 text-sm font-semibold text-[#141b2b]">Availability · confirm</p>
-          </div>
-          <span className="rounded-full border border-[#d7e3f4] bg-[#f0f5ff] px-2.5 py-1 text-[0.6rem] font-semibold uppercase tracking-[0.12em] text-[#0050cb]">
-            Illustrative
-          </span>
+          </div>
         </div>
 
         <div className="grid gap-3 p-4 sm:grid-cols-[1.05fr_0.95fr]">

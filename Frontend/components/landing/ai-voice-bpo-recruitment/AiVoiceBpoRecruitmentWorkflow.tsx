@@ -21,10 +21,7 @@ export function AiVoiceBpoRecruitmentWorkflow({
           <h2 className="mt-4 text-[1.75rem] font-bold leading-tight tracking-tight text-[#141b2b] md:text-[2.5rem]">
             From defining the hiring requirement to recruiter review.
           </h2>
-          <p className="mt-5 text-base leading-relaxed text-[#434654] md:text-lg">
-            These steps describe an implementation approach. Huntlo&apos;s exact
-            available functions must be verified before publication.
-          </p>
+          
         </div>
 
         <div className="mt-12 grid gap-8 md:grid-cols-3">

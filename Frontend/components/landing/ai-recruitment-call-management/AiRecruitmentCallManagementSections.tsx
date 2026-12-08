@@ -249,9 +249,6 @@ export function AiRecruitmentCallManagementSections({
                 <p className="text-[0.65rem] font-semibold uppercase tracking-[0.16em] text-[#2563eb]">
                   AI voice call
                 </p>
-                <span className="rounded-full border border-[#e2e8f0] bg-white px-2.5 py-1 text-[0.6rem] font-semibold uppercase tracking-[0.12em] text-[#2563eb]">
-                  Illustrative
-                </span>
               </div>
               <div className="space-y-4">
                 {VOICE_CONVERSATION.map((line, index) => {
@@ -284,7 +281,7 @@ export function AiRecruitmentCallManagementSections({
                 })}
               </div>
               <p className="mt-5 text-center text-xs italic text-[#8a93a8]">
-                Illustrative transcript. The broader workflow — not the call
+                Transcript. The broader workflow — not the call
                 itself — determines the next step.
               </p>
             </motion.div>

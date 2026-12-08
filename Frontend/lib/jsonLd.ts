@@ -308,6 +308,10 @@ export type ArticleGraphInput = {
   url: string;
   headline: string;
   description: string;
+  /** Named Person author for rich results; defaults to Organization "Huntlo". */
+  authorName?: string;
+  /** ISO-8601 date (YYYY-MM-DD). */
+  datePublished?: string;
   definedTerm?: { name: string; description: string };
   breadcrumbs: { name: string; item: string }[];
 };
@@ -318,6 +322,8 @@ export function articleGraphJsonLd({
   url,
   headline,
   description,
+  authorName,
+  datePublished,
   definedTerm,
   breadcrumbs,
 }: ArticleGraphInput) {
@@ -330,9 +336,12 @@ export function articleGraphJsonLd({
         headline,
         description,
         url,
-        author: { "@type": "Organization", name: "Huntlo" },
+        author: authorName
+          ? { "@type": "Person", name: authorName }
+          : { "@type": "Organization", name: "Huntlo" },
         publisher: { "@id": "https://www.huntlo.ai/#organization" },
         mainEntityOfPage: url,
+        ...(datePublished ? { datePublished } : {}),
       },
       ...(definedTerm
         ? [

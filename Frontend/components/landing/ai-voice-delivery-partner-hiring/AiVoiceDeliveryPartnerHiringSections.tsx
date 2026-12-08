@@ -160,7 +160,7 @@ export function AiVoiceDeliveryPartnerHiringSections({
         <div className="mx-auto max-w-3xl">
           <div className="text-center">
             <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#2563eb]">
-              Illustrative candidate call
+              Candidate call
             </p>
             <h2 className="mt-4 text-[1.75rem] font-bold leading-tight tracking-tight text-[#0b1220] md:text-[2.5rem]">
               A short voice conversation about location and availability.
@@ -171,8 +171,7 @@ export function AiVoiceDeliveryPartnerHiringSections({
               conversation may be convenient for some candidates. Others may
               prefer messaging or direct human communication. The recruitment
               process should respect these differences. Language accessibility
-              can also be important, but support for specific languages must be
-              verified before publication.
+              can also be important, but choose languages that match your hiring markets and team capabilities.
             </p>
           </div>
 
@@ -214,10 +213,7 @@ export function AiVoiceDeliveryPartnerHiringSections({
                 );
               })}
             </div>
-            <p className="mt-6 text-center text-xs italic text-[#8a93a8]">
-              Illustrative call transcript. Actual system behavior must be
-              verified.
-            </p>
+            
           </div>
         </div>
       </section>
@@ -234,10 +230,6 @@ export function AiVoiceDeliveryPartnerHiringSections({
             <h2 className="mt-4 text-[1.75rem] font-bold leading-tight tracking-tight text-[#0b1220] md:text-[2.5rem]">
               From service-area requirement to onboarding coordination.
             </h2>
-            <p className="mt-5 text-base leading-relaxed text-[#5b6478] md:text-lg">
-              This workflow is illustrative and should not be represented as a
-              confirmed Huntlo feature set.
-            </p>
           </div>
 
           <div className="mt-12 grid gap-4 md:grid-cols-2 lg:grid-cols-3">

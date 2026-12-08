@@ -27,36 +27,52 @@ export function HiringWorkflowsHero({ reduceMotion }: HiringWorkflowsHeroProps) 
           transition={{ duration: 0.55 }}
         >
           <p className="text-xs font-semibold uppercase tracking-[0.24em] text-[#8eb0ff]">
-            Intelligent Hiring Workflows™
+            Hiring Workflows
           </p>
           <h1 className="mt-5 max-w-xl text-[2rem] font-bold leading-[1.1] tracking-tight sm:text-[2.45rem] md:text-[3.1rem] lg:text-[3.3rem]">
-            Hiring isn&apos;t slowed down by people.
-            <span className="mt-2 block text-white/75">It&apos;s slowed down by workflows.</span>
+            Hiring workflows powered by
+            <span className="mt-2 block text-white/75">AI voice agents</span>
           </h1>
           <p className="mt-6 max-w-xl text-base leading-relaxed text-white/70 md:text-lg">
-            Modern hiring teams don&apos;t struggle because they lack recruiting software. They
-            struggle because hiring lives across disconnected tools, fragmented workflows, delayed
-            conversations, and operational complexity.
+            Design hiring workflows where AI voice agents handle screening, scheduling and follow-up
+            calls while recruiters approve the decisions. Each step—who gets called, what gets
+            asked, when to nudge—runs from rules your team sets, not ad-hoc reminders in separate
+            tools.
           </p>
           <p className="mt-4 max-w-xl text-base leading-relaxed text-white/70 md:text-lg">
-            Hiring workflows shouldn&apos;t simply move candidates from one stage to another. They
-            should intelligently move hiring outcomes forward.
-          </p>
-          <p className="mt-8 text-lg font-semibold tracking-tight md:text-xl">
-            Welcome to Intelligent Hiring Workflows™.
-            <span className="mt-1 block text-base font-medium text-[#8eb0ff] md:text-lg">
-              Built for the future of Human + AI Hiring.
-            </span>
+            Voice agents can run first-pass{" "}
+            <Link
+              href="/screening"
+              className="font-semibold text-[#8eb0ff] underline-offset-2 hover:underline"
+            >
+              screening
+            </Link>
+            , confirm interview slots, and chase no-shows with transcripts on every call. Connect
+            workflows to your{" "}
+            <Link
+              href="/ai-voice-recruiter"
+              className="font-semibold text-[#8eb0ff] underline-offset-2 hover:underline"
+            >
+              AI voice recruiter
+            </Link>{" "}
+            and the{" "}
+            <Link
+              href="/platform/voice-ai"
+              className="font-semibold text-[#8eb0ff] underline-offset-2 hover:underline"
+            >
+              Voice AI platform
+            </Link>{" "}
+            so recruiters stay in control of shortlists and handoffs.
           </p>
 
           <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
             <Link href="#hiring-workflows" className={primaryCtaClass}>
               Explore Hiring Workflows
             </Link>
-            <BookDemoLink className={secondaryCtaClass}>Book Enterprise Demo</BookDemoLink>
-            <Link href="/demo" className={ghostCtaClass}>
-              See Huntlo In Action
+            <Link href="/screening" className={secondaryCtaClass}>
+              Candidate Screening
             </Link>
+            <BookDemoLink className={ghostCtaClass}>Book Demo</BookDemoLink>
           </div>
         </motion.div>
 

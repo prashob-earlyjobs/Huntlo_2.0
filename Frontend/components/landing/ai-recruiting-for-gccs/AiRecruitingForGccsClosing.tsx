@@ -10,6 +10,7 @@ import {
 import {
   AI_RECRUITING_FOR_GCCS_FAQS,
   INDUSTRY_CARDS,
+  INTERNAL_LINKS,
 } from "@/lib/aiRecruitingForGccs";
 
 import { ghostCtaClass, primaryCtaClass, secondaryCtaClass } from "./ctaClasses";
@@ -31,6 +32,23 @@ export function AiRecruitingForGccsIndustries() {
           </li>
         ))}
       </ul>
+      <div className="mt-10 border-t border-[#c3c6d6]/30 pt-8">
+        <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#434654]">
+          Related on Huntlo
+        </p>
+        <ul className="mt-4 flex flex-wrap gap-x-6 gap-y-3">
+          {INTERNAL_LINKS.map((link) => (
+            <li key={link.href}>
+              <Link
+                href={link.href}
+                className="text-sm font-semibold text-[#141b2b] underline-offset-4 hover:text-[#0050cb] hover:underline"
+              >
+                {link.label}
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </div>
     </GccSection>
   );
 }

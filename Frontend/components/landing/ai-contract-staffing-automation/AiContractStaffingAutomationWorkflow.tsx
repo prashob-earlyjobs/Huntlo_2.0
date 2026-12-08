@@ -24,10 +24,7 @@ export function AiContractStaffingAutomationWorkflow({
           <h2 className="mt-4 text-[1.75rem] font-bold leading-tight tracking-tight text-[#141b2b] md:text-[2.5rem]">
             From assignment intake to interview coordination.
           </h2>
-          <p className="mt-5 text-base leading-relaxed text-[#434654] md:text-lg">
-            This is a proposed operating model, not a claim that Huntlo currently
-            automates every stage.
-          </p>
+          
         </div>
 
         <div className="mt-12 relative">

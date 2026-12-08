@@ -6,7 +6,6 @@ import { motion } from "motion/react";
 import {
   EVALUATION_POINTS,
   HUNTLO_ENTRY,
-  ILLUSTRATIVE_WORKFLOW_LABEL,
   RESPECTFUL_PRACTICES,
   WORKFLOW_STAGES,
 } from "@/lib/aiVoiceScreeningHighVolumeHiring";
@@ -35,7 +34,7 @@ export function AiVoiceScreeningHighVolumeHiringSystems({
               From first contact to recruiter review
             </h2>
             <p className="mt-5 text-base leading-relaxed text-[#434654] md:text-lg">
-              {ILLUSTRATIVE_WORKFLOW_LABEL}
+              A customer support hiring workflow from first contact through recruiter review.
             </p>
           </div>
 

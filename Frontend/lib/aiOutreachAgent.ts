@@ -3,24 +3,27 @@ import { buildPageMetadata, OG_IMAGES } from "@/lib/siteMetadata";
 export const AI_OUTREACH_AGENT_PATH = "/ai-outreach-agent";
 
 export const AI_OUTREACH_AGENT_SEO = {
-  title: "AI Outreach Agent & Candidate Conversation Intelligence | Huntlo",
+  title: "AI Outreach Agent for Candidate Calls & Messages | Huntlo",
   description:
-    "Huntlo Candidate Conversation Intelligence helps recruiting teams start better candidate conversations — combining context, timing, and response intelligence so engagement is conversation-driven, not outreach-driven.",
-  ogTitle: "Great Recruiting Isn't About Sending More Messages. It's About Starting Better Candidate Conversations.",
-  ogDescription:
-    "Great candidates don't respond to automation. They respond to meaningful conversations. Explore Huntlo AI Outreach Agents.",
+    "An AI outreach agent that calls, messages and follows up with candidates in context, adapts to replies and books the next step without recruiter chasing.",
 } as const;
 
 export function aiOutreachAgentMetadata() {
   return buildPageMetadata({
     title: AI_OUTREACH_AGENT_SEO.title,
     description: AI_OUTREACH_AGENT_SEO.description,
-    ogTitle: AI_OUTREACH_AGENT_SEO.ogTitle,
-    ogDescription: AI_OUTREACH_AGENT_SEO.ogDescription,
-    ogImage: OG_IMAGES.platform,
+    ogImage: OG_IMAGES.aiOutreachAgent,
+    ogImageAlt: "AI Outreach Agent for Candidate Calls & Messages — Huntlo",
     path: AI_OUTREACH_AGENT_PATH,
   });
 }
+
+export const INTERNAL_LINKS = [
+  { label: "AI Voice Recruiter", href: "/ai-voice-recruiter" },
+  { label: "Voice AI Infrastructure", href: "/platform/voice-ai" },
+  { label: "AI Sourcing Agent", href: "/ai-sourcing-agent" },
+  { label: "AI Screening Agent", href: "/ai-screening-agent" },
+] as const;
 
 export const AI_OUTREACH_AGENT_GEO = {
   askTopic: "Huntlo Candidate Conversation Intelligence",

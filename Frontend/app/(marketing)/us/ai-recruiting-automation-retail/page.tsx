@@ -8,38 +8,31 @@ import {
   AI_RECRUITING_AUTOMATION_RETAIL_SEO,
   aiRecruitingAutomationRetailMetadata,
 } from "@/lib/aiRecruitingAutomationRetail";
-import { breadcrumbJsonLd, faqPageJsonLd, featureSoftwareApplicationJsonLd, webPageJsonLd } from "@/lib/jsonLd";
-import { absoluteUrl, OG_IMAGES } from "@/lib/siteMetadata";
+import { faqPageJsonLd, schemaDisplayName, voiceServiceGraphJsonLd } from "@/lib/jsonLd";
+import { absoluteUrl } from "@/lib/siteMetadata";
 
 export const metadata: Metadata = aiRecruitingAutomationRetailMetadata();
 
 export default function AiRecruitingAutomationRetailRoutePage() {
   const pageUrl = absoluteUrl(AI_RECRUITING_AUTOMATION_RETAIL_PATH);
+  const schemaName = schemaDisplayName(AI_RECRUITING_AUTOMATION_RETAIL_SEO.title);
 
   return (
     <>
       <JsonLd
         data={[
-          webPageJsonLd({
-            name: AI_RECRUITING_AUTOMATION_RETAIL_SEO.title,
-            description: AI_RECRUITING_AUTOMATION_RETAIL_SEO.description,
+          voiceServiceGraphJsonLd({
+            pageId: `${pageUrl}#webpage`,
             url: pageUrl,
-            primaryImageOfPage: OG_IMAGES.platform,
-            aboutName: "AI recruiting automation for retail hiring",
-            mainEntityName: "Huntlo AI Recruiting Automation for Retail Hiring",
-            aboutSoftware: true,
-          }),
-          breadcrumbJsonLd([
-            { name: "Home", href: "/" },
-            {
-              name: "AI Recruiting Automation for Retail Hiring",
-              href: AI_RECRUITING_AUTOMATION_RETAIL_PATH,
-            },
-          ]),
-          featureSoftwareApplicationJsonLd({
-            name: "Huntlo AI Recruiting Automation for Retail Hiring",
+            name: schemaName,
             description: AI_RECRUITING_AUTOMATION_RETAIL_SEO.description,
-            url: pageUrl,
+            serviceType: "recruiting automation for retail",
+            areaServed: "United States",
+            breadcrumbs: [
+              { name: "Home", item: absoluteUrl("/") },
+              { name: "United States", item: absoluteUrl("/us") },
+              { name: schemaName, item: pageUrl },
+            ],
           }),
           faqPageJsonLd([...AI_RECRUITING_AUTOMATION_RETAIL_FAQS]),
         ]}

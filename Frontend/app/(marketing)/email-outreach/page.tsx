@@ -8,30 +8,29 @@ import {
   EMAIL_OUTREACH_SEO,
   emailOutreachMetadata,
 } from "@/lib/emailOutreach";
-import { breadcrumbJsonLd, faqPageJsonLd, webPageJsonLd } from "@/lib/jsonLd";
-import { absoluteUrl, OG_IMAGES } from "@/lib/siteMetadata";
+import { faqPageJsonLd, schemaDisplayName, voiceProductGraphJsonLd } from "@/lib/jsonLd";
+import { absoluteUrl } from "@/lib/siteMetadata";
 
 export const metadata: Metadata = emailOutreachMetadata();
 
 export default function EmailOutreachRoutePage() {
   const pageUrl = absoluteUrl(EMAIL_OUTREACH_PATH);
+  const schemaName = schemaDisplayName(EMAIL_OUTREACH_SEO.title);
 
   return (
     <>
       <JsonLd
         data={[
-          webPageJsonLd({
-            name: EMAIL_OUTREACH_SEO.title,
-            description: EMAIL_OUTREACH_SEO.description,
+          voiceProductGraphJsonLd({
+            pageId: `${pageUrl}#webpage`,
             url: pageUrl,
-            primaryImageOfPage: OG_IMAGES.platform,
-            aboutName: "Intent Driven Outreach™",
-            mainEntityName: "Huntlo Intent Driven Outreach™",
+            name: schemaName,
+            description: EMAIL_OUTREACH_SEO.description,
+            breadcrumbs: [
+              { name: "Home", item: absoluteUrl("/") },
+              { name: schemaName, item: pageUrl },
+            ],
           }),
-          breadcrumbJsonLd([
-            { name: "Home", href: "/" },
-            { name: "Intent Driven Outreach™", href: EMAIL_OUTREACH_PATH },
-          ]),
           faqPageJsonLd([...EMAIL_OUTREACH_FAQS]),
         ]}
       />

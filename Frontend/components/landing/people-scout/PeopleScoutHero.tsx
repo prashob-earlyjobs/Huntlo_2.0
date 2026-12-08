@@ -27,38 +27,48 @@ export function PeopleScoutHero({ reduceMotion }: PeopleScoutHeroProps) {
           transition={{ duration: 0.55 }}
         >
           <p className="text-xs font-semibold uppercase tracking-[0.24em] text-[#8eb0ff]">
-            People Scout · Talent Discovery Intelligence
+            People Scout
           </p>
           <h1 className="mt-5 max-w-xl text-[2rem] font-bold leading-[1.1] tracking-tight sm:text-[2.45rem] md:text-[3.1rem] lg:text-[3.3rem]">
-            Great talent rarely announces it&apos;s looking for a job.
+            AI passive talent discovery
+            <span className="mt-2 block text-white/75">before candidates apply</span>
           </h1>
-          <p className="mt-5 max-w-xl text-xl font-semibold leading-snug text-[#8eb0ff] md:text-2xl">
-            The future of hiring belongs to teams that discover talent before everyone else.
-          </p>
           <p className="mt-6 max-w-xl text-base leading-relaxed text-white/70 md:text-lg">
-            Modern recruiting isn&apos;t limited by access to candidates. It&apos;s limited by
-            understanding who matters, when conversations should begin, and what creates exceptional
-            hiring outcomes.
+            People Scout finds passive candidates before they apply. It reads talent signals across
+            the sources you already use—profiles, referrals, past conversations, and open
+            roles—and ranks who is most likely to fit the job.
           </p>
           <p className="mt-4 max-w-xl text-base leading-relaxed text-white/70 md:text-lg">
-            Great hiring doesn&apos;t begin with sourcing. It begins with intelligent talent
-            discovery.
-          </p>
-          <p className="mt-8 text-lg font-semibold tracking-tight md:text-xl">
-            Welcome to People Scout.
-            <span className="mt-1 block text-base font-medium text-[#8eb0ff] md:text-lg">
-              Built for the future of Talent Discovery Intelligence.
-            </span>
+            When a profile matches, Huntlo queues outreach with an AI voice call or WhatsApp
+            message so recruiters start warm conversations instead of cold lists. You control who
+            gets contacted; interested candidates can move into{" "}
+            <Link
+              href="/screening"
+              className="font-semibold text-[#8eb0ff] underline-offset-2 hover:underline"
+            >
+              screening
+            </Link>{" "}
+            or your{" "}
+            <Link
+              href="/ai-voice-recruiter"
+              className="font-semibold text-[#8eb0ff] underline-offset-2 hover:underline"
+            >
+              AI voice recruiter
+            </Link>
+            .
           </p>
 
           <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
             <Link href="#talent-discovery" className={primaryCtaClass}>
-              Discover Talent Intelligently
+              Explore People Scout
             </Link>
-            <Link href="/demo" className={secondaryCtaClass}>
-              See People Scout In Action
+            <Link href="/ai-voice-recruiter" className={secondaryCtaClass}>
+              AI Voice Recruiter
             </Link>
-            <BookDemoLink className={ghostCtaClass}>Book Enterprise Demo</BookDemoLink>
+            <Link href="/platform/voice-ai" className={ghostCtaClass}>
+              Voice AI Platform
+            </Link>
+            <BookDemoLink className={ghostCtaClass}>Book Demo</BookDemoLink>
           </div>
         </motion.div>
 

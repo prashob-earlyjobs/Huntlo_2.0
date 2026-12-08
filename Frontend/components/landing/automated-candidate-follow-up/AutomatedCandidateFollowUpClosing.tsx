@@ -5,6 +5,7 @@ import { MaterialIcon } from "@/components/landing/MaterialIcon";
 import {
   AUTOMATED_CANDIDATE_FOLLOW_UP_FAQS,
   DEMO_TIP,
+  INTERNAL_LINKS,
 } from "@/lib/automatedCandidateFollowUp";
 
 import { primaryCtaClass, secondaryCtaClass } from "./ctaClasses";
@@ -23,24 +24,15 @@ export function AutomatedCandidateFollowUpDemoTip() {
         </aside>
 
         <div className="mt-8 flex flex-wrap gap-4 text-sm">
-          <Link
-            href="/agentic-ai-platform"
-            className="font-semibold text-[#0050cb] underline-offset-4 hover:underline"
-          >
-            Platform
-          </Link>
-          <Link
-            href="/hiring-workflows"
-            className="font-semibold text-[#0050cb] underline-offset-4 hover:underline"
-          >
-            Hiring workflows
-          </Link>
-          <Link
-            href="/contact"
-            className="font-semibold text-[#0050cb] underline-offset-4 hover:underline"
-          >
-            Contact
-          </Link>
+          {INTERNAL_LINKS.map((link) => (
+            <Link
+              key={link.href}
+              href={link.href}
+              className="font-semibold text-[#0050cb] underline-offset-4 hover:underline"
+            >
+              {link.label}
+            </Link>
+          ))}
         </div>
       </div>
     </section>

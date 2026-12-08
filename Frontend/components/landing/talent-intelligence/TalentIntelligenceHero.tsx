@@ -27,36 +27,42 @@ export function TalentIntelligenceHero({ reduceMotion }: TalentIntelligenceHeroP
           transition={{ duration: 0.55 }}
         >
           <p className="text-xs font-semibold uppercase tracking-[0.24em] text-[#8eb0ff]">
-            Talent Intelligence™
+            Talent Intelligence
           </p>
           <h1 className="mt-5 max-w-xl text-[2rem] font-bold leading-[1.1] tracking-tight sm:text-[2.45rem] md:text-[3.1rem] lg:text-[3.3rem]">
-            Talent isn&apos;t static.
-            <span className="mt-2 block text-white/75">It&apos;s continuously evolving.</span>
+            Talent Intelligence for
+            <span className="mt-2 block text-white/75">Smarter Hiring Decisions</span>
           </h1>
           <p className="mt-6 max-w-xl text-base leading-relaxed text-white/70 md:text-lg">
-            The world&apos;s most successful organizations don&apos;t compete because they have
-            access to more talent. They compete because they understand talent more intelligently.
+            Turn hiring data into decisions recruiters can act on. Huntlo combines candidate
+            profiles, AI voice call transcripts, WhatsApp threads and engagement signals into talent
+            intelligence your team sees in one place — so you compare intent, skills gaps and
+            momentum without opening five tools.
           </p>
           <p className="mt-4 max-w-xl text-base leading-relaxed text-white/70 md:text-lg">
-            Future hiring isn&apos;t about resumes, talent pools, or candidate databases. It&apos;s
-            about continuously understanding talent signals, candidate context, hiring priorities,
-            business outcomes, and talent relationships.
-          </p>
-          <p className="mt-8 text-lg font-semibold tracking-tight md:text-xl">
-            Welcome to Talent Intelligence™.
-            <span className="mt-1 block text-base font-medium text-[#8eb0ff] md:text-lg">
-              Built for the future of Human + AI Hiring.
-            </span>
+            Use intelligence after outreach and{" "}
+            <Link href="/screening" className="text-[#8eb0ff] underline-offset-2 hover:underline">
+              screening
+            </Link>{" "}
+            to rank who is ready for the next step. Every conversation from the{" "}
+            <Link
+              href="/ai-voice-recruiter"
+              className="text-[#8eb0ff] underline-offset-2 hover:underline"
+            >
+              AI voice recruiter
+            </Link>{" "}
+            enriches the picture with structured notes recruiters review and approve before sharing
+            with hiring managers.
           </p>
 
           <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-            <BookDemoLink className={primaryCtaClass}>Book Enterprise Demo</BookDemoLink>
+            <Link href="/platform/voice-ai" className={primaryCtaClass}>
+              Voice AI Platform
+            </Link>
             <Link href="#talent-intelligence" className={secondaryCtaClass}>
-              Explore Talent Intelligence™
+              Explore Talent Intelligence
             </Link>
-            <Link href="/demo" className={ghostCtaClass}>
-              See Huntlo In Action
-            </Link>
+            <BookDemoLink className={ghostCtaClass}>Book Demo</BookDemoLink>
           </div>
         </motion.div>
 

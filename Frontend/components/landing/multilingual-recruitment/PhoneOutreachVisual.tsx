@@ -10,7 +10,7 @@ export function PhoneOutreachVisual({ reduceMotion }: PhoneOutreachVisualProps) 
   return (
     <div className="relative mx-auto w-full max-w-[440px]" aria-hidden>
       <p className="mb-3 text-center text-[0.65rem] font-semibold uppercase tracking-[0.16em] text-[#0050cb]/80">
-        Illustrative UI
+        UI
       </p>
 
       <div className="relative flex items-end justify-center gap-3 sm:gap-5">

@@ -12,7 +12,7 @@ export function aiRecruitingAgentMetadata() {
   return buildPageMetadata({
     title: AI_RECRUITING_AGENT_SEO.title,
     description: AI_RECRUITING_AGENT_SEO.description,
-    ogImage: OG_IMAGES.platform,
+    ogImage: OG_IMAGES.aiRecruitingAgent,
     ogImageAlt: "AI Recruiting Agent for India Hiring — Huntlo",
     path: AI_RECRUITING_AGENT_PATH,
   });

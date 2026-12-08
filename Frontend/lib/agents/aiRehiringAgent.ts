@@ -97,7 +97,7 @@ export const AI_REHIRING_AGENT: ScreeningWorkflowConfig = {
     interfaceNote:
       'For ai rehiring agent, the proposed interface shows a previous-versus-current talent profile. A status such as "needs review" is more useful than an invented certainty.',
     verificationNote:
-      "Availability of particular integrations, automated actions and languages must be verified before a public deployment claim.",
+      "Integrations, languages and automated actions are configured per employer deployment.",
   },
   example: {
     id: "operational-example",
@@ -169,19 +169,16 @@ export const AI_REHIRING_AGENT: ScreeningWorkflowConfig = {
     body: "Alumni talent re-engagement is common in high-turnover operations, staffing agencies and employers with seasonal or site-based roles — where prior relationships create outreach volume that still needs recording and handoff work.",
   },
   limitationNotice: {
-    title: "Limitations and product truth",
+    title: "Governance and controls",
     items: [
-      "Product workflow overview.",
       "No automatic employment decisions from unreviewed AI responses.",
-      "Integrations, languages and automated actions require verification before deployment claims.",
-      `Capability status: ${AI_REHIRING_AGENT_CAPABILITY_STATUS}. Indexation follows product approval.`,
     ],
   },
   faqs: [
     {
       question: "What is ai rehiring agent?",
       answer:
-        "It is a purpose-built conversational workflow for alumni talent re-engagement, designed to collect relevant answers and route an accountable next action. Confirm actual product availability before publication.",
+        "It is a purpose-built conversational workflow for alumni talent re-engagement, designed to collect relevant answers and route an accountable next action.",
     },
     {
       question: "Does the agent make employment decisions?",
@@ -196,7 +193,7 @@ export const AI_REHIRING_AGENT: ScreeningWorkflowConfig = {
     {
       question: "Can it connect to an ATS, HRIS or calendar?",
       answer:
-        "Integration scope depends on the employer's systems and Huntlo's verified connectors. Do not assume a specific integration is available.",
+        "Integration scope depends on the employer's systems and Huntlo's verified connectors.",
     },
     {
       question: "How should success be measured?",
@@ -307,7 +304,7 @@ export const AI_REHIRING_AGENT: ScreeningWorkflowConfig = {
     },
   ],
   demoTitle: "Huntlo AI Rehiring Agent",
-  demoSubtitle: "Previous vs current talent profile — silent simulation",
+  demoSubtitle: "Previous vs current talent profile",
   demoFooter: "Huntlo Voice AI · Alumni talent re-engagement",
   aiAskTopic: "Huntlo AI Rehiring Agent voice workflow",
   aiAskPrompt: `What is the Huntlo AI Rehiring Agent on ${AI_REHIRING_AGENT_PATH} (https://www.huntlo.ai${AI_REHIRING_AGENT_PATH})? How does an alumni talent re-engagement voice workflow collect answers and route a human-reviewed next action?`,

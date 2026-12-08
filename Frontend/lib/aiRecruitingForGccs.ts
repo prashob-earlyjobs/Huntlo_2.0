@@ -3,24 +3,30 @@ import { buildPageMetadata, OG_IMAGES } from "@/lib/siteMetadata";
 export const AI_RECRUITING_FOR_GCCS_PATH = "/ai-recruiting-for-gccs";
 
 export const AI_RECRUITING_FOR_GCCS_SEO = {
-  title: "AI Recruiting Software for GCCs | Enterprise AI Hiring Platform | Huntlo",
+  title: "AI Recruiting for Global Capability Centers | Huntlo",
   description:
-    "Transform enterprise hiring with AI recruiting software built for GCCs. Automate sourcing, screening, candidate engagement, interviews, and recruiter workflows with Huntlo.",
-  ogTitle: "AI That Makes Recruiters More Productive — Not Replace Them.",
-  ogDescription:
-    "Huntlo combines AI-powered sourcing, engagement, recruiter workflows, talent intelligence, and hiring automation into one enterprise recruiting platform for Global Capability Centers.",
+    "AI recruiting for GCCs: source, voice-screen and coordinate engineering and operations talent with recruiter oversight.",
 } as const;
 
 export function aiRecruitingForGccsMetadata() {
   return buildPageMetadata({
     title: AI_RECRUITING_FOR_GCCS_SEO.title,
     description: AI_RECRUITING_FOR_GCCS_SEO.description,
-    ogTitle: AI_RECRUITING_FOR_GCCS_SEO.ogTitle,
-    ogDescription: AI_RECRUITING_FOR_GCCS_SEO.ogDescription,
-    ogImage: OG_IMAGES.platform,
+    ogImage: OG_IMAGES.aiRecruitingForGccs,
+    ogImageAlt: "AI Recruiting for Global Capability Centers — Huntlo",
     path: AI_RECRUITING_FOR_GCCS_PATH,
   });
 }
+
+export const INTERNAL_LINKS = [
+  { label: "AI Voice Recruiter", href: "/ai-voice-recruiter" },
+  { label: "Voice AI Infrastructure", href: "/platform/voice-ai" },
+  { label: "GCC Hiring Platform", href: "/gcc-hiring-platform" },
+  { label: "GCC Talent Intelligence", href: "/gcc-talent-intelligence" },
+  { label: "GCC Sourcing Automation", href: "/gcc-sourcing-automation" },
+  { label: "GCC Recruitment Software", href: "/gcc-recruitment-software" },
+  { label: "Global Capability Centers", href: "/solutions/global-capability-centers" },
+] as const;
 
 export const AI_RECRUITING_FOR_GCCS_GEO = {
   askTopic: "Huntlo AI Recruiting for GCCs",

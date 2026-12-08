@@ -32,11 +32,11 @@ export function RecruitingWorkflowAutomationHero({
             Recruiting workflow automation
           </p>
           <h1 className="mt-5 max-w-xl text-[2rem] font-bold leading-[1.12] tracking-tight text-[#141b2b] sm:text-[2.4rem] md:text-[3rem]">
-            Your recruiting workflow should move with your team-not against it.
+            Recruiting workflow automation with AI voice agents
           </h1>
           <p className="mt-6 max-w-xl text-base leading-relaxed text-[#5b6478] md:text-lg">
-            Explore a more connected path from candidate discovery to outreach and recruiter
-            review - with human oversight preserved at every handoff.
+            Automate recruiting workflows so AI voice agents handle screening, scheduling and
+            follow-ups while recruiters stay in control of decisions.
           </p>
           <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
             <Link href="/hiring-workflows" className={primaryCtaClass}>

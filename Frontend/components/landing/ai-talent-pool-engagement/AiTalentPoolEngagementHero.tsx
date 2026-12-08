@@ -29,31 +29,28 @@ export function AiTalentPoolEngagementHero({
           transition={{ duration: 0.5 }}
         >
           <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#0050cb]">
-            United States · Talent pool engagement
+            US Market
           </p>
           <h1 className="mt-5 max-w-xl text-[2rem] font-bold leading-[1.12] tracking-tight text-[#141b2b] sm:text-[2.4rem] md:text-[3rem]">
-            A Talent Pool Is More Valuable When the Relationships Remain
-            Relevant.
+            AI talent pool engagement software
           </h1>
           <p className="mt-6 max-w-xl text-base leading-relaxed text-[#5b6478] md:text-lg">
-            A company completes a major recruitment campaign. The team has
-            connected with many candidates. Some joined the organization. Others
-            progressed through interviews but were not selected. A number of
-            professionals expressed interest in future opportunities.
+            Keep your talent pool warm with AI voice and WhatsApp outreach that
+            re-engages passive candidates when roles open. Huntlo matches
+            relevance to recorded permissions and preferences so outreach stays
+            useful—silver medalists, prior applicants and community members hear
+            from you when there is a genuine fit.
           </p>
           <p className="mt-4 max-w-xl text-base leading-relaxed text-[#5b6478] md:text-lg">
-            Months later, the organization hires for similar positions and
-            returns to the database. But candidate information may be outdated.
-            Some people have changed roles. Others have different career
-            priorities. The team needs a way to maintain useful relationships
-            without sending irrelevant messages.
-          </p>
-          <p className="mt-4 max-w-xl text-base leading-relaxed text-[#5b6478] md:text-lg">
-            <strong className="font-semibold text-[#141b2b]">
-              AI talent pool engagement refers to using AI-assisted recruiting
-              workflows to support relevant communication, organize candidate
-              preferences, and coordinate future recruitment conversations.
-            </strong>
+            Combine pool outreach with{" "}
+            <Link href="/ai-voice-recruiter" className="font-semibold text-[#0050cb] underline-offset-2 hover:underline">
+              AI Voice Recruiter
+            </Link>{" "}
+            and{" "}
+            <Link href="/platform/voice-ai" className="font-semibold text-[#0050cb] underline-offset-2 hover:underline">
+              Voice AI
+            </Link>{" "}
+            so voice and messaging channels share one engagement history.
           </p>
 
           <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:flex-wrap">

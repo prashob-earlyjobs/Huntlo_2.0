@@ -4,21 +4,17 @@ export const AI_INTERVIEW_WORKFLOW_AUTOMATION_PATH =
   "/us/ai-interview-workflow-automation";
 
 export const AI_INTERVIEW_WORKFLOW_AUTOMATION_SEO = {
-  title: "AI Interview Workflow Automation Software | Huntlo",
+  title: "AI Interview Workflow Automation | Huntlo",
   description:
-    "Automate interview workflows beyond scheduling: confirmations, reminders, feedback routing, and candidate updates—while humans keep evaluation and hiring decisions.",
-  ogTitle: "Scheduling the Interview Is Only One Part of the Interview Workflow.",
-  ogDescription:
-    "AI interview workflow automation coordinates the operational activities surrounding interviews — from preparation and communication to feedback, next-stage routing, and candidate updates — while preserving human responsibility for evaluation and decisions.",
+    "Automate interview workflows with AI voice confirmations, reminders, panel coordination and structured feedback collection.",
 } as const;
 
 export function aiInterviewWorkflowAutomationMetadata() {
   return buildPageMetadata({
     title: AI_INTERVIEW_WORKFLOW_AUTOMATION_SEO.title,
     description: AI_INTERVIEW_WORKFLOW_AUTOMATION_SEO.description,
-    ogTitle: AI_INTERVIEW_WORKFLOW_AUTOMATION_SEO.ogTitle,
-    ogDescription: AI_INTERVIEW_WORKFLOW_AUTOMATION_SEO.ogDescription,
-    ogImage: OG_IMAGES.platform,
+    ogImage: OG_IMAGES.usAiInterviewWorkflowAutomation,
+    ogImageAlt: "AI Interview Workflow Automation — Huntlo",
     path: AI_INTERVIEW_WORKFLOW_AUTOMATION_PATH,
   });
 }
@@ -148,6 +144,8 @@ export const CANDIDATE_EXPERIENCE_POINTS = [
 ] as const;
 
 export const AI_INTERVIEW_WORKFLOW_AUTOMATION_INTERNAL_LINKS = [
+  { label: "AI Voice Recruiter", href: "/ai-voice-recruiter" },
+  { label: "Voice AI Infrastructure", href: "/platform/voice-ai" },
   {
     label: "AI Interview Scheduling Automation",
     href: "/us/ai-interview-scheduling-automation",

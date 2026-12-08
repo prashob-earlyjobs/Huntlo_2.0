@@ -6,19 +6,15 @@ export const AI_RECRUITING_WORKFLOW_ORCHESTRATION_PATH =
 export const AI_RECRUITING_WORKFLOW_ORCHESTRATION_SEO = {
   title: "AI Recruiting Workflow Orchestration Software | Huntlo",
   description:
-    "Orchestrate recruiting workflows so each stage triggers the next: connect tasks, candidate responses, and human approvals without relying on manual reminders.",
-  ogTitle: "Your Recruiting Workflow Should Not Depend on Someone Remembering the Next Step.",
-  ogDescription:
-    "AI recruiting workflow orchestration coordinates information and actions across recruiting activities so each stage can trigger an appropriate next step.",
+    "Orchestrate recruiting workflows so each stage triggers the next: AI calls, candidate replies, approvals and handoffs move without manual reminders.",
 } as const;
 
 export function aiRecruitingWorkflowOrchestrationMetadata() {
   return buildPageMetadata({
     title: AI_RECRUITING_WORKFLOW_ORCHESTRATION_SEO.title,
     description: AI_RECRUITING_WORKFLOW_ORCHESTRATION_SEO.description,
-    ogTitle: AI_RECRUITING_WORKFLOW_ORCHESTRATION_SEO.ogTitle,
-    ogDescription: AI_RECRUITING_WORKFLOW_ORCHESTRATION_SEO.ogDescription,
-    ogImage: OG_IMAGES.platform,
+    ogImage: OG_IMAGES.usAiRecruitingWorkflowOrchestration,
+    ogImageAlt: "AI Recruiting Workflow Orchestration Software — Huntlo",
     path: AI_RECRUITING_WORKFLOW_ORCHESTRATION_PATH,
   });
 }
@@ -162,6 +158,8 @@ export const OPERATIONAL_OUTCOMES = [
 ] as const;
 
 export const INTERNAL_LINKS = [
+  { label: "AI Voice Recruiter", href: "/ai-voice-recruiter" },
+  { label: "Voice AI Infrastructure", href: "/platform/voice-ai" },
   { label: "Agentic AI Recruiting Software", href: "/us/agentic-ai-recruiting-software" },
   {
     label: "AI Interview Scheduling Automation",

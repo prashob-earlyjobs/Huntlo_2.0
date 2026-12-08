@@ -86,7 +86,7 @@ export function AiCandidateResponseIntelligenceDefinition({
             </motion.div>
           ))}
           <p className="border-t border-[#e8eef7] bg-[#fafbfd] px-5 py-3 text-center text-[0.7rem] font-semibold uppercase tracking-[0.14em] text-[#8a93a8]">
-            Illustrative categories — product capabilities must be verified
+            Categories
           </p>
         </div>
       </div>

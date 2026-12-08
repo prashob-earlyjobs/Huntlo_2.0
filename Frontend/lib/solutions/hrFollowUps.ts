@@ -7,9 +7,9 @@ import { V2_HOME_PATH } from "@/lib/v2Nav";
 export const HR_FOLLOW_UPS_PATH = "/solutions/hr-follow-ups";
 
 export const HR_FOLLOW_UPS_SEO = {
-  title: "AI HR Follow-Up Automation for Employees | Huntlo",
+  title: "AI HR Follow-up Calls for Candidates & Employees | Huntlo",
   description:
-    "Support employee check-ins, collect feedback and organise HR follow-up actions through AI voice conversations and structured workflows with Huntlo.",
+    "Automate HR follow-ups with AI voice calls for candidates and new hires, so nothing falls through after offer or joining.",
 } as const;
 
 export const HR_FOLLOW_UPS: PlatformModuleConfig = {
@@ -22,9 +22,9 @@ export const HR_FOLLOW_UPS: PlatformModuleConfig = {
     { name: "HR Follow-Ups", href: HR_FOLLOW_UPS_PATH },
   ],
   eyebrow: "Huntlo · AI HR Follow-Ups",
-  h1: "Turn Employee Conversations into Meaningful HR Follow-Ups",
+  h1: "AI HR Follow-up Calls for Candidates, New Hires and Employees",
   heroBody:
-    "Every employee conversation deserves a next step. Huntlo combines voice-powered AI conversations with structured follow-up workflows, helping HR teams organise employee check-ins, capture feedback and identify matters that require human attention.",
+    "After offer or joining, candidates and new hires still need clear next steps—and HR teams need them visible. Huntlo combines AI voice follow-up calls with structured workflows so post-offer updates, new-hire check-ins and employee feedback move toward human review instead of slipping through the cracks.",
   heroPills: [
     { icon: "users", label: "Check-in" },
     { icon: "clipboard", label: "Feedback summary" },
@@ -134,6 +134,7 @@ export const HR_FOLLOW_UPS: PlatformModuleConfig = {
   finalCtaBody:
     "See how Huntlo can connect voice conversations with structured HR follow-up workflows.",
   related: [
+    { label: "AI Voice Recruiter", href: "/ai-voice-recruiter" },
     { label: "AI Retention Agents", href: "/solutions/ai-retention-agents" },
     { label: "Concern Identification", href: "/solutions/concern-identification" },
     { label: "Huntlo Voice AI", href: "/platform/voice-ai" },
@@ -147,7 +148,7 @@ export function hrFollowUpsMetadata() {
     title: HR_FOLLOW_UPS_SEO.title,
     description: HR_FOLLOW_UPS_SEO.description,
     path: HR_FOLLOW_UPS_PATH,
-    ogImage: OG_IMAGES.solutions,
+    ogImage: OG_IMAGES.solutionsHrFollowUps,
   });
 }
 

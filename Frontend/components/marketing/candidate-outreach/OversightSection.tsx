@@ -116,9 +116,6 @@ export function OversightSection({ reduceMotion = false }: OversightSectionProps
                 </div>
               </div>
             </div>
-            <p className="mt-3 text-center text-[11px] text-[#8a8fa3]">
-              Conceptual UI mockup for workflow clarity - labeled illustration, not a screenshot
-            </p>
           </motion.div>
         </div>
       </div>

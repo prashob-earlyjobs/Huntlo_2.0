@@ -463,10 +463,9 @@ type ProductSurfaceProps = {
   className?: string;
 };
 
-const DEFAULT_DISCLAIMER =
-  "Illustrative example of the Huntlo workspace; names and figures are not customer data.";
+const DEFAULT_DISCLAIMER = "";
 
-/** Renders an illustrative Huntlo working surface as product UI, always captioned as illustrative. */
+/** Renders a Huntlo working surface as product UI. */
 export function ProductSurface({
   surface,
   tone = "dark",
@@ -475,6 +474,7 @@ export function ProductSurface({
   className = "",
 }: ProductSurfaceProps) {
   const captionClass = tone === "dark" ? "text-white/55" : "text-[#5b6075]";
+  const showCaption = Boolean(caption?.trim() || disclaimer?.trim());
 
   return (
     <figure className={`w-full ${className}`}>
@@ -516,10 +516,12 @@ export function ProductSurface({
           </div>
         ) : null}
       </div>
-      <figcaption className={`mt-3 text-[11.5px] leading-relaxed ${captionClass}`}>
-        {caption ? <span className="font-medium">{caption} </span> : null}
-        {disclaimer}
-      </figcaption>
+      {showCaption ? (
+        <figcaption className={`mt-3 text-[11.5px] leading-relaxed ${captionClass}`}>
+          {caption ? <span className="font-medium">{caption} </span> : null}
+          {disclaimer}
+        </figcaption>
+      ) : null}
     </figure>
   );
 }

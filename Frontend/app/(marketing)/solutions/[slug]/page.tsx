@@ -15,6 +15,7 @@ import {
 import {
   breadcrumbJsonLd,
   faqPageJsonLd,
+  schemaDisplayName,
   voiceServiceGraphJsonLd,
   webPageJsonLd,
 } from "@/lib/jsonLd";
@@ -27,6 +28,50 @@ type PageProps = {
 
 /** Original solution pages that have no new industry page with the same slug. */
 const LEGACY_SLUGS = SOLUTION_PAGE_SLUGS.filter((slug) => !getSolutionPage(slug));
+
+const VOICE_SERVICE_INDUSTRY_SLUGS = new Set([
+  "rpo",
+  "executive-search",
+  "it-staffing",
+  "healthcare-recruitment",
+  "manufacturing-recruitment",
+  "bpo-recruitment",
+  "campus-recruitment",
+  "global-capability-centers",
+]);
+
+const INDUSTRY_OG_BY_SLUG: Record<string, string> = {
+  rpo: OG_IMAGES.solutionsRpo,
+  "executive-search": OG_IMAGES.solutionsExecutiveSearch,
+  "it-staffing": OG_IMAGES.solutionsItStaffing,
+  "healthcare-recruitment": OG_IMAGES.solutionsHealthcareRecruitment,
+  "manufacturing-recruitment": OG_IMAGES.solutionsManufacturingRecruitment,
+  "bpo-recruitment": OG_IMAGES.solutionsBpoRecruitment,
+  "campus-recruitment": OG_IMAGES.solutionsCampusRecruitment,
+  "global-capability-centers": OG_IMAGES.globalCapabilityCenters,
+};
+
+const INDUSTRY_OG_ALT_BY_SLUG: Record<string, string> = {
+  rpo: "AI Platform for RPO Providers — Huntlo",
+  "executive-search": "AI Support for Executive Search Firms — Huntlo",
+  "it-staffing": "AI Voice Screening for IT Staffing — Huntlo",
+  "healthcare-recruitment": "AI Voice Hiring for Healthcare Recruitment — Huntlo",
+  "manufacturing-recruitment": "AI Voice Hiring for Manufacturing Recruitment — Huntlo",
+  "bpo-recruitment": "AI BPO Recruitment Software for Volume Hiring — Huntlo",
+  "campus-recruitment": "AI Campus Recruitment Software — Huntlo",
+  "global-capability-centers": "AI Hiring for Global Capability Centers — Huntlo",
+};
+
+const INDUSTRY_SERVICE_TYPE_BY_SLUG: Record<string, string> = {
+  rpo: "RPO recruitment software",
+  "executive-search": "executive search software",
+  "it-staffing": "IT staffing software",
+  "healthcare-recruitment": "healthcare recruitment software",
+  "manufacturing-recruitment": "manufacturing recruitment software",
+  "bpo-recruitment": "BPO recruitment software",
+  "campus-recruitment": "campus recruitment software",
+  "global-capability-centers": "GCC recruitment software",
+};
 
 export function generateStaticParams() {
   return [
@@ -41,19 +86,13 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   if (!page) {
     return legacySolutionMetadata(slug);
   }
-  const industryOgImage =
-    slug === "global-capability-centers"
-      ? OG_IMAGES.globalCapabilityCenters
-      : OG_IMAGES.solutions;
+  const industryOgImage = INDUSTRY_OG_BY_SLUG[slug] ?? OG_IMAGES.solutions;
 
   return buildPageMetadata({
     title: page.seo.title,
     description: page.seo.description,
     ogImage: industryOgImage,
-    ogImageAlt:
-      slug === "global-capability-centers"
-        ? "AI Hiring for Global Capability Centers — Huntlo"
-        : page.seo.title,
+    ogImageAlt: INDUSTRY_OG_ALT_BY_SLUG[slug] ?? page.seo.title,
     path: solutionPath(page.slug),
   });
 }
@@ -75,40 +114,37 @@ export default async function SolutionPage({ params }: PageProps) {
     { name: page.breadcrumb, href: path },
   ];
 
-  const schemaName =
-    slug === "global-capability-centers"
-      ? "AI Hiring for Global Capability Centers"
-      : page.seo.title;
+  const schemaName = schemaDisplayName(page.seo.title);
+  const serviceType = INDUSTRY_SERVICE_TYPE_BY_SLUG[slug];
 
-  const jsonLdData =
-    slug === "global-capability-centers"
-      ? [
-          voiceServiceGraphJsonLd({
-            pageId: `${pageUrl}#webpage`,
-            url: pageUrl,
-            name: schemaName,
-            description: page.seo.description,
-            serviceType: "GCC recruitment software",
-            breadcrumbs: [
-              { name: "Home", item: absoluteUrl("/") },
-              { name: "Solutions", item: absoluteUrl("/solutions") },
-              { name: schemaName, item: pageUrl },
-            ],
-          }),
-          faqPageJsonLd(page.faqs),
-        ]
-      : [
-          webPageJsonLd({
-            name: page.seo.title,
-            description: page.seo.description,
-            url: path,
-            primaryImageOfPage: OG_IMAGES.solutions,
-            aboutName: page.name,
-            mainEntityName: `Huntlo ${page.name}`,
-          }),
-          breadcrumbJsonLd(breadcrumbTrail),
-          faqPageJsonLd(page.faqs),
-        ];
+  const jsonLdData = VOICE_SERVICE_INDUSTRY_SLUGS.has(slug) && serviceType
+    ? [
+        voiceServiceGraphJsonLd({
+          pageId: `${pageUrl}#webpage`,
+          url: pageUrl,
+          name: schemaName,
+          description: page.seo.description,
+          serviceType,
+          breadcrumbs: [
+            { name: "Home", item: absoluteUrl("/") },
+            { name: "Solutions", item: absoluteUrl("/solutions") },
+            { name: schemaName, item: pageUrl },
+          ],
+        }),
+        faqPageJsonLd(page.faqs),
+      ]
+    : [
+        webPageJsonLd({
+          name: page.seo.title,
+          description: page.seo.description,
+          url: path,
+          primaryImageOfPage: OG_IMAGES.solutions,
+          aboutName: page.name,
+          mainEntityName: `Huntlo ${page.name}`,
+        }),
+        breadcrumbJsonLd(breadcrumbTrail),
+        faqPageJsonLd(page.faqs),
+      ];
 
   return (
     <>

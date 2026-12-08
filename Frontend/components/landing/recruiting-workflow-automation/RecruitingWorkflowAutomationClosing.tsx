@@ -5,6 +5,7 @@ import { MaterialIcon } from "@/components/landing/MaterialIcon";
 import {
   DEMO_QUESTION,
   EVALUATION_FRAMING,
+  INTERNAL_LINKS,
   RECRUITING_WORKFLOW_AUTOMATION_FAQS,
 } from "@/lib/recruitingWorkflowAutomation";
 
@@ -34,30 +35,15 @@ export function RecruitingWorkflowAutomationEvaluation() {
         </aside>
 
         <div className="mt-8 flex flex-wrap gap-4 text-sm">
-          <Link
-            href="/agentic-ai-platform"
-            className="font-semibold text-[#0050cb] underline-offset-4 hover:underline"
-          >
-            Platform overview
-          </Link>
-          <Link
-            href="/candidate-sourcing"
-            className="font-semibold text-[#0050cb] underline-offset-4 hover:underline"
-          >
-            Candidate sourcing
-          </Link>
-          <Link
-            href="/candidate-engagement"
-            className="font-semibold text-[#0050cb] underline-offset-4 hover:underline"
-          >
-            Candidate engagement
-          </Link>
-          <Link
-            href="/contact"
-            className="font-semibold text-[#0050cb] underline-offset-4 hover:underline"
-          >
-            Contact
-          </Link>
+          {INTERNAL_LINKS.map((link) => (
+            <Link
+              key={link.href}
+              href={link.href}
+              className="font-semibold text-[#0050cb] underline-offset-4 hover:underline"
+            >
+              {link.label}
+            </Link>
+          ))}
         </div>
       </div>
     </section>

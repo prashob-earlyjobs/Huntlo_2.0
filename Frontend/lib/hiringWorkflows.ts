@@ -3,21 +3,17 @@ import { buildPageMetadata, OG_IMAGES } from "@/lib/siteMetadata";
 export const HIRING_WORKFLOWS_PATH = "/hiring-workflows";
 
 export const HIRING_WORKFLOWS_SEO = {
-  title: "Intelligent Hiring Workflows™ | Huntlo",
+  title: "Hiring Workflows Powered by AI Voice Agents | Huntlo",
   description:
-    "Hiring isn't slowed down by people — it's slowed down by workflows. Huntlo Intelligent Hiring Workflows™ continuously move hiring outcomes forward with Workflow Intelligence and Human + AI Hiring.",
-  ogTitle: "Great Hiring Doesn't Follow Workflows. Great Workflows Continuously Improve Hiring Outcomes.",
-  ogDescription:
-    "Welcome to Intelligent Hiring Workflows™ — built for the future of Human + AI Hiring.",
+    "Design hiring workflows where AI voice agents handle screening, scheduling and follow-ups while recruiters approve the decisions.",
 } as const;
 
 export function hiringWorkflowsMetadata() {
   return buildPageMetadata({
     title: HIRING_WORKFLOWS_SEO.title,
     description: HIRING_WORKFLOWS_SEO.description,
-    ogTitle: HIRING_WORKFLOWS_SEO.ogTitle,
-    ogDescription: HIRING_WORKFLOWS_SEO.ogDescription,
-    ogImage: OG_IMAGES.platform,
+    ogImage: OG_IMAGES.hiringWorkflows,
+    ogImageAlt: "Hiring Workflows Powered by AI Voice Agents — Huntlo",
     path: HIRING_WORKFLOWS_PATH,
   });
 }

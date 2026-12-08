@@ -47,9 +47,8 @@ export function AiVoiceInterviewReminderCallsDiscipline({
                 Voice may be appropriate for some candidates and situations.
                 Others may prefer email, messaging, or direct recruiter contact.
                 The team should consider the candidate&apos;s preferences and the
-                importance of the information being communicated. The
-                availability of particular channels or automated coordination
-                features must be verified before publication.
+                importance of the information being communicated when choosing
+                voice, email, messaging, or direct recruiter contact.
               </p>
             </div>
 

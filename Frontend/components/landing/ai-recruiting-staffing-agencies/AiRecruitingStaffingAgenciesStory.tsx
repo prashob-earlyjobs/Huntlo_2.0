@@ -95,15 +95,12 @@ export function AiRecruitingStaffingAgenciesStory({
         <div className="mx-auto max-w-6xl">
           <div className="max-w-3xl">
             <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#0050cb]">
-              Illustrative scenario
+              Scenario
             </p>
             <h2 className="mt-4 text-[1.75rem] font-bold leading-tight tracking-tight text-[#141b2b] md:text-[2.5rem]">
               One requisition, one visible path
             </h2>
-            <p className="mt-5 text-base leading-relaxed text-[#434654] md:text-lg">
-              Consider customer success specialists across two cities for the same client. This is
-              an illustrative journey map - not a customer case study.
-            </p>
+            
           </div>
 
           <ol className="mt-10 space-y-3">

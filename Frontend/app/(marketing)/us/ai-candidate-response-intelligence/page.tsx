@@ -8,39 +8,31 @@ import {
   AI_CANDIDATE_RESPONSE_INTELLIGENCE_SEO,
   aiCandidateResponseIntelligenceMetadata,
 } from "@/lib/aiCandidateResponseIntelligence";
-import { breadcrumbJsonLd, faqPageJsonLd, featureSoftwareApplicationJsonLd, webPageJsonLd } from "@/lib/jsonLd";
-import { absoluteUrl, OG_IMAGES } from "@/lib/siteMetadata";
+import { faqPageJsonLd, schemaDisplayName, voiceServiceGraphJsonLd } from "@/lib/jsonLd";
+import { absoluteUrl } from "@/lib/siteMetadata";
 
 export const metadata: Metadata = aiCandidateResponseIntelligenceMetadata();
 
 export default function AiCandidateResponseIntelligenceRoutePage() {
   const pageUrl = absoluteUrl(AI_CANDIDATE_RESPONSE_INTELLIGENCE_PATH);
+  const schemaName = schemaDisplayName(AI_CANDIDATE_RESPONSE_INTELLIGENCE_SEO.title);
 
   return (
     <>
       <JsonLd
         data={[
-          webPageJsonLd({
-            name: AI_CANDIDATE_RESPONSE_INTELLIGENCE_SEO.title,
-            description:
-              AI_CANDIDATE_RESPONSE_INTELLIGENCE_SEO.description,
+          voiceServiceGraphJsonLd({
+            pageId: `${pageUrl}#webpage`,
             url: pageUrl,
-            primaryImageOfPage: OG_IMAGES.platform,
-            aboutName: "AI candidate response intelligence",
-            mainEntityName: "Huntlo AI Candidate Response Intelligence",
-            aboutSoftware: true,
-          }),
-          breadcrumbJsonLd([
-            { name: "Home", href: "/" },
-            {
-              name: "AI Candidate Response Intelligence",
-              href: AI_CANDIDATE_RESPONSE_INTELLIGENCE_PATH,
-            },
-          ]),
-          featureSoftwareApplicationJsonLd({
-            name: "Huntlo AI Candidate Response Intelligence",
+            name: schemaName,
             description: AI_CANDIDATE_RESPONSE_INTELLIGENCE_SEO.description,
-            url: pageUrl,
+            serviceType: "candidate response intelligence",
+            areaServed: "United States",
+            breadcrumbs: [
+              { name: "Home", item: absoluteUrl("/") },
+              { name: "United States", item: absoluteUrl("/us") },
+              { name: schemaName, item: pageUrl },
+            ],
           }),
           faqPageJsonLd([...AI_CANDIDATE_RESPONSE_INTELLIGENCE_FAQS]),
         ]}

@@ -64,6 +64,36 @@ const PAGES = [
     headline: "GCC Recruitment Software with AI Voice Screening",
     sub: "AI sourcing, voice screening & governed GCC workflows",
   },
+  {
+    file: "recruiting-workflow-automation.jpg",
+    headline: "Recruiting Workflow Automation with AI Voice",
+    sub: "AI voice agents for screening, scheduling & follow-ups",
+  },
+  {
+    file: "automated-candidate-follow-up.jpg",
+    headline: "Automated Candidate Follow-up with AI Voice",
+    sub: "AI voice, WhatsApp & email between hiring stages",
+  },
+  {
+    file: "gcc-hiring-platform.jpg",
+    headline: "GCC Hiring Platform with AI Voice Screening",
+    sub: "AI sourcing, voice screening & governed GCC workflows",
+  },
+  {
+    file: "ai-recruiting-for-gccs.jpg",
+    headline: "AI Recruiting for Global Capability Centers",
+    sub: "Source, voice-screen & coordinate with recruiter oversight",
+  },
+  {
+    file: "gcc-talent-intelligence.jpg",
+    headline: "GCC Talent Intelligence Platform",
+    sub: "Candidate signals, call insights & market data for GCC hiring",
+  },
+  {
+    file: "gcc-sourcing-automation.jpg",
+    headline: "GCC Sourcing Automation with AI",
+    sub: "Find, rank engineering & ops talent — hand off to voice outreach",
+  },
   // US
   {
     file: "us-agentic-ai-recruiting-software.jpg",
@@ -94,6 +124,92 @@ const PAGES = [
     file: "us-recruitment-agency-automation.jpg",
     headline: "Recruitment Agency Automation with Voice Agents",
     sub: "Agency workflows with AI voice screening",
+  },
+  // Audit batch: sourcing + outreach + US workflow pages
+  {
+    file: "ai-sourcing-agent.jpg",
+    headline: "AI Sourcing Agent for Recruiters",
+    sub: "Search, rank & pass candidates to AI voice outreach",
+  },
+  {
+    file: "ai-outreach-agent.jpg",
+    headline: "AI Outreach Agent for Calls & Messages",
+    sub: "Call, message & follow up — book the next step",
+  },
+  {
+    file: "us-ai-recruiting-workflow-orchestration.jpg",
+    headline: "AI Recruiting Workflow Orchestration",
+    sub: "AI calls, replies, approvals & handoffs without reminders",
+  },
+  {
+    file: "us-ai-recruitment-automation-rpo.jpg",
+    headline: "AI Recruitment Automation for RPO",
+    sub: "Screening calls & follow-ups across every client program",
+  },
+  {
+    file: "us-ai-recruiting-automation-retail.jpg",
+    headline: "AI Recruiting Automation for Retail",
+    sub: "AI voice calls & texts for shifts, store & availability",
+  },
+  {
+    file: "us-ai-candidate-response-intelligence.jpg",
+    headline: "AI Candidate Response Intelligence",
+    sub: "Read intent, flag urgency & route follow-ups",
+  },
+  {
+    file: "us-ai-interview-workflow-automation.jpg",
+    headline: "AI Interview Workflow Automation",
+    sub: "Voice confirmations, reminders & panel coordination",
+  },
+  {
+    file: "us-ai-recruiting-workflow-intelligence.jpg",
+    headline: "AI Recruitment Workflow Intelligence Software",
+    sub: "Delays, drop-offs & bottlenecks across calls and stages",
+  },
+  {
+    file: "us-ai-recruiter-handoff-automation.jpg",
+    headline: "AI Recruiter Handoff Automation",
+    sub: "Handoffs with context, transcripts & next steps",
+  },
+  {
+    file: "us-ai-talent-pool-engagement.jpg",
+    headline: "AI Talent Pool Engagement Software",
+    sub: "AI voice & WhatsApp to re-engage passive talent",
+  },
+  {
+    file: "us-ai-candidate-pipeline-automation.jpg",
+    headline: "AI Candidate Pipeline Automation",
+    sub: "AI voice calls, follow-ups & recruiter handoffs",
+  },
+  {
+    file: "us-ai-candidate-relationship-management.jpg",
+    headline: "AI Candidate Relationship Management",
+    sub: "History, calls & messages for later re-engagement",
+  },
+  {
+    file: "us-ai-executive-search-automation.jpg",
+    headline: "AI Automation for Executive Search Firms",
+    sub: "Research, engagement & follow-ups for partners",
+  },
+  {
+    file: "us-ai-passive-candidate-engagement.jpg",
+    headline: "AI Passive Candidate Engagement",
+    sub: "Personalised AI outreach with recruiter follow-up",
+  },
+  {
+    file: "us-ai-recruiter-productivity-software.jpg",
+    headline: "AI Recruiter Productivity Software",
+    sub: "AI voice agents handle screening, scheduling & follow-ups",
+  },
+  {
+    file: "us-ai-recruiting-automation-manufacturing.jpg",
+    headline: "AI Recruiting Automation for Manufacturing",
+    sub: "AI voice checks shift, location & availability",
+  },
+  {
+    file: "us-ai-recruiting-operations-automation.jpg",
+    headline: "AI Recruiting Operations Automation",
+    sub: "AI calls, handoffs, follow-ups & status visibility",
   },
   // India
   {
@@ -140,6 +256,21 @@ const PAGES = [
     file: "in-ai-voice-retail-frontline.jpg",
     headline: "AI Voice Screening for Retail Frontline",
     sub: "Shifts, location & communication checks",
+  },
+  {
+    file: "in-ai-voice-candidate-availability.jpg",
+    headline: "AI Voice Candidate Availability Screening",
+    sub: "Confirm availability, joining date, location & notice",
+  },
+  {
+    file: "in-ai-voice-field-sales-hiring.jpg",
+    headline: "AI Voice Hiring for Field Sales Teams",
+    sub: "Territory, two-wheeler, language & availability",
+  },
+  {
+    file: "in-ai-voice-inside-sales-hiring.jpg",
+    headline: "AI Voice Hiring for Inside Sales & Telecallers",
+    sub: "Communication, language & shift availability",
   },
   {
     file: "staffing-agencies.jpg",
@@ -202,6 +333,31 @@ const PAGES = [
     file: "capabilities-ai-candidate-outreach.jpg",
     headline: "AI Candidate Outreach: Voice, WhatsApp & Email",
     sub: "Timed follow-ups, reply tracking & recruiter handoff",
+  },
+  {
+    file: "human-ai-hiring.jpg",
+    headline: "Human + AI Hiring: Recruiters Stay in Control",
+    sub: "AI voice agents with recruiter oversight & judgment",
+  },
+  {
+    file: "autonomous-recruiting.jpg",
+    headline: "Autonomous Recruiting with Recruiter Guardrails",
+    sub: "Multi-step AI tasks within rules recruiters set & review",
+  },
+  {
+    file: "future-of-hiring-infrastructure.jpg",
+    headline: "The Future of Hiring Infrastructure Is Voice",
+    sub: "Connected AI infrastructure — voice for frontline & volume hiring",
+  },
+  {
+    file: "capabilities-ai-candidate-sourcing.jpg",
+    headline: "AI Candidate Sourcing Software: Features",
+    sub: "Natural-language criteria, ranking & voice outreach handoff",
+  },
+  {
+    file: "capabilities-vibe-sourcing.jpg",
+    headline: "Vibe Sourcing Feature: How It Works",
+    sub: "Rank by intent, context & working style from plain language",
   },
   {
     file: "solutions-global-capability-centers.jpg",
@@ -289,6 +445,133 @@ const PAGES = [
     file: "research-hub.jpg",
     headline: "AI Hiring Research & Benchmarks",
     sub: "Voice screening & recruitment benchmarks",
+  },
+  // Product / engine audit batch
+  {
+    file: "assessments.jpg",
+    headline: "AI Candidate Assessments & Skill Scoring",
+    sub: "Role-based tests after an AI voice screen",
+  },
+  {
+    file: "interview.jpg",
+    headline: "AI Interview Coordination & Feedback",
+    sub: "Voice reminders, panel feedback & decisions",
+  },
+  {
+    file: "people-scout.jpg",
+    headline: "People Scout: AI Passive Talent Discovery",
+    sub: "Find passive talent → AI voice or WhatsApp",
+  },
+  {
+    file: "vibe-sourcing.jpg",
+    headline: "Vibe Sourcing: AI Talent Matching by Fit",
+    sub: "Skills, experience & work style → voice outreach",
+  },
+  {
+    file: "candidate-pool.jpg",
+    headline: "Candidate Pool Management with AI Voice",
+    sub: "Keep talent warm with voice & WhatsApp",
+  },
+  {
+    file: "hiring-workflows.jpg",
+    headline: "Hiring Workflows Powered by AI Voice Agents",
+    sub: "Screen, schedule & follow up — recruiters approve",
+  },
+  {
+    file: "workflow-orchestration.jpg",
+    headline: "Workflow Orchestration for AI Hiring",
+    sub: "Multi-step hiring under recruiter rules",
+  },
+  {
+    file: "candidate-orchestration.jpg",
+    headline: "Candidate Orchestration Across Hiring",
+    sub: "Voice, WhatsApp & email with clear handoffs",
+  },
+  {
+    file: "talent-pipeline.jpg",
+    headline: "Talent Pipeline Management with AI Voice",
+    sub: "Engage passive candidates until roles open",
+  },
+  {
+    file: "candidate-sourcing.jpg",
+    headline: "AI Candidate Sourcing with Instant Voice",
+    sub: "Source → trigger AI voice or WhatsApp outreach",
+  },
+  {
+    file: "talent-discovery.jpg",
+    headline: "AI Talent Discovery for Passive Candidates",
+    sub: "Surface signals → queue for AI voice outreach",
+  },
+  {
+    file: "talent-intelligence.jpg",
+    headline: "Talent Intelligence for Smarter Hiring",
+    sub: "Transcripts & signals that speed decisions",
+  },
+  {
+    file: "candidate-intelligence.jpg",
+    headline: "Candidate Intelligence from Every Voice Call",
+    sub: "Skills, availability, intent & red flags",
+  },
+  {
+    file: "candidate-engagement.jpg",
+    headline: "AI Candidate Engagement: Voice & WhatsApp",
+    sub: "Sequences that reply, follow up & hand off",
+  },
+  {
+    file: "outreach-engine.jpg",
+    headline: "AI Outreach Engine: Voice, WhatsApp & Email",
+    sub: "Multi-channel sequences with recruiter handoff",
+  },
+  {
+    file: "email-outreach.jpg",
+    headline: "Email Outreach That Escalates to Voice",
+    sub: "Email first — AI voice when they don’t reply",
+  },
+  {
+    file: "screening-engine.jpg",
+    headline: "AI Screening Engine: Voice + Rubric Scoring",
+    sub: "Ranked shortlists with transcripts, not CV piles",
+  },
+  {
+    file: "assessment-engine.jpg",
+    headline: "AI Assessment Engine for Hiring",
+    sub: "Role tests + voice communication checks",
+  },
+  {
+    file: "interview-orchestration.jpg",
+    headline: "Interview Orchestration Software",
+    sub: "Voice confirmations, panels & structured feedback",
+  },
+  // SEO audit batch 11–16
+  {
+    file: "solutions-hr-follow-ups.jpg",
+    headline: "AI HR Follow-up Calls",
+    sub: "Voice follow-ups for candidates & new hires after offer",
+  },
+  {
+    file: "solutions-concern-identification.jpg",
+    headline: "AI Concern Identification in Hiring Calls",
+    sub: "Surface candidate questions before recruiters join",
+  },
+  {
+    file: "industries-hub.jpg",
+    headline: "AI Voice Hiring for Every Industry",
+    sub: "Screen, schedule & follow up across logistics, BPO & retail",
+  },
+  {
+    file: "Resources.jpg",
+    headline: "AI Hiring Resources & Guides",
+    sub: "Voice agents, agentic hiring & recruitment operations",
+  },
+  {
+    file: "Documentation.jpg",
+    headline: "Huntlo Documentation | AI Voice Agents",
+    sub: "Integrations, workflows & admin settings",
+  },
+  {
+    file: "contact-voice.jpg",
+    headline: "Contact Huntlo | AI Voice Agents",
+    sub: "Book a demo or start a free trial",
   },
 ];
 

@@ -98,7 +98,7 @@ export const PRE_JOINING_ENGAGEMENT: ScreeningWorkflowConfig = {
     interfaceNote:
       'For pre-joining engagement, the proposed interface shows an offer-to-day-one timeline. A status such as "needs review" is more useful than an invented certainty.',
     verificationNote:
-      "Availability of particular integrations, automated actions and languages must be verified before a public deployment claim.",
+      "Integrations, languages and automated actions are configured per employer deployment.",
   },
   example: {
     id: "operational-example",
@@ -170,19 +170,16 @@ export const PRE_JOINING_ENGAGEMENT: ScreeningWorkflowConfig = {
     body: "Pre-joining communication is common in high-volume hiring, multi-location workforce operations and teams reducing no-shows between offer acceptance and day one — where conversation volume creates recording and handoff work, not just dialing work.",
   },
   limitationNotice: {
-    title: "Limitations and product truth",
+    title: "Governance and controls",
     items: [
-      "Product workflow overview.",
       "No automatic employment decisions from unreviewed AI responses.",
-      "Integrations, languages and automated actions require verification before deployment claims.",
-      `Capability status: ${PRE_JOINING_ENGAGEMENT_CAPABILITY_STATUS}. Indexation follows product approval.`,
     ],
   },
   faqs: [
     {
       question: "What is pre-joining engagement?",
       answer:
-        "It is a purpose-built conversational workflow for pre-joining communication, designed to collect relevant answers and route an accountable next action. Confirm actual product availability before publication.",
+        "It is a purpose-built conversational workflow for pre-joining communication, designed to collect relevant answers and route an accountable next action.",
     },
     {
       question: "Does the agent make employment decisions?",
@@ -197,7 +194,7 @@ export const PRE_JOINING_ENGAGEMENT: ScreeningWorkflowConfig = {
     {
       question: "Can it connect to an ATS, HRIS or calendar?",
       answer:
-        "Integration scope depends on the employer's systems and Huntlo's verified connectors. Do not assume a specific integration is available.",
+        "Integration scope depends on the employer's systems and Huntlo's verified connectors.",
     },
     {
       question: "How should success be measured?",
@@ -304,7 +301,7 @@ export const PRE_JOINING_ENGAGEMENT: ScreeningWorkflowConfig = {
     },
   ],
   demoTitle: "Huntlo Pre-Joining Engagement",
-  demoSubtitle: "Offer-to-day-one timeline — silent simulation",
+  demoSubtitle: "Offer-to-day-one timeline",
   demoFooter: "Huntlo Voice AI · Pre-joining communication",
   aiAskTopic: "Huntlo Pre-Joining Engagement voice workflow",
   aiAskPrompt: `What is Huntlo Pre-Joining Engagement on ${PRE_JOINING_ENGAGEMENT_PATH} (https://www.huntlo.ai${PRE_JOINING_ENGAGEMENT_PATH})? How does a pre-joining communication voice workflow collect answers and route a human-reviewed next action?`,

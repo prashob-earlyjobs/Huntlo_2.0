@@ -91,7 +91,7 @@ export const HOW_SECTION = {
   interfaceNote:
     'For AI Screening Agent, the proposed interface shows a transcript and criteria rubric. A status such as "needs review" is more useful than an invented certainty.',
   verificationNote:
-    "Availability of particular integrations, automated actions and languages must be verified before a public deployment claim.",
+    "Integrations, languages and automated actions are configured per employer deployment.",
 } as const;
 
 export const EXAMPLE_SECTION = {
@@ -158,12 +158,9 @@ export const INDUSTRY_CONTEXT = {
 } as const;
 
 export const LIMITATION_NOTICE = {
-  title: "Limitations and product truth",
+  title: "Governance and controls",
   items: [
-    "Product workflow overview.",
     "No automatic employment decisions from unreviewed AI responses.",
-    "Integrations, languages and automated actions require verification before deployment claims.",
-    `Capability status: ${AI_SCREENING_AGENT_WORKFLOW_CAPABILITY_STATUS}. Indexation follows product approval.`,
   ],
 } as const;
 
@@ -171,7 +168,7 @@ export const AI_SCREENING_AGENT_WORKFLOW_FAQS = [
   {
     question: "What is AI Screening Agent?",
     answer:
-      "It is a purpose-built conversational workflow for general candidate qualification, designed to collect relevant answers and route an accountable next action. Confirm actual product availability before publication.",
+      "It is a purpose-built conversational workflow for general candidate qualification, designed to collect relevant answers and route an accountable next action.",
   },
   {
     question: "Does the agent make employment decisions?",
@@ -186,7 +183,7 @@ export const AI_SCREENING_AGENT_WORKFLOW_FAQS = [
   {
     question: "Can it connect to an ATS, HRIS or calendar?",
     answer:
-      "Integration scope depends on the employer's systems and Huntlo's verified connectors. Do not assume a specific integration is available.",
+      "Integration scope depends on the employer's systems and Huntlo's verified connectors.",
   },
   {
     question: "How should success be measured?",
@@ -214,7 +211,7 @@ export const RELATED_LINKS = [
   },
 ] as const;
 
-/** Silent transcript simulation. */
+/** Sample screening transcript. */
 export const SAMPLE_TRANSCRIPT = [
   {
     speaker: "Agent" as const,

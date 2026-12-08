@@ -57,11 +57,6 @@ export function AiVoiceSecurityFacilityStaffingWorkflow({
                 ))}
               </div>
             </div>
-
-            <p className="mt-5 text-sm leading-relaxed text-[#8a93a8]">
-              This workflow is illustrative and must be verified before being
-              presented as Huntlo functionality.
-            </p>
           </motion.div>
 
           <div className="space-y-3">

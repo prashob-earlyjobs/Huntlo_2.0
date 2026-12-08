@@ -98,15 +98,15 @@ const RPO: SolutionPage = {
     startWith: "Per-requisition workspaces, outreach and voice screening",
   },
   seo: {
-    title: "AI Platform for RPO Companies | Huntlo",
+    title: "AI Platform for RPO Providers | Huntlo",
     description:
-      "Run sourcing, outreach, screening and scheduling for every client program from one workspace. See how Huntlo supports RPO delivery teams with AI agents and recruiter control.",
+      "Run sourcing, AI voice screening, outreach and scheduling for every RPO client program from one workspace, with per-client reporting.",
   },
   hero: {
     title: "AI Recruiting Platform for RPO Delivery Teams",
     accent: "Deliver every client program from one connected layer.",
     summary:
-      "Run sourcing, outreach, preliminary screening and interview scheduling across client requisitions while recruiters keep ownership of submissions, relationships and hiring recommendations.",
+      "Run sourcing, AI voice screening, outreach and scheduling for every RPO client program from one workspace—with per-client campaign controls and reporting—while recruiters keep ownership of submissions, relationships and hiring recommendations.",
     chips: [
       "Workspace per requisition",
       "Email + WhatsApp outreach",
@@ -115,8 +115,8 @@ const RPO: SolutionPage = {
     ],
   },
   answer: {
-    question: "What is an AI platform for RPO companies?",
-    text: "An AI platform for RPO companies runs the repeatable steps of recruiting — sourcing, outreach, screening and scheduling — across many client programs at once, so delivery teams can take on more requisitions without adding the same amount of manual work. In Huntlo, AI agents execute those steps inside each client's workflow, and recruiters review every shortlist and own client communication.",
+    question: "What is an AI platform for RPO providers?",
+    text: "An AI platform for RPO providers runs sourcing, AI voice screening, outreach and scheduling for every client program from one workspace, with per-client controls and reporting so delivery teams can take on more requisitions without proportional manual work. In Huntlo, separate campaign workspaces keep each client program isolated; AI voice screening and outreach run inside guardrails you set per requisition, and recruiters review every shortlist before submission.",
   },
   visual: {
     input: { label: "Client program", text: "Client A · Operations hiring across three cities" },
@@ -302,6 +302,16 @@ const RPO: SolutionPage = {
   ],
   related: [
     {
+      title: "AI Voice Recruiter",
+      href: "/ai-voice-recruiter",
+      description: "AI voice agents for screening, scheduling and follow-ups.",
+    },
+    {
+      title: "Huntlo Voice AI",
+      href: "/platform/voice-ai",
+      description: "Platform layer for Huntlo voice agents.",
+    },
+    {
       href: "/solutions/it-staffing",
       title: "AI Platform for IT Staffing",
       description: "Technical sourcing and screening for staffing desks.",
@@ -340,15 +350,15 @@ const EXECUTIVE_SEARCH: SolutionPage = {
     startWith: "Market mapping and candidate prioritization",
   },
   seo: {
-    title: "AI Platform for Executive Search Firms | Huntlo",
+    title: "AI Support for Executive Search Firms | Huntlo",
     description:
-      "Map senior talent, prioritize candidates and coordinate outreach for every search. See how Huntlo supports executive search consultants while partners own every relationship.",
+      "Support executive search with AI research coordination, candidate engagement and follow-ups so partners focus on relationships.",
   },
   hero: {
-    title: "AI Platform for Executive Search Firms",
+    title: "AI Support for Executive Search Firms",
     accent: "Map senior talent faster. Keep every relationship personal.",
     summary:
-      "Build senior-talent market maps, prioritise relevant leaders and coordinate discreet outreach while consultants own every relationship, assessment and shortlist recommendation.",
+      "Support retained searches with AI research coordination, candidate engagement and follow-ups—while partners and consultants own every client relationship, approach and shortlist recommendation.",
     chips: [
       "Intent-based talent mapping",
       "Trajectory and domain signals",
@@ -357,8 +367,8 @@ const EXECUTIVE_SEARCH: SolutionPage = {
     ],
   },
   answer: {
-    question: "What is an AI platform for executive search?",
-    text: "An AI platform for executive search helps search firms research markets, identify and prioritize senior candidates, and coordinate outreach and scheduling, so consultants spend more of their time with clients and candidates. In Huntlo, AI handles research and coordination; consultants decide who to approach, how to approach them and whom to present.",
+    question: "What is AI support for executive search firms?",
+    text: "AI support for executive search firms handles research coordination, candidate engagement and follow-ups so partners and consultants can spend time on client relationships and senior conversations—not list building and scheduling admin. Huntlo helps map markets, prioritize leaders and coordinate discreet outreach; partners and consultants decide who to approach, what to say and whom to present. Where voice follow-ups fit your process, Huntlo AI voice screening can run alongside consultant-led approaches.",
   },
   visual: {
     input: {
@@ -546,6 +556,16 @@ const EXECUTIVE_SEARCH: SolutionPage = {
   ],
   related: [
     {
+      title: "AI Voice Recruiter",
+      href: "/ai-voice-recruiter",
+      description: "AI voice agents for screening, scheduling and follow-ups.",
+    },
+    {
+      title: "Huntlo Voice AI",
+      href: "/platform/voice-ai",
+      description: "Platform layer for Huntlo voice agents.",
+    },
+    {
       href: "/capabilities/vibe-sourcing",
       title: "Vibe Sourcing",
       description: "Discovery based on working style and team fit, not just keywords.",
@@ -584,15 +604,15 @@ const IT_STAFFING: SolutionPage = {
     startWith: "Skill-depth matching and availability screens",
   },
   seo: {
-    title: "AI Platform for IT Staffing Agencies | Huntlo",
+    title: "AI Voice Screening for IT Staffing | Huntlo",
     description:
-      "Source developers and engineers by skill depth, screen availability and rates by voice, and submit reviewed shortlists. See how Huntlo helps IT staffing teams move on technical requisitions.",
+      "Screen IT candidates faster with AI voice calls that check skills, availability and notice period before a recruiter joins.",
   },
   hero: {
-    title: "AI Recruiting Platform for IT Staffing Agencies",
+    title: "AI Voice Screening for IT Staffing",
     accent: "Fill technical requisitions faster with skill-aware sourcing.",
     summary:
-      "Find engineers by skill depth rather than keywords, confirm availability and rates with preliminary voice screens, and submit recruiter-reviewed shortlists while client requisitions are still open.",
+      "Screen IT candidates faster with AI voice calls that check skills, availability and notice period before a recruiter joins—then submit recruiter-reviewed shortlists while client requisitions are still open.",
     chips: [
       "Skill-depth matching",
       "Availability and rate screens",
@@ -601,8 +621,8 @@ const IT_STAFFING: SolutionPage = {
     ],
   },
   answer: {
-    question: "What is an AI platform for IT staffing?",
-    text: "An AI platform for IT staffing helps agencies source, screen and submit technical candidates — developers, engineers, data and cloud specialists — quickly enough to compete on open requisitions. Huntlo matches candidates on skill depth and seniority, runs preliminary screens on availability and rates, and keeps recruiters in charge of every submission.",
+    question: "What is AI voice screening for IT staffing?",
+    text: "AI voice screening for IT staffing uses AI voice calls to check skills, availability and notice period before a recruiter joins the conversation—so desks can respond faster on open requisitions without making every first call by hand. Huntlo matches candidates on skill depth and seniority, runs configured voice screens with transcripts for review, and keeps recruiters in charge of every submission.",
   },
   visual: {
     input: { label: "Client requisition", text: "Senior Java developer · contract · hybrid" },
@@ -787,6 +807,16 @@ const IT_STAFFING: SolutionPage = {
   ],
   related: [
     {
+      title: "AI Voice Recruiter",
+      href: "/ai-voice-recruiter",
+      description: "AI voice agents for screening, scheduling and follow-ups.",
+    },
+    {
+      title: "Huntlo Voice AI",
+      href: "/platform/voice-ai",
+      description: "Platform layer for Huntlo voice agents.",
+    },
+    {
       href: "/solutions/rpo",
       title: "AI Platform for RPO Companies",
       description: "Multi-client delivery for RPO programs.",
@@ -825,15 +855,15 @@ const HEALTHCARE: SolutionPage = {
     startWith: "WhatsApp outreach, availability screens and self-scheduling",
   },
   seo: {
-    title: "AI Healthcare Recruitment Software | Huntlo",
+    title: "AI Voice Hiring for Healthcare Recruitment | Huntlo",
     description:
-      "Reach nurses, allied health and support staff with Email and WhatsApp outreach, voice screens and self-scheduling. Recruiters keep control of credential checks and hiring decisions.",
+      "Screen healthcare candidates with AI voice calls that check shifts, location, certifications and availability.",
   },
   hero: {
-    title: "AI Recruitment Software for Healthcare Hiring",
+    title: "AI Voice Hiring for Healthcare Recruitment",
     accent: "Reach clinical talent faster, with recruiters on every decision.",
     summary:
-      "Engage nurses, allied health professionals and support staff over Email and WhatsApp, confirm shift preferences by voice and schedule around rosters, while recruiters verify credentials and make every hiring decision.",
+      "Screen healthcare candidates with AI voice calls that check shifts, location, certifications and availability—then schedule around rosters while recruiters verify credentials and make every hiring decision.",
     chips: [
       "Shift and availability screens",
       "WhatsApp outreach",
@@ -842,8 +872,8 @@ const HEALTHCARE: SolutionPage = {
     ],
   },
   answer: {
-    question: "What is AI healthcare recruitment?",
-    text: "AI healthcare recruitment uses AI to handle the repetitive parts of hiring clinical and non-clinical staff — finding candidates, outreach, preliminary screening and interview scheduling — so recruiters can focus on credential verification, compliance and candidate relationships. Huntlo automates engagement and coordination; it does not verify licences or make clinical judgments.",
+    question: "What is AI voice hiring for healthcare recruitment?",
+    text: "AI voice hiring for healthcare recruitment uses AI voice calls to check shifts, location, certifications and availability as screening questions—not to verify licences—so recruiters can focus on credential checks, compliance and candidate relationships. Huntlo runs outreach and AI voice screening between shifts; your team keeps licence verification and clinical hiring decisions.",
   },
   visual: {
     input: { label: "Hiring need", text: "Registered nurses · ICU · rotating shifts" },
@@ -1028,6 +1058,16 @@ const HEALTHCARE: SolutionPage = {
   ],
   related: [
     {
+      title: "AI Voice Recruiter",
+      href: "/ai-voice-recruiter",
+      description: "AI voice agents for screening, scheduling and follow-ups.",
+    },
+    {
+      title: "Huntlo Voice AI",
+      href: "/platform/voice-ai",
+      description: "Platform layer for Huntlo voice agents.",
+    },
+    {
       href: "/solutions/manufacturing-recruitment",
       title: "AI Manufacturing Recruitment",
       description: "Shift-based hiring across plants and sites.",
@@ -1066,15 +1106,15 @@ const MANUFACTURING: SolutionPage = {
     startWith: "WhatsApp outreach and shift and location screens",
   },
   seo: {
-    title: "AI Manufacturing Recruitment Software | Huntlo",
+    title: "AI Voice Hiring for Manufacturing Recruitment | Huntlo",
     description:
-      "Hire plant, production and engineering talent across sites. Huntlo runs WhatsApp outreach, shift and location screens and interview scheduling so recruiters can focus on skills and fit.",
+      "Hire plant and production workers faster with AI voice calls that check shifts, location and availability across sites.",
   },
   hero: {
-    title: "AI Recruitment Software for Manufacturing Hiring",
+    title: "AI Voice Hiring for Manufacturing Recruitment",
     accent: "Staff every shift and site with less manual coordination.",
     summary:
-      "Reach operators, technicians and engineers across sites, screen availability and shift fit, and coordinate interviews while plant teams retain skills, safety and hiring decisions.",
+      "Hire plant and production workers faster with AI voice calls that check shifts, location and availability across sites—then coordinate site interviews while plant teams retain skills, safety and hiring decisions.",
     chips: [
       "Multi-site hiring",
       "WhatsApp-first outreach",
@@ -1083,8 +1123,8 @@ const MANUFACTURING: SolutionPage = {
     ],
   },
   answer: {
-    question: "What is AI manufacturing recruitment?",
-    text: "AI manufacturing recruitment applies AI to the repetitive work of hiring production, maintenance, quality and engineering staff — sourcing, outreach, preliminary screening and interview scheduling across plants and shifts. Huntlo automates that execution so recruiters and plant managers can focus on skills, safety and fit.",
+    question: "What is AI voice hiring for manufacturing recruitment?",
+    text: "AI voice hiring for manufacturing recruitment uses AI voice calls to check shifts, location and availability across sites before recruiters or plant leaders interview—reducing the scheduling chase on high-volume frontline hiring. Huntlo combines outreach with AI voice screening and self-scheduling so teams can staff plants consistently.",
   },
   visual: {
     input: { label: "Plant requirement", text: "CNC operators · night shift · two sites" },
@@ -1270,6 +1310,16 @@ const MANUFACTURING: SolutionPage = {
   ],
   related: [
     {
+      title: "AI Voice Recruiter",
+      href: "/ai-voice-recruiter",
+      description: "AI voice agents for screening, scheduling and follow-ups.",
+    },
+    {
+      title: "Huntlo Voice AI",
+      href: "/platform/voice-ai",
+      description: "Platform layer for Huntlo voice agents.",
+    },
+    {
       href: "/solutions/bpo-recruitment",
       title: "AI BPO Recruitment",
       description: "High-volume screening and scheduling.",
@@ -1308,15 +1358,15 @@ const BPO: SolutionPage = {
     startWith: "Voice screening and automated follow-ups",
   },
   seo: {
-    title: "AI BPO Recruitment Software for High-Volume Hiring | Huntlo",
+    title: "AI BPO Recruitment Software for Volume Hiring | Huntlo",
     description:
-      "Screen and schedule large applicant volumes for customer support and operations roles. Huntlo runs voice screens, WhatsApp follow-ups and self-scheduling while recruiters make the final call.",
+      "Screen and schedule large BPO applicant volumes with AI voice calls that check communication, shifts and availability for support roles.",
   },
   hero: {
-    title: "AI Recruitment Software for High-Volume BPO Hiring",
+    title: "AI BPO Recruitment Software for Volume Hiring",
     accent: "Run high-volume hiring without high-volume busywork.",
     summary:
-      "Engage large applicant pools, run preliminary voice screens that capture spoken responses, and book interviews automatically, while recruiters own final assessments and ramp plans.",
+      "Screen and schedule large BPO applicant volumes with AI voice calls that check communication, shifts and availability for support roles—while recruiters own final assessments and ramp plans.",
     chips: [
       "High-volume screening",
       "Voice screens with transcripts",
@@ -1325,8 +1375,8 @@ const BPO: SolutionPage = {
     ],
   },
   answer: {
-    question: "What is AI BPO recruitment?",
-    text: "AI BPO recruitment uses AI to manage the volume in business process outsourcing hiring — engaging applicants, running preliminary voice screens, sending follow-ups and scheduling interviews for customer support, operations and back-office roles. Huntlo automates that execution; recruiters review results and make every hiring decision.",
+    question: "What is AI BPO recruitment software for volume hiring?",
+    text: "AI BPO recruitment software for volume hiring screens and schedules large applicant pools with AI voice calls that check communication, shifts and availability for support roles—before recruiters run final rounds. Huntlo engages applicants on WhatsApp and Email, captures spoken responses in transcripts for review, and books interviews automatically. Recruiters set questions, override scores and make every hiring decision.",
   },
   visual: {
     input: { label: "Ramp requirement", text: "Customer support associates · voice process" },
@@ -1510,6 +1560,16 @@ const BPO: SolutionPage = {
     },
   ],
   related: [
+    {
+      title: "AI Voice Recruiter",
+      href: "/ai-voice-recruiter",
+      description: "AI voice agents for screening, scheduling and follow-ups.",
+    },
+    {
+      title: "Huntlo Voice AI",
+      href: "/platform/voice-ai",
+      description: "Platform layer for Huntlo voice agents.",
+    },
     {
       href: "/solutions/campus-recruitment",
       title: "AI Campus Recruitment",
@@ -1812,13 +1872,13 @@ const CAMPUS: SolutionPage = {
   seo: {
     title: "AI Campus Recruitment Software | Huntlo",
     description:
-      "Manage campus drives and graduate hiring at scale. Huntlo runs student outreach, assessments, voice screens and interview scheduling so campus teams can focus on employer brand and selection.",
+      "Run campus drives at scale: AI voice calls to students, assessments, screening and interview scheduling for graduate hiring.",
   },
   hero: {
     title: "AI Campus Recruitment Software for Graduate Hiring",
     accent: "Run campus drives at scale, without the spreadsheets.",
     summary:
-      "Engage students across institutions, run role-based assessments and preliminary voice screens, and schedule interview rounds, while recruiters and hiring managers select every hire.",
+      "Run campus drives at scale with AI voice calls to students, role-based assessments, screening and interview-round scheduling—while recruiters and hiring managers select every hire.",
     chips: [
       "Multi-campus drives",
       "Role-based assessments",
@@ -1827,8 +1887,8 @@ const CAMPUS: SolutionPage = {
     ],
   },
   answer: {
-    question: "What is AI campus recruitment?",
-    text: "AI campus recruitment uses AI to manage the volume and coordination of graduate and intern hiring — student outreach, assessments, preliminary screening and interview scheduling across campuses. Huntlo automates those steps so campus teams can focus on employer brand, institution relationships and final selection.",
+    question: "What is AI campus recruitment software?",
+    text: "AI campus recruitment software runs campus drives at scale with AI voice calls to students, assessments, screening and interview scheduling for graduate hiring—so campus teams can focus on employer brand, placement relationships and final selection. Huntlo sends invitations and reminders, scores assessments, runs configured voice screens on interest and availability, and coordinates interview rounds.",
   },
   visual: {
     input: { label: "Campus drive", text: "Graduate engineer trainees · six campuses" },
@@ -2012,6 +2072,16 @@ const CAMPUS: SolutionPage = {
     },
   ],
   related: [
+    {
+      title: "AI Voice Recruiter",
+      href: "/ai-voice-recruiter",
+      description: "AI voice agents for screening, scheduling and follow-ups.",
+    },
+    {
+      title: "Huntlo Voice AI",
+      href: "/platform/voice-ai",
+      description: "Platform layer for Huntlo voice agents.",
+    },
     {
       href: "/solutions/bpo-recruitment",
       title: "AI BPO Recruitment",
