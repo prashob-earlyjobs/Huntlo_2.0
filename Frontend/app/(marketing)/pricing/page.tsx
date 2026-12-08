@@ -2,13 +2,14 @@ import { LandingFooter } from "@/components/landing/LandingFooter";
 import { LandingNav } from "@/components/landing/LandingNav";
 import { LandingPricingSection } from "@/components/landing/LandingPricingSection";
 import { JsonLd } from "@/components/seo/JsonLd";
-import { voiceOfferGraphJsonLd } from "@/lib/jsonLd";
+import { schemaDisplayName, voiceOfferGraphJsonLd } from "@/lib/jsonLd";
 import { fetchPublicPricingPlans } from "@/lib/pricingPlans";
 import { buildPageMetadata, OG_IMAGES } from "@/lib/siteMetadata";
 
 const title = "Huntlo Pricing for AI Voice Agents | Huntlo";
 const description =
   "Simple pricing for Huntlo AI voice agents. Start with a 7-day free trial. Call, screen and follow up at scale in Hindi, English and regional languages.";
+const schemaName = schemaDisplayName(title);
 
 export const metadata = buildPageMetadata({
   title,
@@ -27,11 +28,11 @@ export default async function PricingPage() {
         data={voiceOfferGraphJsonLd({
           pageId: "https://www.huntlo.ai/pricing#webpage",
           url: "https://www.huntlo.ai/pricing",
-          name: title,
+          name: schemaName,
           description,
           breadcrumbs: [
             { name: "Home", item: "https://www.huntlo.ai/" },
-            { name: "Pricing", item: "https://www.huntlo.ai/pricing" },
+            { name: schemaName, item: "https://www.huntlo.ai/pricing" },
           ],
         })}
       />

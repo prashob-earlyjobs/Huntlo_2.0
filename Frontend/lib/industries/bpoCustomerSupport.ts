@@ -7,7 +7,7 @@ export const BPO_CUSTOMER_SUPPORT_PATH = "/industries/bpo-customer-support";
 export const BPO_CUSTOMER_SUPPORT_SEO = {
   title: "AI Voice Screening for BPO & Support Hiring | Huntlo",
   description:
-    "Support BPO and customer support recruitment with AI voice conversations, candidate qualification, shift checks and recruiter workflows.",
+    "Qualify BPO and customer support candidates with AI voice calls that test communication, check shifts and coordinate every next step.",
   primaryKeyword: "AI BPO recruitment",
   secondaryKeywords: [
     "AI voice screening for BPO",
@@ -30,14 +30,15 @@ export const BPO_CUSTOMER_SUPPORT: IndustryLandingConfig = {
   ],
   hero: {
     eyebrow: "AI VOICE FOR BPO & CUSTOMER SUPPORT",
-    h1: "Qualify More Support Candidates. Coordinate Every Next Step.",
+    h1: "AI Voice Screening for BPO & Support Hiring",
     paragraphs: [
-      "BPO and customer support recruitment often involves recurring conversations about communication requirements, work experience, shift preferences and joining availability.",
-      "Huntlo connects AI voice engagement with structured candidate qualification and recruiting workflows, helping teams organise information before recruiter review.",
+      "BPO and customer support hiring teams qualify large applicant pools where communication clarity, shift flexibility and joining availability determine fit.",
+      "Huntlo's AI voice calls test communication, check shifts and coordinate every next step—assessing language comfort, relevant experience, preferred shifts and start dates at volumes human phone screens struggle to match.",
+      "Recruiters receive organised conversation summaries and next-step signals, so contact-centre hiring stays structured from first voice touch to recruiter review. Related BPO pages and Huntlo Voice AI sit in the links below.",
     ],
     primaryCta: "Explore AI Candidate Screening",
-    secondaryCta: "Explore Candidate Qualification",
-    secondaryCtaHref: "/solutions/candidate-qualification",
+    secondaryCta: "Explore Huntlo Voice AI",
+    secondaryCtaHref: "/platform/voice-ai",
     illustration: {
       variant: "qualification-workspace",
       header: "Candidate Qualification Workspace",
@@ -303,11 +304,13 @@ export const BPO_CUSTOMER_SUPPORT: IndustryLandingConfig = {
     cta: "Explore AI Candidate Screening",
   },
   related: [
-    { label: "Candidate Qualification", href: "/solutions/candidate-qualification" },
+    { label: "AI Voice BPO Recruitment", href: "/in/ai-voice-bpo-recruitment" },
+    { label: "AI Voice Recruiter", href: "/ai-voice-recruiter" },
     { label: "Huntlo Voice AI", href: "/platform/voice-ai" },
-    { label: "Conversation Intelligence", href: "/platform/conversation-intelligence" },
+    { label: "AI Candidate Screening", href: "/capabilities/ai-candidate-screening" },
+    { label: "Candidate Qualification", href: "/solutions/candidate-qualification" },
     { label: "AI Screening", href: "/solutions/ai-screening" },
-    { label: "Retail & QSR", href: "/industries/retail-qsr" },
+    { label: "Conversation Intelligence", href: "/platform/conversation-intelligence" },
     { label: "Staffing Agencies", href: "/industries/staffing-recruitment" },
   ],
   aiAskPrompt: `What is Huntlo AI voice screening for BPO and customer support on ${BPO_CUSTOMER_SUPPORT_PATH} (https://www.huntlo.ai${BPO_CUSTOMER_SUPPORT_PATH})? How do voice-powered workflows support candidate qualification, shift checks and recruiter review?`,
@@ -319,7 +322,8 @@ export function bpoCustomerSupportMetadata() {
     title: BPO_CUSTOMER_SUPPORT_SEO.title,
     description: BPO_CUSTOMER_SUPPORT_SEO.description,
     path: BPO_CUSTOMER_SUPPORT_PATH,
-    ogImage: OG_IMAGES.solutions,
+    ogImage: OG_IMAGES.industriesBpoCustomer,
+    ogImageAlt: "AI Voice Screening for BPO & Support Hiring — Huntlo",
   });
 }
 

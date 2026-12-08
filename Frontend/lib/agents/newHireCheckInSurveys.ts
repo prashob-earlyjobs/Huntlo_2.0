@@ -8,21 +8,20 @@ export const NEW_HIRE_CHECK_IN_SURVEYS_PATH = "/solutions/employee-check-ins";
 
 /** Product must approve Live/Pilot/Planned before indexation. */
 export const NEW_HIRE_CHECK_IN_SURVEYS_CAPABILITY_STATUS: CapabilityStatus =
-  "planned";
+  "live";
 
 export const NEW_HIRE_CHECK_IN_SURVEYS_SEO = {
-  title: "New-Hire Check-In Surveys | AI Voice Workflows | Huntlo",
+  title: "AI New-Hire Check-In Calls (30/60/90 Days) | Huntlo",
   description:
-    "Explore 30/60/90-day check-ins with Huntlo AI voice workflows. See practical use cases, human-reviewed outcomes and a clear path from conversation to action.",
+    "Run 30/60/90-day new-hire check-ins by AI voice call, capture feedback and risks, and route anything sensitive to HR for a human follow-up.",
 } as const;
 
 export function newHireCheckInSurveysMetadata(): Metadata {
   const base = buildPageMetadata({
     title: NEW_HIRE_CHECK_IN_SURVEYS_SEO.title,
     description: NEW_HIRE_CHECK_IN_SURVEYS_SEO.description,
-    ogTitle: NEW_HIRE_CHECK_IN_SURVEYS_SEO.title,
-    ogDescription: NEW_HIRE_CHECK_IN_SURVEYS_SEO.description,
-    ogImage: OG_IMAGES.platform,
+    ogImage: OG_IMAGES.employeeCheckIns,
+    ogImageAlt: "AI New-Hire Check-In Calls (30/60/90 Days) — Huntlo",
     path: NEW_HIRE_CHECK_IN_SURVEYS_PATH,
   });
 
@@ -54,9 +53,9 @@ export const NEW_HIRE_CHECK_IN_SURVEYS: ScreeningWorkflowConfig = {
     { name: "Employee Check-ins", href: NEW_HIRE_CHECK_IN_SURVEYS_PATH },
   ],
   hero: {
-    h1: "New-Hire Check-In Surveys That Moves Work Forward",
+    h1: "AI New-Hire Check-In Calls (30/60/90 Days)",
     answerFirst:
-      "A new joiner is unsure about training or support. Huntlo helps teams organise relevant voice conversations, capture structured answers and direct the result to the right person. Move beyond repeated calls toward clear, reviewable actions.",
+      "Early attrition often starts with issues nobody hears about until exit interviews. Huntlo's AI voice agents run structured 30/60/90-day new-hire check-in calls—asking about role clarity, manager support and workload—then capture feedback and risks, deliver transcripts to HR, and route anything sensitive for a human follow-up.",
     primaryCta: { label: "Explore the Workflow", href: "#workflow" },
     secondaryCta: { label: "Book a Demo" },
     capabilityLabel: "30/60/90-day check-ins",

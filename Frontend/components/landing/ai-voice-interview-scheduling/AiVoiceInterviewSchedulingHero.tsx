@@ -30,19 +30,23 @@ export function AiVoiceInterviewSchedulingHero({
             India Market
           </p>
           <h1 className="mt-5 max-w-xl text-[2rem] font-bold leading-[1.1] tracking-tight text-[#141b2b] sm:text-[2.45rem] md:text-[3.1rem] lg:text-[3.3rem]">
-            The Candidate Is Interested. The Interview Still Hasn&apos;t Been Confirmed.
+            AI interview scheduling with voice confirmations
           </h1>
           <p className="mt-6 max-w-xl text-base leading-relaxed text-[#434654] md:text-lg">
-            A recruiter speaks with a candidate who is interested in a job
-            opportunity. The role appears suitable. The candidate wants to
-            proceed. The next step should be straightforward: arrange an
-            interview. But scheduling often creates another round of work.
+            Schedule interviews and send AI voice confirmations and reminders in Hindi,
+            English and regional languages so candidates show up—with full transcripts and
+            recruiters approving every change.
           </p>
           <p className="mt-4 max-w-xl text-base leading-relaxed text-[#434654] md:text-lg">
-            AI voice interview scheduling refers to using automated voice
-            conversations to support availability checks, interview
-            confirmations, reminders and scheduling-related follow-ups — with
-            clear human intervention.
+            See{" "}
+            <Link href="/ai-voice-recruiter" className="font-semibold text-[#0050cb] underline-offset-2 hover:underline">
+              AI Voice Recruiter
+            </Link>{" "}
+            and{" "}
+            <Link href="/platform/voice-ai" className="font-semibold text-[#0050cb] underline-offset-2 hover:underline">
+              Voice AI
+            </Link>{" "}
+            for scheduling at scale.
           </p>
 
           <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:flex-wrap">

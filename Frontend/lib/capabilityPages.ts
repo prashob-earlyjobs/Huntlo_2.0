@@ -34,6 +34,8 @@ export type CapabilityPageContent = {
   name: string;
   /** Plural names ("AI Voice Interviews") take plural verbs in generated headings. */
   plural?: boolean;
+  /** SEO H1 — defaults to `name` when omitted. Prefer a descriptive H1 with use-case qualifier. */
+  h1?: string;
   seo: {
     title: string;
     description: string;
@@ -615,18 +617,21 @@ export const CAPABILITY_PAGES: CapabilityPageContent[] = [
   {
     slug: "ai-candidate-screening",
     name: "AI Candidate Screening",
+    h1: "AI Candidate Screening by Voice Call",
     seo: {
-      title: "AI Candidate Screening Software | Huntlo",
+      title: "AI Candidate Screening by Voice Call | Huntlo",
       description:
-        "AI candidate screening evaluates inbound applicants and sourced profiles against role criteria with context-aware rubrics, voice screening and recruiter review, so qualified talent reaches interviews with clear evidence.",
-      ogTitle: "AI Candidate Screening for Consistent, Context-Aware Qualification",
+        "Huntlo's AI voice agent calls every applicant, asks role-specific questions, checks availability and pay, then scores and shortlists with full transcripts.",
+      ogTitle: "AI Candidate Screening by Voice Call | Huntlo",
       ogDescription:
-        "See how Huntlo evaluates candidates against role criteria and hands qualified talent to assessments and interviews with full context.",
+        "Huntlo's AI voice agent calls every applicant, asks role-specific questions, checks availability and pay, then scores and shortlists with full transcripts.",
+      ogImage: "/og_image/capabilities-ai-candidate-screening.jpg",
+      ogImageAlt: "AI Candidate Screening by Voice Call — Huntlo",
     },
     hero: {
       summary:
-        "Evaluate applicants consistently against role criteria, screening responses and qualification rubrics before recruiters decide who advances.",
-      chips: ["Rubric-based evaluation", "Role criteria matching", "Voice screening", "Recruiter review"],
+        "Huntlo's AI voice agent calls every applicant, asks role-specific questions, checks availability and pay, then scores and shortlists with full transcripts for recruiter review.",
+      chips: ["Voice screening calls", "Role-specific questions", "Availability & pay checks", "Transcripts & scores"],
     },
     visual: {
       input: {
@@ -652,9 +657,9 @@ export const CAPABILITY_PAGES: CapabilityPageContent[] = [
     },
     overview: {
       paragraphs: [
-        "**AI Candidate Screening** evaluates inbound applicants and sourced profiles against **objective job requirements, core competencies and career milestones** using **context-aware rubric analysis** — not keyword counts.",
-        "Huntlo assesses criteria such as skills, experience, availability, compensation expectations, location and culture fit, can run **initial screening conversations through AI voice workflows**, and combines sourcing context, candidate responses and AI outcomes into **one qualification profile**.",
-        "Recruiters keep **full visibility into screening outcomes** and make the call on who advances. Qualified candidates move into assessments, interviews and scheduling with their context intact.",
+        "**AI Candidate Screening by voice call** means Huntlo's AI voice agent calls every applicant, asks **role-specific questions**, checks **availability and pay**, then **scores and shortlists** with full transcripts — not keyword filters alone.",
+        "Huntlo assesses criteria such as skills, experience, availability, compensation expectations, location and culture fit through **AI voice workflows**, and combines sourcing context, candidate responses and AI outcomes into **one qualification profile**.",
+        "Recruiters keep **full visibility into screening outcomes** and decide who advances. Qualified candidates move into assessments, interviews and scheduling with their context intact.",
       ],
       concepts: [
         {
@@ -669,8 +674,8 @@ export const CAPABILITY_PAGES: CapabilityPageContent[] = [
         },
         {
           icon: "record_voice_over",
-          title: "Voice screening workflows",
-          body: "Initial screening conversations can run through AI voice.",
+          title: "Voice screening calls",
+          body: "AI voice agents call applicants and capture scored transcripts.",
         },
         {
           icon: "fact_check",
@@ -811,18 +816,23 @@ export const CAPABILITY_PAGES: CapabilityPageContent[] = [
     ],
     related: [
       {
-        name: "Screening Overview",
-        href: "/screening",
-        icon: "verified",
-        description: "Product overview of Huntlo screening workflows.",
+        name: "AI Voice Recruiter",
+        href: "/ai-voice-recruiter",
+        icon: "record_voice_over",
+        description: "Commercial pillar for Hindi & English AI voice recruiting.",
+      },
+      {
+        name: "Huntlo Voice AI",
+        href: "/platform/voice-ai",
+        icon: "hub",
+        description: "Platform depth: languages, latency, APIs and HR workflows.",
       },
       LINKS.matching,
       LINKS.voice,
-      LINKS.assessments,
     ],
     cta: {
-      title: "Screen every candidate against the same bar",
-      body: "Evaluate applicants against your role criteria and advance qualified talent into interviews with clear context — inside one hiring platform.",
+      title: "Screen every candidate by voice call",
+      body: "Call applicants with AI voice agents, score answers with transcripts, and advance qualified talent into interviews with clear context.",
     },
   },
 
@@ -1042,18 +1052,21 @@ export const CAPABILITY_PAGES: CapabilityPageContent[] = [
   {
     slug: "ai-candidate-outreach",
     name: "AI Candidate Outreach",
+    h1: "AI Candidate Outreach: Voice, WhatsApp & Email",
     seo: {
-      title: "AI Candidate Outreach Automation | Huntlo",
+      title: "AI Candidate Outreach: Voice, WhatsApp & Email | Huntlo",
       description:
-        "AI candidate outreach runs personalized, multi-touch engagement across Email and WhatsApp, using sourced profile context to start relevant conversations and automate follow-up timing.",
-      ogTitle: "AI Candidate Outreach Across Email and WhatsApp",
+        "Reach candidates on the channel they answer: AI voice calls, WhatsApp and email sequences with timed follow-ups, reply tracking and recruiter handoff.",
+      ogTitle: "AI Candidate Outreach: Voice, WhatsApp & Email | Huntlo",
       ogDescription:
-        "See how Huntlo personalizes candidate outreach with profile context and keeps follow-ups and replies connected to screening and scheduling.",
+        "Reach candidates on the channel they answer: AI voice calls, WhatsApp and email sequences with timed follow-ups, reply tracking and recruiter handoff.",
+      ogImage: "/og_image/capabilities-ai-candidate-outreach.jpg",
+      ogImageAlt: "AI Candidate Outreach: Voice, WhatsApp & Email — Huntlo",
     },
     hero: {
       summary:
-        "Run personalised Email and WhatsApp outreach from real candidate context, with automated follow-ups and reply-triggered next steps.",
-      chips: ["Email & WhatsApp", "Profile-based personalization", "Automated follow-up timing", "Reply-triggered next steps"],
+        "Reach candidates on the channel they answer: AI voice calls, WhatsApp and email sequences with timed follow-ups, reply tracking and recruiter handoff.",
+      chips: ["AI voice calls", "WhatsApp", "Email sequences", "Recruiter handoff"],
     },
     visual: {
       input: {
@@ -1061,12 +1074,12 @@ export const CAPABILITY_PAGES: CapabilityPageContent[] = [
         text: "Candidate background, role and recent work",
       },
       middle: {
-        label: "Personalized multi-touch outreach",
+        label: "Voice, WhatsApp & email outreach",
         items: [
-          { icon: "mail", label: "Email" },
+          { icon: "call", label: "Voice" },
           { icon: "chat", label: "WhatsApp" },
-          { icon: "schedule_send", label: "Follow-up timing" },
-          { icon: "forum", label: "Reply tracking" },
+          { icon: "mail", label: "Email" },
+          { icon: "schedule_send", label: "Follow-ups" },
         ],
       },
       output: {
@@ -1079,15 +1092,15 @@ export const CAPABILITY_PAGES: CapabilityPageContent[] = [
     },
     overview: {
       paragraphs: [
-        "**AI Candidate Outreach** automates **personalized, multi-touch engagement across Email and WhatsApp**, with messaging rooted in each candidate's background and accomplishments.",
-        "Because outreach is connected to sourcing, **candidate profile data informs the message** from the first touch. Huntlo **drafts tailored outreach and automates follow-up timing**, including follow-ups for candidates who have not replied and a respectful closing message.",
+        "**AI Candidate Outreach** reaches candidates on the channel they answer: **AI voice calls, WhatsApp and email sequences** with timed follow-ups, reply tracking and recruiter handoff.",
+        "Because outreach is connected to sourcing, **candidate profile data informs the message** from the first touch. Huntlo **drafts tailored outreach and automates follow-up timing**, including voice follow-ups for candidates who have not replied and a respectful closing message.",
         "When a candidate replies, the conversation moves into **screening and interview scheduling** without manual handoffs, while recruiters step into high-priority conversations personally.",
       ],
       concepts: [
         {
           icon: "forum",
           title: "Multi-channel outreach",
-          body: "Engagement across Email and WhatsApp in one sequence.",
+          body: "AI voice calls, WhatsApp and email in one coordinated sequence.",
         },
         {
           icon: "person",
@@ -1237,18 +1250,23 @@ export const CAPABILITY_PAGES: CapabilityPageContent[] = [
     ],
     related: [
       {
-        name: "Email Outreach Overview",
-        href: "/email-outreach",
-        icon: "mail",
-        description: "How Huntlo approaches intent-driven email outreach.",
+        name: "AI Voice Recruiter",
+        href: "/ai-voice-recruiter",
+        icon: "record_voice_over",
+        description: "Commercial pillar for Hindi & English AI voice recruiting.",
+      },
+      {
+        name: "Huntlo Voice AI",
+        href: "/platform/voice-ai",
+        icon: "hub",
+        description: "Platform depth: languages, latency, APIs and HR workflows.",
       },
       LINKS.engagement,
-      LINKS.sourcing,
-      LINKS.scheduling,
+      LINKS.screening,
     ],
     cta: {
-      title: "Start conversations candidates want to answer",
-      body: "Personalize outreach across Email and WhatsApp and move engaged candidates straight into screening and scheduling.",
+      title: "Reach candidates on the channel they answer",
+      body: "Run AI voice calls, WhatsApp and email sequences with timed follow-ups, then hand engaged candidates to screening.",
     },
   },
 
@@ -1683,6 +1701,7 @@ export const CAPABILITY_PAGES: CapabilityPageContent[] = [
     slug: "ai-voice-interviews",
     name: "AI Voice Interviews",
     plural: true,
+    h1: "AI Voice Interviews for Candidate Screening",
     seo: {
       title: "AI Voice Interviews for Candidate Screening | Huntlo",
       description:

@@ -25,8 +25,8 @@ export default function FaqsPage() {
         data={[
           faqPageJsonLd(flattenFaqSectionsForSchema(FAQ_SECTIONS)),
           breadcrumbJsonLd([
-            { name: "Home", href: "/" },
-            { name: "FAQs", href: "/faqs" },
+            { name: "Home", href: "https://www.huntlo.ai/" },
+            { name: "Huntlo FAQs: AI Voice Agents for Hiring", href: "https://www.huntlo.ai/faqs" },
           ]),
         ]}
       />

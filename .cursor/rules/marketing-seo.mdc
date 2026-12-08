@@ -1,0 +1,51 @@
+---
+description: SEO standards for Huntlo marketing pages (H1, meta description, canonical)
+globs: Frontend/lib/**/*.{ts,tsx},Frontend/app/(marketing)/**/*.{ts,tsx},Frontend/components/landing/**/*.{ts,tsx}
+alwaysApply: false
+---
+
+# Marketing page SEO
+
+Apply these on every new or updated marketing/landing page.
+
+## Meta description
+
+- Keep **≤ 160 characters** (aim 140–158). Google truncates longer snippets.
+- Lead with Huntlo + outcome; include languages/use-case when relevant.
+- Prefer one sentence; avoid stuffing.
+
+```ts
+// ❌ BAD — too long / gets cut off
+description: "Huntlo's AI voice agents call candidates to confirm joining dates, documents and readiness, reducing no-shows and last-minute drop-offs with transcripts and follow-ups."
+
+// ✅ GOOD — ≤160, concrete outcome
+description: "Huntlo's AI voice agents call new hires to confirm joining dates, documents and readiness, flag drop-off risk early and keep HR in charge of every follow-up."
+```
+
+## H1
+
+- H1 should be **descriptive**, not only the short product name.
+- Add a use-case qualifier when the short name is thin for SERPs.
+- Keep short `name`/`title` for nav/lists; use `h1` (or `hero.title`) for the page heading.
+
+```ts
+// ❌ BAD — thin H1
+h1 / name: "AI Voice Interviews"
+
+// ✅ GOOD — qualified H1
+h1: "AI Voice Interviews for Candidate Screening"
+name: "AI Voice Interviews" // nav / related links stay short
+```
+
+Capability pages: set optional `h1` on `CapabilityPageContent`; render with `page.h1 ?? page.name`.
+Solution-style pages: set `h1` / `hero.h1` the same way.
+
+## Languages & coverage copy
+
+- When the product supports regional languages, say **Hindi, English and regional languages** — do not stop at Hindi and English in meta/H1-adjacent copy.
+
+## Canonical / title / OG
+
+- Canonical must match the live path.
+- Title ≈ H1 intent + `| Huntlo`.
+- Keep OG description aligned with meta description length rules.

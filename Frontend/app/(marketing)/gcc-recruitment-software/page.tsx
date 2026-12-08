@@ -2,14 +2,14 @@ import type { Metadata } from "next";
 
 import { GccRecruitmentSoftwarePage } from "@/components/landing/gcc-recruitment-software/GccRecruitmentSoftwarePage";
 import { JsonLd } from "@/components/seo/JsonLd";
+import { faqPageJsonLd, voiceProductGraphJsonLd } from "@/lib/jsonLd";
 import {
   GCC_RECRUITMENT_SOFTWARE_FAQS,
   GCC_RECRUITMENT_SOFTWARE_PATH,
   GCC_RECRUITMENT_SOFTWARE_SEO,
   gccRecruitmentSoftwareMetadata,
 } from "@/lib/gccRecruitmentSoftware";
-import { breadcrumbJsonLd, faqPageJsonLd, webPageJsonLd } from "@/lib/jsonLd";
-import { absoluteUrl, OG_IMAGES } from "@/lib/siteMetadata";
+import { absoluteUrl } from "@/lib/siteMetadata";
 
 export const metadata: Metadata = gccRecruitmentSoftwareMetadata();
 
@@ -20,18 +20,16 @@ export default function GccRecruitmentSoftwareRoutePage() {
     <>
       <JsonLd
         data={[
-          webPageJsonLd({
+          voiceProductGraphJsonLd({
+            pageId: `${pageUrl}#webpage`,
+            url: pageUrl,
             name: GCC_RECRUITMENT_SOFTWARE_SEO.title,
             description: GCC_RECRUITMENT_SOFTWARE_SEO.description,
-            url: pageUrl,
-            primaryImageOfPage: OG_IMAGES.platform,
-            aboutName: "GCC Recruitment Software",
-            mainEntityName: "Huntlo GCC Recruitment Software",
+            breadcrumbs: [
+              { name: "Home", item: absoluteUrl("/") },
+              { name: "GCC Recruitment Software", item: pageUrl },
+            ],
           }),
-          breadcrumbJsonLd([
-            { name: "Home", href: "/" },
-            { name: "GCC Recruitment Software", href: GCC_RECRUITMENT_SOFTWARE_PATH },
-          ]),
           faqPageJsonLd([...GCC_RECRUITMENT_SOFTWARE_FAQS]),
         ]}
       />

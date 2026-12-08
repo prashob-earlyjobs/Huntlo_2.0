@@ -12,8 +12,13 @@ import {
   SOLUTION_PAGES,
   solutionPath,
 } from "@/lib/industrySolutionPages";
-import { breadcrumbJsonLd, faqPageJsonLd, webPageJsonLd } from "@/lib/jsonLd";
-import { buildPageMetadata, OG_IMAGES } from "@/lib/siteMetadata";
+import {
+  breadcrumbJsonLd,
+  faqPageJsonLd,
+  voiceServiceGraphJsonLd,
+  webPageJsonLd,
+} from "@/lib/jsonLd";
+import { absoluteUrl, buildPageMetadata, OG_IMAGES } from "@/lib/siteMetadata";
 import { SOLUTION_PAGE_SLUGS } from "@/lib/solutionPages";
 
 type PageProps = {
@@ -36,10 +41,19 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   if (!page) {
     return legacySolutionMetadata(slug);
   }
+  const industryOgImage =
+    slug === "global-capability-centers"
+      ? OG_IMAGES.globalCapabilityCenters
+      : OG_IMAGES.solutions;
+
   return buildPageMetadata({
     title: page.seo.title,
     description: page.seo.description,
-    ogImage: OG_IMAGES.solutions,
+    ogImage: industryOgImage,
+    ogImageAlt:
+      slug === "global-capability-centers"
+        ? "AI Hiring for Global Capability Centers — Huntlo"
+        : page.seo.title,
     path: solutionPath(page.slug),
   });
 }
@@ -53,11 +67,37 @@ export default async function SolutionPage({ params }: PageProps) {
   }
 
   const path = solutionPath(page.slug);
+  const pageUrl = absoluteUrl(path);
 
-  return (
-    <>
-      <JsonLd
-        data={[
+  const breadcrumbTrail = [
+    { name: "Home", href: "/" },
+    { name: "Solutions", href: "/solutions" },
+    { name: page.breadcrumb, href: path },
+  ];
+
+  const schemaName =
+    slug === "global-capability-centers"
+      ? "AI Hiring for Global Capability Centers"
+      : page.seo.title;
+
+  const jsonLdData =
+    slug === "global-capability-centers"
+      ? [
+          voiceServiceGraphJsonLd({
+            pageId: `${pageUrl}#webpage`,
+            url: pageUrl,
+            name: schemaName,
+            description: page.seo.description,
+            serviceType: "GCC recruitment software",
+            breadcrumbs: [
+              { name: "Home", item: absoluteUrl("/") },
+              { name: "Solutions", item: absoluteUrl("/solutions") },
+              { name: schemaName, item: pageUrl },
+            ],
+          }),
+          faqPageJsonLd(page.faqs),
+        ]
+      : [
           webPageJsonLd({
             name: page.seo.title,
             description: page.seo.description,
@@ -66,14 +106,13 @@ export default async function SolutionPage({ params }: PageProps) {
             aboutName: page.name,
             mainEntityName: `Huntlo ${page.name}`,
           }),
-          breadcrumbJsonLd([
-            { name: "Home", href: "/" },
-            { name: "Solutions", href: "/solutions" },
-            { name: page.breadcrumb, href: path },
-          ]),
+          breadcrumbJsonLd(breadcrumbTrail),
           faqPageJsonLd(page.faqs),
-        ]}
-      />
+        ];
+
+  return (
+    <>
+      <JsonLd data={jsonLdData} />
       <SolutionDetailPage page={page} />
     </>
   );

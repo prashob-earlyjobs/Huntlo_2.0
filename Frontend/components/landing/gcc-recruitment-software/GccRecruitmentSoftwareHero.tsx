@@ -5,7 +5,7 @@ import { motion } from "motion/react";
 
 import { BookDemoLink } from "@/components/landing/BookDemoLink";
 
-import { primaryCtaClass, secondaryCtaClass } from "./ctaClasses";
+import { ghostCtaClass, primaryCtaClass, secondaryCtaClass } from "./ctaClasses";
 import { GccCommandCenterVisual } from "./GccCommandCenterVisual";
 
 type GccRecruitmentSoftwareHeroProps = {
@@ -29,18 +29,25 @@ export function GccRecruitmentSoftwareHero({
             GCC Recruitment Software
           </p>
           <h1 className="mt-5 max-w-xl text-[2.1rem] font-bold leading-[1.08] tracking-tight sm:text-[2.6rem] md:text-[3.1rem]">
-            Recruiting software built for how GCCs actually hire
+            GCC Recruitment Software with AI Voice Screening
           </h1>
           <p className="mt-6 max-w-lg text-base leading-relaxed text-white/65 md:text-lg">
-            Help your teams source candidates, run recruiter workflows, and hire across functions
-            from one AI-powered platform — without juggling disconnected tools.
+            Build GCC teams faster with AI sourcing, voice screening and governed workflows for
+            engineering, data and operations roles.
+          </p>
+          <p className="mt-4 max-w-lg text-base leading-relaxed text-white/65 md:text-lg">
+            Voice agents screen in Hindi, English and regional languages; recruiters review
+            transcripts and approve every shortlist before interviews.
           </p>
 
-          <div className="mt-9 flex flex-col gap-3 sm:flex-row">
-            <BookDemoLink className={primaryCtaClass}>Book Demo</BookDemoLink>
-            <Link href="/signup" className={secondaryCtaClass}>
-              Start Free Trial
+          <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+            <Link href="/ai-voice-recruiter" className={primaryCtaClass}>
+              AI Voice Recruiter
             </Link>
+            <Link href="/platform/voice-ai" className={secondaryCtaClass}>
+              Voice AI Platform
+            </Link>
+            <BookDemoLink className={ghostCtaClass}>Book Demo</BookDemoLink>
           </div>
         </motion.div>
 

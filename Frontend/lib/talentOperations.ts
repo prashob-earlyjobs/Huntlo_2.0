@@ -3,21 +3,17 @@ import { buildPageMetadata, OG_IMAGES } from "@/lib/siteMetadata";
 export const TALENT_OPERATIONS_PATH = "/talent-operations";
 
 export const TALENT_OPERATIONS_SEO = {
-  title: "Hiring Operations Intelligence™ | Huntlo",
+  title: "Talent Operations Automation for HR Teams | Huntlo",
   description:
-    "Great organizations don't scale hiring teams — they scale hiring intelligence. Huntlo Hiring Operations Intelligence™ continuously improves workflows, confidence, and outcomes for Human + AI Hiring.",
-  ogTitle: "Hiring Doesn't Scale Through More Processes. It Scales Through Better Intelligence.",
-  ogDescription:
-    "Welcome to Hiring Operations Intelligence™ — built for the future of Human + AI Hiring.",
+    "Scale talent operations without adding headcount: AI voice agents handle screening, scheduling and follow-up calls while TA ops keeps visibility and control.",
 } as const;
 
 export function talentOperationsMetadata() {
   return buildPageMetadata({
     title: TALENT_OPERATIONS_SEO.title,
     description: TALENT_OPERATIONS_SEO.description,
-    ogTitle: TALENT_OPERATIONS_SEO.ogTitle,
-    ogDescription: TALENT_OPERATIONS_SEO.ogDescription,
-    ogImage: OG_IMAGES.platform,
+    ogImage: OG_IMAGES.talentOperations,
+    ogImageAlt: "Talent Operations Automation for HR Teams — Huntlo",
     path: TALENT_OPERATIONS_PATH,
   });
 }
@@ -71,33 +67,33 @@ export const OPERATIONS_FLOW = [
 
 export const BENTO_CARDS = [
   {
-    title: "Talent Discovery",
-    description: "Understand exceptional talent continuously.",
-    href: "/candidate-sourcing",
+    title: "AI Voice Recruiter",
+    description: "Screening and follow-up calls without adding headcount.",
+    href: "/ai-voice-recruiter",
     span: "md:col-span-2",
   },
   {
-    title: "Hiring Intelligence",
-    description: "Improve hiring decisions intelligently.",
-    href: "/talent-intelligence",
+    title: "Voice AI Infrastructure",
+    description: "Calls, transcripts and TA ops visibility.",
+    href: "/platform/voice-ai",
     span: "",
   },
   {
-    title: "Conversation Intelligence",
-    description: "Create meaningful candidate experiences.",
-    href: "/candidate-orchestration",
+    title: "AI Voice Interviews",
+    description: "Structured screens recruiters still control.",
+    href: "/capabilities/ai-voice-interviews",
     span: "",
+  },
+  {
+    title: "Talent Discovery",
+    description: "Understand exceptional talent continuously.",
+    href: "/sourcing",
+    span: "md:col-span-2",
   },
   {
     title: "Hiring Momentum",
     description: "Maintain hiring velocity continuously.",
-    href: "/follow-up-automation",
-    span: "md:col-span-2",
-  },
-  {
-    title: "Workflow Intelligence",
-    description: "Move hiring forward intelligently.",
-    href: "/workflow-orchestration",
+    href: "/candidate-outreach",
     span: "",
   },
   {
@@ -209,14 +205,14 @@ export const FUTURE_YES = [
 
 export const TALENT_OPERATIONS_FAQS = [
   {
-    question: "What is Hiring Operations Intelligence™?",
+    question: "What is talent operations automation for HR teams?",
     answer:
-      "It is how enterprises continuously improve hiring through intelligence — workflows, confidence, momentum, and outcomes — instead of scaling processes and operational overhead.",
+      "Scale talent operations without adding headcount: AI voice agents handle screening, scheduling and follow-up calls while TA ops keeps visibility and control — with recruiters approving every decision.",
   },
   {
     question: "Is this talent operations software?",
     answer:
-      "No. This page sells Hiring Operations Intelligence™, Workflow Intelligence™, and AI Hiring Infrastructure™ — not Talent Ops, recruitment ops, or HR ops tools.",
+      "Huntlo automates screening, scheduling and follow-up calls with AI voice agents so TA ops can run without growing headcount, while keeping full visibility and control.",
   },
   {
     question: "Why don't great organizations scale hiring teams?",
@@ -234,9 +230,9 @@ export const TALENT_OPERATIONS_FAQS = [
       "Intelligence — not operational overhead from more teams, more software, and more processes.",
   },
   {
-    question: "How does Hiring Operations Intelligence™ work?",
+    question: "How does talent operations automation work?",
     answer:
-      "Business priorities flow into candidate context, conversation intelligence, workflow intelligence, confidence, momentum, outcomes, and enterprise success — continuously improving without managing operational complexity.",
+      "AI voice agents handle screening, scheduling and follow-up calls; transcripts and outcomes stay on one timeline so TA ops keeps visibility while recruiters stay in charge.",
   },
   {
     question: "Will enterprises optimize recruitment operations or hiring outcomes?",

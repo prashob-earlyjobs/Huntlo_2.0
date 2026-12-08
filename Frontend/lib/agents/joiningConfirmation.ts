@@ -12,7 +12,7 @@ export const JOINING_CONFIRMATION_CAPABILITY_STATUS: CapabilityStatus = "live";
 export const JOINING_CONFIRMATION_SEO = {
   title: "AI Voice Joining Confirmation Calls | Huntlo",
   description:
-    "Huntlo's AI voice agents call candidates to confirm joining dates, documents and readiness, reducing no-shows and last-minute drop-offs with transcripts and follow-ups.",
+    "Huntlo's AI voice agents call new hires to confirm joining dates, documents and readiness, flag drop-off risk early and keep HR in charge of every follow-up.",
 } as const;
 
 export function joiningConfirmationMetadata(): Metadata {

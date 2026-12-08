@@ -10,8 +10,8 @@ import {
   employeePulseSurveysPageUrl,
 } from "@/lib/agents/employeePulseSurveys";
 import { isIndexableCapability } from "@/lib/agents/types";
-import { breadcrumbJsonLd, faqPageJsonLd, webPageJsonLd } from "@/lib/jsonLd";
-import { OG_IMAGES } from "@/lib/siteMetadata";
+import { faqPageJsonLd, schemaDisplayName, voiceServiceGraphJsonLd } from "@/lib/jsonLd";
+import { absoluteUrl } from "@/lib/siteMetadata";
 
 export const metadata: Metadata = employeePulseSurveysMetadata();
 
@@ -21,26 +21,25 @@ export default function SolutionsWorkforceFeedbackPage() {
     EMPLOYEE_PULSE_SURVEYS_CAPABILITY_STATUS
   );
   const config = EMPLOYEE_PULSE_SURVEYS;
+  const schemaName = schemaDisplayName(EMPLOYEE_PULSE_SURVEYS_SEO.title);
 
   return (
     <>
       {indexable ? (
         <JsonLd
           data={[
-            webPageJsonLd({
-              name: EMPLOYEE_PULSE_SURVEYS_SEO.title,
-              description: EMPLOYEE_PULSE_SURVEYS_SEO.description,
+            voiceServiceGraphJsonLd({
+              pageId: `${pageUrl}#webpage`,
               url: pageUrl,
-              primaryImageOfPage: OG_IMAGES.platform,
-              aboutName: "Employee Pulse Surveys",
-              mainEntityName: "Huntlo Employee Pulse Surveys",
+              name: schemaName,
+              description: EMPLOYEE_PULSE_SURVEYS_SEO.description,
+              serviceType: "employee pulse survey",
+              breadcrumbs: [
+                { name: "Home", item: absoluteUrl("/") },
+                { name: "Solutions", item: absoluteUrl("/solutions") },
+                { name: schemaName, item: pageUrl },
+              ],
             }),
-            breadcrumbJsonLd(
-              config.breadcrumbs.map((item) => ({
-                name: item.name,
-                href: item.href,
-              }))
-            ),
             faqPageJsonLd([...config.faqs]),
           ]}
         />

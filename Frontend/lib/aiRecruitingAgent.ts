@@ -3,21 +3,17 @@ import { buildPageMetadata, OG_IMAGES } from "@/lib/siteMetadata";
 export const AI_RECRUITING_AGENT_PATH = "/ai-recruiting-agent";
 
 export const AI_RECRUITING_AGENT_SEO = {
-  title: "AI Hiring Intelligence Agents™ | Human + AI Hiring | Huntlo",
+  title: "AI Recruiting Agent for India Hiring | Huntlo",
   description:
-    "Hiring isn't becoming automated — it's becoming agentic. Huntlo AI Hiring Intelligence Agents™ power Human + AI Hiring™, Agentic Hiring™, and AI Hiring Infrastructure™ for exceptional outcomes.",
-  ogTitle: "Hiring Isn't Becoming Automated. It's Becoming Agentic.",
-  ogDescription:
-    "Welcome to AI Hiring Intelligence Agents™ — Huntlo's Human + AI Hiring narrative for the future of hiring.",
+    "Huntlo's AI recruiting agent calls, screens and follows up with candidates in Hindi, English and regional languages, with recruiters in full control.",
 } as const;
 
 export function aiRecruitingAgentMetadata() {
   return buildPageMetadata({
     title: AI_RECRUITING_AGENT_SEO.title,
     description: AI_RECRUITING_AGENT_SEO.description,
-    ogTitle: AI_RECRUITING_AGENT_SEO.ogTitle,
-    ogDescription: AI_RECRUITING_AGENT_SEO.ogDescription,
     ogImage: OG_IMAGES.platform,
+    ogImageAlt: "AI Recruiting Agent for India Hiring — Huntlo",
     path: AI_RECRUITING_AGENT_PATH,
   });
 }

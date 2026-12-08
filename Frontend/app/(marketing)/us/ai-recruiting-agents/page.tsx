@@ -8,8 +8,8 @@ import {
   AI_RECRUITING_AGENTS_SEO,
   aiRecruitingAgentsMetadata,
 } from "@/lib/aiRecruitingAgents";
-import { breadcrumbJsonLd, faqPageJsonLd, featureSoftwareApplicationJsonLd, webPageJsonLd } from "@/lib/jsonLd";
-import { absoluteUrl, OG_IMAGES } from "@/lib/siteMetadata";
+import { faqPageJsonLd, voiceProductGraphJsonLd } from "@/lib/jsonLd";
+import { absoluteUrl } from "@/lib/siteMetadata";
 
 export const metadata: Metadata = aiRecruitingAgentsMetadata();
 
@@ -20,26 +20,15 @@ export default function AiRecruitingAgentsRoutePage() {
     <>
       <JsonLd
         data={[
-          webPageJsonLd({
+          voiceProductGraphJsonLd({
+            pageId: `${pageUrl}#webpage`,
+            url: pageUrl,
             name: AI_RECRUITING_AGENTS_SEO.title,
             description: AI_RECRUITING_AGENTS_SEO.description,
-            url: pageUrl,
-            primaryImageOfPage: OG_IMAGES.platform,
-            aboutName: "AI recruiting agents for talent acquisition",
-            mainEntityName: "Huntlo AI Recruiting Agents",
-            aboutSoftware: true,
-          }),
-          breadcrumbJsonLd([
-            { name: "Home", href: "/" },
-            {
-              name: "AI Recruiting Agents",
-              href: AI_RECRUITING_AGENTS_PATH,
-            },
-          ]),
-          featureSoftwareApplicationJsonLd({
-            name: "Huntlo AI Recruiting Agents",
-            description: AI_RECRUITING_AGENTS_SEO.description,
-            url: pageUrl,
+            breadcrumbs: [
+              { name: "Home", item: absoluteUrl("/") },
+              { name: "AI Recruiting Agents", item: pageUrl },
+            ],
           }),
           faqPageJsonLd([...AI_RECRUITING_AGENTS_FAQS]),
         ]}

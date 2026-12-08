@@ -12,6 +12,7 @@ const page = MARKETING_PAGES.about;
 const title = "About Huntlo | Voice AI for Hiring & HR";
 const description =
   "Huntlo builds AI voice agents that call, screen, schedule and follow up with candidates and employees, so recruiters stay in charge.";
+const schemaName = "About Huntlo | Voice AI for Hiring & HR";
 
 export const metadata: Metadata = buildPageMetadata({
   title,
@@ -28,11 +29,11 @@ export default function AboutPage() {
         data={aboutPageGraphJsonLd({
           pageId: "https://www.huntlo.ai/about#webpage",
           url: "https://www.huntlo.ai/about",
-          name: title,
+          name: schemaName,
           description,
           breadcrumbs: [
             { name: "Home", item: "https://www.huntlo.ai/" },
-            { name: "About", item: "https://www.huntlo.ai/about" },
+            { name: "About Huntlo", item: "https://www.huntlo.ai/about" },
           ],
         })}
       />

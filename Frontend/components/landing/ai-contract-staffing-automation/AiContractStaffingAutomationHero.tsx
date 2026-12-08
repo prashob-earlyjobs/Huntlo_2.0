@@ -34,20 +34,24 @@ export function AiContractStaffingAutomationHero({
             US Market
           </p>
           <h1 className="mt-5 max-w-xl text-[2rem] font-bold leading-[1.1] tracking-tight text-[#141b2b] sm:text-[2.45rem] md:text-[3.1rem] lg:text-[3.3rem]">
-            Contract Staffing Runs on Timing. Your Recruiting Workflow Needs to Respond.
+            AI contract staffing automation with voice agents
           </h1>
           <p className="mt-6 max-w-xl text-base leading-relaxed text-[#434654] md:text-lg">
-            A staffing agency receives a contract hiring requirement. The client
-            needs someone with relevant experience who can begin within a defined
-            period. The recruiting team has a database of candidates who have
-            worked on similar assignments. But historical suitability does not
-            guarantee current availability. Some candidates are completing
-            existing contracts. Others are interested in new opportunities but
-            prefer different locations or working arrangements. A few may be
-            available immediately.
+            US-focused AI contract staffing automation where voice agents handle screening
+            and follow-up calls while recruiters approve every step. Huntlo checks current
+            availability, assignment timing, and interest—then routes qualified contractors
+            to your team with full call transcripts.
           </p>
           <p className="mt-4 max-w-xl text-base leading-relaxed text-[#434654] md:text-lg">
-            The agency needs to establish which candidates are relevant and ready
+            Learn more on{" "}
+            <Link href="/ai-voice-recruiter" className="font-semibold text-[#0050cb] underline-offset-2 hover:underline">
+              AI Voice Recruiter
+            </Link>{" "}
+            and{" "}
+            <Link href="/platform/voice-ai" className="font-semibold text-[#0050cb] underline-offset-2 hover:underline">
+              Voice AI
+            </Link>
+            . The agency still needs to establish which candidates are relevant and ready
             for the next conversation. That process involves sourcing, outreach,
             availability checks, follow-ups, and client coordination.
           </p>

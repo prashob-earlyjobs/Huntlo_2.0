@@ -3,21 +3,17 @@ import { buildPageMetadata, OG_IMAGES } from "@/lib/siteMetadata";
 export const INTERVIEW_SCHEDULING_PATH = "/interview-scheduling";
 
 export const INTERVIEW_SCHEDULING_SEO = {
-  title: "Scheduling Intelligence & Interview Scheduling | Huntlo",
+  title: "AI Interview Scheduling with Voice Reminders | Huntlo",
   description:
-    "Huntlo Scheduling Intelligence helps recruiting teams create seamless candidate experiences — combining workflow intelligence, hiring readiness, and interview intelligence for faster hiring velocity.",
-  ogTitle: "Great Hiring Doesn't Begin With Better Scheduling. It Begins With Better Candidate Experiences.",
-  ogDescription:
-    "Candidates shouldn't experience scheduling. They should experience great hiring. Explore Huntlo Scheduling Intelligence.",
+    "Self-scheduling plus AI voice confirmation and reminder calls so interviews get booked and attended without back-and-forth.",
 } as const;
 
 export function interviewSchedulingMetadata() {
   return buildPageMetadata({
     title: INTERVIEW_SCHEDULING_SEO.title,
     description: INTERVIEW_SCHEDULING_SEO.description,
-    ogTitle: INTERVIEW_SCHEDULING_SEO.ogTitle,
-    ogDescription: INTERVIEW_SCHEDULING_SEO.ogDescription,
-    ogImage: OG_IMAGES.platform,
+    ogImage: OG_IMAGES.interviewScheduling,
+    ogImageAlt: "AI Interview Scheduling with Voice Reminders — Huntlo",
     path: INTERVIEW_SCHEDULING_PATH,
   });
 }

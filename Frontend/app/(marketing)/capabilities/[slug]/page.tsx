@@ -6,7 +6,7 @@ import { JsonLd } from "@/components/seo/JsonLd";
 import { CAPABILITIES_PATH } from "@/lib/capabilities";
 import { CAPABILITY_PAGES, capabilityPath, getCapabilityPage } from "@/lib/capabilityPages";
 import { breadcrumbJsonLd, faqPageJsonLd, voiceProductGraphJsonLd, webPageJsonLd } from "@/lib/jsonLd";
-import { absoluteOgImage, absoluteUrl, OG_IMAGES, SITE_URL } from "@/lib/siteMetadata";
+import { absoluteOgImage, absoluteUrl, OG_IMAGES } from "@/lib/siteMetadata";
 
 type PageProps = {
   params: Promise<{ slug: string }>;
@@ -71,41 +71,44 @@ export default async function CapabilityPage({ params }: PageProps) {
   const pageUrl = absoluteUrl(path);
   const imagePath = page.seo.ogImage || OG_IMAGES.platform;
 
-  const jsonLdBlocks: Record<string, unknown>[] =
-    slug === "ai-voice-interviews"
-      ? [
-          voiceProductGraphJsonLd({
-            pageId: `${SITE_URL}/capabilities/ai-voice-interviews#webpage`,
-            url: `${SITE_URL}/capabilities/ai-voice-interviews`,
-            name: "AI Voice Interviews for Candidate Screening",
-            description: page.seo.description,
-            breadcrumbs: [
-              { name: "Home", item: `${SITE_URL}/` },
-              { name: "Capabilities", item: `${SITE_URL}/capabilities` },
-              {
-                name: "AI Voice Interviews for Candidate Screening",
-                item: `${SITE_URL}/capabilities/ai-voice-interviews`,
-              },
-            ],
-          }),
-          faqPageJsonLd(page.faqs),
-        ]
-      : [
-          webPageJsonLd({
-            name: page.seo.title,
-            description: page.seo.description,
-            url: pageUrl,
-            primaryImageOfPage: imagePath,
-            aboutName: page.name,
-            aboutSoftware: true,
-          }),
-          breadcrumbJsonLd([
-            { name: "Home", href: "/" },
-            { name: "Capabilities", href: CAPABILITIES_PATH },
-            { name: page.name, href: path },
-          ]),
-          faqPageJsonLd(page.faqs),
-        ];
+  const useVoiceProductGraph =
+    slug === "ai-voice-interviews" ||
+    slug === "ai-candidate-screening" ||
+    slug === "ai-candidate-outreach";
+
+  const displayName = page.h1 ?? page.name;
+
+  const jsonLdBlocks: Record<string, unknown>[] = useVoiceProductGraph
+    ? [
+        voiceProductGraphJsonLd({
+          pageId: `${pageUrl}#webpage`,
+          url: pageUrl,
+          name: displayName,
+          description: page.seo.description,
+          breadcrumbs: [
+            { name: "Home", item: absoluteUrl("/") },
+            { name: "Capabilities", item: absoluteUrl(CAPABILITIES_PATH) },
+            { name: displayName, item: pageUrl },
+          ],
+        }),
+        faqPageJsonLd(page.faqs),
+      ]
+    : [
+        webPageJsonLd({
+          name: page.seo.title,
+          description: page.seo.description,
+          url: pageUrl,
+          primaryImageOfPage: imagePath,
+          aboutName: page.name,
+          aboutSoftware: true,
+        }),
+        breadcrumbJsonLd([
+          { name: "Home", href: "/" },
+          { name: "Capabilities", href: CAPABILITIES_PATH },
+          { name: page.name, href: path },
+        ]),
+        faqPageJsonLd(page.faqs),
+      ];
 
   return (
     <>

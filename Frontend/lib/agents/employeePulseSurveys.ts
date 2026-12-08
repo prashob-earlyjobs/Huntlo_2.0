@@ -8,21 +8,20 @@ export const EMPLOYEE_PULSE_SURVEYS_PATH = "/solutions/workforce-feedback";
 
 /** Product must approve Live/Pilot/Planned before indexation. */
 export const EMPLOYEE_PULSE_SURVEYS_CAPABILITY_STATUS: CapabilityStatus =
-  "planned";
+  "live";
 
 export const EMPLOYEE_PULSE_SURVEYS_SEO = {
-  title: "Employee Pulse Surveys | AI Voice Workflows | Huntlo",
+  title: "AI Employee Pulse Surveys by Voice | Huntlo",
   description:
-    "Explore recurring pulse feedback with Huntlo AI voice workflows. See practical use cases, human-reviewed outcomes and a clear path from conversation to action.",
+    "Collect frontline employee feedback through short AI voice pulse surveys in their language, with results summarised for HR every cycle.",
 } as const;
 
 export function employeePulseSurveysMetadata(): Metadata {
   const base = buildPageMetadata({
     title: EMPLOYEE_PULSE_SURVEYS_SEO.title,
     description: EMPLOYEE_PULSE_SURVEYS_SEO.description,
-    ogTitle: EMPLOYEE_PULSE_SURVEYS_SEO.title,
-    ogDescription: EMPLOYEE_PULSE_SURVEYS_SEO.description,
-    ogImage: OG_IMAGES.platform,
+    ogImage: OG_IMAGES.workforceFeedback,
+    ogImageAlt: "AI Employee Pulse Surveys by Voice — Huntlo",
     path: EMPLOYEE_PULSE_SURVEYS_PATH,
   });
 
@@ -54,9 +53,9 @@ export const EMPLOYEE_PULSE_SURVEYS: ScreeningWorkflowConfig = {
     { name: "Workforce Feedback", href: EMPLOYEE_PULSE_SURVEYS_PATH },
   ],
   hero: {
-    h1: "Employee Pulse Surveys That Moves Work Forward",
+    h1: "AI Employee Pulse Surveys by Voice",
     answerFirst:
-      "An employer wants recurring signals about working conditions. Huntlo helps teams organise relevant voice conversations, capture structured answers and direct the result to the right person. Move beyond repeated calls toward clear, reviewable actions.",
+      "Frontline teams rarely have time for long written surveys. Huntlo runs short AI voice pulse surveys in the language employees speak—asking a few structured questions each cycle, capturing transcripts and summarising themes so HR can act before issues turn into attrition. Pair with Huntlo Voice AI and the AI Voice Recruiter when you also need hiring-side voice workflows.",
     primaryCta: { label: "Explore the Workflow", href: "#workflow" },
     secondaryCta: { label: "Book a Demo" },
     capabilityLabel: "Recurring pulse feedback",
@@ -222,6 +221,8 @@ export const EMPLOYEE_PULSE_SURVEYS: ScreeningWorkflowConfig = {
       label: "HR Follow-ups",
       href: "/solutions/hr-follow-ups",
     },
+    { label: "Huntlo Voice AI", href: "/platform/voice-ai" },
+    { label: "AI Voice Recruiter", href: "/ai-voice-recruiter" },
   ],
   sampleTranscript: [
     {

@@ -7,7 +7,7 @@ export const LOGISTICS_WAREHOUSING_PATH = "/industries/logistics-warehousing";
 export const LOGISTICS_WAREHOUSING_SEO = {
   title: "AI Voice Hiring for Logistics & Warehousing | Huntlo",
   description:
-    "Automate logistics hiring conversations, warehouse worker screening, joining coordination and employee follow-ups with Huntlo's AI voice workflows.",
+    "Automate logistics hiring calls, warehouse worker screening, joining coordination and employee follow-ups with Huntlo's AI voice agents.",
   primaryKeyword: "AI recruitment for logistics",
   secondaryKeywords: [
     "Logistics recruitment automation",
@@ -31,15 +31,15 @@ export const LOGISTICS_WAREHOUSING: IndustryLandingConfig = {
   ],
   hero: {
     eyebrow: "AI VOICE FOR LOGISTICS & WAREHOUSING",
-    h1: "Hire, Onboard and Coordinate Your Logistics Workforce Through AI Voice.",
+    h1: "AI Voice Hiring for Logistics & Warehousing",
     paragraphs: [
-      "Logistics operations depend on people being available at the right location, for the right shift, at the right time.",
-      "But hiring and coordinating warehouse associates, delivery personnel, drivers and operations staff often involves repeated calls, availability checks, joining confirmations and follow-ups.",
-      "Huntlo connects AI voice conversations with structured workforce workflows, helping logistics HR teams organise candidate communication, qualification, onboarding coordination and employee check-ins.",
+      "Warehouse and logistics hiring moves fast: recruiters need to confirm shift availability, work location, prior warehouse or driving experience, and joining timelines before candidates go cold.",
+      "Huntlo's AI voice agents automate logistics hiring calls and warehouse worker screening, capture answers in recruiter-ready summaries, and follow up over voice or WhatsApp when someone does not pick up.",
+      "Connect those conversations with joining coordination and employee follow-ups so distribution hubs, fulfilment centers and last-mile teams keep hiring pipelines moving across locations. Explore Huntlo Voice AI and the AI Voice Recruiter for the broader voice hiring stack.",
     ],
     primaryCta: "Book a Logistics Hiring Demo",
-    secondaryCta: "Explore AI Hiring Agents",
-    secondaryCtaHref: "/solutions/ai-hiring-agents",
+    secondaryCta: "Explore Huntlo Voice AI",
+    secondaryCtaHref: "/platform/voice-ai",
     microcopy: "Built around high-volume, multi-location workforce communication.",
     illustration: {
       variant: "hub-readiness",
@@ -309,11 +309,11 @@ export const LOGISTICS_WAREHOUSING: IndustryLandingConfig = {
     cta: "Book a Logistics Hiring Demo",
   },
   related: [
+    { label: "Huntlo Voice AI", href: "/platform/voice-ai" },
+    { label: "AI Voice Recruiter", href: "/ai-voice-recruiter" },
     { label: "Candidate Qualification", href: "/solutions/candidate-qualification" },
     { label: "HR Coordination", href: "/solutions/hr-coordination" },
     { label: "Employee Check-ins", href: "/solutions/employee-check-ins" },
-    { label: "AI Hiring Agents", href: "/solutions/ai-hiring-agents" },
-    { label: "Huntlo Voice AI", href: "/platform/voice-ai" },
     { label: "E-Commerce & Quick Commerce", href: "/industries/ecommerce-quick-commerce" },
   ],
   aiAskPrompt: `What is Huntlo AI voice hiring for logistics and warehousing on ${LOGISTICS_WAREHOUSING_PATH} (https://www.huntlo.ai${LOGISTICS_WAREHOUSING_PATH})? How do voice-powered workflows support warehouse screening, joining coordination and HR follow-up?`,
@@ -325,7 +325,8 @@ export function logisticsWarehousingMetadata() {
     title: LOGISTICS_WAREHOUSING_SEO.title,
     description: LOGISTICS_WAREHOUSING_SEO.description,
     path: LOGISTICS_WAREHOUSING_PATH,
-    ogImage: OG_IMAGES.solutions,
+    ogImage: OG_IMAGES.industriesLogisticsWarehouse,
+    ogImageAlt: "AI Voice Hiring for Logistics & Warehousing — Huntlo",
   });
 }
 

@@ -7,7 +7,7 @@ export const ECOMMERCE_QUICK_COMMERCE_PATH = "/industries/ecommerce-quick-commer
 export const ECOMMERCE_QUICK_COMMERCE_SEO = {
   title: "AI Voice Hiring for Quick Commerce & Delivery | Huntlo",
   description:
-    "Support delivery partner screening, joining confirmations and workforce communication with Huntlo's AI voice and recruitment workflows.",
+    "Screen delivery partners, confirm joining and keep riders engaged with AI voice calls built for quick commerce hiring volumes.",
   primaryKeyword: "AI delivery partner hiring",
   secondaryKeywords: [
     "Quick commerce hiring automation",
@@ -30,11 +30,11 @@ export const ECOMMERCE_QUICK_COMMERCE: IndustryLandingConfig = {
   ],
   hero: {
     eyebrow: "AI VOICE FOR QUICK COMMERCE",
-    h1: "From Delivery Partner Interest to Joining Readiness. One Connected Workflow.",
+    h1: "AI Voice Hiring for Quick Commerce & Delivery",
     paragraphs: [
-      "Delivery operations depend on a steady flow of available workers across locations and service zones.",
-      "But identifying interested candidates is only the beginning. Recruitment teams still need to confirm location preferences, availability, role requirements and joining plans.",
-      "Huntlo connects AI voice conversations with structured workflows, helping teams organise delivery partner qualification, joining communication and subsequent workforce follow-ups.",
+      "Quick commerce and delivery teams hire at volumes where availability, shift timing and joining confirmation decide who starts on time.",
+      "Huntlo uses AI voice calls to screen delivery partners, confirm joining and keep riders engaged—checking preferred locations, shift flexibility, role fit and language comfort so recruiters review qualified interest instead of chasing missed calls.",
+      "Voice screening sits alongside WhatsApp outreach and structured workflows, helping delivery operations move from applicant interest to shift-ready hiring faster. See also Huntlo Voice AI and the AI Voice Recruiter.",
     ],
     primaryCta: "Explore Delivery Hiring Workflows",
     secondaryCta: "Explore AI Voice",
@@ -303,10 +303,10 @@ export const ECOMMERCE_QUICK_COMMERCE: IndustryLandingConfig = {
     cta: "Explore Delivery Hiring Workflows",
   },
   related: [
+    { label: "Huntlo Voice AI", href: "/platform/voice-ai" },
+    { label: "AI Voice Recruiter", href: "/ai-voice-recruiter" },
     { label: "Candidate Qualification", href: "/solutions/candidate-qualification" },
     { label: "AI Onboarding Agents", href: "/solutions/ai-onboarding-agents" },
-    { label: "HR Follow-Ups", href: "/solutions/hr-follow-ups" },
-    { label: "Huntlo Voice AI", href: "/platform/voice-ai" },
     { label: "Logistics & Warehousing", href: "/industries/logistics-warehousing" },
     { label: "Retail & QSR", href: "/industries/retail-qsr" },
   ],
@@ -319,7 +319,8 @@ export function ecommerceQuickCommerceMetadata() {
     title: ECOMMERCE_QUICK_COMMERCE_SEO.title,
     description: ECOMMERCE_QUICK_COMMERCE_SEO.description,
     path: ECOMMERCE_QUICK_COMMERCE_PATH,
-    ogImage: OG_IMAGES.solutions,
+    ogImage: OG_IMAGES.industriesEcommerceQsr,
+    ogImageAlt: "AI Voice Hiring for Quick Commerce & Delivery — Huntlo",
   });
 }
 

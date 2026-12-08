@@ -4,21 +4,18 @@ export const AI_RECRUITMENT_CALLING_STAFFING_AGENCIES_PATH =
   "/in/ai-recruitment-calling-staffing-agencies";
 
 export const AI_RECRUITMENT_CALLING_STAFFING_AGENCIES_SEO = {
-  title: "AI Recruitment Calling for Staffing Agencies | Huntlo",
+  title: "AI Recruitment Calling System for India | Huntlo",
   description:
-    "Explore AI recruitment calling workflows for Indian staffing agencies managing candidate outreach, screening and high-volume follow-ups.",
-  ogTitle: "Your Recruiters Should Be Closing Hiring Requirements, Not Repeating the Same First Call.",
-  ogDescription:
-    "AI recruitment calling helps staffing agencies organize repetitive first-contact conversations and create a clearer handoff to recruiter action.",
+    "Run high-volume recruitment calls with AI voice agents in Hindi and English. Transcripts and recruiter review built in.",
 } as const;
 
 export function aiRecruitmentCallingStaffingAgenciesMetadata() {
   return buildPageMetadata({
     title: AI_RECRUITMENT_CALLING_STAFFING_AGENCIES_SEO.title,
     description: AI_RECRUITMENT_CALLING_STAFFING_AGENCIES_SEO.description,
-    ogTitle: AI_RECRUITMENT_CALLING_STAFFING_AGENCIES_SEO.ogTitle,
-    ogDescription: AI_RECRUITMENT_CALLING_STAFFING_AGENCIES_SEO.ogDescription,
-    ogImage: OG_IMAGES.platform,
+    ogImage: OG_IMAGES.inAiVoiceRecruitmentCalling,
+    ogImageAlt:
+      "AI Recruitment Calling System for India with voice waveform — Huntlo",
     path: AI_RECRUITMENT_CALLING_STAFFING_AGENCIES_PATH,
   });
 }
@@ -125,6 +122,8 @@ export const REVIEW_ROWS = [
 ] as const;
 
 export const INTERNAL_LINKS = [
+  { label: "AI Voice Recruiter", href: "/ai-voice-recruiter" },
+  { label: "Voice AI Infrastructure", href: "/platform/voice-ai" },
   { label: "AI Voice Candidate Screening", href: "/in/ai-voice-candidate-screening" },
   { label: "Bulk AI Calling for Recruitment", href: "/bulk-ai-calling-recruitment" },
   {

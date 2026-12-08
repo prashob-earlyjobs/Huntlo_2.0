@@ -2,36 +2,35 @@ import type { Metadata } from "next";
 
 import { AiScreeningAgentPage } from "@/components/landing/ai-screening-agent/AiScreeningAgentPage";
 import { JsonLd } from "@/components/seo/JsonLd";
+import { faqPageJsonLd, schemaDisplayName, voiceProductGraphJsonLd } from "@/lib/jsonLd";
 import {
   AI_SCREENING_AGENT_FAQS,
   AI_SCREENING_AGENT_PATH,
   AI_SCREENING_AGENT_SEO,
   aiScreeningAgentMetadata,
 } from "@/lib/aiScreeningAgent";
-import { breadcrumbJsonLd, faqPageJsonLd, webPageJsonLd } from "@/lib/jsonLd";
-import { absoluteUrl, OG_IMAGES } from "@/lib/siteMetadata";
+import { absoluteUrl } from "@/lib/siteMetadata";
 
 export const metadata: Metadata = aiScreeningAgentMetadata();
 
 export default function AiScreeningAgentRoutePage() {
   const pageUrl = absoluteUrl(AI_SCREENING_AGENT_PATH);
+  const schemaName = schemaDisplayName(AI_SCREENING_AGENT_SEO.title);
 
   return (
     <>
       <JsonLd
         data={[
-          webPageJsonLd({
-            name: AI_SCREENING_AGENT_SEO.title,
-            description: AI_SCREENING_AGENT_SEO.description,
+          voiceProductGraphJsonLd({
+            pageId: `${pageUrl}#webpage`,
             url: pageUrl,
-            primaryImageOfPage: OG_IMAGES.platform,
-            aboutName: "Hiring Decision Intelligence",
-            mainEntityName: "Huntlo AI Screening Agents",
+            name: schemaName,
+            description: AI_SCREENING_AGENT_SEO.description,
+            breadcrumbs: [
+              { name: "Home", item: absoluteUrl("/") },
+              { name: schemaName, item: pageUrl },
+            ],
           }),
-          breadcrumbJsonLd([
-            { name: "Home", href: "/" },
-            { name: "AI Screening Agent", href: AI_SCREENING_AGENT_PATH },
-          ]),
           faqPageJsonLd([...AI_SCREENING_AGENT_FAQS]),
         ]}
       />

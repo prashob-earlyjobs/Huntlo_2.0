@@ -1549,15 +1549,15 @@ const GCC: SolutionPage = {
     startWith: "Skill matching and governed automation",
   },
   seo: {
-    title: "AI Hiring for Global Capability Centers (GCCs) | Huntlo",
+    title: "AI Hiring for Global Capability Centers | Huntlo",
     description:
-      "Build engineering, data and operations teams for your global capability center. Huntlo connects sourcing, screening and scheduling with the governance a parent organization expects.",
+      "Build engineering, data and operations teams for your GCC with AI sourcing, voice screening and governed hiring workflows.",
   },
   hero: {
     title: "AI Hiring Platform for Global Capability Centers",
     accent: "Build global capability centers on connected hiring.",
     summary:
-      "Hire engineering, data, finance and operations talent for Global Capability Centers (GCCs) with skill-aware sourcing, governed automation and one view of hiring activity across teams.",
+      "Hire engineering, data, finance and operations talent for Global Capability Centers (GCCs) with AI sourcing, AI voice screening for specialist roles, governed automation and one view of hiring activity across teams.",
     chips: [
       "Technology and specialist roles",
       "Governed automation",
@@ -1567,7 +1567,7 @@ const GCC: SolutionPage = {
   },
   answer: {
     question: "What is AI hiring for GCCs?",
-    text: "AI hiring for GCCs means using AI agents to run sourcing, outreach, screening and scheduling for the teams a Global Capability Center builds — engineering, data, finance, operations and shared services — while keeping hiring governed and visible to leaders at the parent organization. Huntlo provides that connected execution layer, with recruiters and hiring managers making the decisions.",
+    text: "AI hiring for GCCs means using AI agents to run sourcing, outreach, AI voice screening and scheduling for the teams a Global Capability Center builds — engineering, data, finance, operations and shared services — while keeping hiring governed and visible to leaders at the parent organization. Huntlo provides that connected execution layer, with recruiters and hiring managers making the decisions.",
   },
   visual: {
     input: { label: "Team build plan", text: "Data engineering pod · Bengaluru center" },
@@ -1752,6 +1752,11 @@ const GCC: SolutionPage = {
   ],
   related: [
     {
+      href: "/gcc-recruitment-software",
+      title: "GCC Recruitment Software",
+      description: "AI voice screening and governed hiring workflows for GCCs.",
+    },
+    {
       href: "/gcc-hiring-platform",
       title: "GCC Hiring Platform",
       description: "Huntlo's platform view for global capability centers.",
@@ -1762,19 +1767,34 @@ const GCC: SolutionPage = {
       description: "How AI recruiting agents support GCC talent teams.",
     },
     {
-      href: "/solutions/it-staffing",
-      title: "AI Platform for IT Staffing",
-      description: "Technical sourcing and screening for staffing desks.",
+      href: "/gcc-talent-intelligence",
+      title: "GCC Talent Intelligence",
+      description: "Talent intelligence for enterprise GCC hiring teams.",
     },
     {
-      href: "/ai-hiring-infrastructure",
-      title: "AI Hiring Intelligence Infrastructure",
-      description: "The category foundation behind Huntlo.",
+      href: "/gcc-sourcing-automation",
+      title: "GCC Sourcing Automation",
+      description: "AI candidate discovery for capability-center build-outs.",
+    },
+    {
+      href: "/solutions/enterprise-hiring",
+      title: "Enterprise Voice AI Hiring",
+      description: "High-volume enterprise hiring with AI voice agents.",
+    },
+    {
+      href: "/platform/voice-ai",
+      title: "Huntlo Voice AI",
+      description: "Voice AI infrastructure for screening and follow-up calls.",
+    },
+    {
+      href: "/ai-voice-recruiter",
+      title: "AI Voice Recruiter",
+      description: "Hindi and English AI voice recruiting for hiring teams.",
     },
   ],
   cta: {
     title: "Build your GCC teams on connected hiring",
-    body: "See how Huntlo supports sourcing, screening and scheduling for global capability centers.",
+    body: "See how Huntlo supports AI sourcing, voice screening and governed workflows for global capability centers.",
   },
 };
 

@@ -8,21 +8,20 @@ export const ONBOARDING_DOCUMENT_READINESS_PATH = "/solutions/day-1-readiness";
 
 /** Product must approve Live/Pilot/Planned before indexation. */
 export const ONBOARDING_DOCUMENT_READINESS_CAPABILITY_STATUS: CapabilityStatus =
-  "planned";
+  "live";
 
 export const ONBOARDING_DOCUMENT_READINESS_SEO = {
-  title: "Onboarding Document Readiness | AI Voice Workflows | Huntlo",
+  title: "Day-1 Readiness: AI Onboarding Document Calls | Huntlo",
   description:
-    "Explore onboarding checklist reminders with Huntlo AI voice workflows. See practical use cases, human-reviewed outcomes and a clear path from conversation to action.",
+    "Confirm Day-1 readiness with AI voice calls that check documents, travel and start-date details with full transcripts.",
 } as const;
 
 export function onboardingDocumentReadinessMetadata(): Metadata {
   const base = buildPageMetadata({
     title: ONBOARDING_DOCUMENT_READINESS_SEO.title,
     description: ONBOARDING_DOCUMENT_READINESS_SEO.description,
-    ogTitle: ONBOARDING_DOCUMENT_READINESS_SEO.title,
-    ogDescription: ONBOARDING_DOCUMENT_READINESS_SEO.description,
-    ogImage: OG_IMAGES.platform,
+    ogImage: OG_IMAGES.day1Readiness,
+    ogImageAlt: "Day-1 Readiness: AI Onboarding Document Calls — Huntlo",
     path: ONBOARDING_DOCUMENT_READINESS_PATH,
   });
 
@@ -54,9 +53,9 @@ export const ONBOARDING_DOCUMENT_READINESS: ScreeningWorkflowConfig = {
     { name: "Day 1 Readiness", href: ONBOARDING_DOCUMENT_READINESS_PATH },
   ],
   hero: {
-    h1: "Onboarding Document Readiness That Moves Work Forward",
+    h1: "Day-1 Readiness: AI Onboarding Document Calls",
     answerFirst:
-      "An HR team needs to chase missing document-status updates. Huntlo helps teams organise relevant voice conversations, capture structured answers and direct the result to the right person. Move beyond repeated calls toward clear, reviewable actions.",
+      "Missing documents and last-minute travel changes still derail Day 1. Huntlo's AI voice agents call new hires to confirm document readiness, travel plans and start-date details—recording full transcripts, summarizing what's complete and escalating gaps to HR before anyone reaches the office.",
     primaryCta: { label: "Explore the Workflow", href: "#workflow" },
     secondaryCta: { label: "Book a Demo" },
     capabilityLabel: "Onboarding checklist reminders",

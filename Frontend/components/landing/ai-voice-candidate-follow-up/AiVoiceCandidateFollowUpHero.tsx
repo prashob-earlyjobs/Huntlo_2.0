@@ -30,29 +30,23 @@ export function AiVoiceCandidateFollowUpHero({
             India Market
           </p>
           <h1 className="mt-5 max-w-xl text-[2rem] font-bold leading-[1.1] tracking-tight text-[#141b2b] sm:text-[2.45rem] md:text-[3.1rem] lg:text-[3.3rem]">
-            The First Candidate Conversation Is Only the Beginning.
+            AI candidate follow-up calls in Hindi &amp; English
           </h1>
           <p className="mt-6 max-w-xl text-base leading-relaxed text-[#434654] md:text-lg">
-            A recruiter completes an initial screening call. The candidate is
-            interested in the role but needs time to confirm availability. The
-            recruiter records a note and moves to the next applicant. Later,
-            another candidate requests interview details. A third asks for a
-            callback. A fourth misses a scheduled interview and needs an
-            appropriate follow-up.
+            Re-engage candidates with AI voice follow-up calls in Hindi, English and
+            regional languages. Check interest, confirm callbacks and interview readiness,
+            then move them forward with full transcripts and recruiter control.
           </p>
           <p className="mt-4 max-w-xl text-base leading-relaxed text-[#434654] md:text-lg">
-            None of these situations is unusual. But when a recruiting team
-            manages hundreds of candidate conversations, follow-up work becomes
-            difficult to organize. Important responses may be delayed.
-            Candidates may receive repeated messages. Recruiters may spend time
-            checking which conversations still need attention.
-          </p>
-          <p className="mt-4 max-w-xl text-base leading-relaxed text-[#434654] md:text-lg">
-            AI voice candidate follow-up automation uses structured voice
-            workflows to support selected recruitment follow-ups, confirmations
-            and callback coordination. Its purpose is to make candidate
-            communication more consistent without replacing recruiter judgment
-            or ignoring candidate preferences.
+            See{" "}
+            <Link href="/ai-voice-recruiter" className="font-semibold text-[#0050cb] underline-offset-2 hover:underline">
+              AI Voice Recruiter
+            </Link>{" "}
+            and{" "}
+            <Link href="/platform/voice-ai" className="font-semibold text-[#0050cb] underline-offset-2 hover:underline">
+              Voice AI
+            </Link>{" "}
+            for end-to-end voice workflows.
           </p>
 
           <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:flex-wrap">

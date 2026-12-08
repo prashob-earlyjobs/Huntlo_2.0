@@ -7,12 +7,12 @@ export const AI_SCREENING_AGENT_WORKFLOW_PATH = "/solutions/ai-screening";
 
 /** Product must approve Live/Pilot/Planned before indexation. */
 export const AI_SCREENING_AGENT_WORKFLOW_CAPABILITY_STATUS: CapabilityStatus =
-  "planned";
+  "live";
 
 export const AI_SCREENING_AGENT_WORKFLOW_SEO = {
-  title: "AI Screening Agent | AI Voice Workflows | Huntlo",
+  title: "AI Screening Solutions with Voice Calls | Huntlo",
   description:
-    "Explore general candidate qualification with Huntlo AI voice workflows. See practical use cases, human-reviewed outcomes and a clear path from conversation to action.",
+    "End-to-end AI screening solutions that call, evaluate and shortlist candidates with transcripts and recruiter review.",
 } as const;
 
 export function aiScreeningAgentWorkflowMetadata(): Metadata {
@@ -21,7 +21,8 @@ export function aiScreeningAgentWorkflowMetadata(): Metadata {
     description: AI_SCREENING_AGENT_WORKFLOW_SEO.description,
     ogTitle: AI_SCREENING_AGENT_WORKFLOW_SEO.title,
     ogDescription: AI_SCREENING_AGENT_WORKFLOW_SEO.description,
-    ogImage: OG_IMAGES.platform,
+    ogImage: OG_IMAGES.solutionsAiScreening,
+    ogImageAlt: "AI Screening Solutions with Voice Calls — Huntlo",
     path: AI_SCREENING_AGENT_WORKFLOW_PATH,
   });
 
@@ -46,10 +47,10 @@ export const AI_SCREENING_AGENT_WORKFLOW_BREADCRUMBS = [
 ] as const;
 
 export const HERO = {
-  h1: "AI Screening Agent That Moves Work Forward",
+  h1: "AI Screening Solutions with Voice Calls",
   /** Answer-first product explanation (~50–70 words). */
   answerFirst:
-    "A staffing recruiter needs to speak to new applicants. Huntlo helps teams organise relevant voice conversations, capture structured answers and direct the result to the right person. Move beyond repeated calls toward clear, reviewable actions.",
+    "End-to-end AI screening solutions that call candidates in Hindi, English and regional languages, evaluate responses against your criteria and shortlist with transcripts — while recruiters approve every next step. Huntlo organises voice screening conversations, flags items that need human judgment and hands recruiters reviewable outcomes instead of repeated dial-rounds.",
   primaryCta: { label: "Explore the Workflow", href: "#workflow" },
   secondaryCta: { label: "Book a Demo" },
 } as const;
@@ -200,6 +201,8 @@ export const FINAL_CTA = {
 } as const;
 
 export const RELATED_LINKS = [
+  { label: "AI Voice Recruiter", href: "/ai-voice-recruiter" },
+  { label: "Huntlo Voice AI", href: "/platform/voice-ai" },
   { label: "AI Hiring Agents", href: "/solutions/ai-hiring-agents" },
   {
     label: "Candidate Qualification",

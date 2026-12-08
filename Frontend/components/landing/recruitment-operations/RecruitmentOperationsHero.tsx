@@ -29,37 +29,29 @@ export function RecruitmentOperationsHero({
           transition={{ duration: 0.55 }}
         >
           <p className="text-xs font-semibold uppercase tracking-[0.24em] text-[#8eb0ff]">
-            Recruiting Excellence Intelligence™
+            Recruitment Operations Automation
           </p>
           <h1 className="mt-5 max-w-xl text-[2rem] font-bold leading-[1.1] tracking-tight sm:text-[2.45rem] md:text-[3.1rem] lg:text-[3.3rem]">
-            Great hiring teams don&apos;t need more processes.
-            <span className="mt-2 block text-white/75">They need better intelligence.</span>
+            Recruitment Operations Automation
+            <span className="mt-2 block text-white/75">on autopilot</span>
           </h1>
           <p className="mt-6 max-w-xl text-base leading-relaxed text-white/70 md:text-lg">
-            Modern recruiting teams don&apos;t struggle because they lack hiring tools. They
-            struggle because hiring becomes increasingly fragmented across conversations,
-            workflows, systems, and stakeholders.
+            Run recruitment operations on autopilot: AI voice calls, scheduling, reminders and
+            status updates across every requisition, with reports for TA leaders.
           </p>
           <p className="mt-4 max-w-xl text-base leading-relaxed text-white/70 md:text-lg">
-            Great recruiting teams shouldn&apos;t optimize processes, tools, and operational
-            complexity. They should optimize recruiter productivity, hiring confidence, hiring
-            velocity, candidate experiences, and business outcomes.
-          </p>
-          <p className="mt-8 text-lg font-semibold tracking-tight md:text-xl">
-            Welcome to Recruiting Excellence Intelligence™.
-            <span className="mt-1 block text-base font-medium text-[#8eb0ff] md:text-lg">
-              Built for the future of Human + AI Hiring.
-            </span>
+            Huntlo&apos;s AI voice agents work in Hindi, English and regional languages — with full
+            transcripts on one timeline and recruiters in charge of every decision.
           </p>
 
           <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-            <Link href="#recruiting-excellence" className={primaryCtaClass}>
-              Explore Recruiting Excellence
+            <Link href="/ai-voice-recruiter" className={primaryCtaClass}>
+              AI Voice Recruiter
             </Link>
-            <BookDemoLink className={secondaryCtaClass}>Book Enterprise Demo</BookDemoLink>
-            <Link href="/demo" className={ghostCtaClass}>
-              See Huntlo In Action
+            <Link href="/platform/voice-ai" className={secondaryCtaClass}>
+              Voice AI Platform
             </Link>
+            <BookDemoLink className={ghostCtaClass}>Book Enterprise Demo</BookDemoLink>
           </div>
         </motion.div>
 

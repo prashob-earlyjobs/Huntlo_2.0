@@ -9,7 +9,7 @@ import { LearnSection, learnTheme, learnToneAt } from "@/components/landing/lear
 import { MaterialIcon } from "@/components/landing/MaterialIcon";
 import { CenteredFaq } from "@/components/landing/product-ui/CenteredFaq";
 import { JsonLd } from "@/components/seo/JsonLd";
-import { breadcrumbJsonLd, collectionPageJsonLd, faqPageJsonLd } from "@/lib/jsonLd";
+import { collectionPageGraphJsonLd, faqPageJsonLd } from "@/lib/jsonLd";
 import { formatLearnDate, plainText } from "@/lib/learnPages";
 import {
   isResearchPublished,
@@ -25,6 +25,7 @@ import {
   researchStatusLabel,
   type ResearchReport,
 } from "@/lib/researchPages";
+import { absoluteUrl } from "@/lib/siteMetadata";
 import { TOOL_PAGES, toolPath } from "@/lib/toolsPages";
 
 export const metadata: Metadata = researchMetadata();
@@ -49,13 +50,20 @@ export default function ResearchHubPage() {
     <>
       <JsonLd
         data={[
-          collectionPageJsonLd({
-            name: "Hiring Intelligence Research",
+          collectionPageGraphJsonLd({
+            pageId: `${absoluteUrl(RESEARCH_PATH)}#webpage`,
+            url: absoluteUrl(RESEARCH_PATH),
+            name: RESEARCH_SEO.ogTitle,
             description: RESEARCH_SEO.description,
-            url: RESEARCH_PATH,
-            items: RESEARCH_REPORTS.map((report) => ({ name: report.title, href: researchPath(report.slug) })),
+            items: RESEARCH_REPORTS.map((report) => ({
+              name: report.title,
+              url: absoluteUrl(researchPath(report.slug)),
+            })),
+            breadcrumbs: [
+              { name: "Home", item: absoluteUrl("/") },
+              { name: RESEARCH_SEO.ogTitle, item: absoluteUrl(RESEARCH_PATH) },
+            ],
           }),
-          breadcrumbJsonLd(researchBreadcrumbs()),
           faqPageJsonLd(RESEARCH_HUB_FAQS.map((faq) => ({ question: faq.question, answer: plainText(faq.answer) }))),
         ]}
       />
@@ -65,9 +73,9 @@ export default function ResearchHubPage() {
           <EditorialHero
             breadcrumbs={researchBreadcrumbs()}
             eyebrow="Research · AI Hiring Intelligence Infrastructure"
-            title="Hiring Intelligence Research"
+            title="AI Hiring Research & Recruitment Benchmarks"
             answerLabel="What this is"
-            answer="Huntlo Research publishes evidence-based analysis of AI recruiting, candidate engagement and hiring operations. Each report states its methodology, sample, collection period, limitations and update date, so readers can tell observed findings apart from forecasts and commentary. Two studies are in preparation; neither has published findings yet."
+            answer="Huntlo Research publishes evidence-based analysis of AI voice screening, candidate response rates and recruitment operations. Each report states its methodology, sample, collection period, limitations and update date, so readers can tell observed findings apart from forecasts and commentary. Two studies are in preparation; neither has published findings yet."
             chips={[
               { icon: "science", label: `${RESEARCH_REPORTS.length} studies in preparation` },
               { icon: "rule", label: "Methodology published before findings" },

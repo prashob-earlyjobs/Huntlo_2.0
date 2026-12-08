@@ -31,31 +31,23 @@ export function AiVoiceSecurityFacilityStaffingHero({
             India · Security &amp; facility staffing
           </p>
           <h1 className="mt-5 max-w-xl text-[2rem] font-bold leading-[1.12] tracking-tight text-[#141b2b] sm:text-[2.4rem] md:text-[3rem]">
-            Facility Staffing Needs People at the Right Site, on the Right Shift,
-            at the Right Time.
+            AI voice screening for security &amp; facilities
           </h1>
           <p className="mt-6 max-w-xl text-base leading-relaxed text-[#5b6478] md:text-lg">
-            A facility management company receives a new staffing requirement. A
-            commercial property needs additional housekeeping personnel. Another
-            location requires security staff. A third facility is expanding its
-            operations team.
+            Screen security and facilities candidates with AI voice calls in Hindi, English
+            and regional languages that check shifts, location and experience—with full
+            transcripts and recruiter control before anyone advances.
           </p>
           <p className="mt-4 max-w-xl text-base leading-relaxed text-[#5b6478] md:text-lg">
-            Candidates need to understand where the work is located, what the role
-            involves, and which shifts are expected. Some may be interested but
-            unable to travel to the site. Others may prefer a different schedule.
-            These conversations are repeated across multiple sites and roles.
-          </p>
-          <p className="mt-4 max-w-xl text-base leading-relaxed text-[#5b6478] md:text-lg">
-            <strong className="font-semibold text-[#141b2b]">
-              AI voice recruitment for security and facility staffing focuses on
-              structured automated calling to support initial candidate
-              engagement, location checks, shift availability questions, and
-              routine recruitment coordination.
-            </strong>{" "}
-            The goal is to organize first-contact communication while preserving
-            human responsibility for candidate assessment and required
-            verification.
+            Explore{" "}
+            <Link href="/ai-voice-recruiter" className="font-semibold text-[#0050cb] underline-offset-2 hover:underline">
+              AI Voice Recruiter
+            </Link>{" "}
+            and{" "}
+            <Link href="/platform/voice-ai" className="font-semibold text-[#0050cb] underline-offset-2 hover:underline">
+              Voice AI
+            </Link>{" "}
+            for multi-site facility calling workflows.
           </p>
 
           <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:flex-wrap">

@@ -30,33 +30,23 @@ export function AiVoiceCampusFresherHiringHero({
             India
           </p>
           <h1 className="mt-5 max-w-xl text-[2rem] font-bold leading-[1.1] tracking-tight text-[#141b2b] sm:text-[2.45rem] md:text-[3.1rem] lg:text-[3.3rem]">
-            Campus Hiring Creates Opportunity. Coordinating Thousands of Students
-            <br />
-            Creates Work.
+            AI voice screening for campus freshers
           </h1>
           <p className="mt-6 max-w-xl text-base leading-relaxed text-[#434654] md:text-lg">
-            A company is preparing for a campus recruitment drive. Several
-            colleges are participating. Students have registered their interest,
-            and the recruiting team is preparing the next stages of the process.
-            The employer needs to communicate eligibility requirements, interview
-            details, and scheduling information.
+            Screen campus freshers with AI voice calls in Hindi, English and regional
+            languages that check skills, availability and interest—then schedule interview
+            slots with full transcripts and recruiter control.
           </p>
           <p className="mt-4 max-w-xl text-base leading-relaxed text-[#434654] md:text-lg">
-            Students may have questions about the role, work location, selection
-            process, or expected timeline. Some are available immediately. Others
-            have examinations or academic commitments.
-          </p>
-          <p className="mt-4 max-w-xl text-base leading-relaxed text-[#434654] md:text-lg">
-            The recruiting team must coordinate communication across a large
-            group while maintaining a clear candidate experience.
-          </p>
-          <p className="mt-4 max-w-xl text-base leading-relaxed text-[#434654] md:text-lg">
-            AI voice recruitment for campus hiring focuses on using structured
-            automated conversations to support student outreach, initial
-            information gathering, and
-          </p>
-          <p className="mt-1 max-w-xl text-base leading-relaxed text-[#434654] md:text-lg">
-            recruitment coordination.
+            Explore{" "}
+            <Link href="/ai-voice-recruiter" className="font-semibold text-[#0050cb] underline-offset-2 hover:underline">
+              AI Voice Recruiter
+            </Link>{" "}
+            and{" "}
+            <Link href="/platform/voice-ai" className="font-semibold text-[#0050cb] underline-offset-2 hover:underline">
+              Voice AI
+            </Link>{" "}
+            for high-volume campus programs.
           </p>
           <p className="mt-4 max-w-xl text-base leading-relaxed text-[#434654] md:text-lg">
             The goal is to make routine communication more manageable while

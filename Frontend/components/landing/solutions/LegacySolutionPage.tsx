@@ -25,8 +25,16 @@ export function legacySolutionMetadata(slug: string): Metadata {
   if (!page) {
     return { title: "Solution not found | Huntlo" };
   }
-  const ogImage =
-    slug === "staffing-agencies" ? OG_IMAGES.staffingAgencies : OG_IMAGES.solutions;
+  const ogImageBySlug: Record<string, string> = {
+    "staffing-agencies": OG_IMAGES.staffingAgencies,
+    "enterprise-hiring": OG_IMAGES.enterpriseHiring,
+  };
+  const ogImage = ogImageBySlug[slug] ?? OG_IMAGES.solutions;
+
+  const ogImageAltBySlug: Record<string, string> = {
+    "staffing-agencies": "Voice AI Hiring for Staffing Agencies — Huntlo",
+    "enterprise-hiring": "Enterprise Voice AI for High-Volume Hiring — Huntlo",
+  };
 
   return buildPageMetadata({
     title: page.metaTitle,
@@ -35,10 +43,7 @@ export function legacySolutionMetadata(slug: string): Metadata {
     twitterDescription: page.twitterDescription,
     siteName: page.ogSiteName,
     ogImage,
-    ogImageAlt:
-      slug === "staffing-agencies"
-        ? "Voice AI Hiring for Staffing Agencies — Huntlo"
-        : page.metaTitle,
+    ogImageAlt: ogImageAltBySlug[slug] ?? page.metaTitle,
     path: page.href,
   });
 }
@@ -75,11 +80,11 @@ export function LegacySolutionPage({ slug }: { slug: string }) {
     }
   > = {
     "enterprise-hiring": {
-      serviceName: "Agentic AI Hiring Infrastructure for Enterprise Hiring",
+      serviceName: "Enterprise Voice AI for High-Volume Hiring",
       serviceDescription:
-        "Huntlo AI helps enterprise talent acquisition teams automate sourcing, outreach, AI voice interviews, AI video interviews, cross-departmental recruiter collaboration and high-volume hiring workflows while keeping talent teams in control.",
+        "Enterprise-grade AI voice agents for high-volume hiring: multilingual screening, scheduling and onboarding calls with security, audit trails and ATS sync.",
       webPageDescription:
-        "Huntlo AI provides Agentic AI Hiring Infrastructure for enterprise talent teams by automating sourcing, outreach, AI interviews and high-volume recruiter workflows.",
+        "Enterprise-grade AI voice agents for high-volume hiring: multilingual screening, scheduling and onboarding calls with security, audit trails and ATS sync.",
     },
     "recruitment-firms": {
       serviceName: "Agentic AI Hiring Infrastructure for Recruitment Firms",
@@ -105,19 +110,29 @@ export function LegacySolutionPage({ slug }: { slug: string }) {
   };
 
   const schema = solutionSchemas[slug];
-  if (slug === "staffing-agencies" && schema) {
+  if ((slug === "staffing-agencies" || slug === "enterprise-hiring") && schema) {
     jsonLdBlocks.length = 0;
+    const schemaName =
+      slug === "staffing-agencies"
+        ? "Voice AI Hiring for Staffing Agencies"
+        : "Enterprise Voice AI for High-Volume Hiring";
     jsonLdBlocks.push(
       voiceServiceGraphJsonLd({
         pageId: `${pageUrl}#webpage`,
         url: pageUrl,
-        name: page.metaTitle,
+        name: schemaName,
         description: page.metaDescription,
-        serviceType: "Voice AI Hiring for Staffing Agencies",
+        serviceType:
+          slug === "staffing-agencies"
+            ? "staffing agency software"
+            : "enterprise hiring software",
         breadcrumbs: [
           { name: "Home", item: "https://www.huntlo.ai/" },
           { name: "Solutions", item: "https://www.huntlo.ai/solutions" },
-          { name: "Staffing Agencies", item: pageUrl },
+          {
+            name: schemaName,
+            item: pageUrl,
+          },
         ],
       }),
     );

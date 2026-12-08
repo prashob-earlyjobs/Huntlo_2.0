@@ -7,21 +7,20 @@ import { absoluteUrl, buildPageMetadata, OG_IMAGES } from "@/lib/siteMetadata";
 export const PRE_JOINING_ENGAGEMENT_PATH = "/solutions/pre-joining-follow-ups";
 
 /** Product must approve Live/Pilot/Planned before indexation. */
-export const PRE_JOINING_ENGAGEMENT_CAPABILITY_STATUS: CapabilityStatus = "planned";
+export const PRE_JOINING_ENGAGEMENT_CAPABILITY_STATUS: CapabilityStatus = "live";
 
 export const PRE_JOINING_ENGAGEMENT_SEO = {
-  title: "Pre-Joining Engagement | AI Voice Workflows | Huntlo",
+  title: "AI Pre-Joining Follow-up Calls | Huntlo",
   description:
-    "Explore pre-joining communication with Huntlo AI voice workflows. See practical use cases, human-reviewed outcomes and a clear path from conversation to action.",
+    "AI voice agents call candidates before joining day to confirm documents, date and readiness, reducing last-minute drop-offs.",
 } as const;
 
 export function preJoiningEngagementMetadata(): Metadata {
   const base = buildPageMetadata({
     title: PRE_JOINING_ENGAGEMENT_SEO.title,
     description: PRE_JOINING_ENGAGEMENT_SEO.description,
-    ogTitle: PRE_JOINING_ENGAGEMENT_SEO.title,
-    ogDescription: PRE_JOINING_ENGAGEMENT_SEO.description,
-    ogImage: OG_IMAGES.platform,
+    ogImage: OG_IMAGES.preJoiningFollowUp,
+    ogImageAlt: "AI Pre-Joining Follow-up Calls — Huntlo",
     path: PRE_JOINING_ENGAGEMENT_PATH,
   });
 
@@ -53,9 +52,9 @@ export const PRE_JOINING_ENGAGEMENT: ScreeningWorkflowConfig = {
     { name: "Pre-Joining Follow-ups", href: PRE_JOINING_ENGAGEMENT_PATH },
   ],
   hero: {
-    h1: "Pre-Joining Engagement That Moves Work Forward",
+    h1: "AI Pre-Joining Follow-up Calls Before Joining Day",
     answerFirst:
-      "A future employee goes quiet before their start date. Huntlo helps teams organise relevant voice conversations, capture structured answers and direct the result to the right person. Move beyond repeated calls toward clear, reviewable actions.",
+      "Offer-accepted candidates often go quiet in the days before Day 1. Huntlo's AI voice agents place pre-joining confirmation calls to verify start date, document status and readiness—capturing transcripts, flagging drop-off risk early and routing unclear answers to HR instead of relying on forms alone.",
     primaryCta: { label: "Explore the Workflow", href: "#workflow" },
     secondaryCta: { label: "Book a Demo" },
     capabilityLabel: "Pre-joining communication",

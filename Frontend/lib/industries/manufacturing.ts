@@ -7,7 +7,7 @@ export const MANUFACTURING_PATH = "/industries/manufacturing";
 export const MANUFACTURING_SEO = {
   title: "AI Voice Hiring for Manufacturing Workforces | Huntlo",
   description:
-    "Support manufacturing recruitment, worker screening, plant onboarding coordination and employee communication with Huntlo's AI voice workflows.",
+    "Connect plant hiring, joining coordination and workforce check-ins with AI voice agents that speak your workers' language.",
   primaryKeyword: "AI manufacturing recruitment",
   secondaryKeywords: [
     "Manufacturing hiring automation",
@@ -30,15 +30,15 @@ export const MANUFACTURING: IndustryLandingConfig = {
   ],
   hero: {
     eyebrow: "AI VOICE FOR MANUFACTURING",
-    h1: "Connect Plant Hiring, Joining Coordination and Workforce Check-ins.",
+    h1: "AI Voice Hiring for Manufacturing Workforces",
     paragraphs: [
-      "Manufacturing HR teams coordinate recruitment across plants, shifts and workforce categories.",
-      "From screening operators and technicians to confirming joining details and supporting employee communication, every stage requires accurate information and clear next steps.",
-      "Huntlo connects AI voice conversations with structured workforce workflows, helping teams organise hiring communication, onboarding coordination and HR follow-ups.",
+      "Plant and production hiring requires confirming shift patterns, facility location, safety training and role-specific skills across operators, technicians and floor staff.",
+      "Huntlo connects plant hiring, joining coordination and workforce check-ins with AI voice agents that speak your workers' language—screening candidates, capturing structured answers and flagging joining readiness before HR coordination.",
+      "Voice screening pairs with WhatsApp follow-ups and onboarding workflows so manufacturing teams keep multi-shift hiring organised across plants. See Huntlo Voice AI and the AI Voice Recruiter for related voice hiring pages.",
     ],
     primaryCta: "Book a Workforce Demo",
-    secondaryCta: "Explore AI Onboarding Agents",
-    secondaryCtaHref: "/solutions/ai-onboarding-agents",
+    secondaryCta: "Explore Huntlo Voice AI",
+    secondaryCtaHref: "/platform/voice-ai",
     illustration: {
       variant: "plant-timeline",
       header: "Plant Workforce Onboarding Timeline",
@@ -309,11 +309,11 @@ export const MANUFACTURING: IndustryLandingConfig = {
     cta: "Book a Workforce Demo",
   },
   related: [
-    { label: "HR Coordination", href: "/solutions/hr-coordination" },
-    { label: "Concern Identification", href: "/solutions/concern-identification" },
-    { label: "AI Retention Agents", href: "/solutions/ai-retention-agents" },
-    { label: "AI Onboarding Agents", href: "/solutions/ai-onboarding-agents" },
     { label: "Huntlo Voice AI", href: "/platform/voice-ai" },
+    { label: "AI Voice Recruiter", href: "/ai-voice-recruiter" },
+    { label: "HR Coordination", href: "/solutions/hr-coordination" },
+    { label: "AI Onboarding Agents", href: "/solutions/ai-onboarding-agents" },
+    { label: "AI Retention Agents", href: "/solutions/ai-retention-agents" },
     { label: "Logistics & Warehousing", href: "/industries/logistics-warehousing" },
   ],
   aiAskPrompt: `What is Huntlo AI voice hiring for manufacturing on ${MANUFACTURING_PATH} (https://www.huntlo.ai${MANUFACTURING_PATH})? How do voice-powered workflows support worker screening, plant joining coordination and HR follow-up?`,
@@ -325,7 +325,8 @@ export function manufacturingMetadata() {
     title: MANUFACTURING_SEO.title,
     description: MANUFACTURING_SEO.description,
     path: MANUFACTURING_PATH,
-    ogImage: OG_IMAGES.solutions,
+    ogImage: OG_IMAGES.industriesManufacturing,
+    ogImageAlt: "AI Voice Hiring for Manufacturing Workforces — Huntlo",
   });
 }
 

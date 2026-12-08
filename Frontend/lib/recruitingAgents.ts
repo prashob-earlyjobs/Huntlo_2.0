@@ -3,21 +3,17 @@ import { buildPageMetadata, OG_IMAGES } from "@/lib/siteMetadata";
 export const RECRUITING_AGENTS_PATH = "/recruiting-agents";
 
 export const RECRUITING_AGENTS_SEO = {
-  title: "AI Recruiting Agents & Agentic Hiring | Huntlo",
+  title: "AI Recruiting Agents: Voice, Sourcing, Scheduling | Huntlo",
   description:
-    "The future of hiring is Human + AI. Huntlo AI Recruiting Agents power Agentic Hiring through AI Hiring Intelligence Infrastructure — continuously moving discovery, conversations, workflows, and outcomes forward.",
-  ogTitle: "Hiring Was Built For Humans. The Future Will Be Built For Humans + AI.",
-  ogDescription:
-    "Hiring is about to change more in the next 5 years than it has in the last 50. Welcome to Agentic Hiring — powered by AI Recruiting Agents.",
+    "Meet Huntlo's AI recruiting agents for sourcing, voice screening, interviews, scheduling and follow-ups, each working under recruiter-set rules.",
 } as const;
 
 export function recruitingAgentsMetadata() {
   return buildPageMetadata({
     title: RECRUITING_AGENTS_SEO.title,
     description: RECRUITING_AGENTS_SEO.description,
-    ogTitle: RECRUITING_AGENTS_SEO.ogTitle,
-    ogDescription: RECRUITING_AGENTS_SEO.ogDescription,
-    ogImage: OG_IMAGES.platform,
+    ogImage: OG_IMAGES.recruitingAgents,
+    ogImageAlt: "AI Recruiting Agents: Voice, Sourcing, Scheduling — Huntlo",
     path: RECRUITING_AGENTS_PATH,
   });
 }

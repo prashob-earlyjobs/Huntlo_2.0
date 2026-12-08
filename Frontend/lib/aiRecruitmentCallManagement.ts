@@ -4,22 +4,18 @@ export const AI_RECRUITMENT_CALL_MANAGEMENT_PATH =
   "/in/ai-recruitment-call-management";
 
 export const AI_RECRUITMENT_CALL_MANAGEMENT_SEO = {
-  title: "AI Recruitment Call Management Software | Huntlo",
+  title: "AI Recruitment Call Management System | Huntlo",
   description:
-    "Explore AI-assisted recruitment call management for organizing candidate conversations, follow-ups, callbacks, and recruiter handoffs.",
-  ogTitle:
-    "Recruitment Calling Is More Than Dialing Numbers. It Is Managing What Happens After Every Conversation.",
-  ogDescription:
-    "AI recruitment call management focuses on organizing candidate calling workflows, conversation outcomes, follow-ups, and recruiter handoffs — making recruitment communication easier to coordinate rather than simply increasing the number of calls.",
+    "Manage recruitment calls with AI voice agents, transcripts, scoring and recruiter handoff.",
 } as const;
 
 export function aiRecruitmentCallManagementMetadata() {
   return buildPageMetadata({
     title: AI_RECRUITMENT_CALL_MANAGEMENT_SEO.title,
     description: AI_RECRUITMENT_CALL_MANAGEMENT_SEO.description,
-    ogTitle: AI_RECRUITMENT_CALL_MANAGEMENT_SEO.ogTitle,
-    ogDescription: AI_RECRUITMENT_CALL_MANAGEMENT_SEO.ogDescription,
-    ogImage: OG_IMAGES.platform,
+    ogImage: OG_IMAGES.inAiVoiceCallManagement,
+    ogImageAlt:
+      "AI Recruitment Call Management System with voice waveform — Huntlo",
     path: AI_RECRUITMENT_CALL_MANAGEMENT_PATH,
   });
 }
@@ -122,6 +118,8 @@ export const OVERSIGHT_POINTS = [
 ] as const;
 
 export const AI_RECRUITMENT_CALL_MANAGEMENT_INTERNAL_LINKS = [
+  { label: "AI Voice Recruiter", href: "/ai-voice-recruiter" },
+  { label: "Voice AI Infrastructure", href: "/platform/voice-ai" },
   {
     label: "AI Voice Candidate Follow-Up Automation",
     href: "/in/ai-voice-candidate-follow-up",

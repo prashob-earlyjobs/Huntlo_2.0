@@ -8,8 +8,8 @@ import {
   AI_CONTRACT_STAFFING_AUTOMATION_SEO,
   aiContractStaffingAutomationMetadata,
 } from "@/lib/aiContractStaffingAutomation";
-import { breadcrumbJsonLd, faqPageJsonLd, featureSoftwareApplicationJsonLd, webPageJsonLd } from "@/lib/jsonLd";
-import { absoluteUrl, OG_IMAGES } from "@/lib/siteMetadata";
+import { faqPageJsonLd, voiceProductGraphJsonLd } from "@/lib/jsonLd";
+import { absoluteUrl } from "@/lib/siteMetadata";
 
 export const metadata: Metadata = aiContractStaffingAutomationMetadata();
 
@@ -20,26 +20,15 @@ export default function AiContractStaffingAutomationRoutePage() {
     <>
       <JsonLd
         data={[
-          webPageJsonLd({
+          voiceProductGraphJsonLd({
+            pageId: `${pageUrl}#webpage`,
+            url: pageUrl,
             name: AI_CONTRACT_STAFFING_AUTOMATION_SEO.title,
             description: AI_CONTRACT_STAFFING_AUTOMATION_SEO.description,
-            url: pageUrl,
-            primaryImageOfPage: OG_IMAGES.platform,
-            aboutName: "AI recruiting automation for contract staffing",
-            mainEntityName: "Huntlo AI Contract Staffing Automation",
-            aboutSoftware: true,
-          }),
-          breadcrumbJsonLd([
-            { name: "Home", href: "/" },
-            {
-              name: "AI Recruiting Automation for Contract Staffing",
-              href: AI_CONTRACT_STAFFING_AUTOMATION_PATH,
-            },
-          ]),
-          featureSoftwareApplicationJsonLd({
-            name: "Huntlo AI Contract Staffing Automation",
-            description: AI_CONTRACT_STAFFING_AUTOMATION_SEO.description,
-            url: pageUrl,
+            breadcrumbs: [
+              { name: "Home", item: absoluteUrl("/") },
+              { name: "AI Contract Staffing Automation", item: pageUrl },
+            ],
           }),
           faqPageJsonLd([...AI_CONTRACT_STAFFING_AUTOMATION_FAQS]),
         ]}

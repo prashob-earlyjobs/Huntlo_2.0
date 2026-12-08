@@ -7,7 +7,7 @@ export const RETAIL_QSR_PATH = "/industries/retail-qsr";
 export const RETAIL_QSR_SEO = {
   title: "AI Voice Hiring for Retail & QSR Teams | Huntlo",
   description:
-    "Support retail and restaurant hiring with AI voice screening, candidate communication, joining coordination and employee follow-up workflows.",
+    "Keep every store and restaurant staffed: AI voice calls screen, schedule and onboard retail and QSR staff across locations in their language.",
   primaryKeyword: "AI hiring for retail",
   secondaryKeywords: [
     "Retail recruitment automation",
@@ -30,15 +30,15 @@ export const RETAIL_QSR: IndustryLandingConfig = {
   ],
   hero: {
     eyebrow: "AI VOICE FOR RETAIL & QSR",
-    h1: "Keep Every Store and Restaurant Hiring Workflow Moving.",
+    h1: "AI Voice Hiring for Retail & QSR Teams",
     paragraphs: [
-      "Retail stores and quick-service restaurants depend on people being available for the right roles and shifts.",
-      "But store managers and HR teams often coordinate candidate communication alongside day-to-day operations.",
-      "Huntlo connects AI voice conversations with structured hiring and workforce workflows, helping teams organise candidate qualification, joining communication and employee check-ins across locations.",
+      "Keep every store and restaurant staffed with people who can work the right shifts, reach the right locations and communicate clearly with customers and managers.",
+      "Huntlo's AI voice calls screen, schedule and onboard retail and QSR staff across locations in their language—covering shift preferences, location, prior store or kitchen experience and communication skills before profiles reach your recruiters.",
+      "Structured voice workflows help multi-location teams organise qualification, joining coordination and employee check-ins without overloading store managers. Explore Huntlo Voice AI and the AI Voice Recruiter for related voice hiring workflows.",
     ],
     primaryCta: "Book a Retail Hiring Demo",
-    secondaryCta: "Explore AI Hiring Agents",
-    secondaryCtaHref: "/solutions/ai-hiring-agents",
+    secondaryCta: "Explore Huntlo Voice AI",
+    secondaryCtaHref: "/platform/voice-ai",
     illustration: {
       variant: "multi-store-dashboard",
       header: "Multi-Store Hiring Dashboard",
@@ -307,10 +307,10 @@ export const RETAIL_QSR: IndustryLandingConfig = {
     cta: "Book a Retail Hiring Demo",
   },
   related: [
-    { label: "AI Hiring Agents", href: "/solutions/ai-hiring-agents" },
+    { label: "Huntlo Voice AI", href: "/platform/voice-ai" },
+    { label: "AI Voice Recruiter", href: "/ai-voice-recruiter" },
     { label: "Interview Coordination", href: "/solutions/interview-coordination" },
     { label: "Employee Check-ins", href: "/solutions/employee-check-ins" },
-    { label: "Huntlo Voice AI", href: "/platform/voice-ai" },
     { label: "E-Commerce & Quick Commerce", href: "/industries/ecommerce-quick-commerce" },
     { label: "BPO & Support", href: "/industries/bpo-customer-support" },
   ],
@@ -323,7 +323,8 @@ export function retailQsrMetadata() {
     title: RETAIL_QSR_SEO.title,
     description: RETAIL_QSR_SEO.description,
     path: RETAIL_QSR_PATH,
-    ogImage: OG_IMAGES.solutions,
+    ogImage: OG_IMAGES.industriesRetailQsr,
+    ogImageAlt: "AI Voice Hiring for Retail & QSR Teams — Huntlo",
   });
 }
 

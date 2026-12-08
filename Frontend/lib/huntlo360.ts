@@ -3,21 +3,17 @@ import { buildPageMetadata, OG_IMAGES } from "@/lib/siteMetadata";
 export const HUNTLO360_PATH = "/huntlo360";
 
 export const HUNTLO360_SEO = {
-  title: "Huntlo360 Hiring Operating System | Huntlo",
+  title: "Huntlo360: AI Native Hiring Operating System | Huntlo",
   description:
-    "Huntlo360 connects candidate discovery, conversations, screening, workflow intelligence and recruiting agents in one hiring operating system built around recruiter control and shared hiring context.",
-  ogTitle: "Huntlo360: The Operating System for Human + AI Hiring",
-  ogDescription:
-    "See how Huntlo360 runs discovery, engagement, screening and scheduling from one shared hiring context, with recruiters in control.",
+    "Huntlo360 is the AI native hiring OS that connects voice agents, sourcing, screening and workflows with recruiters approving every decision.",
 } as const;
 
 export function huntlo360Metadata() {
   return buildPageMetadata({
     title: HUNTLO360_SEO.title,
     description: HUNTLO360_SEO.description,
-    ogTitle: HUNTLO360_SEO.ogTitle,
-    ogDescription: HUNTLO360_SEO.ogDescription,
-    ogImage: OG_IMAGES.platform,
+    ogImage: OG_IMAGES.huntlo360,
+    ogImageAlt: "Huntlo360: AI Native Hiring Operating System — Huntlo",
     path: HUNTLO360_PATH,
   });
 }
@@ -161,15 +157,15 @@ export const STACK_TOMORROW = [
 
 export const BENTO_CARDS = [
   {
-    title: "Candidate Discovery",
-    description: "AI-powered talent discovery.",
-    href: "/candidate-sourcing",
+    title: "AI Voice Recruiter",
+    description: "Voice agents across screening, scheduling and follow-up.",
+    href: "/ai-voice-recruiter",
     span: "md:col-span-2",
   },
   {
-    title: "Candidate Intelligence",
-    description: "Continuously understand talent.",
-    href: "/candidate-intelligence",
+    title: "Voice AI Infrastructure",
+    description: "Telephony, transcripts and recruiter visibility.",
+    href: "/platform/voice-ai",
     span: "",
   },
   {

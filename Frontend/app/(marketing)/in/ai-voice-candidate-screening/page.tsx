@@ -7,9 +7,11 @@ import {
   AI_VOICE_CANDIDATE_SCREENING_SEO,
   aiVoiceCandidateScreeningMetadata,
 } from "@/lib/aiVoiceCandidateScreening";
-import { faqPageJsonLd, voiceProductGraphJsonLd } from "@/lib/jsonLd";
+import { faqPageJsonLd, schemaDisplayName, voiceProductGraphJsonLd } from "@/lib/jsonLd";
 
 export const metadata: Metadata = aiVoiceCandidateScreeningMetadata();
+
+const schemaName = schemaDisplayName(AI_VOICE_CANDIDATE_SCREENING_SEO.title);
 
 export default function AiVoiceCandidateScreeningRoutePage() {
   return (
@@ -19,13 +21,12 @@ export default function AiVoiceCandidateScreeningRoutePage() {
           voiceProductGraphJsonLd({
             pageId: "https://www.huntlo.ai/in/ai-voice-candidate-screening#webpage",
             url: "https://www.huntlo.ai/in/ai-voice-candidate-screening",
-            name: AI_VOICE_CANDIDATE_SCREENING_SEO.title,
+            name: schemaName,
             description: AI_VOICE_CANDIDATE_SCREENING_SEO.description,
             breadcrumbs: [
               { name: "Home", item: "https://www.huntlo.ai/" },
-              { name: "India", item: "https://www.huntlo.ai/in/ai-voice-candidate-screening" },
               {
-                name: "AI Voice Candidate Screening",
+                name: schemaName,
                 item: "https://www.huntlo.ai/in/ai-voice-candidate-screening",
               },
             ],

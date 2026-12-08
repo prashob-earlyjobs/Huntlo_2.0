@@ -3,21 +3,17 @@ import { buildPageMetadata, OG_IMAGES } from "@/lib/siteMetadata";
 export const AI_RECRUITING_STAFFING_AGENCIES_PATH = "/ai-recruiting-staffing-agencies";
 
 export const AI_RECRUITING_STAFFING_AGENCIES_SEO = {
-  title: "AI Recruiting Software for Staffing Agencies | Huntlo",
+  title: "AI Recruiting for Staffing Agencies | Huntlo",
   description:
-    "AI recruiting software for staffing agencies: connected sourcing, engagement, and recruiter review with clearer client handoffs beside your existing ATS.",
-  ogTitle: "More open requisitions should not mean more disconnected work.",
-  ogDescription:
-    "Sourcing and engagement workflows designed for staffing desks - with recruiter oversight and clearer candidate handoffs.",
+    "AI voice agents screen and follow up with candidates for every client requirement so agencies fill more roles.",
 } as const;
 
 export function aiRecruitingStaffingAgenciesMetadata() {
   return buildPageMetadata({
     title: AI_RECRUITING_STAFFING_AGENCIES_SEO.title,
     description: AI_RECRUITING_STAFFING_AGENCIES_SEO.description,
-    ogTitle: AI_RECRUITING_STAFFING_AGENCIES_SEO.ogTitle,
-    ogDescription: AI_RECRUITING_STAFFING_AGENCIES_SEO.ogDescription,
-    ogImage: OG_IMAGES.platform,
+    ogImage: OG_IMAGES.staffingAgencies,
+    ogImageAlt: "AI Recruiting for Staffing Agencies with voice waveform — Huntlo",
     path: AI_RECRUITING_STAFFING_AGENCIES_PATH,
   });
 }

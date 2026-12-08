@@ -8,10 +8,12 @@ import {
   AI_VOICE_RETAIL_FRONTLINE_HIRING_SEO,
   aiVoiceRetailFrontlineHiringMetadata,
 } from "@/lib/aiVoiceRetailFrontlineHiring";
-import { breadcrumbJsonLd, faqPageJsonLd, featureSoftwareApplicationJsonLd, webPageJsonLd } from "@/lib/jsonLd";
-import { absoluteUrl, OG_IMAGES } from "@/lib/siteMetadata";
+import { faqPageJsonLd, schemaDisplayName, voiceServiceGraphJsonLd } from "@/lib/jsonLd";
+import { absoluteUrl } from "@/lib/siteMetadata";
 
 export const metadata: Metadata = aiVoiceRetailFrontlineHiringMetadata();
+
+const schemaName = schemaDisplayName(AI_VOICE_RETAIL_FRONTLINE_HIRING_SEO.title);
 
 export default function AiVoiceRetailFrontlineHiringRoutePage() {
   const pageUrl = absoluteUrl(AI_VOICE_RETAIL_FRONTLINE_HIRING_PATH);
@@ -20,26 +22,19 @@ export default function AiVoiceRetailFrontlineHiringRoutePage() {
     <>
       <JsonLd
         data={[
-          webPageJsonLd({
-            name: AI_VOICE_RETAIL_FRONTLINE_HIRING_SEO.title,
-            description: AI_VOICE_RETAIL_FRONTLINE_HIRING_SEO.description,
+          voiceServiceGraphJsonLd({
+            pageId: `${pageUrl}#webpage`,
             url: pageUrl,
-            primaryImageOfPage: OG_IMAGES.platform,
-            aboutName: "AI voice recruitment for retail frontline hiring",
-            mainEntityName: "Huntlo AI Voice Retail Frontline Hiring",
-            aboutSoftware: true,
-          }),
-          breadcrumbJsonLd([
-            { name: "Home", href: "/" },
-            {
-              name: "AI Voice Recruitment for Retail Frontline Hiring",
-              href: AI_VOICE_RETAIL_FRONTLINE_HIRING_PATH,
-            },
-          ]),
-          featureSoftwareApplicationJsonLd({
-            name: "Huntlo AI Voice Retail Frontline Hiring",
+            name: schemaName,
             description: AI_VOICE_RETAIL_FRONTLINE_HIRING_SEO.description,
-            url: pageUrl,
+            serviceType: "AI voice screening for retail frontline",
+            areaServed: "India",
+            availableLanguage: ["en", "hi"],
+            breadcrumbs: [
+              { name: "Home", item: absoluteUrl("/") },
+              { name: "India", item: absoluteUrl("/in") },
+              { name: schemaName, item: pageUrl },
+            ],
           }),
           faqPageJsonLd([...AI_VOICE_RETAIL_FRONTLINE_HIRING_FAQS]),
         ]}

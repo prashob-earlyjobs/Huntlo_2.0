@@ -5,8 +5,14 @@ export type CapabilityStage = {
   slugs: string[];
 };
 
-/** Process-oriented taxonomy used by the capabilities hub and platform map. */
+/** Process-oriented taxonomy used by the capabilities hub and platform map. Voice-led evaluate stage first. */
 export const CAPABILITY_STAGES: CapabilityStage[] = [
+  {
+    id: "evaluate",
+    label: "Evaluate",
+    summary: "Lead with AI voice interviews, then screening and assessments before people decide.",
+    slugs: ["ai-voice-interviews", "ai-candidate-screening", "ai-recruitment-assessments"],
+  },
   {
     id: "discover",
     label: "Discover",
@@ -18,12 +24,6 @@ export const CAPABILITY_STAGES: CapabilityStage[] = [
     label: "Engage",
     summary: "Start conversations and keep candidates moving.",
     slugs: ["ai-candidate-outreach", "ai-candidate-engagement"],
-  },
-  {
-    id: "evaluate",
-    label: "Evaluate",
-    summary: "Check fit consistently before people decide.",
-    slugs: ["ai-voice-interviews", "ai-candidate-screening", "ai-recruitment-assessments"],
   },
   {
     id: "coordinate",

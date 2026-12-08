@@ -12,9 +12,11 @@ import {
   IN_AI_RECRUITING_AGENT_SEO,
   inAiRecruitingAgentMetadata,
 } from "@/lib/inAiRecruitingAgent";
-import { faqPageJsonLd, voiceProductGraphJsonLd } from "@/lib/jsonLd";
+import { faqPageJsonLd, schemaDisplayName, voiceProductGraphJsonLd } from "@/lib/jsonLd";
 
 export const metadata: Metadata = inAiRecruitingAgentMetadata();
+
+const schemaName = schemaDisplayName(IN_AI_RECRUITING_AGENT_SEO.title);
 
 export default function InAiRecruitingAgentPage() {
   return (
@@ -24,12 +26,12 @@ export default function InAiRecruitingAgentPage() {
           voiceProductGraphJsonLd({
             pageId: "https://www.huntlo.ai/in/ai-recruiting-agent#webpage",
             url: "https://www.huntlo.ai/in/ai-recruiting-agent",
-            name: IN_AI_RECRUITING_AGENT_SEO.title,
+            name: schemaName,
             description: IN_AI_RECRUITING_AGENT_SEO.description,
             breadcrumbs: [
               { name: "Home", item: "https://www.huntlo.ai/" },
               {
-                name: "AI Recruiting Agent for India",
+                name: schemaName,
                 item: "https://www.huntlo.ai/in/ai-recruiting-agent",
               },
             ],

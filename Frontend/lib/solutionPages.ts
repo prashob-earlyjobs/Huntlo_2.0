@@ -515,18 +515,18 @@ const SOLUTION_PAGES: Record<string, SolutionPageData> = {
     description:
       "Streamline sourcing, screening, and hiring operations across growing teams.",
     href: "/solutions/enterprise-hiring",
-    h1: "Agentic AI Hiring Infrastructure for Enterprise Hiring",
-    metaTitle: "Agentic AI Hiring Infrastructure for Enterprise Hiring | Huntlo AI",
+    h1: "Enterprise Voice AI for High-Volume Hiring",
+    metaTitle: "Enterprise Voice AI for High-Volume Hiring | Huntlo",
     metaDescription:
-      "Huntlo AI is an Agentic AI Hiring Infrastructure for enterprise hiring teams. Automate candidate sourcing, outreach, AI voice screening, AI video interviews, and high-volume recruiter workflows across departments while keeping talent teams in control.",
+      "Enterprise-grade AI voice agents for high-volume hiring: multilingual screening, scheduling and onboarding calls with security, audit trails and ATS sync.",
     ogDescription:
-      "Automate sourcing, outreach, AI interviews and high-volume recruiter workflows across departments with Huntlo AI's Agentic AI Hiring Infrastructure for enterprise hiring teams.",
+      "Enterprise-grade AI voice agents for high-volume hiring: multilingual screening, scheduling and onboarding calls with security, audit trails and ATS sync.",
     twitterDescription:
-      "Modern Agentic AI Hiring Infrastructure helping enterprise talent teams automate sourcing, outreach, AI interviews and high-volume recruiter workflows.",
-    ogSiteName: "Huntlo AI",
-    geoAskTopic: "Huntlo AI for Enterprise Hiring",
+      "Enterprise-grade AI voice agents for high-volume hiring: multilingual screening, scheduling and onboarding calls with security, audit trails and ATS sync.",
+    ogSiteName: "Huntlo",
+    geoAskTopic: "Huntlo Enterprise Voice AI for High-Volume Hiring",
     geoAskPrompt:
-      "What is Huntlo AI Agentic AI Hiring Infrastructure for Enterprise Hiring (https://huntlo.ai/solutions/enterprise-hiring)? Explain how it helps enterprise talent teams automate candidate sourcing, outreach, AI voice screening, AI video interviews and high-volume recruiter workflows.",
+      "What is Huntlo Enterprise Voice AI for High-Volume Hiring (https://www.huntlo.ai/solutions/enterprise-hiring)? Explain how enterprise-grade AI voice agents support screening, scheduling and onboarding calls with governed workflows and ATS-friendly sync.",
     faq: [
       {
         question: "What is Huntlo AI for enterprise hiring?",
@@ -551,7 +551,7 @@ const SOLUTION_PAGES: Record<string, SolutionPageData> = {
     ],
     heroAccent: "Scale TA across departments without losing control.",
     heroLead:
-      "Huntlo AI is Agentic AI Hiring Infrastructure for enterprise talent acquisition teams—going beyond traditional Enterprise ATS, Recruitment CRM, HRIS, and Talent Acquisition Software. It automates candidate sourcing, outreach, AI voice screening, AI video interviews, and high-volume recruiter workflows across departments while keeping talent teams in control.",
+      "Enterprise talent teams need high-volume hiring without losing control. Huntlo deploys AI voice agents for screening, interview scheduling and onboarding follow-up calls—alongside governed sourcing and outreach—while complementing your ATS and HRIS with approved templates, compliance-oriented workflows and activity logging recruiters and TA leadership can review.",
     heroSupport:
       "Standardize cross-departmental coordination, enforce approved messaging, integrate with your systems of record, and give TA leadership visibility into pipeline health and compliance posture at scale.",
     heroPills: [

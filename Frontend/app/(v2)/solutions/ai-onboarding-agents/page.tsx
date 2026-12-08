@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 
 import { PlatformModulePage } from "@/components/huntlo/platform/PlatformModulePage";
 import { JsonLd } from "@/components/seo/JsonLd";
-import { faqPageJsonLd, voiceProductGraphJsonLd } from "@/lib/jsonLd";
+import { faqPageJsonLd, schemaDisplayName, voiceProductGraphJsonLd } from "@/lib/jsonLd";
 import {
   AI_ONBOARDING_AGENTS,
   AI_ONBOARDING_AGENTS_SEO,
@@ -10,6 +10,8 @@ import {
 } from "@/lib/solutions/aiOnboardingAgents";
 
 export const metadata: Metadata = aiOnboardingAgentsMetadata();
+
+const schemaName = schemaDisplayName(AI_ONBOARDING_AGENTS_SEO.title);
 
 export default function AiOnboardingAgentsPage() {
   const config = AI_ONBOARDING_AGENTS;
@@ -21,13 +23,13 @@ export default function AiOnboardingAgentsPage() {
           voiceProductGraphJsonLd({
             pageId: "https://www.huntlo.ai/solutions/ai-onboarding-agents#webpage",
             url: "https://www.huntlo.ai/solutions/ai-onboarding-agents",
-            name: AI_ONBOARDING_AGENTS_SEO.title,
+            name: schemaName,
             description: AI_ONBOARDING_AGENTS_SEO.description,
             breadcrumbs: [
               { name: "Home", item: "https://www.huntlo.ai/" },
               { name: "Solutions", item: "https://www.huntlo.ai/solutions" },
               {
-                name: "AI Onboarding Agents",
+                name: schemaName,
                 item: "https://www.huntlo.ai/solutions/ai-onboarding-agents",
               },
             ],

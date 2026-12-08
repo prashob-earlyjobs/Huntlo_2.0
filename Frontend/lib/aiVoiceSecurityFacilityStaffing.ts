@@ -4,22 +4,18 @@ export const AI_VOICE_SECURITY_FACILITY_STAFFING_PATH =
   "/in/ai-voice-security-facility-staffing";
 
 export const AI_VOICE_SECURITY_FACILITY_STAFFING_SEO = {
-  title: "AI Voice Recruitment for Facility Staffing | Huntlo",
+  title: "AI Voice Screening for Security & Facilities | Huntlo",
   description:
-    "Explore AI voice recruitment workflows for security and facility staffing, including candidate outreach, shift availability, location checks, and screening coordination.",
-  ogTitle:
-    "Facility Staffing Needs People at the Right Site, on the Right Shift, at the Right Time.",
-  ogDescription:
-    "AI voice recruitment for security and facility staffing supports structured first-contact calling, location checks, shift availability questions, and routine recruitment coordination.",
+    "Screen security and facilities candidates with AI voice calls in Hindi and English that check shifts, location and experience.",
 } as const;
 
 export function aiVoiceSecurityFacilityStaffingMetadata() {
   return buildPageMetadata({
     title: AI_VOICE_SECURITY_FACILITY_STAFFING_SEO.title,
     description: AI_VOICE_SECURITY_FACILITY_STAFFING_SEO.description,
-    ogTitle: AI_VOICE_SECURITY_FACILITY_STAFFING_SEO.ogTitle,
-    ogDescription: AI_VOICE_SECURITY_FACILITY_STAFFING_SEO.ogDescription,
-    ogImage: OG_IMAGES.platform,
+    ogImage: OG_IMAGES.inAiVoiceSecurityFacility,
+    ogImageAlt:
+      "AI Voice Screening for Security & Facilities with voice waveform — Huntlo",
     path: AI_VOICE_SECURITY_FACILITY_STAFFING_PATH,
   });
 }
@@ -130,6 +126,8 @@ export const FACILITY_TRUST_PRINCIPLES = [
 ] as const;
 
 export const FACILITY_INTERNAL_LINKS = [
+  { label: "AI Voice Recruiter", href: "/ai-voice-recruiter" },
+  { label: "Voice AI Infrastructure", href: "/platform/voice-ai" },
   {
     label: "AI Voice Recruitment for Logistics Hiring",
     href: "/in/ai-voice-logistics-warehouse-hiring",

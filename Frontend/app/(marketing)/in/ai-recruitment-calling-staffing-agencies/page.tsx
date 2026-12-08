@@ -8,10 +8,12 @@ import {
   AI_RECRUITMENT_CALLING_STAFFING_AGENCIES_SEO,
   aiRecruitmentCallingStaffingAgenciesMetadata,
 } from "@/lib/aiRecruitmentCallingStaffingAgencies";
-import { breadcrumbJsonLd, faqPageJsonLd, featureSoftwareApplicationJsonLd, webPageJsonLd } from "@/lib/jsonLd";
-import { absoluteUrl, OG_IMAGES } from "@/lib/siteMetadata";
+import { faqPageJsonLd, schemaDisplayName, voiceServiceGraphJsonLd } from "@/lib/jsonLd";
+import { absoluteUrl } from "@/lib/siteMetadata";
 
 export const metadata: Metadata = aiRecruitmentCallingStaffingAgenciesMetadata();
+
+const schemaName = schemaDisplayName(AI_RECRUITMENT_CALLING_STAFFING_AGENCIES_SEO.title);
 
 export default function AiRecruitmentCallingStaffingAgenciesRoutePage() {
   const pageUrl = absoluteUrl(AI_RECRUITMENT_CALLING_STAFFING_AGENCIES_PATH);
@@ -20,28 +22,20 @@ export default function AiRecruitmentCallingStaffingAgenciesRoutePage() {
     <>
       <JsonLd
         data={[
-          webPageJsonLd({
-            name: AI_RECRUITMENT_CALLING_STAFFING_AGENCIES_SEO.title,
-            description: AI_RECRUITMENT_CALLING_STAFFING_AGENCIES_SEO.description,
+          voiceServiceGraphJsonLd({
+            pageId: `${pageUrl}#webpage`,
             url: pageUrl,
-            primaryImageOfPage: OG_IMAGES.platform,
-            aboutName: "AI recruitment calling for staffing agencies",
-            mainEntityName: "Huntlo AI Recruitment Calling for Staffing Agencies",
-            aboutSoftware: true,
-          }),
-          breadcrumbJsonLd([
-            { name: "Home", href: "/" },
-            {
-              name: "AI Recruitment Calling for Staffing Agencies",
-              href: AI_RECRUITMENT_CALLING_STAFFING_AGENCIES_PATH,
-            },
-          ]),
-          featureSoftwareApplicationJsonLd({
-            name: "Huntlo AI Recruitment Calling for Staffing Agencies",
+            name: schemaName,
             description: AI_RECRUITMENT_CALLING_STAFFING_AGENCIES_SEO.description,
-            url: pageUrl,
+            serviceType: "AI recruitment calling system",
+            areaServed: "India",
+            availableLanguage: ["en", "hi"],
+            breadcrumbs: [
+              { name: "Home", item: absoluteUrl("/") },
+              { name: "India", item: absoluteUrl("/in") },
+              { name: schemaName, item: pageUrl },
+            ],
           }),
-
           faqPageJsonLd([...AI_RECRUITMENT_CALLING_STAFFING_AGENCIES_FAQS]),
         ]}
       />

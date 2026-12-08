@@ -67,12 +67,29 @@ export function homeOrganizationSoftwareGraphJsonLd() {
   };
 }
 
+/** Strip trailing `| Huntlo` brand suffix for schema.org name fields. */
+export function schemaDisplayName(title: string) {
+  return title.replace(/\s*\|\s*Huntlo(?:\s*AI)?$/i, "").trim();
+}
+
+export type AggregateRatingInput = {
+  ratingValue: number | string;
+  reviewCount: number | string;
+  bestRating?: number | string;
+  worstRating?: number | string;
+};
+
 export type VoiceProductGraphInput = {
   pageId: string;
   url: string;
   name: string;
   description: string;
   breadcrumbs: { name: string; item: string }[];
+  /**
+   * Optional AggregateRating for SoftwareApplication rich results.
+   * Only pass real, publicly verifiable ratings — never fabricate.
+   */
+  aggregateRating?: AggregateRatingInput;
 };
 
 /** WebPage + SoftwareApplication + BreadcrumbList graph for voice commercial pages. */
@@ -82,6 +99,7 @@ export function voiceProductGraphJsonLd({
   name,
   description,
   breadcrumbs,
+  aggregateRating,
 }: VoiceProductGraphInput) {
   return {
     "@context": "https://schema.org",
@@ -110,6 +128,17 @@ export function voiceProductGraphJsonLd({
           description: "7-day free trial",
           url: "https://www.huntlo.ai/pricing",
         },
+        ...(aggregateRating
+          ? {
+              aggregateRating: {
+                "@type": "AggregateRating",
+                ratingValue: aggregateRating.ratingValue,
+                reviewCount: aggregateRating.reviewCount,
+                bestRating: aggregateRating.bestRating ?? 5,
+                worstRating: aggregateRating.worstRating ?? 1,
+              },
+            }
+          : {}),
       },
       {
         "@type": "BreadcrumbList",
@@ -124,8 +153,65 @@ export function voiceProductGraphJsonLd({
   };
 }
 
-export type VoiceServiceGraphInput = VoiceProductGraphInput & {
+export type CollectionPageGraphInput = {
+  pageId: string;
+  url: string;
+  name: string;
+  description: string;
+  items: { name: string; url: string }[];
+  breadcrumbs: { name: string; item: string }[];
+};
+
+/** CollectionPage + ItemList + BreadcrumbList graph for hub pages (e.g. /capabilities). */
+export function collectionPageGraphJsonLd({
+  pageId,
+  url,
+  name,
+  description,
+  items,
+  breadcrumbs,
+}: CollectionPageGraphInput) {
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "CollectionPage",
+        "@id": pageId,
+        url,
+        name,
+        description,
+        isPartOf: { "@id": "https://www.huntlo.ai/#website" },
+        publisher: { "@id": "https://www.huntlo.ai/#organization" },
+      },
+      {
+        "@type": "ItemList",
+        name,
+        itemListElement: items.map((item, index) => ({
+          "@type": "ListItem",
+          position: index + 1,
+          name: item.name,
+          url: item.url,
+        })),
+      },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: breadcrumbs.map((crumb, index) => ({
+          "@type": "ListItem",
+          position: index + 1,
+          name: crumb.name,
+          item: crumb.item,
+        })),
+      },
+    ],
+  };
+}
+
+export type VoiceServiceGraphInput = Omit<VoiceProductGraphInput, "aggregateRating"> & {
   serviceType?: string;
+  /** Country name (e.g. "India") — emitted as schema.org Country. */
+  areaServed?: string;
+  /** BCP-47 language codes, e.g. ["en", "hi"]. */
+  availableLanguage?: string[];
 };
 
 /** WebPage + Service + BreadcrumbList graph for voice solution/service pages. */
@@ -135,7 +221,9 @@ export function voiceServiceGraphJsonLd({
   name,
   description,
   breadcrumbs,
-  serviceType = "AI Voice Hiring for Staffing Agencies",
+  serviceType = "staffing agency software",
+  areaServed,
+  availableLanguage,
 }: VoiceServiceGraphInput) {
   return {
     "@context": "https://schema.org",
@@ -156,8 +244,106 @@ export function voiceServiceGraphJsonLd({
         description,
         url,
         provider: { "@id": "https://www.huntlo.ai/#organization" },
-        areaServed: "Worldwide",
+        ...(areaServed
+          ? { areaServed: { "@type": "Country", name: areaServed } }
+          : {}),
+        ...(availableLanguage?.length ? { availableLanguage } : {}),
       },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: breadcrumbs.map((crumb, index) => ({
+          "@type": "ListItem",
+          position: index + 1,
+          name: crumb.name,
+          item: crumb.item,
+        })),
+      },
+    ],
+  };
+}
+
+export type WebPageGraphInput = {
+  pageId: string;
+  url: string;
+  name: string;
+  description: string;
+  breadcrumbs: { name: string; item: string }[];
+};
+
+/** WebPage + BreadcrumbList graph for utility pages (demo, signup, login). */
+export function webPageGraphJsonLd({
+  pageId,
+  url,
+  name,
+  description,
+  breadcrumbs,
+}: WebPageGraphInput) {
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": pageId,
+        url,
+        name,
+        description,
+        isPartOf: { "@id": "https://www.huntlo.ai/#website" },
+        publisher: { "@id": "https://www.huntlo.ai/#organization" },
+      },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: breadcrumbs.map((crumb, index) => ({
+          "@type": "ListItem",
+          position: index + 1,
+          name: crumb.name,
+          item: crumb.item,
+        })),
+      },
+    ],
+  };
+}
+
+export type ArticleGraphInput = {
+  articleId: string;
+  url: string;
+  headline: string;
+  description: string;
+  definedTerm?: { name: string; description: string };
+  breadcrumbs: { name: string; item: string }[];
+};
+
+/** Article (+ optional DefinedTerm) + BreadcrumbList graph for learn guides. */
+export function articleGraphJsonLd({
+  articleId,
+  url,
+  headline,
+  description,
+  definedTerm,
+  breadcrumbs,
+}: ArticleGraphInput) {
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "@id": articleId,
+        headline,
+        description,
+        url,
+        author: { "@type": "Organization", name: "Huntlo" },
+        publisher: { "@id": "https://www.huntlo.ai/#organization" },
+        mainEntityOfPage: url,
+      },
+      ...(definedTerm
+        ? [
+            {
+              "@type": "DefinedTerm" as const,
+              name: definedTerm.name,
+              description: definedTerm.description,
+              url,
+            },
+          ]
+        : []),
       {
         "@type": "BreadcrumbList",
         itemListElement: breadcrumbs.map((crumb, index) => ({
@@ -611,6 +797,11 @@ export function collectionPageJsonLd({
   };
 }
 
+export type ArticleAuthorJsonLd = {
+  name: string;
+  jobTitle?: string;
+};
+
 export type ArticleJsonLdInput = {
   headline: string;
   description: string;
@@ -619,6 +810,7 @@ export type ArticleJsonLdInput = {
   datePublished: string;
   dateModified: string;
   aboutName?: string;
+  author?: ArticleAuthorJsonLd;
 };
 
 export function articleJsonLd({
@@ -629,6 +821,7 @@ export function articleJsonLd({
   datePublished,
   dateModified,
   aboutName,
+  author,
 }: ArticleJsonLdInput) {
   const pageUrl = url.startsWith("http") ? url : `${SITE_URL}${url}`;
   const publisher = {
@@ -637,6 +830,13 @@ export function articleJsonLd({
     url: SITE_URL,
     logo: { "@type": "ImageObject", url: `${SITE_URL}/huntlologo.png` },
   };
+  const authorEntity = author
+    ? {
+        "@type": "Person" as const,
+        name: author.name,
+        ...(author.jobTitle ? { jobTitle: author.jobTitle } : {}),
+      }
+    : publisher;
   return {
     "@context": "https://schema.org",
     "@type": "Article",
@@ -648,9 +848,62 @@ export function articleJsonLd({
     datePublished,
     dateModified,
     inLanguage: "en",
-    author: publisher,
+    author: authorEntity,
     publisher,
     ...(aboutName ? { about: { "@type": "Thing", name: aboutName } } : {}),
+  };
+}
+
+export type DefinedTermJsonLdInput = {
+  name: string;
+  description: string;
+  url: string;
+};
+
+export function definedTermJsonLd({ name, description, url }: DefinedTermJsonLdInput) {
+  const pageUrl = url.startsWith("http") ? url : `${SITE_URL}${url}`;
+  return {
+    "@context": "https://schema.org",
+    "@type": "DefinedTerm",
+    name,
+    description,
+    url: pageUrl,
+    inDefinedTermSet: {
+      "@type": "DefinedTermSet",
+      name: "Huntlo AI Hiring Knowledge Centre",
+      url: `${SITE_URL}/learn`,
+    },
+  };
+}
+
+export type VideoObjectJsonLdInput = {
+  name: string;
+  description: string;
+  thumbnailUrl: string;
+  uploadDate?: string;
+  contentUrl?: string;
+  embedUrl: string;
+};
+
+/** VideoObject for pages that embed a product demo (e.g. /demo). */
+export function videoObjectJsonLd({
+  name,
+  description,
+  thumbnailUrl,
+  uploadDate = "2025-01-01",
+  contentUrl,
+  embedUrl,
+}: VideoObjectJsonLdInput) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "VideoObject",
+    name,
+    description,
+    thumbnailUrl: absoluteOgImageFromPath(thumbnailUrl),
+    uploadDate,
+    embedUrl,
+    ...(contentUrl ? { contentUrl } : {}),
+    publisher: HUNTLO_ORG,
   };
 }
 

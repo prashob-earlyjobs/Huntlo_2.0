@@ -30,28 +30,23 @@ export function AiVoiceRecruitmentLogisticsWarehouseHero({
             India Market
           </p>
           <h1 className="mt-5 max-w-xl text-[2rem] font-bold leading-[1.1] tracking-tight text-[#141b2b] sm:text-[2.45rem] md:text-[3.1rem] lg:text-[3.3rem]">
-            Warehouse Hiring Starts With One Practical Question: Who Is Available to Work?
+            AI voice screening for logistics &amp; warehouse
           </h1>
           <p className="mt-6 max-w-xl text-base leading-relaxed text-[#434654] md:text-lg">
-            A logistics company needs additional warehouse staff. The
-            requirement is urgent. The location is fixed. The work may involve
-            particular shifts and joining expectations. The recruitment team
-            has access to candidate records, applications or referrals. But
-            before arranging interviews, recruiters need to understand whether
-            those candidates are interested and available.
+            Screen logistics and warehouse candidates with AI voice calls in Hindi, English
+            and regional languages that check shifts, location and availability—with full
+            transcripts and recruiters in control of who advances.
           </p>
           <p className="mt-4 max-w-xl text-base leading-relaxed text-[#434654] md:text-lg">
-            That often requires a series of phone calls. Some candidates have
-            moved to another area. Some are already employed. Others are
-            interested but need information about the work location, schedule
-            or next steps. The same questions are repeated throughout the day.
-          </p>
-          <p className="mt-4 max-w-xl text-base leading-relaxed text-[#434654] md:text-lg">
-            AI voice recruitment for logistics and warehouse hiring focuses on
-            using structured automated conversations to support initial
-            candidate engagement and screening. Its potential value lies in
-            making repetitive first-contact work more organized while
-            preserving recruiter control over candidate progression.
+            Explore{" "}
+            <Link href="/ai-voice-recruiter" className="font-semibold text-[#0050cb] underline-offset-2 hover:underline">
+              AI Voice Recruiter
+            </Link>{" "}
+            and{" "}
+            <Link href="/platform/voice-ai" className="font-semibold text-[#0050cb] underline-offset-2 hover:underline">
+              Voice AI
+            </Link>{" "}
+            for frontline hiring at scale.
           </p>
 
           <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:flex-wrap">

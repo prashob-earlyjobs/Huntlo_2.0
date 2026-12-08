@@ -4,21 +4,18 @@ export const AI_VOICE_LOGISTICS_WAREHOUSE_HIRING_PATH =
   "/in/ai-voice-logistics-warehouse-hiring";
 
 export const AI_VOICE_LOGISTICS_WAREHOUSE_HIRING_SEO = {
-  title: "AI Voice Recruitment for Logistics Hiring | Huntlo",
+  title: "AI Voice Screening for Logistics & Warehouse | Huntlo",
   description:
-    "Explore AI voice calling workflows for logistics and warehouse recruitment, including candidate outreach, availability checks and initial screening.",
-  ogTitle: "Warehouse Hiring Starts With One Practical Question: Who Is Available to Work?",
-  ogDescription:
-    "AI voice recruitment for logistics and warehouse hiring focuses on using structured automated conversations to support initial candidate engagement and screening while preserving recruiter control over candidate progression.",
+    "Screen logistics and warehouse candidates with AI voice calls that check shifts, location and availability.",
 } as const;
 
 export function aiVoiceLogisticsWarehouseHiringMetadata() {
   return buildPageMetadata({
     title: AI_VOICE_LOGISTICS_WAREHOUSE_HIRING_SEO.title,
     description: AI_VOICE_LOGISTICS_WAREHOUSE_HIRING_SEO.description,
-    ogTitle: AI_VOICE_LOGISTICS_WAREHOUSE_HIRING_SEO.ogTitle,
-    ogDescription: AI_VOICE_LOGISTICS_WAREHOUSE_HIRING_SEO.ogDescription,
-    ogImage: OG_IMAGES.platform,
+    ogImage: OG_IMAGES.inAiVoiceLogisticsWarehouse,
+    ogImageAlt:
+      "AI Voice Screening for Logistics & Warehouse with voice waveform — Huntlo",
     path: AI_VOICE_LOGISTICS_WAREHOUSE_HIRING_PATH,
   });
 }
@@ -75,6 +72,8 @@ export const LOGISTICS_WAREHOUSE_VOICE_WORKFLOW_STAGES = [
 ] as const;
 
 export const LOGISTICS_WAREHOUSE_VOICE_INTERNAL_LINKS = [
+  { label: "AI Voice Recruiter", href: "/ai-voice-recruiter" },
+  { label: "Voice AI Infrastructure", href: "/platform/voice-ai" },
   { label: "AI Voice Candidate Screening", href: "/in/ai-voice-candidate-screening" },
   { label: "AI Recruitment Calling for Staffing Agencies", href: "/in/ai-recruitment-calling-staffing-agencies" },
   { label: "AI Voice Recruitment for BPO Hiring", href: "/in/ai-voice-bpo-recruitment" },

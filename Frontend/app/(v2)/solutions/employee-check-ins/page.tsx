@@ -10,10 +10,12 @@ import {
   newHireCheckInSurveysPageUrl,
 } from "@/lib/agents/newHireCheckInSurveys";
 import { isIndexableCapability } from "@/lib/agents/types";
-import { breadcrumbJsonLd, faqPageJsonLd, webPageJsonLd } from "@/lib/jsonLd";
-import { OG_IMAGES } from "@/lib/siteMetadata";
+import { faqPageJsonLd, schemaDisplayName, voiceServiceGraphJsonLd } from "@/lib/jsonLd";
+import { absoluteUrl } from "@/lib/siteMetadata";
 
 export const metadata: Metadata = newHireCheckInSurveysMetadata();
+
+const schemaName = schemaDisplayName(NEW_HIRE_CHECK_IN_SURVEYS_SEO.title);
 
 export default function SolutionsEmployeeCheckInsPage() {
   const pageUrl = newHireCheckInSurveysPageUrl();
@@ -27,20 +29,17 @@ export default function SolutionsEmployeeCheckInsPage() {
       {indexable ? (
         <JsonLd
           data={[
-            webPageJsonLd({
-              name: NEW_HIRE_CHECK_IN_SURVEYS_SEO.title,
-              description: NEW_HIRE_CHECK_IN_SURVEYS_SEO.description,
+            voiceServiceGraphJsonLd({
+              pageId: `${pageUrl}#webpage`,
               url: pageUrl,
-              primaryImageOfPage: OG_IMAGES.platform,
-              aboutName: "New-Hire Check-In Surveys",
-              mainEntityName: "Huntlo New-Hire Check-In Surveys",
-            }),
-            breadcrumbJsonLd(
-              config.breadcrumbs.map((item) => ({
+              name: schemaName,
+              description: NEW_HIRE_CHECK_IN_SURVEYS_SEO.description,
+              serviceType: "AI new-hire check-in calls (30/60/90 days)",
+              breadcrumbs: config.breadcrumbs.map((item) => ({
                 name: item.name,
-                href: item.href,
-              }))
-            ),
+                item: absoluteUrl(item.href),
+              })),
+            }),
             faqPageJsonLd([...config.faqs]),
           ]}
         />

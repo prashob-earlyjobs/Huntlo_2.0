@@ -166,7 +166,16 @@ export function LearnArticlePage({ page }: { page: LearnPage }) {
                       </li>
                     ) : null}
                   </ul>
-                  <p className="mt-4 text-sm text-white/60">Published by Huntlo</p>
+                  <p className="mt-4 text-sm text-white/60">
+                    {page.author ? (
+                      <>
+                        By {page.author.name}
+                        {page.author.jobTitle ? `, ${page.author.jobTitle}` : ""}
+                      </>
+                    ) : (
+                      <>Published by Huntlo</>
+                    )}
+                  </p>
 
                   <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
                     <BookDemoLink className={primaryCtaClass}>{CTA.demo}</BookDemoLink>

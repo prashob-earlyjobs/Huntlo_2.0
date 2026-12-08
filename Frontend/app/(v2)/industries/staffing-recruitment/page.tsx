@@ -8,34 +8,32 @@ import {
   staffingRecruitmentMetadata,
   staffingRecruitmentPageUrl,
 } from "@/lib/industries/staffingRecruitment";
-import { breadcrumbJsonLd, faqPageJsonLd, organizationJsonLd, webPageJsonLd } from "@/lib/jsonLd";
-import { OG_IMAGES } from "@/lib/siteMetadata";
+import { faqPageJsonLd, schemaDisplayName, voiceServiceGraphJsonLd } from "@/lib/jsonLd";
+import { absoluteUrl } from "@/lib/siteMetadata";
 
 export const metadata: Metadata = staffingRecruitmentMetadata();
 
-export default function StaffingRecruitmentIndustryPage() {
+export default function StaffingRecruitmentPage() {
   const pageUrl = staffingRecruitmentPageUrl();
   const config = STAFFING_RECRUITMENT;
+  const schemaName = schemaDisplayName(STAFFING_RECRUITMENT_SEO.title);
 
   return (
     <>
       <JsonLd
         data={[
-          organizationJsonLd(),
-          webPageJsonLd({
-            name: STAFFING_RECRUITMENT_SEO.title,
-            description: STAFFING_RECRUITMENT_SEO.description,
+          voiceServiceGraphJsonLd({
+            pageId: `${pageUrl}#webpage`,
             url: pageUrl,
-            primaryImageOfPage: OG_IMAGES.solutions,
-            aboutName: config.aboutName,
-            mainEntityName: config.aboutName,
+            name: schemaName,
+            description: STAFFING_RECRUITMENT_SEO.description,
+            serviceType: "staffing agency software",
+            breadcrumbs: [
+              { name: "Home", item: absoluteUrl("/") },
+              { name: "Industries", item: absoluteUrl("/industries") },
+              { name: schemaName, item: pageUrl },
+            ],
           }),
-          breadcrumbJsonLd(
-            config.breadcrumbs.map((item) => ({
-              name: item.name,
-              href: item.href,
-            })),
-          ),
           faqPageJsonLd([...config.faqs.items]),
         ]}
       />

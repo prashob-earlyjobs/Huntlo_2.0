@@ -4,15 +4,28 @@ import { buildPageMetadata, OG_IMAGES } from "@/lib/siteMetadata";
 export const LEARN_PATH = "/learn";
 
 export const LEARN_SEO = {
-  title: "AI Hiring Knowledge Centre | Huntlo",
+  title: "AI Hiring Knowledge Centre: Voice AI & Agents | Huntlo",
   description:
-    "Learn AI hiring intelligence, recruiting agents, agentic hiring, candidate intelligence, orchestration and how AI hiring works alongside ATS platforms.",
-  ogTitle: "AI Hiring Knowledge Centre",
+    "Plain-English guides to voice AI in hiring, AI recruiting agents, agentic hiring, candidate intelligence and how AI works alongside your ATS.",
+  ogTitle: "AI Hiring Knowledge Centre: Voice AI & Agents",
   ogDescription:
-    "Clear definitions, worked examples and honest limitations for the core concepts behind AI-assisted hiring — with links to the Huntlo capabilities that apply them.",
+    "Plain-English guides to voice AI in hiring, AI recruiting agents, agentic hiring, candidate intelligence and how AI works alongside your ATS.",
 } as const;
 
-export const LEARN_OG_IMAGE = OG_IMAGES.resources;
+export const LEARN_OG_IMAGE = OG_IMAGES.learnHub;
+
+const LEARN_EDITORIAL_AUTHOR = { name: "Huntlo Team", jobTitle: "Editorial" } as const;
+
+export const LEARN_PAGE_OG_IMAGES: Record<string, (typeof OG_IMAGES)[keyof typeof OG_IMAGES]> = {
+  "what-is-agentic-hiring": OG_IMAGES.learnAgenticHiring,
+  "what-are-ai-recruiting-agents": OG_IMAGES.learnAiRecruitingAgents,
+  "conversation-intelligence-recruitment": OG_IMAGES.learnConversationIntelligence,
+  "ai-hiring-vs-ats": OG_IMAGES.learnAiHiringVsAts,
+};
+
+export function learnPageOgImage(slug: string) {
+  return LEARN_PAGE_OG_IMAGES[slug] ?? LEARN_OG_IMAGE;
+}
 
 export function learnMetadata() {
   return buildPageMetadata({
@@ -135,6 +148,9 @@ export type LearnPage = {
   published: string;
   /** ISO date (YYYY-MM-DD). */
   lastUpdated: string;
+  author?: { name: string; jobTitle?: string };
+  /** When true, the guide also emits DefinedTerm JSON-LD for the concept name. */
+  definedTerm?: boolean;
 };
 
 const SOURCES = {
@@ -611,15 +627,17 @@ export const LEARN_PAGES: LearnPage[] = [
     summary:
       "A recruiting model where AI agents plan and complete multi-step hiring tasks while recruiters set goals and make decisions.",
     seo: {
-      title: "What Is Agentic Hiring? How AI Agents Work in Recruiting | Huntlo",
+      title: "What Is Agentic Hiring? AI Agents in Recruiting | Huntlo",
       description:
-        "Agentic hiring: AI agents plan and complete multi-step hiring tasks under recruiter oversight. Learn how it works and where humans stay in control.",
-      ogTitle: "What Is Agentic Hiring?",
+        "Agentic hiring means AI agents plan and complete multi-step hiring tasks, like screening calls and scheduling, under recruiter oversight.",
+      ogTitle: "What Is Agentic Hiring? AI Agents in Recruiting",
       ogDescription:
         "How agentic hiring works, a week-long example, and the guardrails that keep recruiters accountable for decisions.",
     },
     definition:
-      "Agentic hiring is a recruiting model in which AI agents can plan and perform multi-step tasks toward a hiring goal, such as sourcing candidates, sending outreach, following up or coordinating interviews. Recruiters define objectives, permissions and approval points, while people remain responsible for final hiring decisions.",
+      "Agentic hiring is a recruiting model in which AI agents can plan and perform multi-step tasks toward a hiring goal, such as sourcing candidates, running voice screening calls, sending outreach, following up or coordinating interviews. Recruiters define objectives, permissions and approval points, while people remain responsible for final hiring decisions.",
+    author: LEARN_EDITORIAL_AUTHOR,
+    definedTerm: true,
     oversight:
       "Autonomy applies to tasks, not outcomes. Recruiters set goals, approve key actions and make final decisions.",
     flow: {
@@ -828,15 +846,17 @@ export const LEARN_PAGES: LearnPage[] = [
     summary:
       "The main types of AI recruiting agents — sourcing, outreach, screening, voice interview and scheduling — and where humans check their work.",
     seo: {
-      title: "What Are AI Recruiting Agents? Types, Uses & Limits | Huntlo",
+      title: "What Are AI Recruiting Agents? Types & Limits | Huntlo",
       description:
-        "AI recruiting agents handle hiring tasks like sourcing, outreach, screening and scheduling within limits recruiters set. Learn the main types and their limits.",
-      ogTitle: "What Are AI Recruiting Agents?",
+        "AI recruiting agents handle sourcing, voice screening, outreach and scheduling within limits recruiters set. Types, uses, limits and examples.",
+      ogTitle: "What Are AI Recruiting Agents? Types & Limits",
       ogDescription:
         "A guide to the six common types of AI recruiting agents, how they work together, and the human checkpoints each one needs.",
     },
     definition:
-      "AI recruiting agents are software systems that use AI to perform defined recruitment tasks, such as finding candidates, drafting outreach, screening applicants or arranging interviews. Unlike simple automation, an agent may choose the next action based on context, but it should operate within permissions, auditability and human-defined decision boundaries.",
+      "AI recruiting agents are software systems that use AI to perform defined recruitment tasks, such as finding candidates, drafting outreach, voice screening applicants or arranging interviews. Unlike simple automation, an agent may choose the next action based on context, but it should operate within permissions, auditability and human-defined decision boundaries.",
+    author: LEARN_EDITORIAL_AUTHOR,
+    definedTerm: true,
     oversight:
       "Agents act within written permissions and every action is logged. Recruiters approve consequential decisions.",
     flow: {
@@ -1331,15 +1351,17 @@ export const LEARN_PAGES: LearnPage[] = [
     summary:
       "How AI analyses candidate emails, messages and calls to surface interest, questions and commitments — and where to be careful.",
     seo: {
-      title: "Conversation Intelligence in Recruitment: What It Is | Huntlo",
+      title: "Conversation Intelligence in Recruitment Explained | Huntlo",
       description:
-        "Conversation intelligence in recruitment analyses candidate emails, messages and calls to surface interest, questions and objections. See how it works.",
-      ogTitle: "What Is Conversation Intelligence in Recruitment?",
+        "Conversation intelligence analyses recruiter and AI voice calls, emails and messages to surface interest, questions, risks and next steps.",
+      ogTitle: "Conversation Intelligence in Recruitment Explained",
       ogDescription:
-        "How recruiting teams capture and analyse candidate conversations responsibly — with a voice-screen example and the legal points to check.",
+        "How recruiting teams capture and analyse candidate conversations — including AI voice screens — responsibly, with the legal points to check.",
     },
     definition:
-      "Conversation intelligence in recruitment uses AI to capture and analyse candidate interactions such as email, chat and calls to identify questions, interests, objections and commitments. Used responsibly, it can help recruiters maintain context and respond consistently, but consent, data retention and human review remain important.",
+      "Conversation intelligence in recruitment uses AI to capture and analyse candidate interactions such as email, chat, recruiter calls and AI voice screens to identify questions, interests, objections and commitments. Used responsibly, it can help recruiters maintain context and respond consistently, but consent, data retention and human review remain important.",
+    author: LEARN_EDITORIAL_AUTHOR,
+    definedTerm: true,
     oversight:
       "Candidates are told about recording and AI analysis up front, and recruiters verify key facts before acting on them.",
     flow: {
@@ -1788,13 +1810,15 @@ export const LEARN_PAGES: LearnPage[] = [
     summary:
       "What an applicant tracking system does, what AI hiring platforms add, and why most teams end up using both.",
     seo: {
-      title: "AI Hiring vs ATS: Differences, Use Cases & How They Work Together",
+      title: "AI Hiring Platform vs ATS: Key Differences | Huntlo",
       description:
-        "An ATS records applications; AI hiring platforms help find, engage and evaluate candidates. Compare what each does, where they overlap and when to use both.",
-      ogTitle: "AI Hiring vs Traditional ATS: What Is the Difference?",
+        "An ATS records applications; AI hiring platforms find, call, screen and engage candidates. See the differences and how the two work together.",
+      ogTitle: "AI Hiring Platform vs ATS: Key Differences",
       ogDescription:
         "A side-by-side comparison of applicant tracking systems and AI hiring platforms, with an example of how they work together.",
     },
+    author: LEARN_EDITORIAL_AUTHOR,
+    definedTerm: true,
     definition:
       "An ATS primarily records jobs, applications, candidate stages and hiring activity. AI hiring platforms can add active capabilities such as sourcing, screening, outreach and workflow automation. In practice, many employers use AI hiring tools alongside an ATS rather than replacing the system of record entirely.",
     oversight:

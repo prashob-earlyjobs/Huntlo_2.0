@@ -3,21 +3,18 @@ import { buildPageMetadata, OG_IMAGES } from "@/lib/siteMetadata";
 export const AI_VOICE_INTERVIEW_SCHEDULING_PATH = "/in/ai-voice-interview-scheduling";
 
 export const AI_VOICE_INTERVIEW_SCHEDULING_SEO = {
-  title: "AI Voice Interview Scheduling for Recruitment | Huntlo",
+  title: "AI Interview Scheduling with Voice Confirmations | Huntlo",
   description:
-    "Explore AI voice workflows for candidate interview coordination, availability confirmation, reminders and scheduling follow-ups in India.",
-  ogTitle: "The Candidate Is Interested. The Interview Still Hasn't Been Confirmed.",
-  ogDescription:
-    "AI voice interview scheduling supports availability checks, confirmations, reminders and scheduling follow-ups through automated voice conversations with clear human oversight.",
+    "Schedule interviews and send AI voice confirmations and reminders in Hindi and English so candidates show up.",
 } as const;
 
 export function aiVoiceInterviewSchedulingMetadata() {
   return buildPageMetadata({
     title: AI_VOICE_INTERVIEW_SCHEDULING_SEO.title,
     description: AI_VOICE_INTERVIEW_SCHEDULING_SEO.description,
-    ogTitle: AI_VOICE_INTERVIEW_SCHEDULING_SEO.ogTitle,
-    ogDescription: AI_VOICE_INTERVIEW_SCHEDULING_SEO.ogDescription,
-    ogImage: OG_IMAGES.platform,
+    ogImage: OG_IMAGES.inAiVoiceInterviewScheduling,
+    ogImageAlt:
+      "AI Interview Scheduling with Voice Confirmations — Huntlo",
     path: AI_VOICE_INTERVIEW_SCHEDULING_PATH,
   });
 }
@@ -86,6 +83,8 @@ export const VOICE_INTERVIEW_USE_CASES = [
 ] as const;
 
 export const VOICE_INTERVIEW_INTERNAL_LINKS = [
+  { label: "AI Voice Recruiter", href: "/ai-voice-recruiter" },
+  { label: "Voice AI Infrastructure", href: "/platform/voice-ai" },
   { label: "AI Voice Candidate Screening", href: "/in/ai-voice-candidate-screening" },
   { label: "Bulk AI Calling for Recruitment", href: "/in/ai-recruitment-calling-staffing-agencies" },
   { label: "AI Voice Screening for High-Volume Hiring", href: "/in/ai-recruitment-calling-staffing-agencies" },

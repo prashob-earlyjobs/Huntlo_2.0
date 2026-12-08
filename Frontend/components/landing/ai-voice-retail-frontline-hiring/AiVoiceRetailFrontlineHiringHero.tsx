@@ -34,34 +34,23 @@ export function AiVoiceRetailFrontlineHiringHero({
             India Market
           </p>
           <h1 className="mt-5 max-w-xl text-[2rem] font-bold leading-[1.1] tracking-tight text-[#141b2b] sm:text-[2.45rem] md:text-[3.1rem] lg:text-[3.3rem]">
-            Retail Stores Need Staff. Recruiters Need to Know Who Is Ready to Join
-            the Conversation.
+            AI voice screening for retail frontline
           </h1>
           <p className="mt-6 max-w-xl text-base leading-relaxed text-[#434654] md:text-lg">
-            A retail chain is hiring associates across several stores. The
-            vacancies may look similar, but the requirements differ by location.
-            One store needs evening shift availability. Another is hiring for
-            weekend operations. A third has an urgent requirement for additional
-            floor staff. Applications are available, but recruiters need to
-            establish which candidates are interested and whether the
-            opportunities match their practical circumstances.
+            Screen retail candidates with AI voice calls in Hindi, English and regional
+            languages for shifts, location and communication—with full transcripts and
+            recruiters approving every shortlist.
           </p>
           <p className="mt-4 max-w-xl text-base leading-relaxed text-[#434654] md:text-lg">
-            That means contacting candidates. Some are available for the required
-            shifts. Others prefer a different store location. A few need
-            clarification about the role or interview process. When these
-            conversations happen across many locations, manual calling becomes a
-            significant coordination task.
-          </p>
-          <p className="mt-4 max-w-xl text-base leading-relaxed text-[#434654] md:text-lg">
-            <span className="font-semibold text-[#141b2b]">
-              AI voice recruitment for retail frontline hiring
-            </span>{" "}
-            focuses on structured automated conversations that support candidate
-            interest checks, location preferences, shift availability, and
-            routine recruitment follow-ups. The goal is to help recruiters
-            organize first-contact communication while retaining human
-            responsibility for candidate evaluation and hiring.
+            See{" "}
+            <Link href="/ai-voice-recruiter" className="font-semibold text-[#0050cb] underline-offset-2 hover:underline">
+              AI Voice Recruiter
+            </Link>{" "}
+            and{" "}
+            <Link href="/platform/voice-ai" className="font-semibold text-[#0050cb] underline-offset-2 hover:underline">
+              Voice AI
+            </Link>{" "}
+            for multi-store retail calling.
           </p>
 
           <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:flex-wrap">

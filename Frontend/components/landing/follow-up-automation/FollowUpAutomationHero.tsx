@@ -27,36 +27,29 @@ export function FollowUpAutomationHero({ reduceMotion }: FollowUpAutomationHeroP
           transition={{ duration: 0.5 }}
         >
           <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#8eb0ff]">
-            Hiring Momentum Intelligence
+            AI Follow-Up Automation
           </p>
           <h1 className="mt-5 max-w-xl text-[2rem] font-bold leading-[1.12] tracking-tight sm:text-[2.35rem] md:text-[3rem] lg:text-[3.25rem]">
-            Hiring doesn&apos;t break because of talent.
-            <span className="mt-2 block text-white/75">It breaks because momentum is lost.</span>
+            AI Follow-Up Automation with
+            <span className="mt-2 block text-white/75">Voice Calls</span>
           </h1>
           <p className="mt-6 max-w-xl text-base leading-relaxed text-white/70 md:text-lg">
-            Great candidates don&apos;t disappear overnight. Hiring slows down when conversations
-            stop, follow-ups are delayed, interviews are missed, and candidate experiences become
-            fragmented.
+            Automated AI voice calls, WhatsApp and email follow-ups that keep candidates moving and
+            reduce drop-offs between stages.
           </p>
           <p className="mt-4 max-w-xl text-base leading-relaxed text-white/70 md:text-lg">
-            The future of recruiting isn&apos;t becoming automation driven. It&apos;s becoming
-            momentum driven.
-          </p>
-          <p className="mt-8 text-lg font-semibold tracking-tight md:text-xl">
-            Welcome to Hiring Momentum Intelligence.
-            <span className="mt-1 block text-base font-medium text-[#8eb0ff] md:text-lg">
-              Built for the future of hiring.
-            </span>
+            Huntlo calls in Hindi, English and regional languages, logs transcripts on every touch,
+            and keeps recruiters in charge of when to escalate or close a candidate.
           </p>
 
           <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-            <Link href="#hiring-momentum" className={primaryCtaClass}>
-              Explore Hiring Momentum
+            <Link href="/ai-voice-recruiter" className={primaryCtaClass}>
+              AI Voice Recruiter
             </Link>
-            <BookDemoLink className={secondaryCtaClass}>Book Demo</BookDemoLink>
-            <Link href="/demo" className={ghostCtaClass}>
-              See Huntlo In Action
+            <Link href="/platform/voice-ai" className={secondaryCtaClass}>
+              Voice AI Platform
             </Link>
+            <BookDemoLink className={ghostCtaClass}>Book Demo</BookDemoLink>
           </div>
         </motion.div>
 

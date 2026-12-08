@@ -6,9 +6,9 @@ import { V2_HOME_PATH } from "@/lib/v2Nav";
 export const HR_COORDINATION_PATH = "/solutions/hr-coordination";
 
 export const HR_COORDINATION_SEO = {
-  title: "AI HR Coordination & Onboarding Workflows | Huntlo",
+  title: "AI HR Coordination with Voice Agents | Huntlo",
   description:
-    "Coordinate joining tasks, employee communication and HR follow-ups through AI voice conversations and structured onboarding workflows with Huntlo.",
+    "Coordinate hiring, onboarding and check-ins with AI voice agents that keep every candidate and employee moving.",
 } as const;
 
 export const HR_COORDINATION: PlatformModuleConfig = {
@@ -16,14 +16,13 @@ export const HR_COORDINATION: PlatformModuleConfig = {
   seo: HR_COORDINATION_SEO,
   breadcrumbs: [
     { name: "Home", href: V2_HOME_PATH },
-    { name: "Solutions", href: "/solutions/ai-onboarding-agents" },
-    { name: "AI Onboarding Agents", href: "/solutions/ai-onboarding-agents" },
+    { name: "Solutions", href: "/solutions" },
     { name: "HR Coordination", href: HR_COORDINATION_PATH },
   ],
   eyebrow: "Huntlo · AI HR Coordination",
-  h1: "Keep HR Coordination Moving Through AI-Powered Workflows",
+  h1: "AI HR Coordination with Voice Agents",
   heroBody:
-    "Every joining task connected. Every next step clear. Huntlo brings voice-powered employee communication and structured HR workflows together, helping teams coordinate joining requirements, track responses and identify tasks that need human attention.",
+    "Coordinate hiring, onboarding and check-ins with AI voice agents in Hindi, English and regional languages that keep every candidate and employee moving — while HR stays in charge. Huntlo connects voice outreach, joining confirmations and employee follow-ups in one workflow, captures responses with transcripts and routes exceptions to the right teammate before Day 1 friction builds.",
   heroPills: [
     { icon: "clipboard", label: "Joining workflow" },
     { icon: "users", label: "Employee communication" },
@@ -133,8 +132,9 @@ export const HR_COORDINATION: PlatformModuleConfig = {
   finalCtaBody:
     "Explore how Huntlo connects employee conversations, onboarding requirements and HR coordination.",
   related: [
-    { label: "AI Onboarding Agents", href: "/solutions/ai-onboarding-agents" },
+    { label: "AI Voice Recruiter", href: "/ai-voice-recruiter" },
     { label: "Huntlo Voice AI", href: "/platform/voice-ai" },
+    { label: "AI Onboarding Agents", href: "/solutions/ai-onboarding-agents" },
     { label: "AI Engagement", href: "/platform/ai-engagement" },
   ],
   aboutName: "Huntlo AI HR Coordination",
@@ -145,7 +145,8 @@ export function hrCoordinationMetadata() {
     title: HR_COORDINATION_SEO.title,
     description: HR_COORDINATION_SEO.description,
     path: HR_COORDINATION_PATH,
-    ogImage: OG_IMAGES.solutions,
+    ogImage: OG_IMAGES.solutionsHrCoordination,
+    ogImageAlt: "AI HR Coordination with Voice Agents — Huntlo",
   });
 }
 

@@ -3,21 +3,17 @@ import { buildPageMetadata, OG_IMAGES } from "@/lib/siteMetadata";
 export const AI_INTERVIEW_AGENT_PATH = "/ai-interview-agent";
 
 export const AI_INTERVIEW_AGENT_SEO = {
-  title: "AI Interview Agent & Hiring Conversation Intelligence | Huntlo",
+  title: "AI Interview Agent for Scheduling & Reminders | Huntlo",
   description:
-    "Huntlo Hiring Conversation Intelligence helps recruiting teams create better hiring conversations - combining candidate context, hiring readiness, and interview intelligence so interviews create confidence, not complexity.",
-  ogTitle: "Great Hiring Isn't About Conducting Better Interviews. It's About Creating Better Hiring Conversations.",
-  ogDescription:
-    "Great hiring decisions begin with better conversations. Interviews are conversations - not checkpoints. Explore Huntlo AI Interview Agents.",
+    "AI agents that schedule interviews, send voice reminders and collect feedback so recruiters stop chasing candidates.",
 } as const;
 
 export function aiInterviewAgentMetadata() {
   return buildPageMetadata({
     title: AI_INTERVIEW_AGENT_SEO.title,
     description: AI_INTERVIEW_AGENT_SEO.description,
-    ogTitle: AI_INTERVIEW_AGENT_SEO.ogTitle,
-    ogDescription: AI_INTERVIEW_AGENT_SEO.ogDescription,
-    ogImage: OG_IMAGES.platform,
+    ogImage: OG_IMAGES.aiInterviewAgent,
+    ogImageAlt: "AI Interview Agent for Scheduling & Reminders — Huntlo",
     path: AI_INTERVIEW_AGENT_PATH,
   });
 }

@@ -6,7 +6,7 @@ export const AI_VOICE_BPO_RECRUITMENT_PATH = "/in/ai-voice-bpo-recruitment";
 export const AI_VOICE_BPO_RECRUITMENT_SEO = {
   title: "AI Voice Screening for BPO Recruitment | Huntlo",
   description:
-    "Huntlo's AI voice agents screen BPO candidates 24/7 in Hindi and English, check communication skills, shifts and availability, then shortlist with full transcripts.",
+    "Huntlo's AI voice agents screen BPO candidates 24/7 in Hindi, English and regional languages, check communication and shifts, then shortlist with transcripts.",
 } as const;
 
 export function aiVoiceBpoRecruitmentMetadata() {
@@ -22,7 +22,7 @@ export function aiVoiceBpoRecruitmentMetadata() {
 export const AI_VOICE_BPO_RECRUITMENT_GEO = {
   askTopic: "Huntlo AI voice screening for BPO recruitment",
   askPrompt:
-    "What is AI voice screening for BPO recruitment on Huntlo at /in/ai-voice-bpo-recruitment (https://www.huntlo.ai/in/ai-voice-bpo-recruitment)? How do Hindi and English AI voice agents check communication, shifts and availability with recruiters in charge?",
+    "What is AI voice screening for BPO recruitment on Huntlo at /in/ai-voice-bpo-recruitment (https://www.huntlo.ai/in/ai-voice-bpo-recruitment)? How do Hindi, English and regional-language AI voice agents check communication, shifts and availability with recruiters in charge?",
 } as const;
 
 export const BPO_VOICE_PROOF_POINTS = [

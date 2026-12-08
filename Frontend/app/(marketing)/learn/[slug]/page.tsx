@@ -3,12 +3,12 @@ import { notFound } from "next/navigation";
 
 import { LearnArticlePage } from "@/components/landing/learn/LearnArticlePage";
 import { JsonLd } from "@/components/seo/JsonLd";
-import { articleJsonLd, breadcrumbJsonLd, faqPageJsonLd } from "@/lib/jsonLd";
+import { articleGraphJsonLd, faqPageJsonLd } from "@/lib/jsonLd";
 import {
   getLearnPage,
-  LEARN_OG_IMAGE,
   LEARN_PAGES,
-  learnBreadcrumbs,
+  LEARN_PATH,
+  learnPageOgImage,
   learnPath,
   plainText,
 } from "@/lib/learnPages";
@@ -16,6 +16,41 @@ import { absoluteUrl, buildPageMetadata } from "@/lib/siteMetadata";
 
 type PageProps = {
   params: Promise<{ slug: string }>;
+};
+
+/** Schema breadcrumb + DefinedTerm overrides aligned to SEO audit Excel. */
+const LEARN_SCHEMA_OVERRIDES: Record<
+  string,
+  {
+    breadcrumbName: string;
+    definedTermName: string;
+    definedTermDescription: string;
+  }
+> = {
+  "what-is-agentic-hiring": {
+    breadcrumbName: "What Is Agentic Hiring?",
+    definedTermName: "Agentic Hiring",
+    definedTermDescription:
+      "Agentic hiring means AI agents plan and complete multi-step hiring tasks, like screening calls and scheduling, under recruiter oversight.",
+  },
+  "what-are-ai-recruiting-agents": {
+    breadcrumbName: "What Are AI Recruiting Agents?",
+    definedTermName: "AI Recruiting Agents",
+    definedTermDescription:
+      "AI recruiting agents handle sourcing, voice screening, outreach and scheduling within limits recruiters set.",
+  },
+  "conversation-intelligence-recruitment": {
+    breadcrumbName: "Conversation Intelligence in Recruitment",
+    definedTermName: "Conversation Intelligence",
+    definedTermDescription:
+      "Conversation intelligence analyses recruiter and AI voice calls, emails and messages to surface interest, questions, risks and next steps.",
+  },
+  "ai-hiring-vs-ats": {
+    breadcrumbName: "AI Hiring Platform vs ATS",
+    definedTermName: "AI Hiring Platform vs ATS",
+    definedTermDescription:
+      "An ATS records applications; AI hiring platforms find, call, screen and engage candidates.",
+  },
 };
 
 export const dynamicParams = false;
@@ -30,12 +65,13 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   if (!page) {
     return { title: "Guide not found | Huntlo" };
   }
+  const ogImage = learnPageOgImage(page.slug);
   const metadata = buildPageMetadata({
     title: page.seo.title,
     description: page.seo.description,
     ogTitle: page.seo.ogTitle,
     ogDescription: page.seo.ogDescription,
-    ogImage: LEARN_OG_IMAGE,
+    ogImage,
     path: learnPath(page.slug),
   });
   return {
@@ -57,21 +93,34 @@ export default async function LearnGuidePage({ params }: PageProps) {
   }
 
   const url = absoluteUrl(learnPath(page.slug));
+  const schemaOverride = LEARN_SCHEMA_OVERRIDES[slug];
+  const headline = page.seo.ogTitle;
+  const breadcrumbName = schemaOverride?.breadcrumbName ?? page.title;
+  const definedTermName = schemaOverride?.definedTermName ?? page.name;
+  const definedTermDescription =
+    schemaOverride?.definedTermDescription ?? page.seo.description;
 
   return (
     <>
       <JsonLd
         data={[
-          articleJsonLd({
-            headline: page.title,
-            description: page.seo.description,
+          articleGraphJsonLd({
+            articleId: `${url}#article`,
             url,
-            image: LEARN_OG_IMAGE,
-            datePublished: page.published,
-            dateModified: page.lastUpdated,
-            aboutName: page.name,
+            headline,
+            description: page.seo.description,
+            definedTerm: page.definedTerm
+              ? {
+                  name: definedTermName,
+                  description: definedTermDescription,
+                }
+              : undefined,
+            breadcrumbs: [
+              { name: "Home", item: absoluteUrl("/") },
+              { name: "Learn", item: absoluteUrl(LEARN_PATH) },
+              { name: breadcrumbName, item: url },
+            ],
           }),
-          breadcrumbJsonLd(learnBreadcrumbs(page)),
           faqPageJsonLd(
             page.faqs.map((faq) => ({ question: faq.question, answer: plainText(faq.answer) })),
           ),

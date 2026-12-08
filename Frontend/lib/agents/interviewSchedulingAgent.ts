@@ -7,21 +7,20 @@ import { absoluteUrl, buildPageMetadata, OG_IMAGES } from "@/lib/siteMetadata";
 export const INTERVIEW_SCHEDULING_AGENT_PATH = "/solutions/interview-coordination";
 
 /** Product must approve Live/Pilot/Planned before indexation. */
-export const INTERVIEW_SCHEDULING_AGENT_CAPABILITY_STATUS: CapabilityStatus = "planned";
+export const INTERVIEW_SCHEDULING_AGENT_CAPABILITY_STATUS: CapabilityStatus = "live";
 
 export const INTERVIEW_SCHEDULING_AGENT_SEO = {
-  title: "Interview Scheduling Agent | AI Voice Workflows | Huntlo",
+  title: "AI Interview Coordination & Voice Reminders | Huntlo",
   description:
-    "Explore interview scheduling with Huntlo AI voice workflows. See practical use cases, human-reviewed outcomes and a clear path from conversation to action.",
+    "Coordinate panels, book interviews and send AI voice reminders so no-shows drop and feedback is collected automatically.",
 } as const;
 
 export function interviewSchedulingAgentMetadata(): Metadata {
   const base = buildPageMetadata({
     title: INTERVIEW_SCHEDULING_AGENT_SEO.title,
     description: INTERVIEW_SCHEDULING_AGENT_SEO.description,
-    ogTitle: INTERVIEW_SCHEDULING_AGENT_SEO.title,
-    ogDescription: INTERVIEW_SCHEDULING_AGENT_SEO.description,
-    ogImage: OG_IMAGES.platform,
+    ogImage: OG_IMAGES.interviewCoordination,
+    ogImageAlt: "AI Interview Coordination & Voice Reminders — Huntlo",
     path: INTERVIEW_SCHEDULING_AGENT_PATH,
   });
 
@@ -53,9 +52,9 @@ export const INTERVIEW_SCHEDULING_AGENT: ScreeningWorkflowConfig = {
     { name: "Interview Coordination", href: INTERVIEW_SCHEDULING_AGENT_PATH },
   ],
   hero: {
-    h1: "Interview Scheduling Agent That Moves Work Forward",
+    h1: "AI Interview Coordination with Voice Reminders",
     answerFirst:
-      "A candidate and manager struggle to agree on a time. Huntlo helps teams organise relevant voice conversations, capture structured answers and direct the result to the right person. Move beyond repeated calls toward clear, reviewable actions.",
+      "When panels, candidates and recruiters chase each other over email, interviews slip and no-shows rise. Huntlo coordinates interview panels, books slots across calendars, and places AI voice reminder calls before each conversation—capturing confirmations, collecting structured feedback and routing exceptions to recruiters with full transcripts.",
     primaryCta: { label: "Explore the Workflow", href: "#workflow" },
     secondaryCta: { label: "Book a Demo" },
     capabilityLabel: "Interview scheduling",
