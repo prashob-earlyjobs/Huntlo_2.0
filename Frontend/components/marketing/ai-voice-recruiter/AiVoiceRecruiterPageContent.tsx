@@ -8,6 +8,7 @@ import { DemoCallsProvider } from "@/components/landing/ai-voice-recruiter/DemoC
 import { AI_VOICE_RECRUITER_GEO } from "@/lib/aiVoiceRecruiter";
 
 import { BeforeAfterSection } from "./BeforeAfterSection";
+import { ComparisonSection } from "./ComparisonSection";
 import { ComplianceSection } from "./ComplianceSection";
 import { FaqSection } from "./FaqSection";
 import { FeaturesGrid } from "./FeaturesGrid";
@@ -17,7 +18,9 @@ import { OverviewSection } from "./OverviewSection";
 import { RelatedLinksSection } from "./RelatedLinksSection";
 import { ResultsSection } from "./ResultsSection";
 import { SampleCallsSection } from "./SampleCallsSection";
+import { SpecsStrip } from "./SpecsStrip";
 import { SummaryMockSection } from "./SummaryMockSection";
+import { TranscriptExample } from "./TranscriptExample";
 import { TrustMetricsSection } from "./TrustMetricsSection";
 import { WorkflowSection } from "./WorkflowSection";
 
@@ -30,6 +33,7 @@ export function AiVoiceRecruiterPageContent() {
         <LandingNav />
         <main>
           <HeroSection reduceMotion={reduceMotion} />
+          <SpecsStrip reduceMotion={reduceMotion} />
           <TrustMetricsSection reduceMotion={reduceMotion} />
           <OverviewSection reduceMotion={reduceMotion} />
           <FeaturesGrid reduceMotion={reduceMotion} />
@@ -37,6 +41,8 @@ export function AiVoiceRecruiterPageContent() {
           <BeforeAfterSection reduceMotion={reduceMotion} />
           <SummaryMockSection reduceMotion={reduceMotion} />
           <SampleCallsSection />
+          <TranscriptExample reduceMotion={reduceMotion} />
+          <ComparisonSection reduceMotion={reduceMotion} />
           <ResultsSection reduceMotion={reduceMotion} />
           <ComplianceSection reduceMotion={reduceMotion} />
           <RelatedLinksSection reduceMotion={reduceMotion} />

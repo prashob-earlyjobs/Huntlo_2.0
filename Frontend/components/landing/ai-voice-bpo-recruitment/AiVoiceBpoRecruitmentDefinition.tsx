@@ -20,11 +20,11 @@ export function AiVoiceBpoRecruitmentDefinition({
             Structured automated conversations for selected hiring stages.
           </h2>
           <p className="mt-5 text-base leading-relaxed text-[#434654] md:text-lg">
-            AI voice recruitment uses automated voice conversations to support
-            selected stages of the hiring process. For BPO recruitment,
-            potential applications include initial interest checks, availability
-            confirmation, approved screening questions and interview-related
-            follow-ups.
+            Huntlo&apos;s AI voice agents run structured screens for BPO and
+            customer support hiring in Hindi, English and regional languages —
+            covering communication/fluency checks, shift availability, notice
+            period and interest — then deliver transcripts so recruiters stay in
+            charge of shortlisting.
           </p>
         </div>
 

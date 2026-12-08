@@ -39,6 +39,9 @@ export type CapabilityPageContent = {
     description: string;
     ogTitle: string;
     ogDescription: string;
+    /** Optional page-specific OG/Twitter image path under /public. */
+    ogImage?: string;
+    ogImageAlt?: string;
   };
   hero: {
     summary: string;
@@ -1681,17 +1684,19 @@ export const CAPABILITY_PAGES: CapabilityPageContent[] = [
     name: "AI Voice Interviews",
     plural: true,
     seo: {
-      title: "AI Voice Interview Screening | Huntlo",
+      title: "AI Voice Interviews for Candidate Screening | Huntlo",
       description:
-        "AI voice interviews run structured preliminary phone screens that verify availability, notice period, salary expectations and role interest, producing transcripts and qualification summaries for recruiter review.",
-      ogTitle: "AI Voice Interviews for Structured Preliminary Screening",
+        "Structured AI phone screens that verify availability, notice period, pay expectations and role fit, with transcripts and scores for every call.",
+      ogTitle: "AI Voice Interviews for Candidate Screening | Huntlo",
       ogDescription:
-        "See how Huntlo runs structured voice screening calls and delivers transcripts, scores and qualification outcomes to recruiters.",
+        "Structured AI phone screens that verify availability, notice period, pay expectations and role fit, with transcripts and scores for every call.",
+      ogImage: "/og_image/capabilities-ai-voice-interviews.jpg",
+      ogImageAlt: "AI Voice Interviews for Candidate Screening — Huntlo",
     },
     hero: {
       summary:
-        "Run structured preliminary voice screens for availability, compensation, role interest and other configured criteria, with transcripts and recruiter review.",
-      chips: ["Structured phone screens", "Role-specific questions", "Transcripts & summaries", "Recruiter override"],
+        "AI Voice Interviews run structured phone screens in Hindi, English and regional languages to verify availability, notice period, pay expectations and role fit — with transcripts, scores and recruiters in charge. For the commercial landing page, see AI Voice Recruiter.",
+      chips: ["Structured phone screens", "Role-specific questions", "Transcripts & scores", "Recruiters in charge"],
     },
     visual: {
       input: {
@@ -1876,18 +1881,23 @@ export const CAPABILITY_PAGES: CapabilityPageContent[] = [
     ],
     related: [
       {
-        name: "Interview Overview",
-        href: "/interview",
-        icon: "groups",
-        description: "Interview coordination, scorecards and feedback in Huntlo.",
+        name: "AI Voice Recruiter",
+        href: "/ai-voice-recruiter",
+        icon: "record_voice_over",
+        description: "Commercial pillar for Hindi & English AI voice recruiting.",
+      },
+      {
+        name: "Voice AI Infrastructure",
+        href: "/platform/voice-ai",
+        icon: "hub",
+        description: "Platform depth: languages, latency, APIs and HR workflows.",
       },
       LINKS.screening,
       LINKS.scheduling,
-      LINKS.assessments,
     ],
     cta: {
       title: "Let AI handle the first call",
-      body: "Run structured preliminary voice screens and give recruiters transcripts and summaries before panel interviews.",
+      body: "Run structured preliminary voice screens and give recruiters transcripts and summaries before panel interviews — or start on the AI Voice Recruiter page.",
     },
   },
 

@@ -53,6 +53,8 @@ export type PlatformModuleConfig = {
   answerH2: string;
   answerBody: string;
   answerNote?: string;
+  /** Optional infrastructure / capacity proof points (e.g. languages, latency). */
+  proofPoints?: { label: string; value: string }[];
   howStages: PlatformStage[];
   productVariant:
     | "voice"

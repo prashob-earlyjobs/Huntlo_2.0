@@ -10,68 +10,115 @@ export type BreadcrumbSchemaItem = {
   href?: string;
 };
 
+/** Home Organization + WebSite + SoftwareApplication graph (www canonical). */
 export function homeOrganizationSoftwareGraphJsonLd() {
-  const homeUrl = "https://huntlo.ai";
+  const homeUrl = "https://www.huntlo.ai/";
+  const description =
+    "Huntlo's AI voice agents call, screen, schedule and follow up with candidates and employees in Hindi, English and regional languages, with recruiters in charge.";
   return {
     "@context": "https://schema.org",
     "@graph": [
       {
         "@type": "Organization",
-        "@id": `${homeUrl}/#organization`,
-        name: "Huntlo AI",
-        alternateName: "Huntlo",
+        "@id": "https://www.huntlo.ai/#organization",
+        name: "Huntlo",
         url: homeUrl,
-        logo: {
-          "@type": "ImageObject",
-          url: `${homeUrl}/huntlologo.png`,
+        logo: "https://www.huntlo.ai/huntlologo.png",
+        description,
+        parentOrganization: {
+          "@type": "Organization",
+          name: "Victa EarlyJobs Technologies Pvt Ltd",
         },
-        description:
-          "Huntlo AI is an Agentic AI Hiring OS that automates sourcing, outreach, screening, engagement and recruiting execution for enterprise talent acquisition teams.",
-        founder: {
-          "@type": "Person",
-          name: "Saurav Kumar",
+        address: {
+          "@type": "PostalAddress",
+          addressLocality: "Bengaluru",
+          addressCountry: "IN",
         },
-        sameAs: ["https://www.linkedin.com/company/huntlo-ai"],
-        knowsAbout: [
-          "Agentic AI",
-          "AI Recruiting",
-          "Talent Acquisition",
-          "Talent Intelligence",
-          "Recruitment Automation",
-          "Candidate Sourcing",
-          "Talent Mapping",
-          "Hiring Automation",
-          "Recruitment CRM",
-          "Executive Search",
-          "Workforce Planning",
-          "HR Technology",
+        sameAs: [
+          "https://www.linkedin.com/company/huntlo-ai",
+          "https://www.instagram.com/huntlo.ai/",
         ],
       },
       {
-        "@type": "SoftwareApplication",
-        "@id": `${homeUrl}/#software`,
-        name: "Huntlo AI",
+        "@type": "WebSite",
+        "@id": "https://www.huntlo.ai/#website",
         url: homeUrl,
+        name: "Huntlo",
+        publisher: { "@id": "https://www.huntlo.ai/#organization" },
+      },
+      {
+        "@type": "SoftwareApplication",
+        name: "Huntlo",
         applicationCategory: "BusinessApplication",
-        applicationSubCategory: "Recruitment Software",
+        applicationSubCategory: "Voice AI for hiring and HR",
         operatingSystem: "Web",
-        creator: {
-          "@id": `${homeUrl}/#organization`,
+        description,
+        url: homeUrl,
+        publisher: { "@id": "https://www.huntlo.ai/#organization" },
+        offers: {
+          "@type": "Offer",
+          price: "0",
+          priceCurrency: "USD",
+          description: "7-day free trial",
+          url: "https://www.huntlo.ai/pricing",
         },
-        description:
-          "Agentic AI Hiring OS that automates recruiting execution, talent sourcing, outreach, engagement, screening and hiring workflows.",
-        featureList: [
-          "AI Candidate Sourcing",
-          "Intent-Based Talent Discovery",
-          "AI Recruiter Agent",
-          "Automated Candidate Outreach",
-          "Talent Intelligence",
-          "Recruitment CRM",
-          "Candidate Engagement",
-          "ATS Integration",
-          "Talent Pipeline Management",
-          "Recruitment Analytics",
-        ],
+      },
+    ],
+  };
+}
+
+export type VoiceProductGraphInput = {
+  pageId: string;
+  url: string;
+  name: string;
+  description: string;
+  breadcrumbs: { name: string; item: string }[];
+};
+
+/** WebPage + SoftwareApplication + BreadcrumbList graph for voice commercial pages. */
+export function voiceProductGraphJsonLd({
+  pageId,
+  url,
+  name,
+  description,
+  breadcrumbs,
+}: VoiceProductGraphInput) {
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": pageId,
+        url,
+        name,
+        description,
+        isPartOf: { "@id": "https://www.huntlo.ai/#website" },
+        publisher: { "@id": "https://www.huntlo.ai/#organization" },
+      },
+      {
+        "@type": "SoftwareApplication",
+        name,
+        applicationCategory: "BusinessApplication",
+        operatingSystem: "Web",
+        description,
+        url,
+        publisher: { "@id": "https://www.huntlo.ai/#organization" },
+        offers: {
+          "@type": "Offer",
+          price: "0",
+          priceCurrency: "USD",
+          description: "7-day free trial",
+          url: "https://www.huntlo.ai/pricing",
+        },
+      },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: breadcrumbs.map((crumb, index) => ({
+          "@type": "ListItem",
+          position: index + 1,
+          name: crumb.name,
+          item: crumb.item,
+        })),
       },
     ],
   };

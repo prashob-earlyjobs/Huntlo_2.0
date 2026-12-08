@@ -27,23 +27,28 @@ export function AiVoiceBpoRecruitmentHero({
           transition={{ duration: 0.55 }}
         >
           <p className="text-xs font-semibold uppercase tracking-[0.24em] text-[#0050cb]">
-            India Market
+            India · BPO voice screening
           </p>
           <h1 className="mt-5 max-w-xl text-[2rem] font-bold leading-[1.1] tracking-tight text-[#141b2b] sm:text-[2.45rem] md:text-[3.1rem] lg:text-[3.3rem]">
-            BPO Hiring Moves Fast. Candidate Conversations Still Take Time.
+            AI Voice Screening for High-Volume BPO Hiring
           </h1>
           <p className="mt-6 max-w-xl text-base leading-relaxed text-[#434654] md:text-lg">
-            A customer support operation needs to expand its team. The hiring
-            requirement may involve multiple shifts, specific work locations,
-            language expectations and a defined joining timeline. Applications
-            begin arriving. Some candidates have relevant experience. Others are
-            entering the workforce for the first time.
+            Huntlo&apos;s AI voice agents screen BPO candidates 24/7 in Hindi,
+            English and regional languages — checking communication skills,
+            shifts, notice period and availability — then shortlist with full
+            transcripts so recruiters stay in charge.
           </p>
           <p className="mt-4 max-w-xl text-base leading-relaxed text-[#434654] md:text-lg">
-            AI voice recruitment for BPO hiring focuses on using structured
-            automated conversations to support candidate outreach, initial
-            screening and routine coordination — while maintaining a clear path
-            to human recruiters.
+            This is the India-focused commercial page for BPO voice screening.
+            For the broader commercial pillar, see{" "}
+            <Link href="/ai-voice-recruiter" className="font-semibold text-[#0050cb] underline-offset-2 hover:underline">
+              AI Voice Recruiter
+            </Link>
+            ; for industry workflows, see{" "}
+            <Link href="/solutions/bpo-recruitment" className="font-semibold text-[#0050cb] underline-offset-2 hover:underline">
+              BPO Recruitment
+            </Link>
+            .
           </p>
 
           <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
@@ -51,8 +56,8 @@ export function AiVoiceBpoRecruitmentHero({
               Explore AI Voice for BPO Hiring
             </Link>
             <BookDemoLink className={secondaryCtaClass}>Book a Workflow Demo</BookDemoLink>
-            <Link href="/demo" className={ghostCtaClass}>
-              See Huntlo In Action
+            <Link href="/ai-voice-recruiter" className={ghostCtaClass}>
+              AI Voice Recruiter
             </Link>
           </div>
         </motion.div>

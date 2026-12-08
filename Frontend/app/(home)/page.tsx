@@ -1,25 +1,28 @@
 import type { Metadata } from "next";
 
 import { LegacyHuntloHomePage } from "@/components/huntlo/LegacyHuntloHomePage";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { homeOrganizationSoftwareGraphJsonLd } from "@/lib/jsonLd";
+import { buildPageMetadata, OG_IMAGES } from "@/lib/siteMetadata";
 
-const title = "Huntlo — AI Voice Agents for Hiring, Onboarding & Retention";
+const title = "Huntlo: Voice AI Infrastructure for Hiring & HR";
 const description =
-  "Huntlo's AI voice agents call, qualify and follow up with candidates and employees, so no one is lost between conversations.";
+  "Huntlo's AI voice agents call, screen, schedule and follow up with candidates and employees in Hindi, English and regional languages, with recruiters in charge.";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title,
   description,
-  openGraph: {
-    title,
-    description,
-    type: "website",
-  },
-  twitter: {
-    card: "summary_large_image",
-  },
-};
+  path: "/",
+  ogImage: OG_IMAGES.home,
+  ogImageAlt: "Voice AI agents for hiring, onboarding and retention — Huntlo",
+});
 
 /** Site homepage — formerly served at `/new`. */
 export default function HomePage() {
-  return <LegacyHuntloHomePage />;
+  return (
+    <>
+      <JsonLd data={homeOrganizationSoftwareGraphJsonLd()} />
+      <LegacyHuntloHomePage />
+    </>
+  );
 }

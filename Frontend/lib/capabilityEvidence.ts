@@ -23,7 +23,7 @@ export const CAPABILITY_STAGES: CapabilityStage[] = [
     id: "evaluate",
     label: "Evaluate",
     summary: "Check fit consistently before people decide.",
-    slugs: ["ai-candidate-screening", "ai-voice-interviews", "ai-recruitment-assessments"],
+    slugs: ["ai-voice-interviews", "ai-candidate-screening", "ai-recruitment-assessments"],
   },
   {
     id: "coordinate",
