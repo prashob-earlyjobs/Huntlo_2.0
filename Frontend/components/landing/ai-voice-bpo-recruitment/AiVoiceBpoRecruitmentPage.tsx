@@ -9,6 +9,8 @@ import { AI_VOICE_BPO_RECRUITMENT_GEO } from "@/lib/aiVoiceBpoRecruitment";
 import { AiVoiceBpoRecruitmentFaq } from "./AiVoiceBpoRecruitmentFaq";
 import { AiVoiceBpoRecruitmentBuildSection } from "./AiVoiceBpoRecruitmentBuildSection";
 import { AiVoiceBpoRecruitmentHero } from "./AiVoiceBpoRecruitmentHero";
+import { AiVoiceBpoProofPoints } from "./AiVoiceBpoProofPoints";
+import { AiVoiceBpoRelatedLinks } from "./AiVoiceBpoRelatedLinks";
 import { AiVoiceBpoRecruitmentProblem } from "./AiVoiceBpoRecruitmentProblem";
 import { AiVoiceBpoRecruitmentDefinition } from "./AiVoiceBpoRecruitmentDefinition";
 import { AiVoiceBpoRecruitmentScreening } from "./AiVoiceBpoRecruitmentScreening";
@@ -24,12 +26,14 @@ export function AiVoiceBpoRecruitmentPage() {
       <LandingNav />
       <main>
         <AiVoiceBpoRecruitmentHero reduceMotion={reduceMotion} />
+        <AiVoiceBpoProofPoints reduceMotion={reduceMotion} />
         <AiVoiceBpoRecruitmentProblem reduceMotion={reduceMotion} />
         <AiVoiceBpoRecruitmentDefinition reduceMotion={reduceMotion} />
         <AiVoiceBpoRecruitmentScreening reduceMotion={reduceMotion} />
         <AiVoiceBpoRecruitmentVoiceExperience reduceMotion={reduceMotion} />
         <AiVoiceBpoRecruitmentWorkflow reduceMotion={reduceMotion} />
         <AiVoiceBpoRecruitmentHumanOversight reduceMotion={reduceMotion} />
+        <AiVoiceBpoRelatedLinks reduceMotion={reduceMotion} />
         <AiVoiceBpoRecruitmentFaq />
         <AiVoiceBpoRecruitmentBuildSection reduceMotion={reduceMotion} />
       </main>

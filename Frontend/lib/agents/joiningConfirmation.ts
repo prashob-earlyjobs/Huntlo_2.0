@@ -6,22 +6,21 @@ import { absoluteUrl, buildPageMetadata, OG_IMAGES } from "@/lib/siteMetadata";
 
 export const JOINING_CONFIRMATION_PATH = "/solutions/joining-confirmation";
 
-/** Product must approve Live/Pilot/Planned before indexation. */
-export const JOINING_CONFIRMATION_CAPABILITY_STATUS: CapabilityStatus = "planned";
+/** P0 commercial page — indexed for AI voice joining confirmation. */
+export const JOINING_CONFIRMATION_CAPABILITY_STATUS: CapabilityStatus = "live";
 
 export const JOINING_CONFIRMATION_SEO = {
-  title: "Joining Confirmation | AI Voice Workflows | Huntlo",
+  title: "AI Voice Joining Confirmation Calls | Huntlo",
   description:
-    "Explore joining-intent checks with Huntlo AI voice workflows. See practical use cases, human-reviewed outcomes and a clear path from conversation to action.",
+    "Huntlo's AI voice agents call candidates to confirm joining dates, documents and readiness, reducing no-shows and last-minute drop-offs with transcripts and follow-ups.",
 } as const;
 
 export function joiningConfirmationMetadata(): Metadata {
   const base = buildPageMetadata({
     title: JOINING_CONFIRMATION_SEO.title,
     description: JOINING_CONFIRMATION_SEO.description,
-    ogTitle: JOINING_CONFIRMATION_SEO.title,
-    ogDescription: JOINING_CONFIRMATION_SEO.description,
-    ogImage: OG_IMAGES.platform,
+    ogImage: OG_IMAGES.joiningConfirmation,
+    ogImageAlt: "AI Voice Calls for Joining Confirmation — Huntlo",
     path: JOINING_CONFIRMATION_PATH,
   });
 
@@ -47,72 +46,71 @@ export const JOINING_CONFIRMATION: ScreeningWorkflowConfig = {
   breadcrumbs: [
     { name: "Home", href: "/" },
     { name: "Solutions", href: "/solutions/ai-onboarding-agents" },
-    { name: "AI Onboarding Agents", href: "/solutions/ai-onboarding-agents" },
     { name: "Joining Confirmation", href: JOINING_CONFIRMATION_PATH },
   ],
   hero: {
-    h1: "Joining Confirmation That Moves Work Forward",
+    h1: "AI Voice Calls for Joining Confirmation",
     answerFirst:
-      "A site manager needs a realistic picture of tomorrow's joiners. Huntlo helps teams organise relevant voice conversations, capture structured answers and direct the result to the right person. Move beyond repeated calls toward clear, reviewable actions.",
-    primaryCta: { label: "Explore the Workflow", href: "#workflow" },
+      "Huntlo's AI voice agents call candidates to confirm joining dates, documents and readiness — reducing no-shows and last-minute drop-offs with transcripts and follow-ups, while recruiters and HR stay in charge.",
+    primaryCta: { label: "Explore the Voice Workflow", href: "#workflow" },
     secondaryCta: { label: "Book a Demo" },
-    capabilityLabel: "Joining-intent checks",
+    capabilityLabel: "AI voice joining confirmation",
   },
   why: {
     id: "why-workflow",
-    h2: "Why does joining-intent checks need a better workflow?",
+    h2: "Why do joining confirmation calls need voice AI?",
     answerFirst:
-      "Joining-intent checks create interpretation, recording and handoff work — not just dial volume. Missed answers delay action; vague summaries trigger repeat calls; poorly timed messages damage trust. Huntlo treats intent confirmation as an operational journey with defined learning goals and owners.",
+      "Forms and WhatsApp reminders alone still leave ghosting risk. Purpose-built AI voice confirmation calls ask about start date, documents and readiness, capture transcripts and flag exceptions so teams reduce no-shows without more manual dialing.",
     paragraphs: [
-      "Picture a typical day: a site manager needs a realistic picture of tomorrow's joiners. The problem is not merely the number of people to contact. The problem is that each conversation creates information somebody must interpret, record and act upon.",
-      "A missed answer may cause a delay; a vague summary may cause another call; a poorly timed message may damage trust.",
-      "Huntlo approaches joining-intent checks as an operational journey rather than a call-volume target. The team defines what must be learned, which answers need attention and who owns the next step.",
+      "Offer-accepted candidates still drop off when nobody confirms Day 1 details by phone. Manual dial lists do not scale; silence on chat is not confirmation.",
+      "Huntlo leads with the voice call workflow: AI agents place confirmation calls, verify joining intent and document readiness, then route unclear answers to HR.",
+      "The outcome is fewer no-shows and last-minute drop-offs — with recruiters and HR reviewing transcripts before acting.",
     ],
     notice:
-      "Industry scenario.",
+      "Voice-first joining confirmation.",
   },
   how: {
     id: "workflow",
-    h2: "How does a onboarding voice workflow work?",
+    h2: "How does an AI voice joining confirmation call work?",
     answerFirst:
-      "Start with an approved audience and legal basis, run a purpose-specific conversation covering start date, location, approved instructions and unresolved questions, record what was said and what remains uncertain, then hand a reviewable record to HR exception handling. Prefer statuses such as “needs review” over invented certainty.",
+      "Start with an approved cohort, place a purpose-specific voice call covering joining date, documents and readiness, record the transcript, then hand exceptions to HR. Prefer statuses such as “needs review” over invented certainty.",
     steps: [
       {
-        title: "Start with an approved audience",
-        body: "Confirm an appropriate legal basis for contact before outreach begins.",
+        title: "Select the joining cohort",
+        body: "Confirm an appropriate legal basis and load offer-accepted candidates due to join.",
       },
       {
-        title: "Select a purpose-specific conversation",
-        body: "Use start date, location, approved instructions and unresolved questions — only what the purpose requires.",
+        title: "Place the AI voice confirmation call",
+        body: "The agent confirms timing, joining date, documents and unresolved readiness questions — not a form or chat blast.",
       },
       {
-        title: "Explain and respect choice",
-        body: "Explain why the person is being contacted, keep questions short and allow them to decline or request a human.",
+        title: "Capture transcripts and intent",
+        body: "Record what the candidate said, including blockers that often lead to no-shows or ghosting.",
       },
       {
-        title: "Record what was said",
-        body: "Capture what the person actually said and what remains uncertain. The resulting record goes to HR exception handling.",
+        title: "Hand off to HR review",
+        body: "Recruiters and HR stay in charge: review transcripts, resolve exceptions and stop outreach on opt-outs.",
       },
     ],
     interfaceNote:
-      'For joining confirmation, the proposed interface shows an offer-to-day-one timeline. A status such as "needs review" is more useful than an invented certainty.',
+      'The joining confirmation interface shows an offer-to-day-one timeline. A status such as "needs review" is more useful than invented certainty.',
     verificationNote:
-      "Availability of particular integrations, automated actions and languages must be verified before a public deployment claim.",
+      "Integrations, languages and automated actions should be confirmed in demo for your stack.",
   },
   example: {
     id: "operational-example",
-    h2: "What would a real operational example look like?",
+    h2: "What does a confirmation call flow look like?",
     answerFirst:
-      "An operator selects a cohort, reviews approved questions and launches a limited pilot. The agent confirms timing, asks only necessary questions, routes clarifications to an owner and stops outreach on wrong numbers or opt-outs — leaving a time-stamped outcome.",
+      "An operator selects tomorrow’s joiners, launches AI voice confirmation calls, reviews transcripts for intent and document blockers, then assigns HR follow-ups — cutting no-shows without another manual dial marathon.",
     paragraphs: [
-      "For joining-intent checks, an operator could select a relevant cohort, review the approved questions and launch a limited outreach pilot.",
-      "The agent might begin by confirming that this is a convenient time, then ask only questions necessary for the stated purpose.",
-      "If the person is interested, the next stage is made explicit. If they need clarification, the system routes the question to an authorised owner.",
-      "If the number is wrong or the person opts out, outreach stops according to policy.",
-      "The team sees a time-stamped outcome rather than an unverified label.",
+      "Select the cohort of offer-accepted candidates approaching Day 1.",
+      "AI voice agents call each person, confirm joining date and document readiness, and capture open questions.",
+      "If intent is clear, the status updates; if blockers appear, HR receives a reviewable transcript.",
+      "Wrong numbers and opt-outs stop outreach per policy — reducing wasted follow-ups that usually end in ghosting.",
+      "Teams measure fewer no-shows, not just dial volume.",
     ],
     notice:
-      "Product workflow.",
+      "Sample voice confirmation workflow.",
   },
   useful: {
     id: "useful-results",

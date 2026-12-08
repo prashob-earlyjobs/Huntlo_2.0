@@ -20,6 +20,9 @@ export const OG_IMAGES = {
   aiVoiceRecruiter: "/og_image/ai-voice-recruiter.jpg",
   platformVoiceAi: "/og_image/platform-voice-ai.jpg",
   capabilitiesAiVoiceInterviews: "/og_image/capabilities-ai-voice-interviews.jpg",
+  aiVoiceBpoRecruitment: "/og_image/ai-voice-bpo-recruitment.jpg",
+  joiningConfirmation: "/og_image/joining-confirmation.jpg",
+  compare: "/og_image/compare.jpg",
 } as const;
 
 /** Fallback when a page has no dedicated OG image in `public/og_image/`. */
