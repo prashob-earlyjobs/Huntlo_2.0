@@ -27,35 +27,27 @@ export function AiSchedulingAgentHero({ reduceMotion }: AiSchedulingAgentHeroPro
           transition={{ duration: 0.5 }}
         >
           <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#8eb0ff]">
-            AI Workflow Intelligence
+            AI Scheduling Agent
           </p>
           <h1 className="mt-5 max-w-xl text-[2rem] font-bold leading-[1.12] tracking-tight sm:text-[2.35rem] md:text-[3rem] lg:text-[3.25rem]">
-            Hiring should never wait for workflows.
-            <span className="mt-2 block text-white/75">
-              Workflows should move hiring forward automatically.
-            </span>
+            AI Scheduling Agent for
+            <span className="mt-2 block text-white/75">Interviews</span>
           </h1>
           <p className="mt-6 max-w-xl text-base leading-relaxed text-white/70 md:text-lg">
-            Modern hiring isn&apos;t slowed down because organizations cannot schedule interviews.
-            It&apos;s slowed down because hiring workflows become fragmented across conversations,
-            decisions, interviews, and candidate experiences.
+            Automated interview scheduling with AI voice confirmations and reminders across time
+            zones and panels.
           </p>
           <p className="mt-4 max-w-xl text-base leading-relaxed text-white/70 md:text-lg">
-            Great hiring shouldn&apos;t feel operational. It should feel intelligent.
-          </p>
-          <p className="mt-8 text-lg font-semibold tracking-tight md:text-xl">
-            Welcome to AI Workflow Intelligence.
-            <span className="mt-1 block text-base font-medium text-[#8eb0ff] md:text-lg">
-              Built for the future of Human + AI Hiring.
-            </span>
+            Voice agents confirm slots in Hindi, English and regional languages, share transcripts
+            with recruiters, and reschedule without endless email threads.
           </p>
 
           <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-            <Link href="#workflow-intelligence" className={primaryCtaClass}>
-              Explore Workflow Intelligence
+            <Link href="/ai-voice-recruiter" className={primaryCtaClass}>
+              AI Voice Recruiter
             </Link>
-            <Link href="/demo" className={secondaryCtaClass}>
-              See Huntlo In Action
+            <Link href="/platform/voice-ai" className={secondaryCtaClass}>
+              Voice AI Platform
             </Link>
             <BookDemoLink className={ghostCtaClass}>Book Demo</BookDemoLink>
           </div>

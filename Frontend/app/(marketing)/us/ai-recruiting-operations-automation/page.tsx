@@ -8,10 +8,12 @@ import {
   AI_RECRUITING_OPERATIONS_AUTOMATION_SEO,
   aiRecruitingOperationsAutomationMetadata,
 } from "@/lib/aiRecruitingOperationsAutomation";
-import { breadcrumbJsonLd, faqPageJsonLd, featureSoftwareApplicationJsonLd, webPageJsonLd } from "@/lib/jsonLd";
-import { absoluteUrl, OG_IMAGES } from "@/lib/siteMetadata";
+import { faqPageJsonLd, schemaDisplayName, voiceServiceGraphJsonLd } from "@/lib/jsonLd";
+import { absoluteUrl } from "@/lib/siteMetadata";
 
 export const metadata: Metadata = aiRecruitingOperationsAutomationMetadata();
+
+const schemaName = schemaDisplayName(AI_RECRUITING_OPERATIONS_AUTOMATION_SEO.title);
 
 export default function AiRecruitingOperationsAutomationRoutePage() {
   const pageUrl = absoluteUrl(AI_RECRUITING_OPERATIONS_AUTOMATION_PATH);
@@ -20,26 +22,18 @@ export default function AiRecruitingOperationsAutomationRoutePage() {
     <>
       <JsonLd
         data={[
-          webPageJsonLd({
-            name: AI_RECRUITING_OPERATIONS_AUTOMATION_SEO.title,
-            description: AI_RECRUITING_OPERATIONS_AUTOMATION_SEO.description,
+          voiceServiceGraphJsonLd({
+            pageId: `${pageUrl}#webpage`,
             url: pageUrl,
-            primaryImageOfPage: OG_IMAGES.platform,
-            aboutName: "AI recruiting operations automation",
-            mainEntityName: "Huntlo AI Recruiting Operations Automation",
-            aboutSoftware: true,
-          }),
-          breadcrumbJsonLd([
-            { name: "Home", href: "/" },
-            {
-              name: "AI Recruiting Operations Automation",
-              href: AI_RECRUITING_OPERATIONS_AUTOMATION_PATH,
-            },
-          ]),
-          featureSoftwareApplicationJsonLd({
-            name: "Huntlo AI Recruiting Operations Automation",
+            name: schemaName,
             description: AI_RECRUITING_OPERATIONS_AUTOMATION_SEO.description,
-            url: pageUrl,
+            serviceType: "recruiting operations automation",
+            areaServed: "United States",
+            breadcrumbs: [
+              { name: "Home", item: absoluteUrl("/") },
+              { name: "United States", item: absoluteUrl("/us") },
+              { name: schemaName, item: pageUrl },
+            ],
           }),
           faqPageJsonLd([...AI_RECRUITING_OPERATIONS_AUTOMATION_FAQS]),
         ]}

@@ -3,21 +3,17 @@ import { buildPageMetadata, OG_IMAGES } from "@/lib/siteMetadata";
 export const AI_SCHEDULING_AGENT_PATH = "/ai-scheduling-agent";
 
 export const AI_SCHEDULING_AGENT_SEO = {
-  title: "AI Scheduling Agent & AI Workflow Intelligence | Huntlo",
+  title: "AI Scheduling Agent for Interviews | Huntlo",
   description:
-    "Huntlo AI Workflow Intelligence helps recruiting teams move hiring forward intelligently — combining conversation intelligence, hiring momentum, and workflow orchestration so hiring never waits for fragmented operations.",
-  ogTitle: "Great Hiring Isn't About Managing Workflows. It's About Moving Hiring Forward Intelligently.",
-  ogDescription:
-    "Hiring should never wait for workflows. Workflows should move hiring forward automatically. Explore Huntlo AI Workflow Intelligence.",
+    "Automated interview scheduling with AI voice confirmations and reminders across time zones and panels.",
 } as const;
 
 export function aiSchedulingAgentMetadata() {
   return buildPageMetadata({
     title: AI_SCHEDULING_AGENT_SEO.title,
     description: AI_SCHEDULING_AGENT_SEO.description,
-    ogTitle: AI_SCHEDULING_AGENT_SEO.ogTitle,
-    ogDescription: AI_SCHEDULING_AGENT_SEO.ogDescription,
-    ogImage: OG_IMAGES.platform,
+    ogImage: OG_IMAGES.aiSchedulingAgent,
+    ogImageAlt: "AI Scheduling Agent for Interviews — Huntlo",
     path: AI_SCHEDULING_AGENT_PATH,
   });
 }

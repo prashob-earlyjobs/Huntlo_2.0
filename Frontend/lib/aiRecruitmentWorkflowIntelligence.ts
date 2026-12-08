@@ -6,19 +6,16 @@ export const AI_RECRUITMENT_WORKFLOW_INTELLIGENCE_PATH =
 export const AI_RECRUITMENT_WORKFLOW_INTELLIGENCE_SEO = {
   title: "AI Recruitment Workflow Intelligence Software | Huntlo",
   description:
-    "See where hiring work stalls: AI recruitment workflow intelligence surfaces delays, engagement signals, and bottlenecks so teams fix the process—not just the pipeline view.",
-  ogTitle: "Recruiting Teams Have Data. What They Need Is Clarity About Where Work Gets Stuck.",
-  ogDescription:
-    "AI recruitment workflow intelligence refers to using AI-assisted analysis to understand how recruiting processes operate, identify recurring friction, and support better workflow decisions.",
+    "See where hiring stalls: workflow intelligence surfaces delays, drop-offs and bottlenecks across calls and stages so teams fix them fast.",
 } as const;
 
 export function aiRecruitmentWorkflowIntelligenceMetadata() {
   return buildPageMetadata({
     title: AI_RECRUITMENT_WORKFLOW_INTELLIGENCE_SEO.title,
     description: AI_RECRUITMENT_WORKFLOW_INTELLIGENCE_SEO.description,
-    ogTitle: AI_RECRUITMENT_WORKFLOW_INTELLIGENCE_SEO.ogTitle,
-    ogDescription: AI_RECRUITMENT_WORKFLOW_INTELLIGENCE_SEO.ogDescription,
-    ogImage: OG_IMAGES.platform,
+    ogImage: OG_IMAGES.usAiRecruitingWorkflowIntelligence,
+    ogImageAlt:
+      "AI Recruitment Workflow Intelligence Software with voice waveform — Huntlo",
     path: AI_RECRUITMENT_WORKFLOW_INTELLIGENCE_PATH,
   });
 }
@@ -157,6 +154,8 @@ export const AI_RECRUITMENT_WORKFLOW_INTELLIGENCE_FAQS = [
 ] as const;
 
 export const INTERNAL_LINKS = [
+  { label: "AI Voice Recruiter", href: "/ai-voice-recruiter" },
+  { label: "Voice AI Infrastructure", href: "/platform/voice-ai" },
   { label: "AI Recruiting Operations Automation", href: "/us/ai-recruiting-operations-automation" },
   { label: "AI Candidate Response Intelligence", href: "/us/ai-candidate-response-intelligence" },
   { label: "AI Recruiting Workflow Orchestration", href: "/us/ai-recruiting-workflow-orchestration" },

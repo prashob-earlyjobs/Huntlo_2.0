@@ -15,7 +15,7 @@ import { MaterialIcon } from "@/components/landing/MaterialIcon";
 import { CenteredFaq } from "@/components/landing/product-ui/CenteredFaq";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { CTA } from "@/lib/ctaLabels";
-import { breadcrumbJsonLd, collectionPageJsonLd, faqPageJsonLd, organizationJsonLd } from "@/lib/jsonLd";
+import { collectionPageGraphJsonLd, faqPageJsonLd } from "@/lib/jsonLd";
 import { LEARN_EDITORIAL_STANDARDS, LEARN_HUB_FAQS } from "@/lib/learnEnhancements";
 import {
   formatLearnDate,
@@ -31,6 +31,7 @@ import {
   type LearnCategory,
   type LearnPage,
 } from "@/lib/learnPages";
+import { absoluteUrl } from "@/lib/siteMetadata";
 
 export const metadata: Metadata = learnMetadata();
 
@@ -41,7 +42,10 @@ const HUNTLO_APPLICATION: Record<string, { label: string; href: string }> = {
     href: "/ai-hiring-infrastructure",
   },
   "what-is-candidate-intelligence": { label: "Candidate Intelligence™", href: "/candidate-intelligence" },
-  "conversation-intelligence-recruitment": { label: "Conversation Intelligence™", href: "/outreach-engine" },
+  "conversation-intelligence-recruitment": {
+    label: "Conversation Intelligence™",
+    href: "/platform/conversation-intelligence",
+  },
   "what-are-ai-recruiting-agents": { label: "AI Recruiting Agents", href: "/recruiting-agents" },
   "what-is-agentic-hiring": { label: "Agentic Hiring™", href: "/agentic-hiring" },
   "ai-hiring-orchestration": { label: "Hiring Intelligence Orchestration™", href: "/workflow-orchestration" },
@@ -112,14 +116,20 @@ export default function LearnHubPage() {
     <>
       <JsonLd
         data={[
-          collectionPageJsonLd({
-            name: "AI Hiring Knowledge Centre",
+          collectionPageGraphJsonLd({
+            pageId: `${absoluteUrl(LEARN_PATH)}#webpage`,
+            url: absoluteUrl(LEARN_PATH),
+            name: LEARN_SEO.ogTitle,
             description: LEARN_SEO.description,
-            url: LEARN_PATH,
-            items: LEARN_PAGES.map((page) => ({ name: page.title, href: learnPath(page.slug) })),
+            items: LEARN_PAGES.map((page) => ({
+              name: page.title,
+              url: absoluteUrl(learnPath(page.slug)),
+            })),
+            breadcrumbs: [
+              { name: "Home", item: absoluteUrl("/") },
+              { name: LEARN_SEO.ogTitle, item: absoluteUrl(LEARN_PATH) },
+            ],
           }),
-          breadcrumbJsonLd(learnBreadcrumbs()),
-          organizationJsonLd(),
           faqPageJsonLd([...LEARN_HUB_FAQS]),
         ]}
       />
@@ -139,13 +149,13 @@ export default function LearnHubPage() {
                 Knowledge Centre · AI Hiring Intelligence Infrastructure
               </p>
               <h1 className="mt-5 text-[2rem] font-bold leading-[1.12] tracking-tight text-white sm:text-[2.75rem] lg:text-[3.25rem]">
-                AI Hiring Knowledge Centre
+                AI Hiring Knowledge Centre: Voice AI &amp; Agents
               </h1>
               <p className="mt-6 max-w-3xl text-base leading-relaxed text-white/75 md:text-lg">
-                Huntlo&apos;s AI Hiring Knowledge Centre explains how AI hiring intelligence, recruiting
-                agents, candidate intelligence and orchestration work. Each guide defines one concept,
-                shows where it fits in the hiring process, explains its limitations and connects it to
-                practical recruiting workflows.
+                Plain-English guides to voice AI in hiring, AI recruiting agents, agentic hiring and
+                candidate intelligence. Each guide defines one concept, shows where voice AI and agents
+                fit in the hiring process, explains limitations honestly and links to practical
+                recruiting workflows alongside your ATS.
               </p>
               <p className="mt-6 text-sm text-white/60">
                 {LEARN_PAGES.length} guides · Vendor-neutral definitions · Last updated{" "}

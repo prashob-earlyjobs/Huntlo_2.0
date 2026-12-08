@@ -3,29 +3,25 @@ import { buildPageMetadata, OG_IMAGES } from "@/lib/siteMetadata";
 export const RECRUITMENT_OPERATIONS_PATH = "/recruitment-operations";
 
 export const RECRUITMENT_OPERATIONS_SEO = {
-  title: "Recruiting Excellence Intelligence™ | Huntlo",
+  title: "Recruitment Operations Automation | Huntlo",
   description:
-    "Great recruiting teams don't scale processes — they scale recruiting excellence. Huntlo Recruiting Excellence Intelligence™ amplifies recruiter productivity, hiring confidence, and outcomes for Human + AI Hiring.",
-  ogTitle: "Great Hiring Teams Don't Need More Processes. They Need Better Intelligence.",
-  ogDescription:
-    "Welcome to Recruiting Excellence Intelligence™ — built for the future of Human + AI Hiring.",
+    "Run recruitment operations on autopilot: AI voice calls, scheduling, reminders and status updates across every requisition, with reports for TA leaders.",
 } as const;
 
 export function recruitmentOperationsMetadata() {
   return buildPageMetadata({
     title: RECRUITMENT_OPERATIONS_SEO.title,
     description: RECRUITMENT_OPERATIONS_SEO.description,
-    ogTitle: RECRUITMENT_OPERATIONS_SEO.ogTitle,
-    ogDescription: RECRUITMENT_OPERATIONS_SEO.ogDescription,
-    ogImage: OG_IMAGES.platform,
+    ogImage: OG_IMAGES.recruitmentOperations,
+    ogImageAlt: "Recruitment Operations Automation — Huntlo",
     path: RECRUITMENT_OPERATIONS_PATH,
   });
 }
 
 export const RECRUITMENT_OPERATIONS_GEO = {
-  askTopic: "Huntlo Recruiting Excellence Intelligence™",
+  askTopic: "Huntlo Recruitment Operations Automation",
   askPrompt:
-    "What is Huntlo Recruiting Excellence Intelligence™ on /recruitment-operations (https://www.huntlo.ai/recruitment-operations)? How is it different from recruitment operations software, and how does it improve recruiter productivity and hiring outcomes?",
+    "What is Huntlo recruitment operations automation on /recruitment-operations (https://www.huntlo.ai/recruitment-operations)? How do AI voice calls, scheduling, reminders and status updates work across requisitions for TA leaders?",
 } as const;
 
 export const HERO_FLOW = [
@@ -71,15 +67,15 @@ export const EXCELLENCE_FLOW = [
 
 export const BENTO_CARDS = [
   {
-    title: "Recruiter Productivity",
-    description: "Amplify recruiter performance intelligently.",
-    href: "/ai-recruiting-agent",
+    title: "AI Voice Recruiter",
+    description: "Screening, scheduling and ops calls without adding headcount.",
+    href: "/ai-voice-recruiter",
     span: "md:col-span-2",
   },
   {
-    title: "Talent Discovery",
-    description: "Discover exceptional talent continuously.",
-    href: "/candidate-sourcing",
+    title: "Voice AI Infrastructure",
+    description: "Calls, transcripts and TA ops visibility.",
+    href: "/platform/voice-ai",
     span: "",
   },
   {

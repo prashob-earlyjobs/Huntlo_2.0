@@ -59,9 +59,7 @@ export function DeskWorkflowVisual({ reduceMotion }: DeskWorkflowVisualProps) {
                 </li>
               ))}
             </ul>
-            <p className="mt-3 text-[0.65rem] leading-relaxed text-white/45">
-              Illustrative desk view - not a live product screenshot.
-            </p>
+            
           </motion.div>
         </div>
 

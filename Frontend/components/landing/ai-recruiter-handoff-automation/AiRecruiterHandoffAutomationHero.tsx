@@ -28,30 +28,29 @@ export function AiRecruiterHandoffAutomationHero({
           transition={{ duration: 0.5 }}
         >
           <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#0050cb]">
-            United States · Recruiter handoffs
+            US Market
           </p>
           <h1 className="mt-5 max-w-xl text-[2rem] font-bold leading-[1.12] tracking-tight text-[#141b2b] sm:text-[2.4rem] md:text-[3rem]">
-            Candidate Conversations Shouldn&apos;t Lose Context When They Move
-            Between Recruiters.
+            AI recruiter handoff automation
           </h1>
           <p className="mt-6 max-w-xl text-base leading-relaxed text-[#5b6478] md:text-lg">
-            A sourcing recruiter identifies a promising candidate. The candidate
-            responds positively and asks several questions about the opportunity.
-            The sourcing recruiter gathers initial information and prepares to
-            transfer the conversation to a delivery recruiter.
+            Automate clean handoffs from AI voice agents to recruiters with full
+            context, transcripts and next-step recommendations. When ownership
+            changes between sourcers, recruiters and coordinators, the next
+            person sees what was promised—not a blank thread or a partial ATS
+            note.
           </p>
           <p className="mt-4 max-w-xl text-base leading-relaxed text-[#5b6478] md:text-lg">
-            The next recruiter needs to understand what has already happened.
-            Which opportunity was discussed? What did the candidate ask? What
-            information was promised? What is the next agreed action?
-          </p>
-          <p className="mt-4 max-w-xl text-base leading-relaxed text-[#5b6478] md:text-lg">
-            <strong className="font-semibold text-[#141b2b]">
-              AI recruiter handoff automation focuses on coordinating the transfer
-              of relevant candidate context, responsibilities, and next actions
-            </strong>{" "}
-            between recruitment team members. The goal is to maintain continuity
-            as candidates move through different stages of the process.
+            Voice agents run early conversations on{" "}
+            <Link href="/ai-voice-recruiter" className="font-semibold text-[#0050cb] underline-offset-2 hover:underline">
+              AI Voice Recruiter
+            </Link>{" "}
+            and{" "}
+            <Link href="/platform/voice-ai" className="font-semibold text-[#0050cb] underline-offset-2 hover:underline">
+              Voice AI
+            </Link>
+            ; approved handoff packages keep continuity as candidates move through
+            your process.
           </p>
 
           <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:flex-wrap">

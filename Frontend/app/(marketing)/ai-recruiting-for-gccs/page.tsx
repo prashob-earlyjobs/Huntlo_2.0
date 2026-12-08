@@ -8,30 +8,29 @@ import {
   AI_RECRUITING_FOR_GCCS_SEO,
   aiRecruitingForGccsMetadata,
 } from "@/lib/aiRecruitingForGccs";
-import { breadcrumbJsonLd, faqPageJsonLd, webPageJsonLd } from "@/lib/jsonLd";
-import { absoluteUrl, OG_IMAGES } from "@/lib/siteMetadata";
+import { faqPageJsonLd, schemaDisplayName, voiceProductGraphJsonLd } from "@/lib/jsonLd";
+import { absoluteUrl } from "@/lib/siteMetadata";
 
 export const metadata: Metadata = aiRecruitingForGccsMetadata();
 
 export default function AiRecruitingForGccsRoutePage() {
   const pageUrl = absoluteUrl(AI_RECRUITING_FOR_GCCS_PATH);
+  const schemaName = schemaDisplayName(AI_RECRUITING_FOR_GCCS_SEO.title);
 
   return (
     <>
       <JsonLd
         data={[
-          webPageJsonLd({
-            name: AI_RECRUITING_FOR_GCCS_SEO.title,
-            description: AI_RECRUITING_FOR_GCCS_SEO.description,
+          voiceProductGraphJsonLd({
+            pageId: `${pageUrl}#webpage`,
             url: pageUrl,
-            primaryImageOfPage: OG_IMAGES.platform,
-            aboutName: "AI Recruiting Software for GCCs",
-            mainEntityName: "Huntlo AI Recruiting for GCCs",
+            name: schemaName,
+            description: AI_RECRUITING_FOR_GCCS_SEO.description,
+            breadcrumbs: [
+              { name: "Home", item: absoluteUrl("/") },
+              { name: schemaName, item: pageUrl },
+            ],
           }),
-          breadcrumbJsonLd([
-            { name: "Home", href: "/" },
-            { name: "AI Recruiting for GCCs", href: AI_RECRUITING_FOR_GCCS_PATH },
-          ]),
           faqPageJsonLd([...AI_RECRUITING_FOR_GCCS_FAQS]),
         ]}
       />

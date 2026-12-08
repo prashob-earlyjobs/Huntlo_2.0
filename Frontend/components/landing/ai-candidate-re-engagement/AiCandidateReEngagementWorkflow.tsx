@@ -21,11 +21,7 @@ export function AiCandidateReEngagementWorkflow({
           <h2 className="mt-4 text-[1.75rem] font-bold leading-tight tracking-tight text-[#141b2b] md:text-[2.5rem]">
             From stored profiles to responsive recruiting conversations.
           </h2>
-          <p className="mt-5 text-base leading-relaxed text-[#434654] md:text-lg">
-            This sequence is a proposed workflow model. Its automation level
-            depends on verified software functionality and the organization&apos;s
-            approved systems.
-          </p>
+          
         </div>
 
         <div className="mt-12 relative">

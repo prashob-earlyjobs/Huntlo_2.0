@@ -116,6 +116,12 @@ export function AutomatedCandidateFollowUpSystems({
               AI voice recruiter
             </Link>
             <Link
+              href="/platform/voice-ai"
+              className="font-semibold text-[#0050cb] underline-offset-4 hover:underline"
+            >
+              Voice AI infrastructure
+            </Link>
+            <Link
               href="/demo"
               className="font-semibold text-[#0050cb] underline-offset-4 hover:underline"
             >

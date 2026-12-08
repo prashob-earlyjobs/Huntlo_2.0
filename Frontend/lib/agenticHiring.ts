@@ -5,12 +5,9 @@ import { buildPageMetadata, OG_IMAGES } from "@/lib/siteMetadata";
 export const AGENTIC_HIRING_PATH = "/agentic-hiring";
 
 export const AGENTIC_HIRING_SEO = {
-  title: "Agentic Hiring™: AI Agents + Recruiter Judgment | Huntlo",
+  title: "Agentic Hiring: AI Agents + Recruiters Together | Huntlo",
   description:
-    "Agentic Hiring combines AI agents with recruiter judgment so talent discovery, candidate conversations and workflow coordination keep moving, without removing people from hiring decisions.",
-  ogTitle: "Hiring Isn't Becoming Automated. It's Becoming Agentic.",
-  ogDescription:
-    "See how Huntlo's AI agents keep hiring moving between stages while recruiters approve campaigns and make every decision.",
+    "Agentic hiring lets AI agents call, screen and schedule candidates while recruiters make the decisions. See how Huntlo puts it to work in voice-first hiring.",
 } as const;
 
 export const AGENTIC_HIRING_EVIDENCE: ProductEvidence = {
@@ -43,9 +40,8 @@ export function agenticHiringMetadata() {
   return buildPageMetadata({
     title: AGENTIC_HIRING_SEO.title,
     description: AGENTIC_HIRING_SEO.description,
-    ogTitle: AGENTIC_HIRING_SEO.ogTitle,
-    ogDescription: AGENTIC_HIRING_SEO.ogDescription,
-    ogImage: OG_IMAGES.platform,
+    ogImage: OG_IMAGES.agenticHiring,
+    ogImageAlt: "Agentic Hiring: AI Agents + Recruiters Together — Huntlo",
     path: AGENTIC_HIRING_PATH,
   });
 }
@@ -117,6 +113,24 @@ export const LEARNING_FLOW = [
 
 export const BENTO_CARDS = [
   {
+    title: "AI Voice Recruiter",
+    description: "Agents call and screen; recruiters decide.",
+    href: "/ai-voice-recruiter",
+    span: "md:col-span-2",
+  },
+  {
+    title: "Voice AI Infrastructure",
+    description: "Voice-first hiring platform depth.",
+    href: "/platform/voice-ai",
+    span: "",
+  },
+  {
+    title: "AI Voice Interviews",
+    description: "Structured screens with transcripts.",
+    href: "/capabilities/ai-voice-interviews",
+    span: "",
+  },
+  {
     title: "AI Discovery Agent",
     description: "Continuously understands talent.",
     href: "/ai-sourcing-agent",
@@ -126,24 +140,6 @@ export const BENTO_CARDS = [
     title: "AI Conversation Agent",
     description: "Creates meaningful candidate experiences.",
     href: "/ai-outreach-agent",
-    span: "",
-  },
-  {
-    title: "AI Workflow Agent",
-    description: "Coordinates hiring intelligently.",
-    href: "/ai-scheduling-agent",
-    span: "",
-  },
-  {
-    title: "AI Hiring Agent",
-    description: "Improves hiring outcomes continuously.",
-    href: "/ai-recruiting-agent",
-    span: "md:col-span-2",
-  },
-  {
-    title: "AI Intelligence Agent",
-    description: "Accelerates business outcomes.",
-    href: "/talent-intelligence",
     span: "",
   },
   {
@@ -159,7 +155,7 @@ export const BENTO_CARDS = [
     span: "md:col-span-2",
   },
   {
-    title: "Agentic Hiring™",
+    title: "Agentic Hiring",
     description: "The future of hiring.",
     href: "#agentic-hiring",
     span: "md:col-span-2",
@@ -230,14 +226,14 @@ export const FUTURE_YES = [
 
 export const AGENTIC_HIRING_FAQS = [
   {
-    question: "What is Agentic Hiring™?",
+    question: "What is Agentic Hiring?",
     answer:
-      "Agentic Hiring™ is an approach where AI agents continuously work alongside hiring teams to discover talent, understand candidate context, maintain momentum and coordinate workflows, while recruiters approve campaigns, review outcomes and make every hiring decision.",
+      "Agentic hiring lets AI agents call, screen and schedule candidates while recruiters make the decisions. Huntlo puts it to work in voice-first hiring with transcripts and humans approving every consequential step.",
   },
   {
     question: "How is Agentic Hiring different from an AI recruiter?",
     answer:
-      "An “AI recruiter” implies replacing people. Agentic Hiring splits the work: AI agents run repetitive execution such as outreach, follow-ups, preliminary screens and scheduling, and recruiters keep judgment, relationships and decisions.",
+      "An “AI recruiter” implies replacing people. Agentic Hiring splits the work: AI agents run repetitive execution such as voice calls, outreach, follow-ups, preliminary screens and scheduling, and recruiters keep judgment, relationships and decisions.",
   },
   {
     question: "Does Agentic Hiring replace recruiters?",

@@ -3,24 +3,30 @@ import { buildPageMetadata, OG_IMAGES } from "@/lib/siteMetadata";
 export const GCC_HIRING_PLATFORM_PATH = "/gcc-hiring-platform";
 
 export const GCC_HIRING_PLATFORM_SEO = {
-  title: "GCC Hiring Platform | AI Hiring Platform for Enterprise GCCs | Huntlo",
+  title: "GCC Hiring Platform with AI Voice Screening | Huntlo",
   description:
-    "Discover Huntlo's AI-powered GCC hiring platform. Unify sourcing, candidate engagement, interviews, recruiter workflows, and talent intelligence in one enterprise platform.",
-  ogTitle: "One Hiring Platform for Every GCC Recruitment Workflow",
-  ogDescription:
-    "From sourcing candidates to managing interviews and recruiter productivity — Huntlo brings every hiring workflow together in one intelligent platform.",
+    "Build GCC teams faster with AI sourcing, voice screening and governed hiring workflows for engineering, data and operations roles.",
 } as const;
 
 export function gccHiringPlatformMetadata() {
   return buildPageMetadata({
     title: GCC_HIRING_PLATFORM_SEO.title,
     description: GCC_HIRING_PLATFORM_SEO.description,
-    ogTitle: GCC_HIRING_PLATFORM_SEO.ogTitle,
-    ogDescription: GCC_HIRING_PLATFORM_SEO.ogDescription,
-    ogImage: OG_IMAGES.platform,
+    ogImage: OG_IMAGES.gccHiringPlatform,
+    ogImageAlt: "GCC Hiring Platform with AI Voice Screening — Huntlo",
     path: GCC_HIRING_PLATFORM_PATH,
   });
 }
+
+export const INTERNAL_LINKS = [
+  { label: "AI Voice Recruiter", href: "/ai-voice-recruiter" },
+  { label: "Voice AI Infrastructure", href: "/platform/voice-ai" },
+  { label: "AI Recruiting for GCCs", href: "/ai-recruiting-for-gccs" },
+  { label: "GCC Talent Intelligence", href: "/gcc-talent-intelligence" },
+  { label: "GCC Sourcing Automation", href: "/gcc-sourcing-automation" },
+  { label: "GCC Recruitment Software", href: "/gcc-recruitment-software" },
+  { label: "Global Capability Centers", href: "/solutions/global-capability-centers" },
+] as const;
 
 export const GCC_HIRING_PLATFORM_GEO = {
   askTopic: "Huntlo GCC Hiring Platform",

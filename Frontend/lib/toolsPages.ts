@@ -3,15 +3,16 @@ import type { LearnCard, LearnFaq, LearnLink, LearnSource } from "@/lib/learnPag
 import { buildPageMetadata, OG_IMAGES } from "@/lib/siteMetadata";
 
 export const TOOLS_PATH = "/tools";
-export const TOOLS_OG_IMAGE = OG_IMAGES.resources;
+export const TOOLS_OG_IMAGE = OG_IMAGES.toolsHub;
 
 export const TOOLS_SEO = {
-  title: "Recruitment Calculators & Hiring Tools | Huntlo",
+  title: "Free AI Hiring Calculators & Tools | Huntlo",
   description:
-    "Free recruitment calculators for cost per hire and recruitment automation ROI. Every formula and assumption is shown, and results are estimates you can check by hand.",
-  ogTitle: "Recruitment Tools & Calculators",
+    "Free tools for recruiters: cost-per-hire calculator, recruitment automation ROI calculator and more.",
+  ogTitle: "Free AI Hiring Calculators & Tools",
   ogDescription:
-    "Transparent calculators for recruiting teams: cost per hire and recruitment automation ROI, with formulas and assumptions on the page.",
+    "Free tools for recruiters: cost-per-hire calculator, recruitment automation ROI calculator and more.",
+  ogImageAlt: "Free AI Hiring Calculators & Tools — Huntlo",
 } as const;
 
 export function toolsMetadata() {
@@ -21,6 +22,7 @@ export function toolsMetadata() {
     ogTitle: TOOLS_SEO.ogTitle,
     ogDescription: TOOLS_SEO.ogDescription,
     ogImage: TOOLS_OG_IMAGE,
+    ogImageAlt: TOOLS_SEO.ogImageAlt,
     path: TOOLS_PATH,
   });
 }
@@ -35,7 +37,14 @@ export type ToolPage = {
   title: string;
   icon: string;
   summary: string;
-  seo: { title: string; description: string; ogTitle: string; ogDescription: string };
+  seo: {
+    title: string;
+    description: string;
+    ogTitle: string;
+    ogDescription: string;
+    ogImage: string;
+    ogImageAlt: string;
+  };
   /** Answer-first block shown under the H1. */
   answer: string;
   atAGlance: { label: string; value: string }[];
@@ -64,15 +73,17 @@ export const TOOL_PAGES: ToolPage[] = [
     summary:
       "Add up external and internal recruiting costs for a period and divide by hires to get cost per hire, with a breakdown of which costs drive it.",
     seo: {
-      title: "Cost Per Hire Calculator: Free Formula & Breakdown | Huntlo",
+      title: "Cost Per Hire Calculator: Free Formula | Huntlo",
       description:
-        "Calculate cost per hire from external and internal recruiting costs using the ANSI/SHRM formula. See which cost lines drive your result. Free, no sign-up.",
-      ogTitle: "Cost Per Hire Calculator",
+        "Calculate cost per hire from internal and external recruiting costs using the ANSI/SHRM formula, with a full breakdown you can share.",
+      ogTitle: "Cost Per Hire Calculator: Free Formula",
       ogDescription:
-        "Work out cost per hire from external and internal recruiting costs, with the formula and every assumption shown on the page.",
+        "Calculate cost per hire from internal and external recruiting costs using the ANSI/SHRM formula, with a full breakdown you can share.",
+      ogImage: OG_IMAGES.toolsCostPerHireCalculator,
+      ogImageAlt: "Cost Per Hire Calculator: Free Formula — Huntlo",
     },
     answer:
-      "Cost per hire is the total cost of recruiting in a period, external spend plus internal costs, divided by the number of hires made in that same period. This calculator follows the structure of the ANSI/SHRM cost-per-hire standard and shows which cost lines drive your result.",
+      "Calculate cost per hire from internal and external recruiting costs using the ANSI/SHRM structure: total recruiting spend in a period divided by hires in that same period. This calculator shows a full breakdown by cost line—external spend such as agencies and job boards, plus internal costs such as recruiter pay and hiring-manager time—so you can see what drives the result and share the breakdown with finance or hiring leaders.",
     atAGlance: [
       { label: "Estimates", value: "Cost per hire and cost breakdown" },
       { label: "Formula basis", value: "ANSI/SHRM cost-per-hire structure" },
@@ -159,6 +170,18 @@ export const TOOL_PAGES: ToolPage[] = [
         description: "Estimate the recruiter time and cost automation could free up.",
       },
       {
+        name: "AI Voice Recruiter",
+        href: "/ai-voice-recruiter",
+        icon: "record_voice_over",
+        description: "AI voice agents for screening calls and candidate follow-ups.",
+      },
+      {
+        name: "Voice AI for Hiring",
+        href: "/platform/voice-ai",
+        icon: "call",
+        description: "How Huntlo voice AI supports screening and follow-ups on your roles.",
+      },
+      {
         name: "AI Recruitment Analytics",
         href: "/capabilities/ai-recruitment-analytics",
         icon: "monitoring",
@@ -196,15 +219,17 @@ export const TOOL_PAGES: ToolPage[] = [
     summary:
       "Estimate the recruiter hours automation could free up across sourcing, outreach, screening and scheduling, what that time is worth, and the payback against platform cost.",
     seo: {
-      title: "Recruitment Automation ROI Calculator: Time & Cost Savings | Huntlo",
+      title: "Recruitment Automation ROI Calculator | Huntlo",
       description:
-        "Estimate hours saved, value of recruiter time, ROI and payback from recruitment automation using your own team data. Formulas shown; results are estimates.",
+        "Estimate the ROI of AI voice agents for screening and follow-ups. See time and cost savings before you start a trial.",
       ogTitle: "Recruitment Automation ROI Calculator",
       ogDescription:
-        "Estimate recruiter time freed, ROI and payback from automating sourcing, outreach, screening and scheduling, using your own assumptions.",
+        "Estimate the ROI of AI voice agents for screening and follow-ups. See time and cost savings before you start a trial.",
+      ogImage: OG_IMAGES.toolsRecruitmentAutomationRoiCalculator,
+      ogImageAlt: "Recruitment Automation ROI Calculator — Huntlo",
     },
     answer:
-      "This calculator estimates how many recruiter hours automation could free up across sourcing, outreach, screening and scheduling, what that time is worth at your team's own cost, and how it compares with the cost of an automation platform. Every input, including the expected time reduction for each task, is your own assumption; the calculator uses no Huntlo performance data.",
+      "Estimate the ROI of [AI voice agents](/ai-voice-recruiter) for screening and follow-ups before you start a trial. Enter your team's hours on sourcing, outreach, screening and scheduling, your assumptions on time saved, and platform cost; the calculator shows hours freed, value of that time, ROI and payback. [Voice AI for hiring](/platform/voice-ai) can automate calls and follow-ups while recruiters keep hiring decisions—every reduction rate and adoption figure is your assumption, and the calculator uses no Huntlo performance data.",
     atAGlance: [
       { label: "Estimates", value: "Hours saved, value of time, ROI and payback" },
       { label: "Formula basis", value: "Time saved × fully loaded hourly cost" },
@@ -301,6 +326,18 @@ export const TOOL_PAGES: ToolPage[] = [
         description: "Work out cost per hire from external and internal recruiting costs.",
       },
       {
+        name: "AI Voice Recruiter",
+        href: "/ai-voice-recruiter",
+        icon: "record_voice_over",
+        description: "AI voice agents for screening calls and candidate follow-ups with recruiters in charge.",
+      },
+      {
+        name: "Voice AI for Hiring",
+        href: "/platform/voice-ai",
+        icon: "call",
+        description: "How Huntlo's voice AI handles screening, follow-ups and scheduling on your roles.",
+      },
+      {
         name: "Recruitment Workflow Automation",
         href: "/capabilities/recruitment-workflow-automation",
         icon: "account_tree",
@@ -382,6 +419,18 @@ export function toolPath(slug: string) {
 
 export function getToolPage(slug: string) {
   return TOOL_PAGES.find((tool) => tool.slug === slug);
+}
+
+export function toolMetadata(tool: ToolPage) {
+  return buildPageMetadata({
+    title: tool.seo.title,
+    description: tool.seo.description,
+    ogTitle: tool.seo.ogTitle,
+    ogDescription: tool.seo.ogDescription,
+    ogImage: tool.seo.ogImage,
+    ogImageAlt: tool.seo.ogImageAlt,
+    path: toolPath(tool.slug),
+  });
 }
 
 export function toolBreadcrumbs(tool?: ToolPage): BreadcrumbSchemaItem[] {

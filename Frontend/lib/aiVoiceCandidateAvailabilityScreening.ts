@@ -6,19 +6,16 @@ export const AI_VOICE_CANDIDATE_AVAILABILITY_SCREENING_PATH =
 export const AI_VOICE_CANDIDATE_AVAILABILITY_SCREENING_SEO = {
   title: "AI Voice Candidate Availability Screening | Huntlo",
   description:
-    "Explore AI voice workflows for confirming candidate availability, joining timelines, location preferences, and interview readiness in India.",
-  ogTitle: "A Candidate Can Match the Role and Still Be Unavailable for the Opportunity.",
-  ogDescription:
-    "AI voice candidate availability screening focuses on using structured automated conversations to gather current candidate availability information and organize responses for recruiter review.",
+    "AI calls confirm availability, joining date, location and notice period before interviews, so recruiters only spend time on candidates who can join.",
 } as const;
 
 export function aiVoiceCandidateAvailabilityScreeningMetadata() {
   return buildPageMetadata({
     title: AI_VOICE_CANDIDATE_AVAILABILITY_SCREENING_SEO.title,
     description: AI_VOICE_CANDIDATE_AVAILABILITY_SCREENING_SEO.description,
-    ogTitle: AI_VOICE_CANDIDATE_AVAILABILITY_SCREENING_SEO.ogTitle,
-    ogDescription: AI_VOICE_CANDIDATE_AVAILABILITY_SCREENING_SEO.ogDescription,
-    ogImage: OG_IMAGES.platform,
+    ogImage: OG_IMAGES.inAiVoiceCandidateAvailability,
+    ogImageAlt:
+      "AI Voice Candidate Availability Screening with voice waveform — Huntlo",
     path: AI_VOICE_CANDIDATE_AVAILABILITY_SCREENING_PATH,
   });
 }
@@ -161,6 +158,8 @@ export const AI_VOICE_CANDIDATE_AVAILABILITY_SCREENING_FAQS = [
 ] as const;
 
 export const INTERNAL_LINKS = [
+  { label: "AI Voice Recruiter", href: "/ai-voice-recruiter" },
+  { label: "Voice AI Infrastructure", href: "/platform/voice-ai" },
   { label: "AI Voice Candidate Screening", href: "/in/ai-voice-candidate-screening" },
   { label: "AI Voice Candidate Database Reactivation", href: "/in/ai-voice-candidate-database-reactivation" },
   { label: "AI Voice Candidate Follow-Up Automation", href: "/in/ai-voice-candidate-follow-up-automation" },

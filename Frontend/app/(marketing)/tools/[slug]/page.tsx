@@ -6,10 +6,17 @@ import { CostPerHireCalculator } from "@/components/landing/tools/CostPerHireCal
 import { RoiCalculator } from "@/components/landing/tools/RoiCalculator";
 import { ToolPage } from "@/components/landing/tools/ToolPage";
 import { JsonLd } from "@/components/seo/JsonLd";
-import { breadcrumbJsonLd, faqPageJsonLd, webApplicationJsonLd, webPageJsonLd } from "@/lib/jsonLd";
+import { faqPageJsonLd, schemaDisplayName, voiceProductGraphJsonLd } from "@/lib/jsonLd";
 import { plainText } from "@/lib/learnPages";
-import { absoluteUrl, buildPageMetadata } from "@/lib/siteMetadata";
-import { getToolPage, TOOL_PAGES, TOOLS_OG_IMAGE, toolBreadcrumbs, toolPath, type ToolSlug } from "@/lib/toolsPages";
+import { absoluteUrl } from "@/lib/siteMetadata";
+import {
+  getToolPage,
+  TOOL_PAGES,
+  TOOLS_PATH,
+  toolMetadata,
+  toolPath,
+  type ToolSlug,
+} from "@/lib/toolsPages";
 
 type PageProps = {
   params: Promise<{ slug: string }>;
@@ -32,14 +39,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   if (!tool) {
     return { title: "Tool not found | Huntlo" };
   }
-  return buildPageMetadata({
-    title: tool.seo.title,
-    description: tool.seo.description,
-    ogTitle: tool.seo.ogTitle,
-    ogDescription: tool.seo.ogDescription,
-    ogImage: TOOLS_OG_IMAGE,
-    path: toolPath(tool.slug),
-  });
+  return toolMetadata(tool);
 }
 
 export default async function ToolDetailPage({ params }: PageProps) {
@@ -49,23 +49,24 @@ export default async function ToolDetailPage({ params }: PageProps) {
     notFound();
   }
 
+  const pageUrl = absoluteUrl(toolPath(tool.slug));
+  const schemaName = schemaDisplayName(tool.seo.title);
+
   return (
     <>
       <JsonLd
         data={[
-          webPageJsonLd({
-            name: tool.title,
-            url: absoluteUrl(toolPath(tool.slug)),
+          voiceProductGraphJsonLd({
+            pageId: `${pageUrl}#webpage`,
+            url: pageUrl,
+            name: schemaName,
             description: tool.seo.description,
-            aboutName: tool.name,
-            dateModified: tool.lastUpdated,
+            breadcrumbs: [
+              { name: "Home", item: absoluteUrl("/") },
+              { name: "Tools", item: absoluteUrl(TOOLS_PATH) },
+              { name: schemaName, item: pageUrl },
+            ],
           }),
-          webApplicationJsonLd({
-            name: tool.name,
-            url: absoluteUrl(toolPath(tool.slug)),
-            description: tool.seo.description,
-          }),
-          breadcrumbJsonLd(toolBreadcrumbs(tool)),
           faqPageJsonLd(tool.faqs.map((faq) => ({ question: faq.question, answer: plainText(faq.answer) }))),
         ]}
       />

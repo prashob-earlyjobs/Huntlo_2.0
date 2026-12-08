@@ -27,37 +27,45 @@ export function VibeSourcingHero({ reduceMotion }: VibeSourcingHeroProps) {
           transition={{ duration: 0.55 }}
         >
           <p className="text-xs font-semibold uppercase tracking-[0.24em] text-[#8eb0ff]">
-            Vibe Sourcing · Intent Driven Talent Discovery
+            Vibe Sourcing
           </p>
           <h1 className="mt-5 max-w-xl text-[2rem] font-bold leading-[1.1] tracking-tight sm:text-[2.45rem] md:text-[3.1rem] lg:text-[3.3rem]">
-            The best recruiters don&apos;t think in keywords.
+            AI talent matching by fit
             <span className="mt-2 block text-white/75">
-              They think in talent, context, and intent.
+              skills, experience and work style—not vague culture jargon
             </span>
           </h1>
           <p className="mt-6 max-w-xl text-base leading-relaxed text-white/70 md:text-lg">
-            Modern hiring isn&apos;t limited by candidate availability. It&apos;s limited by how
-            intelligently recruiters can describe the talent they&apos;re looking for.
+            Vibe Sourcing means finding people whose skills, experience and work style match what
+            the role actually needs. Describe the hire in plain language; Huntlo uses AI signals to
+            surface candidates who fit that profile instead of keyword-only search results.
           </p>
           <p className="mt-4 max-w-xl text-base leading-relaxed text-white/70 md:text-lg">
-            Great candidates aren&apos;t discovered through Boolean searches and endless filters.
-            They&apos;re discovered when hiring intent becomes intelligence.
-          </p>
-          <p className="mt-8 text-lg font-semibold tracking-tight md:text-xl">
-            Welcome to Vibe Sourcing.
-            <span className="mt-1 block text-base font-medium text-[#8eb0ff] md:text-lg">
-              Built for the future of Intent Driven Talent Discovery.
-            </span>
+            When matches look strong, start outreach with AI voice or WhatsApp on the{" "}
+            <Link
+              href="/platform/voice-ai"
+              className="font-semibold text-[#8eb0ff] underline-offset-2 hover:underline"
+            >
+              Voice AI platform
+            </Link>
+            , or hand conversations to your{" "}
+            <Link
+              href="/ai-voice-recruiter"
+              className="font-semibold text-[#8eb0ff] underline-offset-2 hover:underline"
+            >
+              AI voice recruiter
+            </Link>
+            . Recruiters review who was contacted and what candidates said before next steps.
           </p>
 
           <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
             <Link href="#vibe-sourcing" className={primaryCtaClass}>
               Explore Vibe Sourcing
             </Link>
-            <Link href="/demo" className={secondaryCtaClass}>
-              See Vibe Sourcing In Action
+            <Link href="/ai-voice-recruiter" className={secondaryCtaClass}>
+              AI Voice Recruiter
             </Link>
-            <BookDemoLink className={ghostCtaClass}>Book Enterprise Demo</BookDemoLink>
+            <BookDemoLink className={ghostCtaClass}>Book Demo</BookDemoLink>
           </div>
         </motion.div>
 

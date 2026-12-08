@@ -34,38 +34,27 @@ export function RecruitingAgentsHero({ reduceMotion }: RecruitingAgentsHeroProps
           transition={{ duration: 0.55 }}
         >
           <p className="text-xs font-semibold uppercase tracking-[0.24em] text-[#8eb0ff]">
-            The future of hiring
+            AI Recruiting Agents
           </p>
           <h1 className="mt-5 max-w-xl text-[2rem] font-bold leading-[1.1] tracking-tight sm:text-[2.45rem] md:text-[3.1rem] lg:text-[3.4rem]">
-            Hiring is about to change more in the next 5 years than it has in the last 50.
+            AI Recruiting Agents:
+            <span className="mt-2 block text-white/75">Voice, Sourcing, Scheduling</span>
           </h1>
-          <p className="mt-6 max-w-xl text-xl font-semibold leading-snug text-white md:text-2xl">
-            The future won&apos;t be human or AI.
-            <span className="mt-1 block text-[#8eb0ff]">It will be Human + AI.</span>
-          </p>
           <p className="mt-6 max-w-xl text-base leading-relaxed text-white/70 md:text-lg">
-            Recruiters won&apos;t disappear. Hiring managers won&apos;t disappear. Candidate
-            experiences won&apos;t disappear. What&apos;s changing is how intelligently hiring moves
-            forward.
+            Meet Huntlo&apos;s AI recruiting agents for sourcing, voice screening, interviews,
+            scheduling and follow-ups, each working under recruiter-set rules.
           </p>
           <p className="mt-5 max-w-xl text-base leading-relaxed text-white/70 md:text-lg">
-            The next generation of hiring won&apos;t be powered by more tools, dashboards, or
-            automation. It will be powered by intelligence, workflows, conversations, context,
-            relationships, and outcomes.
-          </p>
-          <p className="mt-8 text-lg font-semibold tracking-tight md:text-xl">
-            Welcome to Agentic Hiring.
-            <span className="mt-1 block text-base font-medium text-[#8eb0ff] md:text-lg">
-              Built for the future of Human + AI Hiring.
-            </span>
+            Voice agents work in Hindi, English and regional languages — every call has transcripts,
+            scores, and recruiter approval before candidates advance.
           </p>
 
           <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-            <Link href="#agentic-hiring" className={primaryCtaClass}>
-              Explore Agentic Hiring
+            <Link href="/ai-voice-recruiter" className={primaryCtaClass}>
+              AI Voice Recruiter
             </Link>
-            <Link href="/demo" className={secondaryCtaClass}>
-              See Huntlo In Action
+            <Link href="/platform/voice-ai" className={secondaryCtaClass}>
+              Voice AI Platform
             </Link>
             <BookDemoLink className={ghostCtaClass}>Book Enterprise Demo</BookDemoLink>
           </div>

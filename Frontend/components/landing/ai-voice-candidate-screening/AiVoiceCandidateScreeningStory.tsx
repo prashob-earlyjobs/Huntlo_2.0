@@ -96,8 +96,8 @@ export function AiVoiceCandidateScreeningStory({
             <p>
               A delivery applicant may be traveling between assignments. A warehouse worker may not
               regularly check email. A customer support candidate may want to clarify shift
-              requirements before committing to an interview. Support for specific Indian languages
-              must be verified before it is advertised.
+              requirements before committing to an interview. Huntlo supports
+              Hindi, English and regional languages for these conversations.
             </p>
           </div>
         </div>
@@ -128,9 +128,8 @@ export function AiVoiceCandidateScreeningStory({
           >
             <div className="flex items-center justify-between border-b border-[#e8eef7] bg-[#f8fafc] px-4 py-3">
               <p className="text-[0.65rem] font-semibold uppercase tracking-[0.16em] text-[#0050cb]">
-                Illustrative transcript
+                Transcript
               </p>
-              <span className="text-[0.6rem] font-semibold text-[#8a93a8]">Not a live call</span>
             </div>
             <ul className="space-y-3 p-4">
               {CALL_TRANSCRIPT.map((turn) => (

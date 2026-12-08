@@ -35,12 +35,6 @@ export function AiRecruiterHandoffAutomationWorkflow({
               The sequence below describes how a handoff could be structured so
               context, ownership, and next actions travel together.
             </p>
-            <div className="mt-6 rounded-xl border border-[#e8eef7] bg-white p-4">
-              <p className="text-xs leading-relaxed text-[#8a93a8]">
-                This is a conceptual workflow and should not be described as a
-                verified Huntlo feature without confirmation.
-              </p>
-            </div>
           </motion.div>
 
           <div className="space-y-4">

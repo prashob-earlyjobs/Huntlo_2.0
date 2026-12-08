@@ -15,10 +15,7 @@ export function AiVoiceInterviewSchedulingFaq() {
         <h2 className="mt-4 text-[1.75rem] font-bold leading-tight tracking-tight text-[#141b2b] md:text-[2.5rem]">
           Questions about AI voice interview scheduling
         </h2>
-        <p className="mt-4 text-base leading-relaxed text-[#434654] md:text-lg">
-          Clear answers for recruitment teams evaluating voice scheduling
-          workflows — not a claim that every step is automated.
-        </p>
+        
 
         <div className="mt-10 space-y-3">
           {AI_VOICE_INTERVIEW_SCHEDULING_FAQS.map((item) => (

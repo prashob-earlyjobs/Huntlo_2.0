@@ -3,21 +3,17 @@ import { buildPageMetadata, OG_IMAGES } from "@/lib/siteMetadata";
 export const VIBE_SOURCING_PATH = "/vibe-sourcing";
 
 export const VIBE_SOURCING_SEO = {
-  title: "Vibe Sourcing — Intent Driven Talent Discovery | Huntlo",
+  title: "Vibe Sourcing: AI Talent Matching by Fit | Huntlo",
   description:
-    "Vibe Sourcing is Intent Driven Talent Discovery for Human + AI hiring — describe who would succeed, and Huntlo turns hiring intent into intelligence before searches begin.",
-  ogTitle: "Great Recruiters Don't Search With Keywords. They Hire With Intent.",
-  ogDescription:
-    "Welcome to Vibe Sourcing — built for the future of Intent Driven Talent Discovery. Cursor for hiring, not ChatGPT for recruiting.",
+    "Find candidates whose skills, experience and work style match the role using AI signals, then start outreach with voice or WhatsApp.",
 } as const;
 
 export function vibeSourcingMetadata() {
   return buildPageMetadata({
     title: VIBE_SOURCING_SEO.title,
     description: VIBE_SOURCING_SEO.description,
-    ogTitle: VIBE_SOURCING_SEO.ogTitle,
-    ogDescription: VIBE_SOURCING_SEO.ogDescription,
-    ogImage: OG_IMAGES.platform,
+    ogImage: OG_IMAGES.vibeSourcing,
+    ogImageAlt: "Vibe Sourcing: AI Talent Matching by Fit — Huntlo",
     path: VIBE_SOURCING_PATH,
   });
 }

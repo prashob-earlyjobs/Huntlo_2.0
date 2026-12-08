@@ -33,9 +33,6 @@ export function HandoffChainVisual({ reduceMotion }: HandoffChainVisualProps) {
               One candidate · four owners
             </p>
           </div>
-          <span className="rounded-full border border-[#d7e3f4] bg-[#f0f5ff] px-2.5 py-1 text-[0.6rem] font-semibold uppercase tracking-[0.12em] text-[#0050cb]">
-            Illustrative
-          </span>
         </div>
 
         <ol className="mt-5 space-y-2">

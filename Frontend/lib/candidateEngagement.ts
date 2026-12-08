@@ -3,21 +3,17 @@ import { buildPageMetadata, OG_IMAGES } from "@/lib/siteMetadata";
 export const CANDIDATE_ENGAGEMENT_PATH = "/candidate-engagement";
 
 export const CANDIDATE_ENGAGEMENT_SEO = {
-  title: "Candidate Relationship Intelligence™ | Candidate Engagement | Huntlo",
+  title: "AI Candidate Engagement with Voice & WhatsApp | Huntlo",
   description:
-    "Great hiring doesn't create engagement — it creates meaningful candidate relationships. Huntlo Candidate Relationship Intelligence™ optimizes relationships, hiring momentum, conversations, and outcomes.",
-  ogTitle: "Exceptional Candidates Don't Remember Follow-Ups. They Remember Exceptional Experiences.",
-  ogDescription:
-    "Welcome to Candidate Relationship Intelligence™ — built for the future of Human + AI Hiring.",
+    "Keep candidates engaged with AI voice calls, WhatsApp and email sequences that reply, follow up and hand off to recruiters.",
 } as const;
 
 export function candidateEngagementMetadata() {
   return buildPageMetadata({
     title: CANDIDATE_ENGAGEMENT_SEO.title,
     description: CANDIDATE_ENGAGEMENT_SEO.description,
-    ogTitle: CANDIDATE_ENGAGEMENT_SEO.ogTitle,
-    ogDescription: CANDIDATE_ENGAGEMENT_SEO.ogDescription,
-    ogImage: OG_IMAGES.platform,
+    ogImage: OG_IMAGES.candidateEngagement,
+    ogImageAlt: "AI Candidate Engagement with Voice & WhatsApp — Huntlo",
     path: CANDIDATE_ENGAGEMENT_PATH,
   });
 }

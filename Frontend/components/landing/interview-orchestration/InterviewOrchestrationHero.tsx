@@ -27,26 +27,34 @@ export function InterviewOrchestrationHero({ reduceMotion }: InterviewOrchestrat
           transition={{ duration: 0.55 }}
         >
           <p className="text-xs font-semibold uppercase tracking-[0.24em] text-[#8eb0ff]">
-            Interview Intelligence™
+            Interview orchestration
           </p>
           <h1 className="mt-5 max-w-xl text-[2rem] font-bold leading-[1.1] tracking-tight sm:text-[2.45rem] md:text-[3.1rem] lg:text-[3.3rem]">
-            Great Interviews Don&apos;t Create Great Hiring.
-            <span className="mt-2 block text-white/75">Great Hiring Decisions Do.</span>
+            Interview Orchestration Software
           </h1>
           <p className="mt-6 max-w-xl text-base leading-relaxed text-white/70 md:text-lg">
-            Modern organizations don&apos;t struggle because they cannot schedule interviews. They
-            struggle because interviews remain fragmented across conversations, evaluations, and
-            hiring decisions.
+            Orchestrate every interview step from one place: AI voice confirmations and reminders so
+            candidates show up prepared, panel coordination so interviewers share context, and
+            structured feedback templates that turn conversations into comparable hiring decisions.
+            Nothing falls between scheduling and the final verdict.
           </p>
           <p className="mt-4 max-w-xl text-base leading-relaxed text-white/70 md:text-lg">
-            Exceptional hiring continuously understands candidate context, interviewer insights,
-            hiring intent, business priorities, hiring confidence, and hiring outcomes.
-          </p>
-          <p className="mt-8 text-lg font-semibold tracking-tight md:text-xl">
-            Welcome To Interview Intelligence™.
-            <span className="mt-1 block text-base font-medium text-[#8eb0ff] md:text-lg">
-              Built for the future of Human + AI Hiring.
-            </span>
+            Voice confirmations and follow-ups run on Huntlo&apos;s{" "}
+            <Link
+              href="/ai-voice-recruiter"
+              className="font-semibold text-[#8eb0ff] underline-offset-2 hover:underline"
+            >
+              AI Voice Recruiter
+            </Link>{" "}
+            and{" "}
+            <Link
+              href="/platform/voice-ai"
+              className="font-semibold text-[#8eb0ff] underline-offset-2 hover:underline"
+            >
+              Voice AI
+            </Link>{" "}
+            platform — keeping candidates informed in Hindi, English and regional languages while
+            recruiters focus on evaluation, not chasing calendar replies.
           </p>
 
           <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:flex-wrap">

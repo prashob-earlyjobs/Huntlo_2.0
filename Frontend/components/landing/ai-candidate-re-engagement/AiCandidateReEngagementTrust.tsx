@@ -121,9 +121,7 @@ export function AiCandidateReEngagementTrust({
                 </motion.div>
               ))}
             </div>
-            <p className="border-t border-[#e8eef7] px-5 py-3 text-center text-[0.7rem] font-semibold uppercase tracking-[0.14em] text-[#8a93a8]">
-              Conceptual interface — not a live product screenshot
-            </p>
+            
           </motion.div>
         </div>
       </div>

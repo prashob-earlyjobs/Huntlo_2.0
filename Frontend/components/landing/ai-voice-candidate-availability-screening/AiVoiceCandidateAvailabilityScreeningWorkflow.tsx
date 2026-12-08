@@ -21,10 +21,6 @@ export function AiVoiceCandidateAvailabilityScreeningWorkflow({
           <h2 className="mt-4 text-[1.75rem] font-bold leading-tight tracking-tight text-[#141b2b] md:text-[2.5rem]">
             Seven steps to gather current availability information without replacing recruiter assessment.
           </h2>
-          <p className="mt-5 text-base leading-relaxed text-[#434654] md:text-lg">
-            This workflow is illustrative. The exact functionality must be verified
-            against Huntlo&apos;s product.
-          </p>
         </div>
 
         <div className="mt-12 space-y-6">

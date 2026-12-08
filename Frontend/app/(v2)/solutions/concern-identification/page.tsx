@@ -2,14 +2,14 @@ import type { Metadata } from "next";
 
 import { PlatformModulePage } from "@/components/huntlo/platform/PlatformModulePage";
 import { JsonLd } from "@/components/seo/JsonLd";
-import { breadcrumbJsonLd, faqPageJsonLd, organizationJsonLd, webPageJsonLd } from "@/lib/jsonLd";
+import { faqPageJsonLd, schemaDisplayName, voiceServiceGraphJsonLd } from "@/lib/jsonLd";
 import {
   CONCERN_IDENTIFICATION,
   CONCERN_IDENTIFICATION_SEO,
   concernIdentificationMetadata,
   concernIdentificationPageUrl,
 } from "@/lib/solutions/concernIdentification";
-import { OG_IMAGES } from "@/lib/siteMetadata";
+import { absoluteUrl } from "@/lib/siteMetadata";
 
 export const metadata: Metadata = concernIdentificationMetadata();
 
@@ -21,21 +21,17 @@ export default function ConcernIdentificationPage() {
     <>
       <JsonLd
         data={[
-          organizationJsonLd(),
-          webPageJsonLd({
-            name: CONCERN_IDENTIFICATION_SEO.title,
-            description: CONCERN_IDENTIFICATION_SEO.description,
+          voiceServiceGraphJsonLd({
+            pageId: `${pageUrl}#webpage`,
             url: pageUrl,
-            primaryImageOfPage: OG_IMAGES.solutions,
-            aboutName: config.aboutName,
-            mainEntityName: config.aboutName,
-          }),
-          breadcrumbJsonLd(
-            config.breadcrumbs.map((item) => ({
+            name: schemaDisplayName(CONCERN_IDENTIFICATION_SEO.title),
+            description: CONCERN_IDENTIFICATION_SEO.description,
+            serviceType: "AI concern identification in hiring calls",
+            breadcrumbs: config.breadcrumbs.map((item) => ({
               name: item.name,
-              href: item.href,
+              item: absoluteUrl(item.href),
             })),
-          ),
+          }),
           faqPageJsonLd([...config.faqs]),
         ]}
       />

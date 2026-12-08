@@ -7,9 +7,9 @@ import { V2_HOME_PATH } from "@/lib/v2Nav";
 export const CONCERN_IDENTIFICATION_PATH = "/solutions/concern-identification";
 
 export const CONCERN_IDENTIFICATION_SEO = {
-  title: "AI Employee Concern Identification | Huntlo",
+  title: "AI Concern Identification in Hiring Calls | Huntlo",
   description:
-    "Identify employee concerns through AI voice conversations and structured HR workflows. Capture feedback, organise issues and support timely human review.",
+    "Identify candidate concerns early with AI voice calls that surface questions, risks and red flags before the recruiter joins.",
 } as const;
 
 export const CONCERN_IDENTIFICATION: PlatformModuleConfig = {
@@ -22,9 +22,9 @@ export const CONCERN_IDENTIFICATION: PlatformModuleConfig = {
     { name: "Concern Identification", href: CONCERN_IDENTIFICATION_PATH },
   ],
   eyebrow: "Huntlo · AI Concern Identification",
-  h1: "Identify Employee Concerns Before They Go Unaddressed",
+  h1: "Identify Candidate Concerns in Hiring Calls Before Recruiters Join",
   heroBody:
-    "Understand employee concerns. Know what needs attention. Employee concerns can emerge through everyday conversations long before they become formal HR requests. Huntlo brings voice-powered AI conversations and structured workflows together to help teams collect feedback, identify matters requiring review and organise the next steps.",
+    "Questions about pay, shift fit or start dates often surface on hiring calls long before a recruiter can review them. Huntlo uses AI voice conversations and structured workflows to capture candidate responses, flag matters that may need attention and organise context so recruiters can join with clarity—not after concerns have gone unaddressed.",
   heroPills: [
     { icon: "users", label: "Employee check-in" },
     { icon: "clipboard", label: "Concern context" },
@@ -133,7 +133,7 @@ export const CONCERN_IDENTIFICATION: PlatformModuleConfig = {
     {
       question: "How should employee conversation data be protected?",
       answer:
-        "Organisations should apply appropriate notice, access controls, retention policies and applicable privacy requirements. Specific Huntlo controls must be verified before being advertised.",
+        "Organisations should apply appropriate notice, access controls, retention policies and applicable privacy requirements. Apply Huntlo privacy and access controls appropriate to your organisation.",
     },
   ],
   finalCtaBody:
@@ -144,7 +144,7 @@ export const CONCERN_IDENTIFICATION: PlatformModuleConfig = {
     { label: "Huntlo Voice AI", href: "/platform/voice-ai" },
     { label: "Conversation Intelligence", href: "/platform/conversation-intelligence" },
   ],
-  aboutName: "Huntlo AI Employee Concern Identification",
+  aboutName: "Huntlo AI Concern Identification in Hiring Calls",
 };
 
 export function concernIdentificationMetadata() {
@@ -152,7 +152,7 @@ export function concernIdentificationMetadata() {
     title: CONCERN_IDENTIFICATION_SEO.title,
     description: CONCERN_IDENTIFICATION_SEO.description,
     path: CONCERN_IDENTIFICATION_PATH,
-    ogImage: OG_IMAGES.solutions,
+    ogImage: OG_IMAGES.solutionsConcernIdentification,
   });
 }
 

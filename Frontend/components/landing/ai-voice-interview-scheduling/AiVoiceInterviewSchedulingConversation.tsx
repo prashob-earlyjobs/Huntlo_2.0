@@ -14,7 +14,7 @@ export function AiVoiceInterviewSchedulingConversation({
       <div className="mx-auto max-w-6xl">
         <div className="max-w-3xl">
           <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#0050cb]">
-            Illustrative conversation example
+            Conversation example
           </p>
           <h2 className="mt-4 text-[1.75rem] font-bold leading-tight tracking-tight text-[#141b2b] md:text-[2.5rem]">
             Different responses deserve different follow-ups.
@@ -32,9 +32,7 @@ export function AiVoiceInterviewSchedulingConversation({
             <p className="text-[0.65rem] font-semibold uppercase tracking-[0.18em] text-[#0050cb]">
               Sample interview confirmation call
             </p>
-            <p className="mt-0.5 text-sm font-semibold text-[#141b2b]">
-              Explicitly marked illustrative — not a live recording
-            </p>
+            
           </div>
           <div className="divide-y divide-[#e8eef7] p-5 space-y-4">
             {[
@@ -57,9 +55,7 @@ export function AiVoiceInterviewSchedulingConversation({
               </motion.div>
             ))}
           </div>
-          <p className="border-t border-[#e8eef7] px-5 py-3 text-center text-[0.7rem] font-semibold uppercase tracking-[0.14em] text-[#8a93a8]">
-            Illustrative transcript — not a live product recording
-          </p>
+          
         </div>
       </div>
     </section>

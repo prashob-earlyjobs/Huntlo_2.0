@@ -29,39 +29,49 @@ export function CandidateIntelligenceHero({
           transition={{ duration: 0.55 }}
         >
           <p className="text-xs font-semibold uppercase tracking-[0.24em] text-[#8eb0ff]">
-            Candidate Intelligence™
+            Candidate Intelligence
           </p>
           <h1 className="mt-5 max-w-xl text-[2rem] font-bold leading-[1.1] tracking-tight sm:text-[2.45rem] md:text-[3.1rem] lg:text-[3.3rem]">
-            Candidates are more than their resumes.
-            <span className="mt-2 block text-white/75">
-              Great hiring begins with understanding people.
-            </span>
+            Candidate Intelligence from
+            <span className="mt-2 block text-white/75">Every Voice Call</span>
           </h1>
           <p className="mt-6 max-w-xl text-base leading-relaxed text-white/70 md:text-lg">
-            Modern hiring teams don&apos;t struggle because they lack candidate information. They
-            struggle because understanding talent requires more than job titles, years of
-            experience, and skills.
+            Each AI voice call is more than a checkbox — it becomes structured candidate intelligence
+            your team can search and share. Huntlo captures skills, availability, salary
+            expectations, intent and red flags from phone screens and follow-ups, with full
+            transcripts in Hindi, English and regional languages.
           </p>
           <p className="mt-4 max-w-xl text-base leading-relaxed text-white/70 md:text-lg">
-            Great hiring requires understanding candidate context, hiring intent, conversation
-            readiness, hiring momentum, business priorities, and hiring outcomes.
-          </p>
-          <p className="mt-4 max-w-xl text-base leading-relaxed text-white/70 md:text-lg">
-            Candidate Intelligence™ helps organizations continuously understand exceptional talent
-            beyond resumes and databases.
-          </p>
-          <p className="mt-8 text-lg font-semibold tracking-tight text-[#8eb0ff] md:text-xl">
-            Built for Human + AI Hiring.
+            Recruiters edit scores, flag concerns and push qualified profiles forward — with every
+            interaction adding context beyond the resume. Connect intelligence to{" "}
+            <Link href="/screening" className="text-[#8eb0ff] underline-offset-2 hover:underline">
+              screening
+            </Link>{" "}
+            workflows and the{" "}
+            <Link
+              href="/ai-voice-recruiter"
+              className="text-[#8eb0ff] underline-offset-2 hover:underline"
+            >
+              AI voice recruiter
+            </Link>{" "}
+            when you need the next live conversation, all on the{" "}
+            <Link
+              href="/platform/voice-ai"
+              className="text-[#8eb0ff] underline-offset-2 hover:underline"
+            >
+              voice AI platform
+            </Link>
+            .
           </p>
 
           <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-            <BookDemoLink className={primaryCtaClass}>Book Enterprise Demo</BookDemoLink>
+            <Link href="/ai-voice-recruiter" className={primaryCtaClass}>
+              AI Voice Recruiter
+            </Link>
             <Link href="#candidate-intelligence" className={secondaryCtaClass}>
               Explore Candidate Intelligence
             </Link>
-            <Link href="/demo" className={ghostCtaClass}>
-              See Huntlo In Action
-            </Link>
+            <BookDemoLink className={ghostCtaClass}>Book Demo</BookDemoLink>
           </div>
         </motion.div>
 

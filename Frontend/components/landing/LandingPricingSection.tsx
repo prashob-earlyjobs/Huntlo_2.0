@@ -160,16 +160,17 @@ export function LandingPricingSection({ pricingPlans }: Props) {
     >
       <div className="mx-auto max-w-7xl">
         <div className="mb-14 text-center">
-          <h2 className="text-3xl font-bold tracking-tight text-[#141b2b] md:text-4xl">
-            Transparent, Performance-Based Pricing for Every Team Size
-          </h2>
+          <h1 className="text-3xl font-bold tracking-tight text-[#141b2b] md:text-4xl">
+            Pricing for voice AI agents.
+          </h1>
           {pricingPlans?.intro ? (
             <p className="mx-auto mt-4 max-w-2xl text-base leading-relaxed text-[#434654]">
               {pricingPlans.intro}
             </p>
           ) : (
             <p className="mx-auto mt-4 max-w-2xl text-base leading-relaxed text-[#434654]">
-              Choose the plan that fits your hiring volume. Upgrade anytime.
+              Simple pricing for Huntlo AI voice agents. Start with a 7-day free trial. Call, screen
+              and follow up at scale in Hindi, English and regional languages.
             </p>
           )}
         </div>

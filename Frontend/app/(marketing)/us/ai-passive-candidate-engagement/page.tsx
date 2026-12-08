@@ -8,10 +8,12 @@ import {
   AI_PASSIVE_CANDIDATE_ENGAGEMENT_SEO,
   aiPassiveCandidateEngagementMetadata,
 } from "@/lib/aiPassiveCandidateEngagement";
-import { breadcrumbJsonLd, faqPageJsonLd, featureSoftwareApplicationJsonLd, webPageJsonLd } from "@/lib/jsonLd";
-import { absoluteUrl, OG_IMAGES } from "@/lib/siteMetadata";
+import { faqPageJsonLd, schemaDisplayName, voiceServiceGraphJsonLd } from "@/lib/jsonLd";
+import { absoluteUrl } from "@/lib/siteMetadata";
 
 export const metadata: Metadata = aiPassiveCandidateEngagementMetadata();
+
+const schemaName = schemaDisplayName(AI_PASSIVE_CANDIDATE_ENGAGEMENT_SEO.title);
 
 export default function AiPassiveCandidateEngagementRoutePage() {
   const pageUrl = absoluteUrl(AI_PASSIVE_CANDIDATE_ENGAGEMENT_PATH);
@@ -20,26 +22,18 @@ export default function AiPassiveCandidateEngagementRoutePage() {
     <>
       <JsonLd
         data={[
-          webPageJsonLd({
-            name: AI_PASSIVE_CANDIDATE_ENGAGEMENT_SEO.title,
-            description: AI_PASSIVE_CANDIDATE_ENGAGEMENT_SEO.description,
+          voiceServiceGraphJsonLd({
+            pageId: `${pageUrl}#webpage`,
             url: pageUrl,
-            primaryImageOfPage: OG_IMAGES.platform,
-            aboutName: "AI passive candidate engagement software",
-            mainEntityName: "Huntlo AI Passive Candidate Engagement",
-            aboutSoftware: true,
-          }),
-          breadcrumbJsonLd([
-            { name: "Home", href: "/" },
-            {
-              name: "AI Passive Candidate Engagement",
-              href: AI_PASSIVE_CANDIDATE_ENGAGEMENT_PATH,
-            },
-          ]),
-          featureSoftwareApplicationJsonLd({
-            name: "Huntlo AI Passive Candidate Engagement",
+            name: schemaName,
             description: AI_PASSIVE_CANDIDATE_ENGAGEMENT_SEO.description,
-            url: pageUrl,
+            serviceType: "passive candidate engagement",
+            areaServed: "United States",
+            breadcrumbs: [
+              { name: "Home", item: absoluteUrl("/") },
+              { name: "United States", item: absoluteUrl("/us") },
+              { name: schemaName, item: pageUrl },
+            ],
           }),
           faqPageJsonLd([...AI_PASSIVE_CANDIDATE_ENGAGEMENT_FAQS]),
         ]}

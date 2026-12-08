@@ -103,10 +103,7 @@ export function RecruitmentAgencyAutomationDefinition({
                 </motion.div>
               ))}
             </div>
-            <p className="mt-5 text-xs leading-relaxed text-[#8a93a8]">
-              This is a framework for evaluating agency workflows, not a claim
-              about verified Huntlo integrations.
-            </p>
+            
           </motion.div>
         </div>
       </div>

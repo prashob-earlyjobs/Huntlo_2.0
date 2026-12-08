@@ -222,16 +222,7 @@ export function CalculatorToolbar({
           Clear all
         </button>
       </div>
-      {exampleActive ? (
-        <p
-          role="status"
-          className="flex items-start gap-2 rounded-xl border border-[#0050cb]/20 bg-[#f1f3ff] px-4 py-3 text-sm leading-relaxed text-[#141b2b]"
-        >
-          <MaterialIcon name="info" className="mt-0.5 shrink-0 text-[18px]! text-[#0050cb]" />
-          Example numbers are illustrative inputs to show how the calculator works. They are not benchmarks or Huntlo
-          data; replace them with your own.
-        </p>
-      ) : null}
+      
     </div>
   );
 }

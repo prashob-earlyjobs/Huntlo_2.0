@@ -5,9 +5,9 @@ import { V2_HOME_PATH } from "@/lib/v2Nav";
 export const INDUSTRIES_OVERVIEW_PATH = "/industries";
 
 export const INDUSTRIES_OVERVIEW_SEO = {
-  title: "Industries Overview | Huntlo",
+  title: "AI Voice Hiring for Every Industry | Huntlo",
   description:
-    "Explore Huntlo industries overview workflows, use cases and responsible next steps.",
+    "See how AI voice agents screen, schedule and follow up with candidates across logistics, retail, BPO, manufacturing and more.",
 } as const;
 
 export const INDUSTRIES_OVERVIEW: PlatformModuleConfig = {
@@ -17,10 +17,10 @@ export const INDUSTRIES_OVERVIEW: PlatformModuleConfig = {
     { name: "Home", href: V2_HOME_PATH },
     { name: "Industries", href: INDUSTRIES_OVERVIEW_PATH },
   ],
-  eyebrow: "Huntlo · Industries Overview",
-  h1: "Workforce conversations look different in every industry.",
+  eyebrow: "Huntlo · Industries",
+  h1: "AI voice hiring built for every industry.",
   heroBody:
-    "From staffing mandates to frontline joining coordination, explore how workflows adapt to different operational contexts.",
+    "From logistics warehouses to BPO floors and retail stores, see how AI voice agents screen, schedule and follow up with candidates—and where recruiters stay in charge.",
   heroPills: [
     { icon: "building", label: "Staffing" },
     { icon: "headphones", label: "BPO" },
@@ -148,7 +148,7 @@ export function industriesOverviewMetadata() {
     title: INDUSTRIES_OVERVIEW_SEO.title,
     description: INDUSTRIES_OVERVIEW_SEO.description,
     path: INDUSTRIES_OVERVIEW_PATH,
-    ogImage: OG_IMAGES.solutions,
+    ogImage: OG_IMAGES.industriesHub,
   });
 }
 

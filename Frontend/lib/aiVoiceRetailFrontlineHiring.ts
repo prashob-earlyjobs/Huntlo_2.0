@@ -3,21 +3,18 @@ import { buildPageMetadata, OG_IMAGES } from "@/lib/siteMetadata";
 export const AI_VOICE_RETAIL_FRONTLINE_HIRING_PATH = "/in/ai-voice-retail-frontline-hiring";
 
 export const AI_VOICE_RETAIL_FRONTLINE_HIRING_SEO = {
-  title: "AI Voice Recruitment for Retail Hiring | Huntlo",
+  title: "AI Voice Screening for Retail Frontline | Huntlo",
   description:
-    "Explore AI voice calling workflows for retail frontline recruitment, including candidate outreach, shift availability, location checks, and interview coordination.",
-  ogTitle: "Retail Stores Need Staff. Recruiters Need to Know Who Is Ready to Join the Conversation.",
-  ogDescription:
-    "AI voice recruitment workflows for retail frontline hiring that support candidate interest checks, location preferences, shift availability, and routine recruitment follow-ups.",
+    "Screen retail candidates with AI voice calls for shifts, location and communication.",
 } as const;
 
 export function aiVoiceRetailFrontlineHiringMetadata() {
   return buildPageMetadata({
     title: AI_VOICE_RETAIL_FRONTLINE_HIRING_SEO.title,
     description: AI_VOICE_RETAIL_FRONTLINE_HIRING_SEO.description,
-    ogTitle: AI_VOICE_RETAIL_FRONTLINE_HIRING_SEO.ogTitle,
-    ogDescription: AI_VOICE_RETAIL_FRONTLINE_HIRING_SEO.ogDescription,
-    ogImage: OG_IMAGES.platform,
+    ogImage: OG_IMAGES.inAiVoiceRetailFrontline,
+    ogImageAlt:
+      "AI Voice Screening for Retail Frontline with voice waveform — Huntlo",
     path: AI_VOICE_RETAIL_FRONTLINE_HIRING_PATH,
   });
 }
@@ -197,6 +194,8 @@ export const TRUST_POINTS = [
 ] as const;
 
 export const INTERNAL_LINKS = [
+  { label: "AI Voice Recruiter", href: "/ai-voice-recruiter" },
+  { label: "Voice AI Infrastructure", href: "/platform/voice-ai" },
   { label: "AI Voice Candidate Screening", href: "/in/ai-voice-candidate-screening" },
   { label: "AI Voice Recruitment for Field Sales Hiring", href: "/in/ai-voice-field-sales-hiring" },
   { label: "AI Voice Interview Scheduling", href: "/in/ai-voice-interview-scheduling" },

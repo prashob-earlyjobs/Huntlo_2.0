@@ -8,10 +8,12 @@ import {
   AI_RECRUITER_HANDOFF_AUTOMATION_SEO,
   aiRecruiterHandoffAutomationMetadata,
 } from "@/lib/aiRecruiterHandoffAutomation";
-import { breadcrumbJsonLd, faqPageJsonLd, featureSoftwareApplicationJsonLd, webPageJsonLd } from "@/lib/jsonLd";
-import { absoluteUrl, OG_IMAGES } from "@/lib/siteMetadata";
+import { faqPageJsonLd, schemaDisplayName, voiceServiceGraphJsonLd } from "@/lib/jsonLd";
+import { absoluteUrl } from "@/lib/siteMetadata";
 
 export const metadata: Metadata = aiRecruiterHandoffAutomationMetadata();
+
+const schemaName = schemaDisplayName(AI_RECRUITER_HANDOFF_AUTOMATION_SEO.title);
 
 export default function AiRecruiterHandoffAutomationRoutePage() {
   const pageUrl = absoluteUrl(AI_RECRUITER_HANDOFF_AUTOMATION_PATH);
@@ -20,26 +22,18 @@ export default function AiRecruiterHandoffAutomationRoutePage() {
     <>
       <JsonLd
         data={[
-          webPageJsonLd({
-            name: AI_RECRUITER_HANDOFF_AUTOMATION_SEO.title,
-            description: AI_RECRUITER_HANDOFF_AUTOMATION_SEO.description,
+          voiceServiceGraphJsonLd({
+            pageId: `${pageUrl}#webpage`,
             url: pageUrl,
-            primaryImageOfPage: OG_IMAGES.platform,
-            aboutName: "AI recruiter handoff automation",
-            mainEntityName: "Huntlo AI Recruiter Handoff Automation",
-            aboutSoftware: true,
-          }),
-          breadcrumbJsonLd([
-            { name: "Home", href: "/" },
-            {
-              name: "AI Recruiter Handoff Automation",
-              href: AI_RECRUITER_HANDOFF_AUTOMATION_PATH,
-            },
-          ]),
-          featureSoftwareApplicationJsonLd({
-            name: "Huntlo AI Recruiter Handoff Automation",
+            name: schemaName,
             description: AI_RECRUITER_HANDOFF_AUTOMATION_SEO.description,
-            url: pageUrl,
+            serviceType: "recruiter handoff automation",
+            areaServed: "United States",
+            breadcrumbs: [
+              { name: "Home", item: absoluteUrl("/") },
+              { name: "United States", item: absoluteUrl("/us") },
+              { name: schemaName, item: pageUrl },
+            ],
           }),
           faqPageJsonLd([...AI_RECRUITER_HANDOFF_AUTOMATION_FAQS]),
         ]}

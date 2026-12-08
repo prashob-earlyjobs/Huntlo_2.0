@@ -34,13 +34,14 @@ export function HiringOsHero({ reduceMotion }: HiringOsHeroProps) {
             Hiring OS · Category guide
           </p>
           <h1 className="mt-5 max-w-xl text-[2.05rem] font-bold leading-[1.08] tracking-tight sm:text-[2.55rem] md:text-[3.1rem] lg:text-[3.3rem]">
-            What is an AI hiring
-            <span className="mt-2 block text-[#8eb0ff]">operating system?</span>
+            Hiring OS: One System for
+            <span className="mt-2 block text-[#8eb0ff]">Human + AI Hiring</span>
           </h1>
           <p className="mt-5 max-w-xl text-base leading-relaxed text-white/70 md:text-lg">
-            An AI hiring operating system connects talent discovery, candidate engagement,
-            screening and workflow execution in one shared layer, so recruiters and AI agents work
-            from the same hiring context.
+            Huntlo&apos;s hiring OS connects AI voice agents, sourcing, screening and workflows in
+            one system — with Hindi, English and regional-language calls, transcripts and
+            recruiters approving every decision. Replace tool sprawl with shared context instead of
+            more point tools.
           </p>
 
           <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">

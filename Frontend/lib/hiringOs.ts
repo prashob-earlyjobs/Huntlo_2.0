@@ -5,12 +5,9 @@ import { buildPageMetadata, OG_IMAGES } from "@/lib/siteMetadata";
 export const HIRING_OS_PATH = "/hiring-os";
 
 export const HIRING_OS_SEO = {
-  title: "What Is an AI Hiring Operating System? | Huntlo",
+  title: "Hiring OS: One System for Human + AI Hiring | Huntlo",
   description:
-    "An AI hiring operating system connects talent discovery, candidate engagement, screening and workflow execution in one shared layer, so recruiters and AI agents work from the same hiring context.",
-  ogTitle: "What Is an AI Hiring Operating System?",
-  ogDescription:
-    "How an AI hiring OS differs from an ATS or point tools, and how Huntlo360 implements it.",
+    "Huntlo's hiring OS connects AI voice agents, sourcing, screening and workflows with recruiters approving every decision. Replace tool sprawl with one system.",
 } as const;
 
 export const HIRING_OS_EVIDENCE: ProductEvidence = {
@@ -39,9 +36,8 @@ export function hiringOsMetadata() {
   return buildPageMetadata({
     title: HIRING_OS_SEO.title,
     description: HIRING_OS_SEO.description,
-    ogTitle: HIRING_OS_SEO.ogTitle,
-    ogDescription: HIRING_OS_SEO.ogDescription,
-    ogImage: OG_IMAGES.platform,
+    ogImage: OG_IMAGES.hiringOs,
+    ogImageAlt: "Hiring OS: One System for Human + AI Hiring — Huntlo",
     path: HIRING_OS_PATH,
   });
 }
@@ -97,33 +93,33 @@ export const OS_FLOW = [
 
 export const BENTO_CARDS = [
   {
-    title: "Discover Talent",
-    description: "Intelligently discover exceptional talent.",
-    href: "/candidate-sourcing",
+    title: "AI Voice Recruiter",
+    description: "Hindi and English phone screens with recruiters in charge.",
+    href: "/ai-voice-recruiter",
     span: "md:col-span-2",
   },
   {
-    title: "Understand Context",
-    description: "Continuously understand candidate signals.",
-    href: "/candidate-intelligence",
+    title: "Voice AI Infrastructure",
+    description: "Calls, transcripts and telephony for hiring and HR.",
+    href: "/platform/voice-ai",
     span: "",
+  },
+  {
+    title: "AI Voice Interviews",
+    description: "Structured voice screens on one candidate record.",
+    href: "/capabilities/ai-voice-interviews",
+    span: "",
+  },
+  {
+    title: "Discover Talent",
+    description: "Intelligently discover exceptional talent.",
+    href: "/sourcing",
+    span: "md:col-span-2",
   },
   {
     title: "Create Conversations",
-    description: "Build meaningful candidate experiences.",
-    href: "/candidate-engagement",
-    span: "",
-  },
-  {
-    title: "Move Hiring Forward",
-    description: "Maintain hiring momentum intelligently.",
-    href: "/follow-up-automation",
-    span: "md:col-span-2",
-  },
-  {
-    title: "Improve Hiring Decisions",
-    description: "Increase hiring confidence continuously.",
-    href: "/screening-engine",
+    description: "Voice, WhatsApp and email engagement.",
+    href: "/candidate-outreach",
     span: "",
   },
   {
@@ -232,12 +228,12 @@ export const HIRING_OS_FAQS = [
   {
     question: "What is an AI hiring operating system?",
     answer:
-      "An AI hiring operating system connects talent discovery, candidate engagement, screening and workflow execution in one shared layer, so recruiters and AI agents work from the same hiring context instead of separate tools.",
+      "Huntlo's hiring OS connects AI voice agents, sourcing, screening and workflows in one system, so recruiters and agents share the same candidate record — with recruiters approving every decision instead of juggling point tools.",
   },
   {
     question: "How is a hiring OS different from an ATS?",
     answer:
-      "An ATS is a system of record for requisitions, applications and offers. A hiring operating system is the execution layer around it: it finds candidates, runs conversations, screens and schedules, and keeps the shared context those steps depend on. The two usually run side by side.",
+      "An ATS is a system of record for requisitions, applications and offers. A hiring operating system is the execution layer around it: it finds candidates, runs AI voice and outreach conversations, screens and schedules, and keeps the shared context those steps depend on. The two usually run side by side.",
   },
   {
     question: "Is Hiring OS the same as Huntlo360?",
@@ -247,6 +243,6 @@ export const HIRING_OS_FAQS = [
   {
     question: "Does an AI hiring OS replace recruiters?",
     answer:
-      "No. AI agents run repetitive execution inside recruiter-defined rules. Recruiters keep relationships, judgment and every hiring decision.",
+      "No. AI voice agents and other agents run repetitive execution inside recruiter-defined rules. Recruiters keep relationships, judgment and every hiring decision.",
   },
 ] as const;

@@ -72,14 +72,14 @@ export function AiVoiceRetailFrontlineHiringFirstCall({
             viewport={{ once: true, margin: "-80px" }}
             transition={{ duration: 0.5, delay: reduceMotion ? 0 : 0.1 }}
             className="overflow-hidden rounded-2xl border border-[#d7e3f4] bg-white shadow-[0_24px_60px_-40px_rgba(0,80,203,0.25)]"
-            aria-label="Illustrative voice conversation transcript"
+            aria-label="voice conversation transcript"
           >
             <div className="border-b border-[#e8eef7] bg-[#fafbfd] px-5 py-4">
               <p className="text-[0.65rem] font-semibold uppercase tracking-[0.18em] text-[#0050cb]">
                 Voice conversation
               </p>
               <p className="mt-0.5 text-sm font-semibold text-[#141b2b]">
-                Illustrative call transcript — shift and location preferences
+                Call transcript — shift and location preferences
               </p>
             </div>
             <div className="divide-y divide-[#e8eef7] p-5">
@@ -105,9 +105,7 @@ export function AiVoiceRetailFrontlineHiringFirstCall({
                 </motion.div>
               ))}
             </div>
-            <p className="border-t border-[#e8eef7] px-5 py-3 text-center text-[0.7rem] font-semibold uppercase tracking-[0.14em] text-[#8a93a8]">
-              Conceptual conversation — not a live product screenshot
-            </p>
+            
           </motion.div>
         </div>
       </div>

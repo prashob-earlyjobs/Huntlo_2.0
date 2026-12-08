@@ -8,10 +8,12 @@ import {
   AI_VOICE_SECURITY_FACILITY_STAFFING_SEO,
   aiVoiceSecurityFacilityStaffingMetadata,
 } from "@/lib/aiVoiceSecurityFacilityStaffing";
-import { breadcrumbJsonLd, faqPageJsonLd, featureSoftwareApplicationJsonLd, webPageJsonLd } from "@/lib/jsonLd";
-import { absoluteUrl, OG_IMAGES } from "@/lib/siteMetadata";
+import { faqPageJsonLd, schemaDisplayName, voiceServiceGraphJsonLd } from "@/lib/jsonLd";
+import { absoluteUrl } from "@/lib/siteMetadata";
 
 export const metadata: Metadata = aiVoiceSecurityFacilityStaffingMetadata();
+
+const schemaName = schemaDisplayName(AI_VOICE_SECURITY_FACILITY_STAFFING_SEO.title);
 
 export default function AiVoiceSecurityFacilityStaffingRoutePage() {
   const pageUrl = absoluteUrl(AI_VOICE_SECURITY_FACILITY_STAFFING_PATH);
@@ -20,27 +22,19 @@ export default function AiVoiceSecurityFacilityStaffingRoutePage() {
     <>
       <JsonLd
         data={[
-          webPageJsonLd({
-            name: AI_VOICE_SECURITY_FACILITY_STAFFING_SEO.title,
-            description: AI_VOICE_SECURITY_FACILITY_STAFFING_SEO.description,
+          voiceServiceGraphJsonLd({
+            pageId: `${pageUrl}#webpage`,
             url: pageUrl,
-            primaryImageOfPage: OG_IMAGES.platform,
-            aboutName: "AI voice recruitment for security and facility staffing",
-            mainEntityName:
-              "Huntlo AI Voice Recruitment for Security and Facility Staffing",
-            aboutSoftware: true,
-          }),
-          breadcrumbJsonLd([
-            { name: "Home", href: "/" },
-            {
-              name: "AI Voice Recruitment for Facility Staffing",
-              href: AI_VOICE_SECURITY_FACILITY_STAFFING_PATH,
-            },
-          ]),
-          featureSoftwareApplicationJsonLd({
-            name: "Huntlo AI Voice Recruitment for Security and Facility Staffing",
+            name: schemaName,
             description: AI_VOICE_SECURITY_FACILITY_STAFFING_SEO.description,
-            url: pageUrl,
+            serviceType: "AI voice screening for security and facilities",
+            areaServed: "India",
+            availableLanguage: ["en", "hi"],
+            breadcrumbs: [
+              { name: "Home", item: absoluteUrl("/") },
+              { name: "India", item: absoluteUrl("/in") },
+              { name: schemaName, item: pageUrl },
+            ],
           }),
           faqPageJsonLd([...AI_VOICE_SECURITY_FACILITY_STAFFING_FAQS]),
         ]}

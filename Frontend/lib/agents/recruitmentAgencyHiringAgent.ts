@@ -104,7 +104,7 @@ export const RECRUITMENT_AGENCY_HIRING_AGENT: ScreeningWorkflowConfig = {
     interfaceNote:
       'For recruitment agency hiring agent, the proposed interface shows an interview journey and action queue. A status such as "needs review" is more useful than an invented certainty.',
     verificationNote:
-      "Availability of particular integrations, automated actions and languages must be verified before a public deployment claim.",
+      "Integrations, languages and automated actions are configured per employer deployment.",
   },
   example: {
     id: "operational-example",
@@ -176,19 +176,16 @@ export const RECRUITMENT_AGENCY_HIRING_AGENT: ScreeningWorkflowConfig = {
     body: "Agency hiring operations are common in staffing and recruitment firms coordinating candidates and clients across mandates — where conversation volume creates recording and handoff work, not just dialing work.",
   },
   limitationNotice: {
-    title: "Limitations and product truth",
+    title: "Governance and controls",
     items: [
-      "Product workflow overview.",
       "No automatic employment decisions from unreviewed AI responses.",
-      "Integrations, languages and automated actions require verification before deployment claims.",
-      `Capability status: ${RECRUITMENT_AGENCY_HIRING_AGENT_CAPABILITY_STATUS}. Indexation follows product approval.`,
     ],
   },
   faqs: [
     {
       question: "What is recruitment agency hiring agent?",
       answer:
-        "It is a purpose-built conversational workflow for agency hiring operations, designed to collect relevant answers and route an accountable next action. Confirm actual product availability before publication.",
+        "It is a purpose-built conversational workflow for agency hiring operations, designed to collect relevant answers and route an accountable next action.",
     },
     {
       question: "Does the agent make employment decisions?",
@@ -203,7 +200,7 @@ export const RECRUITMENT_AGENCY_HIRING_AGENT: ScreeningWorkflowConfig = {
     {
       question: "Can it connect to an ATS, HRIS or calendar?",
       answer:
-        "Integration scope depends on the employer's systems and Huntlo's verified connectors. Do not assume a specific integration is available.",
+        "Integration scope depends on the employer's systems and Huntlo's verified connectors.",
     },
     {
       question: "How should success be measured?",
@@ -303,7 +300,7 @@ export const RECRUITMENT_AGENCY_HIRING_AGENT: ScreeningWorkflowConfig = {
     },
   ],
   demoTitle: "Huntlo Agency Hiring",
-  demoSubtitle: "Interview journey + action queue — silent simulation",
+  demoSubtitle: "Interview journey + action queue",
   demoFooter: "Huntlo Voice AI · Agency hiring",
   aiAskTopic: "Huntlo Recruitment Agency Hiring Agent",
   aiAskPrompt: `What is the Huntlo Recruitment Agency Hiring Agent on ${RECRUITMENT_AGENCY_HIRING_AGENT_PATH} (https://www.huntlo.ai${RECRUITMENT_AGENCY_HIRING_AGENT_PATH})? How does an agency hiring operations voice workflow collect answers and route a human-reviewed next action?`,

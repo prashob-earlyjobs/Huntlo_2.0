@@ -32,6 +32,8 @@ export type PlatformCategoryPageContent = {
     description: string;
     ogTitle: string;
     ogDescription: string;
+    ogImage?: string;
+    ogImageAlt?: string;
   };
   geo: { askTopic: string; askPrompt: string };
   /** Editorial pages drop sales-oriented sections (capability cards, enterprise block). */
@@ -206,12 +208,14 @@ export const HUMAN_AI_HIRING: PlatformCategoryPageContent = {
   path: "/human-ai-hiring",
   name: "Human + AI Hiring",
   seo: {
-    title: "Human + AI Hiring | How Recruiters and AI Agents Work Together | Huntlo",
+    title: "Human + AI Hiring: Recruiters Stay in Control | Huntlo",
     description:
-      "Human + AI Hiring is Huntlo's model for connected hiring execution: AI agents handle repetitive sourcing, outreach, screening and scheduling work while recruiters own judgment, relationships and hiring decisions.",
-    ogTitle: "Human + AI Hiring: AI Executes, Recruiters Decide",
+      "Huntlo combines AI voice agents with recruiter oversight so hiring scales without losing human judgment.",
+    ogTitle: "Human + AI Hiring: Recruiters Stay in Control",
     ogDescription:
-      "See how Huntlo divides hiring work between AI agents and recruiters inside one AI Hiring Intelligence Infrastructure.",
+      "Huntlo combines AI voice agents with recruiter oversight so hiring scales without losing human judgment.",
+    ogImage: OG_IMAGES.humanAiHiring,
+    ogImageAlt: "Human + AI Hiring: Recruiters Stay in Control — Huntlo",
   },
   geo: {
     askTopic: "Huntlo Human + AI Hiring",
@@ -223,7 +227,7 @@ export const HUMAN_AI_HIRING: PlatformCategoryPageContent = {
     titleLead: "AI should do the repetitive work.",
     titleAccent: "Recruiters should make the decisions.",
     paragraphs: [
-      "Huntlo's Human + AI model gives AI agents repetitive recruiting execution while recruiters set standards, review outcomes, build relationships and make every hiring decision.",
+      "Huntlo's Human + AI Hiring model pairs AI voice agents and connected agents with recruiter oversight at every stage. AI handles repetitive execution at scale — talent discovery, personalized outreach, structured preliminary voice screens, interview coordination and pipeline updates — while recruiters set hiring intent, define guardrails, review transcripts and scores, and make every hiring decision. Nothing advances silently: shortlists wait for recruiter review, AI actions are logged for audit, and recruiters can override assessments before candidates move forward. The result is hiring that scales without losing human judgment, relationships or accountability.",
     ],
   },
   evidence: {
@@ -421,12 +425,14 @@ export const AUTONOMOUS_RECRUITING: PlatformCategoryPageContent = {
   path: "/autonomous-recruiting",
   name: "Autonomous Recruiting",
   seo: {
-    title: "Autonomous Recruiting with Human Oversight | Huntlo",
+    title: "Autonomous Recruiting with Recruiter Guardrails | Huntlo",
     description:
-      "Autonomous recruiting lets AI agents run repetitive hiring steps — follow-ups, preliminary screens, scheduling and status updates — on their own within guardrails recruiters define, while every hiring decision stays human.",
-    ogTitle: "Autonomous Recruiting, Governed by Recruiters",
+      "Autonomous recruiting where AI agents handle multi-step tasks within the guardrails your recruiters set and review.",
+    ogTitle: "Autonomous Recruiting with Recruiter Guardrails",
     ogDescription:
-      "See how Huntlo runs repetitive recruiting steps autonomously inside recruiter-defined guardrails, with decisions kept human.",
+      "Autonomous recruiting where AI agents handle multi-step tasks within the guardrails your recruiters set and review.",
+    ogImage: OG_IMAGES.autonomousRecruiting,
+    ogImageAlt: "Autonomous Recruiting with Recruiter Guardrails — Huntlo",
   },
   geo: {
     askTopic: "Huntlo Autonomous Recruiting",
@@ -438,7 +444,7 @@ export const AUTONOMOUS_RECRUITING: PlatformCategoryPageContent = {
     titleLead: "Recruiting workflows that keep moving",
     titleAccent: "within your guardrails.",
     paragraphs: [
-      "Huntlo automates follow-ups, preliminary screening, scheduling and pipeline updates when candidate events occur, while recruiters define rules, review outcomes and retain every hiring decision.",
+      "Huntlo Autonomous Recruiting lets AI agents run multi-step recruiting work — follow-ups for non-responders, structured preliminary voice screens, scheduling links and confirmations, pipeline status updates — within guardrails your recruiters set and review. Each automation runs from rules a recruiter writes: a trigger, a condition, an action, a review gate and a named owner. Autonomy applies to execution, not decisions — recruiters configure playbooks, use approved templates, review outcomes and retain every hiring call. Pipelines keep moving in the gaps between steps without unsupervised AI decisions or hidden actions.",
     ],
   },
   evidence: {
@@ -637,12 +643,14 @@ export const FUTURE_OF_HIRING_INFRASTRUCTURE: PlatformCategoryPageContent = {
   name: "Future of Hiring Infrastructure",
   variant: "editorial",
   seo: {
-    title: "The Future of Hiring Infrastructure | Huntlo",
+    title: "The Future of Hiring Infrastructure Is Voice | Huntlo",
     description:
-      "Why hiring is moving from disconnected recruiting tools to connected AI Hiring Intelligence Infrastructure, and the principles that will shape how organizations source, engage, evaluate and hire.",
-    ogTitle: "The Future of Hiring Infrastructure Is Connected Intelligence",
+      "Why hiring is moving from disconnected tools to connected AI infrastructure, and why voice is becoming its main interface for frontline and volume hiring.",
+    ogTitle: "The Future of Hiring Infrastructure Is Voice",
     ogDescription:
-      "How hiring infrastructure is evolving from point tools to connected Human + AI execution, and what that means for talent teams.",
+      "Why hiring is moving from disconnected tools to connected AI infrastructure, and why voice is becoming its main interface for frontline and volume hiring.",
+    ogImage: OG_IMAGES.futureOfHiringInfrastructure,
+    ogImageAlt: "The Future of Hiring Infrastructure Is Voice — Huntlo",
   },
   geo: {
     askTopic: "Huntlo Future of Hiring Infrastructure",
@@ -651,10 +659,10 @@ export const FUTURE_OF_HIRING_INFRASTRUCTURE: PlatformCategoryPageContent = {
   },
   hero: {
     eyebrow: "Perspective · Future of Hiring Infrastructure",
-    titleLead: "The next hiring stack will be",
-    titleAccent: "connected intelligence.",
+    titleLead: "The future of hiring infrastructure",
+    titleAccent: "is voice.",
     paragraphs: [
-      "Recruiting is moving from disconnected sourcing, outreach, screening and scheduling tools towards a shared intelligence layer where AI agents execute across stages and recruiters govern decisions.",
+      "For frontline and volume hiring, voice is becoming the main interface between candidates and hiring teams — not another channel bolted onto email and forms. Hiring infrastructure is moving from disconnected sourcing, outreach, screening and scheduling tools toward connected AI infrastructure where shared candidate context flows across stages. AI agents execute repetitive work — including structured voice screens and voice follow-ups — while recruiters govern the system and make decisions. The next stack is judged on whether context follows the candidate, automation stays overseen, and recruiters get time back for judgment and relationships.",
     ],
   },
   evidence: {
@@ -677,7 +685,7 @@ export const FUTURE_OF_HIRING_INFRASTRUCTURE: PlatformCategoryPageContent = {
       },
     ],
     surface: STACK_ERAS_SURFACE,
-    disclaimer: "Framework for discussion, not a product screen.",
+    disclaimer: "",
   },
   visual: {
     pair: ["Point tools", "Connected layer"],
@@ -870,7 +878,8 @@ export function platformCategoryMetadata(page: PlatformCategoryPageContent) {
     description: page.seo.description,
     ogTitle: page.seo.ogTitle,
     ogDescription: page.seo.ogDescription,
-    ogImage: OG_IMAGES.platform,
+    ogImage: page.seo.ogImage ?? OG_IMAGES.platform,
+    ogImageAlt: page.seo.ogImageAlt,
     path: page.path,
   });
 }

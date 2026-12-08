@@ -3,16 +3,17 @@ import { buildPageMetadata, OG_IMAGES } from "@/lib/siteMetadata";
 export const SOURCING_PATH = "/sourcing";
 
 export const SOURCING_SEO = {
-  title: "AI Candidate Sourcing & Matching Software | Huntlo",
+  title: "AI Candidate Sourcing in Plain Language | Huntlo",
   description:
-    "Find and rank candidates instantly with Huntlo AI sourcing software. Describe your ideal hire and get enriched, scored profiles from 50+ sources for faster shortlists.",
+    "Describe the role in plain language and Huntlo searches 50+ platforms, ranks matches and hands them straight to AI voice calls for screening. No Boolean needed.",
 } as const;
 
 export function sourcingMetadata() {
   return buildPageMetadata({
     title: SOURCING_SEO.title,
     description: SOURCING_SEO.description,
-    ogImage: OG_IMAGES.platform,
+    ogImage: OG_IMAGES.sourcing,
+    ogImageAlt: "AI Candidate Sourcing in Plain Language — Huntlo",
     path: SOURCING_PATH,
   });
 }
@@ -26,11 +27,11 @@ export const SOURCING_GEO = {
 export const SOURCING_SOFTWARE = {
   name: "Huntlo AI Sourcing",
   description:
-    "AI-powered candidate sourcing and matching. Describe a role in natural language and get ranked, enriched candidate profiles from 50+ platforms and databases.",
+    "Describe the role in plain language and Huntlo searches 50+ platforms, ranks matches and hands them straight to AI voice calls for screening. No Boolean needed.",
   featureList: [
     "Natural-Language Search",
     "AI Match Scoring",
-    "Smart Filters",
+    "Source to Voice Call",
     "Candidate Pools",
     "People Scout Lookup",
     "Profile Enrichment",
@@ -72,31 +73,31 @@ export const SOURCING_FEATURES = [
 
 export const SOURCING_WORKFLOW = [
   {
-    title: "Enter Role",
-    description: "Describe the hire in plain English - or upload a job description.",
+    title: "Source",
+    description: "Describe the hire in plain language — or upload a job description. No Boolean needed.",
   },
   {
-    title: "Filter Results",
-    description: "Refine by company, experience, industry, and more. Save filter combos.",
+    title: "Call",
+    description: "Hand ranked matches straight to AI voice screening calls in Hindi, English or regional languages.",
   },
   {
-    title: "Save & Engage",
-    description: "Pool top matches and launch outreach in one click.",
+    title: "Shortlist",
+    description: "Review transcripts and scores, then keep the shortlist moving with recruiters in charge.",
   },
 ] as const;
 
 export const SOURCING_INTERNAL_LINKS = [
-  { label: "People Scout", href: "/people-scout", note: "Candidate Discovery" },
-  { label: "Candidate Outreach", href: "/candidate-outreach", note: "Email & WhatsApp sequences" },
-  { label: "Candidate Pools", href: "/candidate-pool", note: "Organize talent" },
-  { label: "Start Sourcing Demo", href: "/signup", note: "Try it free" },
+  { label: "AI Voice Recruiter", href: "/ai-voice-recruiter", note: "Source → call → shortlist" },
+  { label: "Voice AI Infrastructure", href: "/platform/voice-ai", note: "Calling & transcripts" },
+  { label: "AI Voice Interviews", href: "/capabilities/ai-voice-interviews", note: "Screen after sourcing" },
+  { label: "Candidate Outreach", href: "/candidate-outreach", note: "Voice, WhatsApp & email" },
 ] as const;
 
 export const SOURCING_FAQS = [
   {
     question: "How does AI candidate sourcing work?",
     answer:
-      "You describe the role in plain English, and Huntlo searches across public and private sources to find and rank relevant candidates automatically.",
+      "You describe the role in plain language, and Huntlo searches 50+ platforms to find and rank relevant candidates, then hands strong matches to AI voice calls for screening — recruiters stay in charge of who advances.",
   },
   {
     question: "Can I filter search results?",
@@ -109,9 +110,9 @@ export const SOURCING_FAQS = [
       "People Scout is a lookup feature: if you know a candidate's email or profile URL, Huntlo retrieves that profile instantly.",
   },
   {
-    question: "Do profiles stay updated?",
+    question: "How does sourcing connect to voice screening?",
     answer:
-      "Yes, Huntlo continuously enriches candidate profiles so you see the latest roles and skills.",
+      "Sourced shortlists can trigger AI voice or WhatsApp outreach in the same flow, so candidates get a call with transcripts — not just a saved profile.",
   },
 ] as const;
 

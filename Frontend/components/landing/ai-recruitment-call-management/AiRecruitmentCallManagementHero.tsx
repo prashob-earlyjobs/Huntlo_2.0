@@ -61,28 +61,23 @@ export function AiRecruitmentCallManagementHero({
             India · Recruitment Calling
           </p>
           <h1 className="mt-5 max-w-xl text-[2rem] font-bold leading-[1.12] tracking-tight text-[#0b1220] sm:text-[2.4rem] md:text-[3rem]">
-            Recruitment Calling Is More Than Dialing Numbers. It Is Managing
-            What Happens After Every Conversation.
+            AI recruitment call management system
           </h1>
           <p className="mt-6 max-w-xl text-base leading-relaxed text-[#5b6478] md:text-lg">
-            A recruiter begins the day with a list of candidates to contact.
-            Some calls are answered. Others go unanswered. A few candidates
-            request callbacks. Some express interest but need more information.
-            Others are no longer looking for work. By the end of the day, the
-            recruiter has completed many conversations. But the operational
-            challenge remains. Which candidates need follow-up? Which questions
-            are unresolved? Who requested a callback? Which conversations
-            require another recruiter? How should the team avoid contacting
-            someone who has declined?
+            Manage recruitment calls with AI voice agents in Hindi, English and regional
+            languages—transcripts, scoring and recruiter handoff built in so teams route
+            callbacks and escalate exceptions with full visibility.
           </p>
           <p className="mt-4 max-w-xl text-base leading-relaxed text-[#5b6478] md:text-lg">
-            <strong className="font-semibold text-[#0b1220]">
-              AI recruitment call management
-            </strong>{" "}
-            focuses on organizing candidate calling workflows, conversation
-            outcomes, follow-ups, and recruiter handoffs. The objective is to
-            make recruitment communication easier to coordinate rather than
-            simply increasing the number of calls.
+            Built on{" "}
+            <Link href="/ai-voice-recruiter" className="font-semibold text-[#2563eb] underline-offset-2 hover:underline">
+              AI Voice Recruiter
+            </Link>{" "}
+            and{" "}
+            <Link href="/platform/voice-ai" className="font-semibold text-[#2563eb] underline-offset-2 hover:underline">
+              Voice AI
+            </Link>{" "}
+            so teams coordinate calling—not just dial more numbers.
           </p>
 
           <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
@@ -108,8 +103,8 @@ export function AiRecruitmentCallManagementHero({
             aria-label="Conceptual recruitment calling operations interface"
           >
             <div className="overflow-hidden rounded-2xl border border-[#e2e8f0] bg-white shadow-[0_24px_60px_-40px_rgba(37,99,235,0.35)]">
-              <div className="flex items-center justify-between gap-3 border-b border-[#e8eef7] bg-[#fafbfd] px-5 py-4">
-                <div>
+              <div className="border-b border-[#e8eef7] bg-[#fafbfd] px-5 py-4">
+              <div>
                   <p className="text-[0.65rem] font-semibold uppercase tracking-[0.18em] text-[#2563eb]">
                     Calling operations
                   </p>
@@ -117,10 +112,7 @@ export function AiRecruitmentCallManagementHero({
                     Candidate conversation states
                   </p>
                 </div>
-                <span className="rounded-full border border-[#e2e8f0] bg-white px-2.5 py-1 text-[0.6rem] font-semibold uppercase tracking-[0.12em] text-[#2563eb]">
-                  Illustrative
-                </span>
-              </div>
+            </div>
 
               <div className="grid grid-cols-[1fr_1fr_1.1fr] border-b border-[#e8eef7] bg-[#fafbfd] px-5 py-2.5">
                 <p className="text-[0.6rem] font-semibold uppercase tracking-[0.12em] text-[#8a93a8]">

@@ -27,27 +27,21 @@ export function TalentOperationsHero({ reduceMotion }: TalentOperationsHeroProps
           transition={{ duration: 0.55 }}
         >
           <p className="text-xs font-semibold uppercase tracking-[0.24em] text-[#8eb0ff]">
-            Hiring Operations Intelligence™
+            Talent Operations Automation
           </p>
           <h1 className="mt-5 max-w-xl text-[2rem] font-bold leading-[1.1] tracking-tight sm:text-[2.45rem] md:text-[3.1rem] lg:text-[3.3rem]">
-            Hiring doesn&apos;t scale through more processes.
-            <span className="mt-2 block text-white/75">It scales through better intelligence.</span>
+            Talent Operations Automation
+            <span className="mt-2 block text-white/75">for HR Teams</span>
           </h1>
           <p className="mt-6 max-w-xl text-base leading-relaxed text-white/70 md:text-lg">
-            Modern organizations don&apos;t struggle because they lack hiring operations. They
-            struggle because hiring remains fragmented across tools, conversations, workflows, and
-            business priorities.
+            Scale talent operations without adding headcount. AI voice agents handle screening,
+            scheduling and follow-up calls in Hindi, English and regional languages while TA ops
+            keeps visibility and control — with transcripts on one timeline and recruiters in
+            charge of every decision.
           </p>
           <p className="mt-4 max-w-xl text-base leading-relaxed text-white/70 md:text-lg">
-            Great organizations don&apos;t scale recruiting teams, hiring workflows, and operational
-            processes. They scale hiring intelligence, candidate experiences, business outcomes, and
-            recruiter productivity.
-          </p>
-          <p className="mt-8 text-lg font-semibold tracking-tight md:text-xl">
-            Welcome to Hiring Operations Intelligence™.
-            <span className="mt-1 block text-base font-medium text-[#8eb0ff] md:text-lg">
-              Built for the future of Human + AI Hiring.
-            </span>
+            Huntlo replaces fragmented processes with voice-led automation that keeps candidate
+            experiences and hiring outcomes moving without growing the ops team.
           </p>
 
           <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:flex-wrap">

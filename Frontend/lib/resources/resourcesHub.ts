@@ -5,9 +5,9 @@ import { V2_HOME_PATH } from "@/lib/v2Nav";
 export const RESOURCES_HUB_PATH = "/resources";
 
 export const RESOURCES_HUB_SEO = {
-  title: "Resources Hub | Huntlo",
+  title: "AI Hiring Resources & Guides | Huntlo",
   description:
-    "Explore Huntlo resources hub workflows, use cases and responsible next steps.",
+    "Guides, research and resources on AI voice agents, agentic hiring and building modern recruitment operations.",
 } as const;
 
 export const RESOURCES_HUB: PlatformModuleConfig = {
@@ -17,10 +17,10 @@ export const RESOURCES_HUB: PlatformModuleConfig = {
     { name: "Home", href: V2_HOME_PATH },
     { name: "Resources", href: RESOURCES_HUB_PATH },
   ],
-  eyebrow: "Huntlo · Resources Hub",
-  h1: "Practical ideas for the teams moving hiring forward.",
+  eyebrow: "Huntlo · Resources",
+  h1: "AI hiring resources and guides for modern recruitment teams.",
   heroBody:
-    "Explore guides on sourcing, outreach, screening, onboarding and workforce intelligence.",
+    "Guides, research and resources on AI voice agents, agentic hiring and the workflows that keep recruiters in charge—from sourcing and screening to follow-ups.",
   heroPills: [
     { icon: "clipboard", label: "Guides" },
     { icon: "search", label: "Capabilities" },
@@ -131,7 +131,8 @@ export function resourcesHubMetadata() {
     title: RESOURCES_HUB_SEO.title,
     description: RESOURCES_HUB_SEO.description,
     path: RESOURCES_HUB_PATH,
-    ogImage: OG_IMAGES.resources,
+    ogImage: OG_IMAGES.resourcesAiHiring,
+    ogImageAlt: "AI Hiring Resources & Guides — Huntlo",
   });
 }
 

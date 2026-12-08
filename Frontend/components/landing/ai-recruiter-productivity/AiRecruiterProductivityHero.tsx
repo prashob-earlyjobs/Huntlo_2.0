@@ -34,18 +34,27 @@ export function AiRecruiterProductivityHero({
             US Market
           </p>
           <h1 className="mt-5 max-w-xl text-[2rem] font-bold leading-[1.1] tracking-tight text-[#141b2b] sm:text-[2.45rem] md:text-[3.1rem] lg:text-[3.3rem]">
-            Your Recruiters Were Hired to Recruit. Not to Chase Every Workflow Update.
+            AI recruiter productivity software
           </h1>
           <p className="mt-6 max-w-xl text-base leading-relaxed text-[#434654] md:text-lg">
-            A recruiter begins the morning with several active hiring requirements.
-            Candidates need follow-ups. Interview confirmations are pending. Hiring
-            managers have questions. New applications require review.
+            Give recruiters hours back: AI voice agents handle screening calls,
+            scheduling and follow-ups while recruiters focus on closing hires.
+            Huntlo coordinates permitted next steps across your stack—response
+            handling, reminders, status updates—with transcripts and human gates
+            when a candidate needs a real conversation. Less time switching tools means
+            more time on hiring-manager partnerships and candidate decisions recruiters
+            were hired to make.
           </p>
           <p className="mt-4 max-w-xl text-base leading-relaxed text-[#434654] md:text-lg">
-            The work is important. But much of the day can become a sequence of
-            small administrative tasks. Checking whether someone replied. Finding the
-            latest conversation. Updating a candidate record. Coordinating an
-            interview. Remembering which follow-up is due.
+            See how voice fits your workflow with{" "}
+            <Link href="/ai-voice-recruiter" className="font-semibold text-[#0050cb] underline-offset-2 hover:underline">
+              AI Voice Recruiter
+            </Link>{" "}
+            and{" "}
+            <Link href="/platform/voice-ai" className="font-semibold text-[#0050cb] underline-offset-2 hover:underline">
+              Voice AI infrastructure
+            </Link>
+            .
           </p>
 
           <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
@@ -77,9 +86,6 @@ export function AiRecruiterProductivityHero({
                     Where time actually goes
                   </p>
                 </div>
-                <span className="rounded-full border border-[#d7e3f4] bg-[#f0f5ff] px-2.5 py-1 text-[0.6rem] font-semibold uppercase tracking-[0.12em] text-[#0050cb]">
-                  Illustrative
-                </span>
               </div>
               <ol className="mt-5 space-y-0">
                 {TIME_LOST_AREAS.map((area, index) => (

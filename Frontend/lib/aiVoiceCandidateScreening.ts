@@ -3,21 +3,17 @@ import { buildPageMetadata, OG_IMAGES } from "@/lib/siteMetadata";
 export const AI_VOICE_CANDIDATE_SCREENING_PATH = "/in/ai-voice-candidate-screening";
 
 export const AI_VOICE_CANDIDATE_SCREENING_SEO = {
-  title: "AI Voice Candidate Screening Software | Huntlo",
+  title: "AI Voice Candidate Screening for India | Huntlo",
   description:
-    "AI voice candidate screening software for India: structured calls for fit and availability, transcripts for recruiters, and human review before shortlist decisions.",
-  ogTitle: "Thousands of Applications. Hundreds of Calls. Too Little Time to Speak to Everyone.",
-  ogDescription:
-    "AI voice candidate screening helps structure initial conversations, collect relevant information, and focus recruiter attention where it is needed most.",
+    "AI voice agents call every applicant in Hindi and English, check skills, availability and pay, then shortlist with transcripts and scores.",
 } as const;
 
 export function aiVoiceCandidateScreeningMetadata() {
   return buildPageMetadata({
     title: AI_VOICE_CANDIDATE_SCREENING_SEO.title,
     description: AI_VOICE_CANDIDATE_SCREENING_SEO.description,
-    ogTitle: AI_VOICE_CANDIDATE_SCREENING_SEO.ogTitle,
-    ogDescription: AI_VOICE_CANDIDATE_SCREENING_SEO.ogDescription,
-    ogImage: OG_IMAGES.platform,
+    ogImage: OG_IMAGES.inAiVoiceCandidateScreening,
+    ogImageAlt: "AI Voice Candidate Screening for India — Huntlo",
     path: AI_VOICE_CANDIDATE_SCREENING_PATH,
   });
 }
@@ -144,11 +140,9 @@ export const TRUST_CONTROLS = [
 ] as const;
 
 export const INTERNAL_LINKS = [
-  { label: "Bulk AI Calling for Recruitment", href: "/bulk-ai-calling-recruitment" },
-  {
-    label: "AI Voice Screening for High-Volume Hiring",
-    href: "/ai-voice-screening-high-volume-hiring",
-  },
+  { label: "AI Voice Recruiter", href: "/ai-voice-recruiter" },
+  { label: "Huntlo Voice AI", href: "/platform/voice-ai" },
+  { label: "AI Voice Interviews", href: "/capabilities/ai-voice-interviews" },
   {
     label: "AI Recruitment Calling for Staffing Agencies",
     href: "/in/ai-recruitment-calling-staffing-agencies",

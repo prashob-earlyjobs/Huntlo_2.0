@@ -3,21 +3,17 @@ import { buildPageMetadata, OG_IMAGES } from "@/lib/siteMetadata";
 export const AI_CONTRACT_STAFFING_AUTOMATION_PATH = "/us/ai-contract-staffing-automation";
 
 export const AI_CONTRACT_STAFFING_AUTOMATION_SEO = {
-  title: "AI Recruiting Automation for Contract Staffing | Huntlo",
+  title: "AI Contract Staffing Automation with Voice Agents | Huntlo",
   description:
-    "Explore AI recruiting workflows for contract staffing agencies managing candidate availability, outreach, interviews, and assignment coordination.",
-  ogTitle: "Contract Staffing Runs on Timing. Your Recruiting Workflow Needs to Respond.",
-  ogDescription:
-    "AI-assisted recruiting workflows for contract staffing that help agencies connect sourcing, outreach, availability checks, follow-ups, and client coordination.",
+    "US-focused AI contract staffing automation where voice agents handle screening and follow-ups while recruiters approve every step.",
 } as const;
 
 export function aiContractStaffingAutomationMetadata() {
   return buildPageMetadata({
     title: AI_CONTRACT_STAFFING_AUTOMATION_SEO.title,
     description: AI_CONTRACT_STAFFING_AUTOMATION_SEO.description,
-    ogTitle: AI_CONTRACT_STAFFING_AUTOMATION_SEO.ogTitle,
-    ogDescription: AI_CONTRACT_STAFFING_AUTOMATION_SEO.ogDescription,
-    ogImage: OG_IMAGES.platform,
+    ogImage: OG_IMAGES.usAiContractStaffing,
+    ogImageAlt: "AI Contract Staffing Automation with Voice Agents — Huntlo",
     path: AI_CONTRACT_STAFFING_AUTOMATION_PATH,
   });
 }
@@ -179,6 +175,8 @@ export const OVERSIGHT_CHECKPOINTS = [
 ] as const;
 
 export const INTERNAL_LINKS = [
+  { label: "AI Voice Recruiter", href: "/ai-voice-recruiter" },
+  { label: "Voice AI Infrastructure", href: "/platform/voice-ai" },
   { label: "AI Recruiting Automation for Recruitment Agencies", href: "/recruitment-agency-automation" },
   { label: "AI Candidate Re-Engagement Automation", href: "/us/ai-candidate-re-engagement" },
   { label: "AI Recruiting Workflow Orchestration", href: "/us/ai-recruiting-workflow-orchestration" },

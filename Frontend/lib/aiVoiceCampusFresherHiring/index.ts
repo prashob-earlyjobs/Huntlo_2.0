@@ -4,21 +4,18 @@ export const AI_VOICE_CAMPUS_FRESHER_HIRING_PATH =
   "/in/ai-voice-campus-fresher-hiring";
 
 export const AI_VOICE_CAMPUS_FRESHER_HIRING_SEO = {
-  title: "AI Voice Recruitment for Campus Hiring | Huntlo",
+  title: "AI Voice Screening for Campus Freshers | Huntlo",
   description:
-    "Explore AI voice recruitment workflows for campus and fresher hiring, including student outreach, initial screening, and interview coordination.",
-  ogTitle: "Campus Hiring Creates Opportunity. Coordinating Thousands of Students Creates Work.",
-  ogDescription:
-    "AI voice recruitment for campus hiring focuses on using structured automated conversations to support student outreach, initial information gathering, and recruitment coordination.",
+    "Screen campus freshers with AI voice calls that check skills, availability and interest.",
 } as const;
 
 export function aiVoiceCampusFresherHiringMetadata() {
   return buildPageMetadata({
     title: AI_VOICE_CAMPUS_FRESHER_HIRING_SEO.title,
     description: AI_VOICE_CAMPUS_FRESHER_HIRING_SEO.description,
-    ogTitle: AI_VOICE_CAMPUS_FRESHER_HIRING_SEO.ogTitle,
-    ogDescription: AI_VOICE_CAMPUS_FRESHER_HIRING_SEO.ogDescription,
-    ogImage: OG_IMAGES.platform,
+    ogImage: OG_IMAGES.inAiVoiceCampusFresher,
+    ogImageAlt:
+      "AI Voice Screening for Campus Freshers with voice waveform — Huntlo",
     path: AI_VOICE_CAMPUS_FRESHER_HIRING_PATH,
   });
 }
@@ -75,6 +72,8 @@ export const CAMPUS_WORKFLOW_STAGES = [
 ] as const;
 
 export const CAMPUS_INTERNAL_LINKS = [
+  { label: "AI Voice Recruiter", href: "/ai-voice-recruiter" },
+  { label: "Voice AI Infrastructure", href: "/platform/voice-ai" },
   {
     label: "AI Voice Candidate Screening",
     href: "/in/ai-voice-candidate-screening",

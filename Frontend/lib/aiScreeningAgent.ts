@@ -3,21 +3,17 @@ import { buildPageMetadata, OG_IMAGES } from "@/lib/siteMetadata";
 export const AI_SCREENING_AGENT_PATH = "/ai-screening-agent";
 
 export const AI_SCREENING_AGENT_SEO = {
-  title: "AI Screening Agent & Hiring Decision Intelligence | Huntlo",
+  title: "AI Screening Agent for Phone Screens | Huntlo",
   description:
-    "Huntlo Hiring Decision Intelligence helps recruiting teams make better hiring decisions — combining candidate context, hiring confidence, and business alignment so talent is understood, not just filtered faster.",
-  ogTitle: "Great Hiring Isn't About Screening Faster. It's About Making Better Hiring Decisions.",
-  ogDescription:
-    "Great candidates shouldn't be filtered faster. They should be better understood. Explore Huntlo AI Screening Agents.",
+    "Huntlo's AI screening agent calls applicants, asks role-specific questions, checks availability and pay, then scores and shortlists with transcripts.",
 } as const;
 
 export function aiScreeningAgentMetadata() {
   return buildPageMetadata({
     title: AI_SCREENING_AGENT_SEO.title,
     description: AI_SCREENING_AGENT_SEO.description,
-    ogTitle: AI_SCREENING_AGENT_SEO.ogTitle,
-    ogDescription: AI_SCREENING_AGENT_SEO.ogDescription,
-    ogImage: OG_IMAGES.platform,
+    ogImage: OG_IMAGES.aiScreeningAgent,
+    ogImageAlt: "AI Screening Agent for Phone Screens — Huntlo",
     path: AI_SCREENING_AGENT_PATH,
   });
 }

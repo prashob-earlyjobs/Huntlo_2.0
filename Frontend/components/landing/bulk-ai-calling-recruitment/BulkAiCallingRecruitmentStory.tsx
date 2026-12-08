@@ -101,19 +101,11 @@ export function BulkAiCallingRecruitmentStory({
       <section className="border-y border-[#c3c6d6]/30 bg-[#f1f3ff] px-4 py-20 md:px-8 md:py-28 lg:px-12">
         <div className="mx-auto max-w-6xl">
           <div className="rounded-3xl border border-[#0050cb]/20 bg-white p-6 md:p-10">
-            <p className="inline-flex rounded-full border border-[#0050cb]/25 bg-[#f1f3ff] px-3 py-1 text-[0.65rem] font-semibold uppercase tracking-[0.16em] text-[#0050cb]">
-              Illustrative workflow - not a customer result
-            </p>
+            
             <h2 className="mt-5 text-[1.5rem] font-bold leading-tight tracking-tight text-[#141b2b] md:text-[2rem]">
               A practical example: a multi-location hiring drive
             </h2>
-            <p className="mt-4 max-w-3xl text-base leading-relaxed text-[#434654] md:text-lg">
-              A team hiring store associates across several cities prepares an approved candidate
-              list, confirms calling windows and language settings, and launches a structured
-              first-round voice sequence. Interested candidates land in a review queue with short
-              summaries; recruiters decide who moves to the next human conversation. Treat this as
-              an illustrative workflow for planning - not a verified outcome claim.
-            </p>
+            
           </div>
         </div>
       </section>

@@ -4,21 +4,18 @@ export const AI_VOICE_CANDIDATE_FOLLOW_UP_PATH =
   "/in/ai-voice-candidate-follow-up";
 
 export const AI_VOICE_CANDIDATE_FOLLOW_UP_SEO = {
-  title: "AI Voice Candidate Follow-Up Automation | Huntlo",
+  title: "AI Candidate Follow-up Calls in Hindi & English | Huntlo",
   description:
-    "Explore AI voice follow-up workflows for Indian recruitment teams managing candidate callbacks, interview confirmations and hiring communication.",
-  ogTitle: "The First Candidate Conversation Is Only the Beginning.",
-  ogDescription:
-    "AI voice candidate follow-up automation uses structured voice workflows to support selected recruitment follow-ups, confirmations and callback coordination.",
+    "Re-engage candidates with AI voice follow-up calls in Hindi and English. Check interest and move them forward.",
 } as const;
 
 export function aiVoiceCandidateFollowUpMetadata() {
   return buildPageMetadata({
     title: AI_VOICE_CANDIDATE_FOLLOW_UP_SEO.title,
     description: AI_VOICE_CANDIDATE_FOLLOW_UP_SEO.description,
-    ogTitle: AI_VOICE_CANDIDATE_FOLLOW_UP_SEO.ogTitle,
-    ogDescription: AI_VOICE_CANDIDATE_FOLLOW_UP_SEO.ogDescription,
-    ogImage: OG_IMAGES.platform,
+    ogImage: OG_IMAGES.inAiVoiceCandidateFollowUp,
+    ogImageAlt:
+      "AI Candidate Follow-up Calls in Hindi & English with voice waveform — Huntlo",
     path: AI_VOICE_CANDIDATE_FOLLOW_UP_PATH,
   });
 }
@@ -75,6 +72,8 @@ export const VOICE_FOLLOW_UP_WORKFLOW_STAGES = [
 ] as const;
 
 export const VOICE_FOLLOW_UP_INTERNAL_LINKS = [
+  { label: "AI Voice Recruiter", href: "/ai-voice-recruiter" },
+  { label: "Voice AI Infrastructure", href: "/platform/voice-ai" },
   { label: "AI Voice Interview Scheduling", href: "/in/ai-voice-interview-scheduling" },
   { label: "AI Voice Candidate Screening", href: "/in/ai-voice-candidate-screening" },
   {

@@ -31,8 +31,8 @@ export function Hero() {
             transition={{ duration: 0.5, delay: 0.1 }}
             className="text-4xl sm:text-5xl md:text-[56px] lg:text-[72px] leading-[1.1] font-black text-slate-900 tracking-tight"
           >
-            Run Better Interviews.<br />
-            <span className="text-blue-600">Make Better Hires.</span>
+            AI Interview Coordination<br />
+            <span className="text-blue-600">& Feedback</span>
           </motion.h1>
 
           <motion.p 
@@ -41,7 +41,9 @@ export function Hero() {
             transition={{ duration: 0.5, delay: 0.2 }}
             className="text-lg md:text-xl text-slate-500 leading-relaxed max-w-xl"
           >
-            Coordinate interviews, capture structured feedback, evaluate candidates consistently, and move hiring decisions forward faster.
+            Coordinate interviews from one workspace, remind candidates with AI voice calls before
+            each slot, and collect structured panel feedback — so hiring moves forward without
+            recruiters chasing confirmations or losing people to no-shows.
           </motion.p>
 
           <motion.div 
@@ -61,6 +63,17 @@ export function Hero() {
               Book Demo
             </BookDemoLink>
           </motion.div>
+          <div className="flex flex-wrap gap-3 pt-2 text-sm">
+            <Link href="/ai-voice-recruiter" className="font-semibold text-blue-600 hover:underline">
+              AI Voice Recruiter
+            </Link>
+            <Link href="/platform/voice-ai" className="font-semibold text-blue-600 hover:underline">
+              Platform Voice AI
+            </Link>
+            <Link href="/screening" className="font-semibold text-blue-600 hover:underline">
+              AI Voice Screening
+            </Link>
+          </div>
         </div>
 
         {/* Right Visual (45%) */}

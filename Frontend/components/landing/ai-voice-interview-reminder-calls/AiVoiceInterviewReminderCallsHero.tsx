@@ -31,29 +31,24 @@ export function AiVoiceInterviewReminderCallsHero({
             India · Interview reminders
           </p>
           <h1 className="mt-5 max-w-xl text-[2rem] font-bold leading-[1.12] tracking-tight text-[#141b2b] sm:text-[2.4rem] md:text-[3rem]">
-            An Interview Is Scheduled. The Coordination Work Isn&apos;t Finished.
+            AI interview reminder calls in Hindi &amp; English
           </h1>
           <p className="mt-6 max-w-xl text-base leading-relaxed text-[#5b6478] md:text-lg">
-            A recruiter schedules interviews for several candidates. Calendar
-            invitations have been shared. The hiring managers are prepared. But
-            the recruiting team still needs to confirm whether candidates
-            understand the interview details and intend to attend.
+            Cut interview no-shows with Huntlo AI reminder calls that confirm attendance,
+            answer candidate questions in Hindi, English or regional languages, flag
+            drop-offs early, and keep recruiters in control of every exception with full
+            transcripts.
           </p>
           <p className="mt-4 max-w-xl text-base leading-relaxed text-[#5b6478] md:text-lg">
-            Some candidates may need directions. Others may have scheduling
-            conflicts. A few may have questions about the interview format. Some
-            may be unable to attend and need to inform the recruiter. When a team
-            manages many interviews, reminders and confirmations become
-            repetitive administrative work.
-          </p>
-          <p className="mt-4 max-w-xl text-base leading-relaxed text-[#5b6478] md:text-lg">
-            <strong className="font-semibold text-[#141b2b]">
-              AI voice interview reminder calls use structured automated
-              conversations to support appropriate interview reminders, attendance
-              confirmations, and scheduling-related communication.
-            </strong>{" "}
-            The goal is to help recruiters coordinate interviews while respecting
-            candidate preferences and maintaining human oversight.
+            For the full India voice stack, see{" "}
+            <Link href="/ai-voice-recruiter" className="font-semibold text-[#0050cb] underline-offset-2 hover:underline">
+              AI Voice Recruiter
+            </Link>{" "}
+            and{" "}
+            <Link href="/platform/voice-ai" className="font-semibold text-[#0050cb] underline-offset-2 hover:underline">
+              Voice AI infrastructure
+            </Link>
+            .
           </p>
 
           <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:flex-wrap">

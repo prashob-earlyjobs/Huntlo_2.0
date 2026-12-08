@@ -1,19 +1,44 @@
 import type { Metadata } from "next";
 
 import { CandidatePoolPageContent } from "@/components/marketing/candidate-pool/CandidatePoolPageContent";
-import { buildPageMetadata, OG_IMAGES } from "@/lib/siteMetadata";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { schemaDisplayName, voiceProductGraphJsonLd } from "@/lib/jsonLd";
+import { absoluteUrl, buildPageMetadata, OG_IMAGES } from "@/lib/siteMetadata";
 
-const title = "Candidate Pool | Huntlo";
+const PATH = "/candidate-pool";
+const title = "Candidate Pool Management with AI Voice | Huntlo";
 const description =
-  "Save and organize candidates from sourcing sessions, manage talent pipelines, and launch outreach from your workspace.";
+  "Build and manage a living candidate pool. AI voice and WhatsApp outreach keeps talent warm and ready when roles open.";
 
 export const metadata: Metadata = buildPageMetadata({
   title,
   description,
-  ogImage: OG_IMAGES.platform,
-  path: "/candidate-pool",
+  ogImage: OG_IMAGES.candidatePool,
+  ogImageAlt: "Candidate Pool Management with AI Voice — Huntlo",
+  path: PATH,
 });
 
 export default function CandidatePoolPage() {
-  return <CandidatePoolPageContent />;
+  const pageUrl = absoluteUrl(PATH);
+  const schemaName = schemaDisplayName(title);
+
+  return (
+    <>
+      <JsonLd
+        data={[
+          voiceProductGraphJsonLd({
+            pageId: `${pageUrl}#webpage`,
+            url: pageUrl,
+            name: schemaName,
+            description,
+            breadcrumbs: [
+              { name: "Home", item: absoluteUrl("/") },
+              { name: schemaName, item: pageUrl },
+            ],
+          }),
+        ]}
+      />
+      <CandidatePoolPageContent />
+    </>
+  );
 }

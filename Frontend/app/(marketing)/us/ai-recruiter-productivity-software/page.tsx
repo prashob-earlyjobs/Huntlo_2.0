@@ -8,10 +8,12 @@ import {
   AI_RECRUITER_PRODUCTIVITY_SEO,
   aiRecruiterProductivityMetadata,
 } from "@/lib/aiRecruiterProductivity";
-import { breadcrumbJsonLd, faqPageJsonLd, featureSoftwareApplicationJsonLd, webPageJsonLd } from "@/lib/jsonLd";
-import { absoluteUrl, OG_IMAGES } from "@/lib/siteMetadata";
+import { faqPageJsonLd, schemaDisplayName, voiceServiceGraphJsonLd } from "@/lib/jsonLd";
+import { absoluteUrl } from "@/lib/siteMetadata";
 
 export const metadata: Metadata = aiRecruiterProductivityMetadata();
+
+const schemaName = schemaDisplayName(AI_RECRUITER_PRODUCTIVITY_SEO.title);
 
 export default function AiRecruiterProductivityRoutePage() {
   const pageUrl = absoluteUrl(AI_RECRUITER_PRODUCTIVITY_PATH);
@@ -20,26 +22,18 @@ export default function AiRecruiterProductivityRoutePage() {
     <>
       <JsonLd
         data={[
-          webPageJsonLd({
-            name: AI_RECRUITER_PRODUCTIVITY_SEO.title,
-            description: AI_RECRUITER_PRODUCTIVITY_SEO.description,
+          voiceServiceGraphJsonLd({
+            pageId: `${pageUrl}#webpage`,
             url: pageUrl,
-            primaryImageOfPage: OG_IMAGES.platform,
-            aboutName: "AI recruiter productivity software",
-            mainEntityName: "Huntlo AI Recruiter Productivity Software",
-            aboutSoftware: true,
-          }),
-          breadcrumbJsonLd([
-            { name: "Home", href: "/" },
-            {
-              name: "AI Recruiter Productivity Software",
-              href: AI_RECRUITER_PRODUCTIVITY_PATH,
-            },
-          ]),
-          featureSoftwareApplicationJsonLd({
-            name: "Huntlo AI Recruiter Productivity Software",
+            name: schemaName,
             description: AI_RECRUITER_PRODUCTIVITY_SEO.description,
-            url: pageUrl,
+            serviceType: "recruiter productivity software",
+            areaServed: "United States",
+            breadcrumbs: [
+              { name: "Home", item: absoluteUrl("/") },
+              { name: "United States", item: absoluteUrl("/us") },
+              { name: schemaName, item: pageUrl },
+            ],
           }),
           faqPageJsonLd([...AI_RECRUITER_PRODUCTIVITY_FAQS]),
         ]}

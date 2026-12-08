@@ -27,40 +27,31 @@ export function AiExecutiveSearchAutomationHero({
           transition={{ duration: 0.55 }}
         >
           <p className="text-xs font-semibold uppercase tracking-[0.24em] text-[#0050cb]">
-            United States
+            US Market
           </p>
           <h1 className="mt-5 max-w-xl text-[2rem] font-bold leading-[1.1] tracking-tight text-[#141b2b] sm:text-[2.45rem] md:text-[3.1rem] lg:text-[3.3rem]">
-            Executive Search Is Built on Relationships. The Workflow Around
-            <br />
-            Those Relationships Can Be Better.
+            AI automation for executive search firms
           </h1>
           <p className="mt-6 max-w-xl text-base leading-relaxed text-[#434654] md:text-lg">
-            An executive search consultant begins a new assignment. The client
-            has a clear leadership requirement, but the candidate market is
-            complex. Potential candidates may not be actively looking for a new
-            role. Their professional histories require careful interpretation.
-            Outreach must be relevant, discreet, and informed.
+            Support executive search with AI research coordination, candidate
+            engagement and follow-ups, so partners spend time on relationships,
+            not admin. Huntlo helps firms organize target research, prepare discreet
+            outreach for consultant review, coordinate responses, and schedule
+            interviews while preserving the judgment and confidentiality that define
+            leadership search. Partners remain accountable for client relationships and
+            sensitive evaluations; automation supports repeatable coordination inside
+            approved boundaries.
           </p>
           <p className="mt-4 max-w-xl text-base leading-relaxed text-[#434654] md:text-lg">
-            The consultant begins research, develops a target list, prepares
-            personalized communication, and manages conversations with a small
-            group of potential candidates. At the same time, the search firm
-            must coordinate internal research, client updates, candidate
-            follow-ups, and interview scheduling.
-          </p>
-          <p className="mt-4 max-w-xl text-base leading-relaxed text-[#434654] md:text-lg">
-            Much of this work is essential. Not all of it requires the
-            consultant&apos;s personal attention.
-          </p>
-          <p className="mt-4 max-w-xl text-base leading-relaxed text-[#434654] md:text-lg">
-            AI executive search automation focuses on supporting the operational
-            tasks surrounding leadership recruitment while preserving the human
-            relationships and judgment that define executive search.
-          </p>
-          <p className="mt-4 max-w-xl text-base leading-relaxed text-[#434654] md:text-lg">
-            The goal is not to turn executive recruiting into a high-volume
-            messaging operation. It is to create more space for thoughtful
-            search work.
+            When voice fits the workflow, connect follow-ups through{" "}
+            <Link href="/ai-voice-recruiter" className="font-semibold text-[#0050cb] underline-offset-2 hover:underline">
+              AI Voice Recruiter
+            </Link>{" "}
+            and{" "}
+            <Link href="/platform/voice-ai" className="font-semibold text-[#0050cb] underline-offset-2 hover:underline">
+              Voice AI infrastructure
+            </Link>{" "}
+            with recruiter approval at every step.
           </p>
 
           <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
@@ -90,9 +81,6 @@ export function AiExecutiveSearchAutomationHero({
                     Research → outreach → consultant review
                   </p>
                 </div>
-                <span className="rounded-full border border-[#d7e3f4] bg-[#f0f5ff] px-2.5 py-1 text-[0.6rem] font-semibold uppercase tracking-[0.12em] text-[#0050cb]">
-                  Illustrative
-                </span>
               </div>
               <div className="mt-5 space-y-2">
                 {[1, 2, 3].map((index) => (

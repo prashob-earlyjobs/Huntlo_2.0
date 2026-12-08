@@ -4,42 +4,32 @@ import { AiVoiceDeliveryPartnerHiringPage } from "@/components/landing/ai-voice-
 import { JsonLd } from "@/components/seo/JsonLd";
 import {
   AI_VOICE_DELIVERY_PARTNER_HIRING_FAQS,
-  AI_VOICE_DELIVERY_PARTNER_HIRING_PATH,
   AI_VOICE_DELIVERY_PARTNER_HIRING_SEO,
   aiVoiceDeliveryPartnerHiringMetadata,
 } from "@/lib/aiVoiceDeliveryPartnerHiring";
-import { breadcrumbJsonLd, faqPageJsonLd, featureSoftwareApplicationJsonLd, webPageJsonLd } from "@/lib/jsonLd";
-import { absoluteUrl, OG_IMAGES } from "@/lib/siteMetadata";
+import { faqPageJsonLd, schemaDisplayName, voiceProductGraphJsonLd } from "@/lib/jsonLd";
 
 export const metadata: Metadata = aiVoiceDeliveryPartnerHiringMetadata();
 
-export default function AiVoiceDeliveryPartnerHiringRoutePage() {
-  const pageUrl = absoluteUrl(AI_VOICE_DELIVERY_PARTNER_HIRING_PATH);
+const schemaName = schemaDisplayName(AI_VOICE_DELIVERY_PARTNER_HIRING_SEO.title);
 
+export default function AiVoiceDeliveryPartnerHiringRoutePage() {
   return (
     <>
       <JsonLd
         data={[
-          webPageJsonLd({
-            name: AI_VOICE_DELIVERY_PARTNER_HIRING_SEO.title,
+          voiceProductGraphJsonLd({
+            pageId: "https://www.huntlo.ai/in/ai-voice-delivery-partner-hiring#webpage",
+            url: "https://www.huntlo.ai/in/ai-voice-delivery-partner-hiring",
+            name: schemaName,
             description: AI_VOICE_DELIVERY_PARTNER_HIRING_SEO.description,
-            url: pageUrl,
-            primaryImageOfPage: OG_IMAGES.platform,
-            aboutName: "AI voice recruitment for delivery partner hiring",
-            mainEntityName: "Huntlo AI Voice Recruitment for Delivery Partner Hiring",
-            aboutSoftware: true,
-          }),
-          breadcrumbJsonLd([
-            { name: "Home", href: "/" },
-            {
-              name: "AI Voice Recruitment for Delivery Partner Hiring",
-              href: AI_VOICE_DELIVERY_PARTNER_HIRING_PATH,
-            },
-          ]),
-          featureSoftwareApplicationJsonLd({
-            name: "Huntlo AI Voice Recruitment for Delivery Partner Hiring",
-            description: AI_VOICE_DELIVERY_PARTNER_HIRING_SEO.description,
-            url: pageUrl,
+            breadcrumbs: [
+              { name: "Home", item: "https://www.huntlo.ai/" },
+              {
+                name: schemaName,
+                item: "https://www.huntlo.ai/in/ai-voice-delivery-partner-hiring",
+              },
+            ],
           }),
           faqPageJsonLd([...AI_VOICE_DELIVERY_PARTNER_HIRING_FAQS]),
         ]}

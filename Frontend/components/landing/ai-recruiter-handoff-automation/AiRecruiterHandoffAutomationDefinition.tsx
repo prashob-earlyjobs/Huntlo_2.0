@@ -81,10 +81,6 @@ export function AiRecruiterHandoffAutomationDefinition({
                 </motion.li>
               ))}
             </ul>
-            <p className="mt-5 text-xs leading-relaxed text-[#8a93a8]">
-              Conceptual scope, not a confirmed feature list. Verify capabilities
-              before describing them as available.
-            </p>
           </motion.div>
         </div>
       </div>

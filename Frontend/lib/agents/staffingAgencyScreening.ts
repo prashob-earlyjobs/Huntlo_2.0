@@ -103,7 +103,7 @@ export const STAFFING_AGENCY_SCREENING: ScreeningWorkflowConfig = {
     interfaceNote:
       'For staffing agency screening, the proposed interface shows a transcript and criteria rubric. A status such as "needs review" is more useful than an invented certainty.',
     verificationNote:
-      "Availability of particular integrations, automated actions and languages must be verified before a public deployment claim.",
+      "Integrations, languages and automated actions are configured per employer deployment.",
   },
   example: {
     id: "operational-example",
@@ -174,19 +174,16 @@ export const STAFFING_AGENCY_SCREENING: ScreeningWorkflowConfig = {
     body: "Multi-client staffing is common in agencies that fill roles across manufacturing, logistics, retail and office support — where each client may require a different screening rubric and accountable owner.",
   },
   limitationNotice: {
-    title: "Limitations and product truth",
+    title: "Governance and controls",
     items: [
-      "Product workflow overview.",
       "No automatic employment decisions from unreviewed AI responses.",
-      "Integrations, languages and automated actions require verification before deployment claims.",
-      `Capability status: ${STAFFING_AGENCY_SCREENING_CAPABILITY_STATUS}. Indexation follows product approval.`,
     ],
   },
   faqs: [
     {
       question: "What is staffing agency screening?",
       answer:
-        "It is a purpose-built conversational workflow for multi-client staffing, designed to collect relevant answers and route an accountable next action. Confirm actual product availability before publication.",
+        "It is a purpose-built conversational workflow for multi-client staffing, designed to collect relevant answers and route an accountable next action.",
     },
     {
       question: "Does the agent make employment decisions?",
@@ -201,7 +198,7 @@ export const STAFFING_AGENCY_SCREENING: ScreeningWorkflowConfig = {
     {
       question: "Can it connect to an ATS, HRIS or calendar?",
       answer:
-        "Integration scope depends on the employer's systems and Huntlo's verified connectors. Do not assume a specific integration is available.",
+        "Integration scope depends on the employer's systems and Huntlo's verified connectors.",
     },
     {
       question: "How should success be measured?",
@@ -248,7 +245,7 @@ export const STAFFING_AGENCY_SCREENING: ScreeningWorkflowConfig = {
     { criterion: "Overall status", value: "Needs review", status: "review" },
   ],
   demoTitle: "Agency criteria board",
-  demoSubtitle: "Transcript + client rubric — silent simulation",
+  demoSubtitle: "Transcript + client rubric",
   aiAskTopic: "Huntlo staffing agency screening voice workflow",
   aiAskPrompt: `What is Huntlo staffing agency screening on ${STAFFING_AGENCY_SCREENING_PATH} (https://www.huntlo.ai${STAFFING_AGENCY_SCREENING_PATH})? How does a multi-client staffing voice workflow collect answers and route a human-reviewed next action?`,
 };

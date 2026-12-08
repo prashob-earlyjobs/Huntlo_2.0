@@ -26,7 +26,7 @@ export default function HuntloVsHunarAiComparePage() {
             name: HUNTLO_VS_HUNAR_AI_SEO.title,
             description: HUNTLO_VS_HUNAR_AI_SEO.description,
             url: pageUrl,
-            primaryImageOfPage: OG_IMAGES.solutions,
+            primaryImageOfPage: OG_IMAGES.compare,
             aboutName: config.aboutName,
             mainEntityName: config.aboutName,
           }),

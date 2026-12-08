@@ -27,31 +27,29 @@ export function AiRecruitingOperationsAutomationHero({
           transition={{ duration: 0.55 }}
         >
           <p className="text-xs font-semibold uppercase tracking-[0.24em] text-[#0050cb]">
-            United States
+            US Market
           </p>
           <h1 className="mt-5 max-w-xl text-[2rem] font-bold leading-[1.1] tracking-tight text-[#141b2b] sm:text-[2.45rem] md:text-[3.1rem] lg:text-[3.3rem]">
-            Recruiting Operations Should Be the System That Keeps Hiring Moving.
+            AI recruiting operations automation
           </h1>
           <p className="mt-6 max-w-xl text-base leading-relaxed text-[#434654] md:text-lg">
-            A recruiting team has talented people, established processes, and
-            multiple software tools. Yet operational questions continue to appear.
-            Which candidates are waiting for follow-up? Where are interview
-            confirmations delayed? Which workflows require recruiter attention?
-            Why are some hiring teams moving faster than others?
+            Automate recruiting operations: AI calls, handoffs, follow-ups and status
+            visibility across every requisition, built for TA ops leaders. Huntlo
+            connects the activities between stages—who owns the next step, what is
+            overdue, and when recruiters need to intervene—without another passive
+            dashboard that nobody trusts. TA ops gets one view of pending work per
+            requisition instead of chasing status across ATS, email, and calendars.
           </p>
           <p className="mt-4 max-w-xl text-base leading-relaxed text-[#434654] md:text-lg">
-            The information may exist across the organization&apos;s systems. But
-            finding it often requires manual checking. Recruiting operations teams
-            become responsible for connecting data, coordinating people, and
-            resolving workflow gaps.
-          </p>
-          <p className="mt-4 max-w-xl text-base leading-relaxed text-[#434654] md:text-lg">
-            AI recruiting operations automation focuses on making the activities
-            between recruiting stages more coordinated, visible, and manageable.
-          </p>
-          <p className="mt-4 max-w-xl text-base leading-relaxed text-[#434654] md:text-lg">
-            It is not simply another dashboard. It is an approach to designing how
-            recruiting work moves.
+            Layer voice coordination through{" "}
+            <Link href="/ai-voice-recruiter" className="font-semibold text-[#0050cb] underline-offset-2 hover:underline">
+              AI Voice Recruiter
+            </Link>{" "}
+            and{" "}
+            <Link href="/platform/voice-ai" className="font-semibold text-[#0050cb] underline-offset-2 hover:underline">
+              Voice AI infrastructure
+            </Link>{" "}
+            when calls are the fastest way to clear a backlog.
           </p>
 
           <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
@@ -81,9 +79,6 @@ export function AiRecruitingOperationsAutomationHero({
                     Events → context → actions → oversight
                   </p>
                 </div>
-                <span className="rounded-full border border-[#d7e3f4] bg-[#f0f5ff] px-2.5 py-1 text-[0.6rem] font-semibold uppercase tracking-[0.12em] text-[#0050cb]">
-                  Illustrative
-                </span>
               </div>
               <div className="mt-5 space-y-2">
                 {[1, 2, 3].map((index) => (

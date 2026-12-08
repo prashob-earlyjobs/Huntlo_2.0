@@ -3,21 +3,17 @@ import { buildPageMetadata, OG_IMAGES } from "@/lib/siteMetadata";
 export const CANDIDATE_INTELLIGENCE_PATH = "/candidate-intelligence";
 
 export const CANDIDATE_INTELLIGENCE_SEO = {
-  title: "Candidate Intelligence™ | Huntlo",
+  title: "Candidate Intelligence from Every Voice Call | Huntlo",
   description:
-    "Great hiring doesn't understand resumes — it understands people. Huntlo Candidate Intelligence™ helps organizations continuously understand candidate context, hiring intent, momentum, and outcomes beyond profiles and databases.",
-  ogTitle: "Candidates Are More Than Their Resumes. Great Hiring Begins With Understanding People.",
-  ogDescription:
-    "Candidate Intelligence™ — built for Human + AI Hiring.",
+    "Every AI voice call and interaction becomes structured candidate intelligence: skills, availability, intent and red flags.",
 } as const;
 
 export function candidateIntelligenceMetadata() {
   return buildPageMetadata({
     title: CANDIDATE_INTELLIGENCE_SEO.title,
     description: CANDIDATE_INTELLIGENCE_SEO.description,
-    ogTitle: CANDIDATE_INTELLIGENCE_SEO.ogTitle,
-    ogDescription: CANDIDATE_INTELLIGENCE_SEO.ogDescription,
-    ogImage: OG_IMAGES.platform,
+    ogImage: OG_IMAGES.candidateIntelligence,
+    ogImageAlt: "Candidate Intelligence from Every Voice Call — Huntlo",
     path: CANDIDATE_INTELLIGENCE_PATH,
   });
 }

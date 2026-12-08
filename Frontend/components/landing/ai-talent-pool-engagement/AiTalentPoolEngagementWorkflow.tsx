@@ -74,11 +74,9 @@ export function AiTalentPoolEngagementWorkflow({
           transition={{ duration: 0.5 }}
           className="mt-8 max-w-3xl text-sm leading-relaxed text-[#8a93a8]"
         >
-          This is an illustrative engagement framework rather than a claim of
-          complete Huntlo functionality. Engagement should provide accurate
-          information and make it easy for candidates to express their current
-          interests — the goal is to create meaningful opportunities for
-          conversation.
+          Engagement should provide accurate information and make it easy for
+          candidates to express their current interests — the goal is to create
+          meaningful opportunities for conversation.
         </motion.p>
       </div>
     </section>

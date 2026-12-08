@@ -73,9 +73,6 @@ export function AiCandidateResponseIntelligenceWorkflowBridge({
               <p className="text-[0.65rem] font-semibold uppercase tracking-[0.18em] text-[#0050cb]">
                 Response routing
               </p>
-              <span className="rounded-full border border-[#d7e3f4] bg-white px-2.5 py-1 text-[0.6rem] font-semibold uppercase tracking-[0.12em] text-[#0050cb]">
-                Illustrative
-              </span>
             </div>
             <div className="space-y-2">
               {SCENARIOS.map((scenario, index) => (

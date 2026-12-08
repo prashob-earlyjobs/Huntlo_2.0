@@ -5,19 +5,15 @@ export const AI_PASSIVE_CANDIDATE_ENGAGEMENT_PATH = "/us/ai-passive-candidate-en
 export const AI_PASSIVE_CANDIDATE_ENGAGEMENT_SEO = {
   title: "AI Passive Candidate Engagement Software | Huntlo",
   description:
-    "Engage passive talent with personalized AI outreach, reply handling, and recruiter-led follow-up—so warm prospects don’t go cold between touches.",
-  ogTitle: "The Best Candidate for Your Next Role May Not Be Looking for a Job.",
-  ogDescription:
-    "AI-assisted passive candidate engagement workflows that help recruiters identify relevant professionals, prepare contextual outreach, and coordinate thoughtful follow-up.",
+    "Engage passive talent with personalised AI outreach, reply handling and recruiter-led follow-up, so warm prospects never go cold.",
 } as const;
 
 export function aiPassiveCandidateEngagementMetadata() {
   return buildPageMetadata({
     title: AI_PASSIVE_CANDIDATE_ENGAGEMENT_SEO.title,
     description: AI_PASSIVE_CANDIDATE_ENGAGEMENT_SEO.description,
-    ogTitle: AI_PASSIVE_CANDIDATE_ENGAGEMENT_SEO.ogTitle,
-    ogDescription: AI_PASSIVE_CANDIDATE_ENGAGEMENT_SEO.ogDescription,
-    ogImage: OG_IMAGES.platform,
+    ogImage: OG_IMAGES.usAiPassiveCandidateEngagement,
+    ogImageAlt: "AI Passive Candidate Engagement Software — Huntlo",
     path: AI_PASSIVE_CANDIDATE_ENGAGEMENT_PATH,
   });
 }
@@ -184,8 +180,10 @@ export const QUALITY_SIGNALS = [
 ] as const;
 
 export const INTERNAL_LINKS = [
-  { label: "AI Candidate Re-Engagement Automation", href: "/us/ai-candidate-re-engagement" },
+  { label: "AI Voice Recruiter", href: "/ai-voice-recruiter" },
+  { label: "Voice AI Infrastructure", href: "/platform/voice-ai" },
   { label: "AI Recruiting Agents", href: "/us/ai-recruiting-agents" },
+  { label: "AI Candidate Re-Engagement", href: "/us/ai-candidate-re-engagement" },
   { label: "Automated Candidate Follow-Up", href: "/automated-candidate-follow-up" },
 ] as const;
 

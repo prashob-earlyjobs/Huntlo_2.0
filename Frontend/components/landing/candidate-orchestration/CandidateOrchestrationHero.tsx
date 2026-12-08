@@ -27,36 +27,52 @@ export function CandidateOrchestrationHero({ reduceMotion }: CandidateOrchestrat
           transition={{ duration: 0.55 }}
         >
           <p className="text-xs font-semibold uppercase tracking-[0.24em] text-[#8eb0ff]">
-            Candidate Experience Intelligence™
+            Candidate Orchestration
           </p>
           <h1 className="mt-5 max-w-xl text-[2rem] font-bold leading-[1.1] tracking-tight sm:text-[2.45rem] md:text-[3.1rem] lg:text-[3.3rem]">
-            Candidates don&apos;t experience hiring pipelines.
-            <span className="mt-2 block text-white/75">They experience conversations.</span>
+            Candidate orchestration
+            <span className="mt-2 block text-white/75">across the hiring journey</span>
           </h1>
           <p className="mt-6 max-w-xl text-base leading-relaxed text-white/70 md:text-lg">
-            Modern organizations don&apos;t lose exceptional talent because they lack hiring tools.
-            They lose talent because hiring experiences become fragmented across emails, interviews,
-            follow-ups, workflows, and disconnected systems.
+            Move candidates through every stage with AI voice calls, WhatsApp and email, with clear
+            handoffs to recruiters. Each touchpoint—screen, schedule, reminder, or status
+            update—carries context forward so candidates are not asked the same questions in every
+            channel.
           </p>
           <p className="mt-4 max-w-xl text-base leading-relaxed text-white/70 md:text-lg">
-            Great hiring shouldn&apos;t orchestrate stages, reminders, and processes. It should
-            intelligently orchestrate conversations, experiences, momentum, and hiring outcomes.
-          </p>
-          <p className="mt-8 text-lg font-semibold tracking-tight md:text-xl">
-            Welcome to Candidate Experience Intelligence™.
-            <span className="mt-1 block text-base font-medium text-[#8eb0ff] md:text-lg">
-              Built for the future of Human + AI Hiring.
-            </span>
+            AI voice handles routine calls and follow-ups; recruiters step in when judgment is
+            needed. Orchestration ties into{" "}
+            <Link
+              href="/screening"
+              className="font-semibold text-[#8eb0ff] underline-offset-2 hover:underline"
+            >
+              screening
+            </Link>
+            , your{" "}
+            <Link
+              href="/ai-voice-recruiter"
+              className="font-semibold text-[#8eb0ff] underline-offset-2 hover:underline"
+            >
+              AI voice recruiter
+            </Link>
+            , and the{" "}
+            <Link
+              href="/platform/voice-ai"
+              className="font-semibold text-[#8eb0ff] underline-offset-2 hover:underline"
+            >
+              Voice AI platform
+            </Link>{" "}
+            so hiring teams see one timeline instead of scattered messages.
           </p>
 
           <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
             <Link href="#candidate-experiences" className={primaryCtaClass}>
-              Explore Candidate Experiences
+              Explore Candidate Orchestration
             </Link>
-            <BookDemoLink className={secondaryCtaClass}>Book Enterprise Demo</BookDemoLink>
-            <Link href="/demo" className={ghostCtaClass}>
-              See Huntlo In Action
+            <Link href="/ai-voice-recruiter" className={secondaryCtaClass}>
+              AI Voice Recruiter
             </Link>
+            <BookDemoLink className={ghostCtaClass}>Book Demo</BookDemoLink>
           </div>
         </motion.div>
 

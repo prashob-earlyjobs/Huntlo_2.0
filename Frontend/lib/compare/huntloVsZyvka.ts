@@ -359,7 +359,8 @@ export function huntloVsZyvkaMetadata() {
       title: HUNTLO_VS_ZYVKA_SEO.title,
       description: HUNTLO_VS_ZYVKA_SEO.description,
       path: HUNTLO_VS_ZYVKA_PATH,
-      ogImage: OG_IMAGES.solutions,
+      ogImage: OG_IMAGES.compare,
+      ogImageAlt: HUNTLO_VS_ZYVKA_SEO.title,
     }),
     keywords: [
       HUNTLO_VS_ZYVKA_SEO.primaryKeyword,

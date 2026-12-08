@@ -8,10 +8,12 @@ import {
   AI_TALENT_POOL_ENGAGEMENT_SEO,
   aiTalentPoolEngagementMetadata,
 } from "@/lib/aiTalentPoolEngagement";
-import { breadcrumbJsonLd, faqPageJsonLd, featureSoftwareApplicationJsonLd, webPageJsonLd } from "@/lib/jsonLd";
-import { absoluteUrl, OG_IMAGES } from "@/lib/siteMetadata";
+import { faqPageJsonLd, schemaDisplayName, voiceServiceGraphJsonLd } from "@/lib/jsonLd";
+import { absoluteUrl } from "@/lib/siteMetadata";
 
 export const metadata: Metadata = aiTalentPoolEngagementMetadata();
+
+const schemaName = schemaDisplayName(AI_TALENT_POOL_ENGAGEMENT_SEO.title);
 
 export default function AiTalentPoolEngagementRoutePage() {
   const pageUrl = absoluteUrl(AI_TALENT_POOL_ENGAGEMENT_PATH);
@@ -20,26 +22,18 @@ export default function AiTalentPoolEngagementRoutePage() {
     <>
       <JsonLd
         data={[
-          webPageJsonLd({
-            name: AI_TALENT_POOL_ENGAGEMENT_SEO.title,
-            description: AI_TALENT_POOL_ENGAGEMENT_SEO.description,
+          voiceServiceGraphJsonLd({
+            pageId: `${pageUrl}#webpage`,
             url: pageUrl,
-            primaryImageOfPage: OG_IMAGES.platform,
-            aboutName: "AI talent pool engagement",
-            mainEntityName: "Huntlo AI Talent Pool Engagement Automation",
-            aboutSoftware: true,
-          }),
-          breadcrumbJsonLd([
-            { name: "Home", href: "/" },
-            {
-              name: "AI Talent Pool Engagement Automation",
-              href: AI_TALENT_POOL_ENGAGEMENT_PATH,
-            },
-          ]),
-          featureSoftwareApplicationJsonLd({
-            name: "Huntlo AI Talent Pool Engagement Automation",
+            name: schemaName,
             description: AI_TALENT_POOL_ENGAGEMENT_SEO.description,
-            url: pageUrl,
+            serviceType: "talent pool engagement",
+            areaServed: "United States",
+            breadcrumbs: [
+              { name: "Home", item: absoluteUrl("/") },
+              { name: "United States", item: absoluteUrl("/us") },
+              { name: schemaName, item: pageUrl },
+            ],
           }),
           faqPageJsonLd([...AI_TALENT_POOL_ENGAGEMENT_FAQS]),
         ]}

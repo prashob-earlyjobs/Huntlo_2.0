@@ -2,18 +2,17 @@ import { PLATFORM_PATH } from "@/lib/platformCategoryPages";
 import { buildPageMetadata, OG_IMAGES } from "@/lib/siteMetadata";
 
 export const PLATFORM_HUB_SEO = {
-  title: "Huntlo Platform | Agentic AI Hiring Infrastructure",
+  title: "Huntlo Platform: Voice AI Agents for Hiring & HR",
   description:
-    "Explore Huntlo's connected AI hiring platform for sourcing, outreach, screening, interviews and workflows, with recruiters in control of every decision.",
-  ogTitle: "Huntlo Platform: One Connected System for Human + AI Hiring",
+    "One platform for AI voice agents across the workforce journey: sourcing, screening calls, interview scheduling, joining confirmation and employee check-ins.",
 } as const;
 
 export function platformHubMetadata() {
   return buildPageMetadata({
     title: PLATFORM_HUB_SEO.title,
     description: PLATFORM_HUB_SEO.description,
-    ogTitle: PLATFORM_HUB_SEO.ogTitle,
-    ogImage: OG_IMAGES.platform,
+    ogImage: OG_IMAGES.platformHub,
+    ogImageAlt: "Huntlo Platform: Voice AI Agents for Hiring & HR",
     path: PLATFORM_PATH,
   });
 }
@@ -25,9 +24,9 @@ export const PLATFORM_HUB_GEO = {
 } as const;
 
 export const PLATFORM_HUB_HERO = {
-  eyebrow: "Huntlo Platform · AI Hiring Intelligence Infrastructure",
-  title: "One connected system for Human + AI hiring.",
-  body: "Huntlo connects sourcing, outreach, screening, interviews, scheduling and recruiting workflows in one intelligence layer, with AI agents handling execution and recruiters keeping control of every hiring decision.",
+  eyebrow: "Huntlo Platform · Voice-first AI hiring",
+  title: "A voice-first platform for hiring and HR.",
+  body: "One platform for AI voice agents across the workforce journey: sourcing, screening calls, interview scheduling, joining confirmation and employee check-ins — with recruiters in charge of every decision.",
 } as const;
 
 export const PLATFORM_DIVISION = {
@@ -127,7 +126,7 @@ export const PLATFORM_HUB_FAQS = [
   {
     question: "What is the Huntlo Platform?",
     answer:
-      "Huntlo is an agentic AI hiring platform that connects candidate sourcing, outreach, screening, interviews, scheduling and recruiting workflows in one shared layer. AI agents run the repetitive execution; recruiters set the criteria, review outcomes and make every hiring decision.",
+      "Huntlo is a voice-first AI hiring platform: AI voice agents run sourcing, screening calls, interview scheduling, joining confirmation and employee check-ins across Hindi, English and regional languages. Recruiters set criteria, review transcripts and approve every hiring decision.",
   },
   {
     question: "Does Huntlo replace our ATS?",

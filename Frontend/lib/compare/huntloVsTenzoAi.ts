@@ -68,7 +68,7 @@ export const HUNTLO_VS_TENZO_AI: CompareVsCompetitorContent = {
         { label: "Joining readiness", value: "30 days" },
       ],
       nextAction: "Review role-specific responses",
-      note: "Conceptual comparison — not a product screenshot.",
+      note: "Sample workflow view for side-by-side comparison.",
     },
   },
   directAnswer: {
@@ -405,7 +405,8 @@ export function huntloVsTenzoAiMetadata() {
       title: HUNTLO_VS_TENZO_AI_SEO.title,
       description: HUNTLO_VS_TENZO_AI_SEO.description,
       path: HUNTLO_VS_TENZO_AI_PATH,
-      ogImage: OG_IMAGES.solutions,
+      ogImage: OG_IMAGES.compare,
+      ogImageAlt: HUNTLO_VS_TENZO_AI_SEO.title,
     }),
     keywords: [
       HUNTLO_VS_TENZO_AI_SEO.primaryKeyword,

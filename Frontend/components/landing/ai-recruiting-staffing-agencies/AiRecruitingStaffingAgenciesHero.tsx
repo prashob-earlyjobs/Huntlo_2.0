@@ -32,12 +32,23 @@ export function AiRecruitingStaffingAgenciesHero({
             For staffing agencies
           </p>
           <h1 className="mt-5 max-w-xl text-[2rem] font-bold leading-[1.1] tracking-tight sm:text-[2.45rem] md:text-[3.1rem]">
-            More open requisitions should not mean more disconnected work.
+            AI recruiting for staffing agencies
           </h1>
           <p className="mt-6 max-w-xl text-base leading-relaxed text-white/70 md:text-lg">
-            Staffing desks move fast across clients, cities, and candidate conversations. Sourcing
-            and engagement workflows should keep recruiter oversight intact - and make candidate
-            handoffs clearer.
+            AI voice agents screen and follow up with candidates for every client requirement so
+            agencies fill more roles—keeping recruiter oversight intact and making candidate
+            handoffs clearer across desks, cities and conversations.
+          </p>
+          <p className="mt-4 max-w-xl text-base leading-relaxed text-white/70 md:text-lg">
+            See{" "}
+            <Link href="/ai-voice-recruiter" className="font-semibold text-[#8eb0ff] underline-offset-2 hover:underline">
+              AI Voice Recruiter
+            </Link>{" "}
+            and{" "}
+            <Link href="/platform/voice-ai" className="font-semibold text-[#8eb0ff] underline-offset-2 hover:underline">
+              Voice AI
+            </Link>{" "}
+            for the calling stack behind agency workflows.
           </p>
           <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
             <Link href="/solutions/staffing-agencies" className={primaryCtaClass}>

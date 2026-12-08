@@ -26,7 +26,7 @@ export default function HuntloVsHireVaniComparePage() {
             name: HUNTLO_VS_HIRE_VANI_SEO.title,
             description: HUNTLO_VS_HIRE_VANI_SEO.description,
             url: pageUrl,
-            primaryImageOfPage: OG_IMAGES.solutions,
+            primaryImageOfPage: OG_IMAGES.compare,
             aboutName: config.aboutName,
             mainEntityName: config.aboutName,
           }),

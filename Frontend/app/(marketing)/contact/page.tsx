@@ -3,21 +3,34 @@ import type { Metadata } from "next";
 import { ContactPageContent } from "@/components/landing/ContactPageContent";
 import { LandingFooter } from "@/components/landing/LandingFooter";
 import { LandingNav } from "@/components/landing/LandingNav";
-import { buildPageMetadata, OG_IMAGES } from "@/lib/siteMetadata";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { breadcrumbJsonLd, contactPageJsonLd, schemaDisplayName } from "@/lib/jsonLd";
+import { MARKETING_PAGES, marketingPageMetadata } from "@/lib/marketingPages";
 
-const PAGE_PATH = "/contact";
+const page = MARKETING_PAGES.contact;
 
-export const metadata: Metadata = buildPageMetadata({
-  title: "Contact Huntlo | Sales, Support & General Enquiries",
-  description:
-    "Contact Huntlo for product enquiries, AI voice solutions, partnerships, demos and general questions. Connect with our team.",
-  ogImage: OG_IMAGES.platform,
-  path: PAGE_PATH,
-});
+export const metadata: Metadata = marketingPageMetadata("contact");
 
 export default function ContactPage() {
+  const title = page.title;
+  const description = page.description;
+
   return (
     <div className="landing-page selection:bg-[#2563EB] selection:text-[#c1cfff]">
+      <JsonLd
+        data={[
+          contactPageJsonLd({
+            name: schemaDisplayName(title),
+            description,
+            url: page.path,
+            aboutName: "Huntlo AI voice agents for hiring",
+          }),
+          breadcrumbJsonLd([
+            { name: "Home", href: "/" },
+            { name: "Contact", href: page.path },
+          ]),
+        ]}
+      />
       <LandingNav />
 
       <main className="bg-white px-4 py-12 md:px-8 md:py-16 lg:px-12">
@@ -27,7 +40,9 @@ export default function ContactPage() {
               Let&apos;s Talk.
             </h1>
             <p className="mt-4 text-base leading-relaxed text-[#434654] md:text-lg">
-              Have a question about Huntlo? Share a few details and our team will get back to you.
+              Have a question about Huntlo AI voice agents for screening, scheduling and follow-ups?
+              Share a few details and our team will get back to you—or book a demo or start a free trial
+              when you are ready.
             </p>
           </div>
           <ContactPageContent />

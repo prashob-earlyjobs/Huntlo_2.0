@@ -26,7 +26,7 @@ export default function HuntloVsMishukLabsComparePage() {
             name: HUNTLO_VS_MISHUK_LABS_SEO.title,
             description: HUNTLO_VS_MISHUK_LABS_SEO.description,
             url: pageUrl,
-            primaryImageOfPage: OG_IMAGES.solutions,
+            primaryImageOfPage: OG_IMAGES.compare,
             aboutName: config.aboutName,
             mainEntityName: config.aboutName,
           }),

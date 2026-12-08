@@ -27,37 +27,50 @@ export function OutreachEngineHero({ reduceMotion }: OutreachEngineHeroProps) {
           transition={{ duration: 0.55 }}
         >
           <p className="text-xs font-semibold uppercase tracking-[0.24em] text-[#8eb0ff]">
-            Conversation Intelligence™
+            AI Outreach Engine
           </p>
           <h1 className="mt-5 max-w-xl text-[2rem] font-bold leading-[1.1] tracking-tight sm:text-[2.45rem] md:text-[3.1rem] lg:text-[3.3rem]">
-            Candidates don&apos;t respond to outreach.
-            <span className="mt-2 block text-white/75">
-              They respond to great conversations.
-            </span>
+            AI Outreach Engine:
+            <span className="mt-2 block text-white/75">Voice, WhatsApp &amp; Email</span>
           </h1>
           <p className="mt-6 max-w-xl text-base leading-relaxed text-white/70 md:text-lg">
-            Modern hiring isn&apos;t limited by candidate availability. It&apos;s limited by how
-            intelligently organizations begin and maintain candidate conversations.
+            Run outreach at the volume hiring demands without losing reply quality. Huntlo&apos;s
+            outreach engine coordinates AI voice calls, WhatsApp and email sequences with timed
+            follow-ups, reply detection and recruiter handoff on every channel — one timeline per
+            candidate, not three disconnected tools.
           </p>
           <p className="mt-4 max-w-xl text-base leading-relaxed text-white/70 md:text-lg">
-            Great hiring doesn&apos;t optimize emails sent, WhatsApp campaigns, or outreach volume.
-            It optimizes conversations, candidate experiences, hiring momentum, and hiring outcomes.
-          </p>
-          <p className="mt-8 text-lg font-semibold tracking-tight md:text-xl">
-            Welcome to Conversation Intelligence™.
-            <span className="mt-1 block text-base font-medium text-[#8eb0ff] md:text-lg">
-              Built for the future of Human + AI Hiring.
-            </span>
+            Candidates hear natural voice screens in Hindi, English and regional languages; texters get
+            WhatsApp continuity; email catches the rest. Your team steps in when interest is clear,
+            with transcripts and thread history ready for{" "}
+            <Link href="/screening" className="text-[#8eb0ff] underline-offset-2 hover:underline">
+              screening
+            </Link>{" "}
+            or a live call via the{" "}
+            <Link
+              href="/ai-voice-recruiter"
+              className="text-[#8eb0ff] underline-offset-2 hover:underline"
+            >
+              AI voice recruiter
+            </Link>{" "}
+            on the{" "}
+            <Link
+              href="/platform/voice-ai"
+              className="text-[#8eb0ff] underline-offset-2 hover:underline"
+            >
+              voice AI platform
+            </Link>
+            .
           </p>
 
           <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-            <BookDemoLink className={primaryCtaClass}>Book Enterprise Demo</BookDemoLink>
+            <Link href="/ai-voice-recruiter" className={primaryCtaClass}>
+              AI Voice Recruiter
+            </Link>
             <Link href="#conversation-intelligence" className={secondaryCtaClass}>
-              Explore Conversation Intelligence™
+              Explore Outreach Engine
             </Link>
-            <Link href="/demo" className={ghostCtaClass}>
-              See Huntlo In Action
-            </Link>
+            <BookDemoLink className={ghostCtaClass}>Book Demo</BookDemoLink>
           </div>
         </motion.div>
 

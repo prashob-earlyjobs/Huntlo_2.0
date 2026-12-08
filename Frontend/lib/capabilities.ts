@@ -3,39 +3,37 @@ import { buildPageMetadata, OG_IMAGES } from "@/lib/siteMetadata";
 export const CAPABILITIES_PATH = "/capabilities";
 
 export const CAPABILITIES_SEO = {
-  title: "AI Hiring Capabilities Across the Recruiting Workflow | Huntlo",
+  title: "AI Hiring Capabilities: Voice, Sourcing, Screening | Huntlo",
   description:
-    "Explore thirteen connected Huntlo capabilities for sourcing, matching, outreach, engagement, screening, assessments, scheduling, candidate management, analytics and workflow automation.",
-  ogTitle: "AI Hiring Capabilities Across the Entire Recruiting Workflow",
-  ogDescription:
-    "Thirteen connected capabilities organised by stage: discover, engage, evaluate, coordinate, and remember and improve.",
+    "13 connected hiring capabilities led by AI voice screening and calling, plus sourcing, matching, outreach, scheduling, CRM and analytics on one record.",
 } as const;
 
 export const CAPABILITIES_HUB_HERO = {
-  title: "AI hiring capabilities across the entire recruiting workflow",
-  body: "Explore thirteen connected Huntlo capabilities for sourcing, matching, outreach, engagement, screening, assessments, scheduling, candidate management, analytics and workflow automation.",
+  title: "Lead with voice capabilities first.",
+  body:
+    "Thirteen connected Huntlo capabilities start with AI voice interviews and screening calls in Hindi, English and regional languages — with transcripts and recruiters in charge. From there, sourcing, matching, outreach, scheduling, CRM and analytics share one candidate record so every stage stays connected.",
 } as const;
 
 export const CAPABILITIES_HUB_FAQS = [
   {
     question: "What AI hiring capabilities does Huntlo offer?",
     answer:
-      "Thirteen capabilities across five stages. Discover: AI Candidate Sourcing, Vibe Sourcing and AI Candidate Matching. Engage: AI Candidate Outreach and AI Candidate Engagement. Evaluate: AI Candidate Screening, AI Voice Interviews and AI Recruitment Assessments. Coordinate: AI Interview Scheduling and Recruitment Workflow Automation. Remember and improve: AI Recruitment CRM, AI Talent Pool Management and AI Recruitment Analytics.",
+      "Thirteen capabilities across five stages, led by Evaluate: AI Voice Interviews, AI Candidate Screening and AI Recruitment Assessments. Discover: AI Candidate Sourcing, Vibe Sourcing and AI Candidate Matching. Engage: AI Candidate Outreach and AI Candidate Engagement. Coordinate: AI Interview Scheduling and Recruitment Workflow Automation. Remember and improve: AI Recruitment CRM, AI Talent Pool Management and AI Recruitment Analytics.",
   },
   {
     question: "Do the capabilities work together or separately?",
     answer:
-      "Together. They share one candidate record, so a profile found in sourcing carries its context into outreach, screening, scheduling, the CRM and analytics without being re-entered.",
+      "Together. They share one candidate record, so a profile found in sourcing carries its context into outreach, voice screening, scheduling, the CRM and analytics without being re-entered.",
   },
   {
     question: "Where should a team start?",
     answer:
-      "Each capability page explains where it fits. Most teams begin at the stage where they lose the most time, such as sourcing and outreach for hard-to-fill roles, or screening and scheduling for high-volume hiring, and connect the rest of the workflow from there.",
+      "Most teams start with AI Voice Interviews and screening for high-volume calling, then connect sourcing and outreach. Each capability page explains where it fits; recruiters stay in charge of decisions.",
   },
   {
     question: "Which decisions stay with recruiters?",
     answer:
-      "Recruiters set role criteria, approve outreach, review screening outcomes and shortlists, run interviews and make every hiring decision. The capabilities run the repetitive execution in between.",
+      "Recruiters set role criteria, approve outreach, review voice transcripts and screening outcomes, run interviews and make every hiring decision. The capabilities run the repetitive execution in between.",
   },
 ] as const;
 
@@ -43,9 +41,8 @@ export function capabilitiesMetadata() {
   return buildPageMetadata({
     title: CAPABILITIES_SEO.title,
     description: CAPABILITIES_SEO.description,
-    ogTitle: CAPABILITIES_SEO.ogTitle,
-    ogDescription: CAPABILITIES_SEO.ogDescription,
-    ogImage: OG_IMAGES.platform,
+    ogImage: OG_IMAGES.capabilitiesHub,
+    ogImageAlt: "Lead with voice capabilities first — Huntlo",
     path: CAPABILITIES_PATH,
   });
 }

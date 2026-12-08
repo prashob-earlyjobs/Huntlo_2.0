@@ -4,21 +4,17 @@ export const AI_INTERVIEW_SCHEDULING_AUTOMATION_PATH =
   "/us/ai-interview-scheduling-automation";
 
 export const AI_INTERVIEW_SCHEDULING_AUTOMATION_SEO = {
-  title: "AI Interview Scheduling Automation Software | Huntlo",
+  title: "AI Interview Scheduling with Voice Agents | Huntlo",
   description:
-    "Automate interview scheduling: candidate self-booking, panel coordination, reminders, and rescheduling—with recruiter control when exceptions need a human.",
-  ogTitle: "The Interview Is Important. The Scheduling Work Shouldn't Take Over the Day.",
-  ogDescription:
-    "AI-assisted interview scheduling automation helps teams organize repetitive coordination while preserving human control over exceptions.",
+    "US-focused AI interview scheduling where voice agents confirm times and send reminders while recruiters approve every step.",
 } as const;
 
 export function aiInterviewSchedulingAutomationMetadata() {
   return buildPageMetadata({
     title: AI_INTERVIEW_SCHEDULING_AUTOMATION_SEO.title,
     description: AI_INTERVIEW_SCHEDULING_AUTOMATION_SEO.description,
-    ogTitle: AI_INTERVIEW_SCHEDULING_AUTOMATION_SEO.ogTitle,
-    ogDescription: AI_INTERVIEW_SCHEDULING_AUTOMATION_SEO.ogDescription,
-    ogImage: OG_IMAGES.platform,
+    ogImage: OG_IMAGES.usAiInterviewScheduling,
+    ogImageAlt: "AI Interview Scheduling with Voice Agents — Huntlo",
     path: AI_INTERVIEW_SCHEDULING_AUTOMATION_PATH,
   });
 }
@@ -145,6 +141,8 @@ export const EXCEPTION_QUEUE = [
 ] as const;
 
 export const INTERNAL_LINKS = [
+  { label: "AI Voice Recruiter", href: "/ai-voice-recruiter" },
+  { label: "Voice AI Infrastructure", href: "/platform/voice-ai" },
   {
     label: "AI Recruiting Workflow Orchestration",
     href: "/us/ai-recruiting-workflow-orchestration",

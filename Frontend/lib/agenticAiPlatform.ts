@@ -3,21 +3,17 @@ import { buildPageMetadata, OG_IMAGES } from "@/lib/siteMetadata";
 export const AGENTIC_AI_PLATFORM_PATH = "/agentic-ai-platform";
 
 export const AGENTIC_AI_PLATFORM_SEO = {
-  title: "Agentic AI Recruiting Platform | Huntlo",
+  title: "Agentic AI Recruiting Platform with Voice Agents | Huntlo",
   description:
-    "Huntlo’s Agentic AI Recruiting Platform orchestrates candidate discovery, engagement, screening, and hiring workflows—so teams amplify intelligence, not just automate tasks.",
-  ogTitle: "Agentic AI That Doesn't Just Automate Hiring. It Orchestrates Intelligence.",
-  ogDescription:
-    "Welcome to the Agentic AI Recruiting Platform — built for Human + AI Hiring.",
+    "An agentic AI recruiting platform where voice agents screen and follow up, sourcing agents find talent and recruiters approve every step. Built for scale.",
 } as const;
 
 export function agenticAiPlatformMetadata() {
   return buildPageMetadata({
     title: AGENTIC_AI_PLATFORM_SEO.title,
     description: AGENTIC_AI_PLATFORM_SEO.description,
-    ogTitle: AGENTIC_AI_PLATFORM_SEO.ogTitle,
-    ogDescription: AGENTIC_AI_PLATFORM_SEO.ogDescription,
-    ogImage: OG_IMAGES.platform,
+    ogImage: OG_IMAGES.agenticAiPlatform,
+    ogImageAlt: "Agentic AI Recruiting Platform with Voice Agents — Huntlo",
     path: AGENTIC_AI_PLATFORM_PATH,
   });
 }
@@ -74,33 +70,33 @@ export const AGENTIC_ORCHESTRATION_FLOW = [
 
 export const AGENTIC_BENTO_CARDS = [
   {
-    title: "Talent Discovery",
-    description: "Understand exceptional talent with AI agents.",
-    href: "/candidate-sourcing",
+    title: "AI Voice Recruiter",
+    description: "Voice agents screen and follow up at scale.",
+    href: "/ai-voice-recruiter",
     span: "md:col-span-2",
   },
   {
-    title: "Candidate Intelligence",
-    description: "Continuously understand candidate signals.",
-    href: "/candidate-intelligence",
+    title: "Voice AI Infrastructure",
+    description: "Telephony, transcripts and multilingual calls.",
+    href: "/platform/voice-ai",
     span: "",
+  },
+  {
+    title: "AI Voice Interviews",
+    description: "Structured screens with recruiter approval.",
+    href: "/capabilities/ai-voice-interviews",
+    span: "",
+  },
+  {
+    title: "Talent Discovery",
+    description: "Understand exceptional talent with AI agents.",
+    href: "/sourcing",
+    span: "md:col-span-2",
   },
   {
     title: "Conversation Intelligence",
     description: "Create meaningful hiring experiences at scale.",
-    href: "/candidate-engagement",
-    span: "",
-  },
-  {
-    title: "Hiring Momentum",
-    description: "Maintain candidate engagement intelligently.",
-    href: "/follow-up-automation",
-    span: "md:col-span-2",
-  },
-  {
-    title: "Workflow Intelligence",
-    description: "Move hiring forward with autonomous workflows.",
-    href: "/hiring-workflows",
+    href: "/candidate-outreach",
     span: "",
   },
   {
@@ -249,7 +245,7 @@ export function agenticAiPlatformSoftwareJsonLd() {
   return {
     "@context": "https://schema.org",
     "@type": "SoftwareApplication",
-    name: "Huntlo Agentic AI Recruiting Platform",
+    name: AGENTIC_AI_PLATFORM_SEO.title,
     applicationCategory: "BusinessApplication",
     operatingSystem: "Cloud",
     offers: {
@@ -260,12 +256,12 @@ export function agenticAiPlatformSoftwareJsonLd() {
     },
     description: AGENTIC_AI_PLATFORM_SEO.description,
     featureList: [
+      "AI Voice Agents",
       "Agentic Candidate Discovery",
       "Candidate Intelligence",
       "Conversation Intelligence",
       "Workflow Intelligence",
       "Hiring Momentum",
-      "Hiring Confidence",
       "Agent Orchestration",
       "Human + AI Hiring",
     ],

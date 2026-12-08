@@ -33,11 +33,9 @@ export function HeroSection() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.1 }}
-            className="text-4xl sm:text-5xl md:text-[56px] lg:text-[72px] leading-[1.1] font-black text-slate-900 tracking-tight"
+            className="text-4xl sm:text-5xl md:text-[56px] lg:text-[64px] leading-[1.1] font-black text-slate-900 tracking-tight"
           >
-            Connect Your
-            <br />
-            <span className="text-blue-600">Hiring Stack.</span>
+            Integrations: ATS, WhatsApp, Calendars &amp; Telephony
           </motion.h1>
 
           <motion.p
@@ -46,8 +44,10 @@ export function HeroSection() {
             transition={{ duration: 0.5, delay: 0.2 }}
             className="text-lg md:text-xl text-slate-500 leading-relaxed max-w-xl"
           >
-            Plug Huntlo into the tools your team already uses — email, messaging, scheduling, and
-            more — so outreach runs from one workspace.
+            Connect Huntlo&apos;s AI voice agents to your ATS (Zoho Recruit, Greenhouse, Workday),
+            WhatsApp, Gmail, Calendly and phone numbers so calls, transcripts and outcomes sync
+            where recruiters work — with Hindi, English and regional-language screens staying on
+            one record.
           </motion.p>
 
           <motion.div

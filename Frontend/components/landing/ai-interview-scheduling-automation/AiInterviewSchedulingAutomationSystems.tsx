@@ -103,10 +103,7 @@ export function AiInterviewSchedulingAutomationSystems({
                     Scheduling dashboard
                   </p>
                   <p className="mt-0.5 text-sm font-semibold text-[#141b2b]">Exceptions &amp; status</p>
-                </div>
-                <span className="rounded-full border border-[#d7e3f4] bg-[#f0f5ff] px-2.5 py-1 text-[0.6rem] font-semibold uppercase tracking-[0.12em] text-[#0050cb]">
-                  Illustrative
-                </span>
+                </div>
               </div>
               <ul className="space-y-2 p-4">
                 {EXCEPTION_QUEUE.map((row) => (

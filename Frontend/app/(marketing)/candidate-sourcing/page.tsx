@@ -8,37 +8,29 @@ import {
   CANDIDATE_SOURCING_SEO,
   candidateSourcingMetadata,
 } from "@/lib/candidateSourcing";
-import {
-  breadcrumbJsonLd,
-  faqPageJsonLd,
-  webPageJsonLd,
-} from "@/lib/jsonLd";
-import { absoluteUrl, OG_IMAGES } from "@/lib/siteMetadata";
+import { faqPageJsonLd, schemaDisplayName, voiceProductGraphJsonLd } from "@/lib/jsonLd";
+import { absoluteUrl } from "@/lib/siteMetadata";
 
 export const metadata: Metadata = candidateSourcingMetadata();
 
 export default function CandidateSourcingRoutePage() {
   const pageUrl = absoluteUrl(CANDIDATE_SOURCING_PATH);
+  const schemaName = schemaDisplayName(CANDIDATE_SOURCING_SEO.title);
 
   return (
     <>
       <JsonLd
         data={[
-          webPageJsonLd({
-            name: CANDIDATE_SOURCING_SEO.title,
-            description: CANDIDATE_SOURCING_SEO.description,
+          voiceProductGraphJsonLd({
+            pageId: `${pageUrl}#webpage`,
             url: pageUrl,
-            primaryImageOfPage: OG_IMAGES.platform,
-            aboutName: "AI Native Candidate Discovery™",
-            mainEntityName: "Huntlo AI Native Candidate Discovery™",
+            name: schemaName,
+            description: CANDIDATE_SOURCING_SEO.description,
+            breadcrumbs: [
+              { name: "Home", item: absoluteUrl("/") },
+              { name: schemaName, item: pageUrl },
+            ],
           }),
-          breadcrumbJsonLd([
-            { name: "Home", href: "/" },
-            {
-              name: "AI Native Candidate Discovery™",
-              href: CANDIDATE_SOURCING_PATH,
-            },
-          ]),
           faqPageJsonLd([...CANDIDATE_SOURCING_FAQS]),
         ]}
       />
