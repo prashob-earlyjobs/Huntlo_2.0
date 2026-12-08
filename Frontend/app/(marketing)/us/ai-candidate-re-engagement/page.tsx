@@ -8,8 +8,8 @@ import {
   AI_CANDIDATE_RE_ENGAGEMENT_SEO,
   aiCandidateReEngagementMetadata,
 } from "@/lib/aiCandidateReEngagement";
-import { breadcrumbJsonLd, faqPageJsonLd, featureSoftwareApplicationJsonLd, webPageJsonLd } from "@/lib/jsonLd";
-import { absoluteUrl, OG_IMAGES } from "@/lib/siteMetadata";
+import { faqPageJsonLd, voiceProductGraphJsonLd } from "@/lib/jsonLd";
+import { absoluteUrl } from "@/lib/siteMetadata";
 
 export const metadata: Metadata = aiCandidateReEngagementMetadata();
 
@@ -20,26 +20,15 @@ export default function AiCandidateReEngagementRoutePage() {
     <>
       <JsonLd
         data={[
-          webPageJsonLd({
+          voiceProductGraphJsonLd({
+            pageId: `${pageUrl}#webpage`,
+            url: pageUrl,
             name: AI_CANDIDATE_RE_ENGAGEMENT_SEO.title,
             description: AI_CANDIDATE_RE_ENGAGEMENT_SEO.description,
-            url: pageUrl,
-            primaryImageOfPage: OG_IMAGES.platform,
-            aboutName: "AI candidate re-engagement automation",
-            mainEntityName: "Huntlo AI Candidate Re-Engagement",
-            aboutSoftware: true,
-          }),
-          breadcrumbJsonLd([
-            { name: "Home", href: "/" },
-            {
-              name: "AI Candidate Re-Engagement Automation",
-              href: AI_CANDIDATE_RE_ENGAGEMENT_PATH,
-            },
-          ]),
-          featureSoftwareApplicationJsonLd({
-            name: "Huntlo AI Candidate Re-Engagement",
-            description: AI_CANDIDATE_RE_ENGAGEMENT_SEO.description,
-            url: pageUrl,
+            breadcrumbs: [
+              { name: "Home", item: absoluteUrl("/") },
+              { name: "AI Candidate Re-Engagement", item: pageUrl },
+            ],
           }),
           faqPageJsonLd([...AI_CANDIDATE_RE_ENGAGEMENT_FAQS]),
         ]}

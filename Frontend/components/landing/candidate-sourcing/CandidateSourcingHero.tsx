@@ -27,34 +27,39 @@ export function CandidateSourcingHero({ reduceMotion }: CandidateSourcingHeroPro
           transition={{ duration: 0.55 }}
         >
           <p className="text-xs font-semibold uppercase tracking-[0.24em] text-[#8eb0ff]">
-            AI Native Candidate Discovery™
+            AI Candidate Sourcing
           </p>
           <h1 className="mt-5 max-w-xl text-[2rem] font-bold leading-[1.1] tracking-tight sm:text-[2.45rem] md:text-[3.1rem] lg:text-[3.3rem]">
-            Great hiring doesn&apos;t begin with searches.
-            <span className="mt-2 block text-white/75">It begins with understanding talent.</span>
+            AI Candidate Sourcing with
+            <span className="mt-2 block text-white/75">Instant Voice Outreach</span>
           </h1>
           <p className="mt-6 max-w-xl text-base leading-relaxed text-white/70 md:text-lg">
-            Modern recruiting teams don&apos;t struggle because they lack access to candidates. They
-            struggle because discovering the right talent requires understanding context, intent,
-            experience, and hiring outcomes — not just keywords and filters.
+            Source candidates across job boards, databases and your own lists — then trigger AI voice
+            or WhatsApp outreach the moment a profile fits. Huntlo confirms interest, availability
+            and basic fit before a recruiter dials or drafts a message, so your team spends time on
+            candidates who are ready to talk.
           </p>
           <p className="mt-4 max-w-xl text-base leading-relaxed text-white/70 md:text-lg">
-            Huntlo&apos;s AI Native Candidate Discovery™ helps recruiting teams intelligently
-            discover exceptional talent, maintain hiring momentum, and improve hiring outcomes from
-            the very first interaction.
-          </p>
-          <p className="mt-8 text-lg font-semibold tracking-tight text-[#8eb0ff] md:text-xl">
-            Built for Human + AI Hiring.
+            Voice screens run in Hindi, English and regional languages with transcripts on every
+            channel. When you need broader discovery first, pair instant outreach with{" "}
+            <Link href="/platform/ai-sourcing" className="text-[#8eb0ff] underline-offset-2 hover:underline">
+              platform AI sourcing
+            </Link>
+            , then hand warm responders to{" "}
+            <Link href="/screening" className="text-[#8eb0ff] underline-offset-2 hover:underline">
+              screening
+            </Link>{" "}
+            or live recruiter calls with full context.
           </p>
 
           <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-            <BookDemoLink className={primaryCtaClass}>Book Demo</BookDemoLink>
-            <Link href="#candidate-discovery" className={secondaryCtaClass}>
-              See Candidate Discovery
+            <Link href="/ai-voice-recruiter" className={primaryCtaClass}>
+              AI Voice Recruiter
             </Link>
-            <Link href="/agentic-ai-platform" className={ghostCtaClass}>
-              Explore Huntlo
+            <Link href="/platform/voice-ai" className={secondaryCtaClass}>
+              Voice AI Platform
             </Link>
+            <BookDemoLink className={ghostCtaClass}>Book Demo</BookDemoLink>
           </div>
         </motion.div>
 

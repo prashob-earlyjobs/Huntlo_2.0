@@ -27,36 +27,30 @@ export function AiRecruitingAutomationManufacturingHero({
           transition={{ duration: 0.55 }}
         >
           <p className="text-xs font-semibold uppercase tracking-[0.24em] text-[#0050cb]">
-            United States
+            US Market
           </p>
           <h1 className="mt-5 max-w-xl text-[2rem] font-bold leading-[1.1] tracking-tight text-[#141b2b] sm:text-[2.45rem] md:text-[3.1rem] lg:text-[3.3rem]">
-            Your Production Schedule Moves Fast. Your Hiring Workflow Should Keep Up.
+            AI recruiting automation for manufacturing
           </h1>
           <p className="mt-6 max-w-xl text-base leading-relaxed text-[#434654] md:text-lg">
-            A manufacturing company is preparing to expand production. One facility
-            needs machine operators. Another needs maintenance technicians. A third
-            is hiring quality control professionals. The recruiting team has
-            applications, candidate records, and hiring requirements from plant
-            managers. But the work between identifying candidates and arranging
-            interviews remains fragmented.
+            Hire plant and production workers faster: AI voice calls check shift,
+            location and availability, then schedule interviews across every site.
+            Huntlo helps manufacturing recruiters confirm fit before plant managers
+            get involved—with transcripts, exception routing, and recruiter
+            approval instead of endless email chains between facilities. Recruiters keep
+            hiring decisions; automation clears the gap between applicant interest and
+            plant interview slots.
           </p>
           <p className="mt-4 max-w-xl text-base leading-relaxed text-[#434654] md:text-lg">
-            Recruiters need to establish candidate interest, confirm availability,
-            communicate shift expectations, and coordinate with hiring managers. A
-            candidate who appears suitable on paper may not be available for the
-            required schedule. Another may be interested in the role but unable to
-            travel to the facility. A third may have the relevant experience but
-            require clarification about the work environment. Every situation needs
-            a different response.
-          </p>
-          <p className="mt-4 max-w-xl text-base leading-relaxed text-[#434654] md:text-lg">
-            AI recruiting automation for manufacturing helps organizations design
-            coordinated recruitment workflows around plant-level hiring requirements,
-            candidate communication, and operational handoffs.
-          </p>
-          <p className="mt-4 max-w-xl text-base leading-relaxed text-[#434654] md:text-lg">
-            The goal is not to automate hiring decisions. It is to reduce the
-            coordination work surrounding them.
+            Run those calls on{" "}
+            <Link href="/ai-voice-recruiter" className="font-semibold text-[#0050cb] underline-offset-2 hover:underline">
+              AI Voice Recruiter
+            </Link>{" "}
+            and{" "}
+            <Link href="/platform/voice-ai" className="font-semibold text-[#0050cb] underline-offset-2 hover:underline">
+              Voice AI infrastructure
+            </Link>{" "}
+            so every plant stays on one hiring timeline.
           </p>
 
           <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
@@ -86,9 +80,6 @@ export function AiRecruitingAutomationManufacturingHero({
                     Engagement → plant routing → manager review
                   </p>
                 </div>
-                <span className="rounded-full border border-[#d7e3f4] bg-[#f0f5ff] px-2.5 py-1 text-[0.6rem] font-semibold uppercase tracking-[0.12em] text-[#0050cb]">
-                  Illustrative
-                </span>
               </div>
               <div className="mt-5 space-y-2">
                 {[1, 2, 3].map((index) => (

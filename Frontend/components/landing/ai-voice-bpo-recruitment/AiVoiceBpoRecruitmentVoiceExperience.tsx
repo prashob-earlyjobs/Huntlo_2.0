@@ -17,7 +17,7 @@ export function AiVoiceBpoRecruitmentVoiceExperience({
             Voice experience
           </p>
           <h2 className="mt-4 text-[1.75rem] font-bold leading-tight tracking-tight text-[#141b2b] md:text-[2.5rem]">
-            A sample conversation visualization, explicitly marked illustrative.
+            How a screening conversation can flow.
           </h2>
           <p className="mt-5 text-base leading-relaxed text-[#434654] md:text-lg">
             The conversation gathers candidate responses about shift
@@ -32,9 +32,7 @@ export function AiVoiceBpoRecruitmentVoiceExperience({
             <p className="text-[0.65rem] font-semibold uppercase tracking-[0.18em] text-[#0050cb]">
               Sample BPO screening conversation
             </p>
-            <p className="mt-0.5 text-sm font-semibold text-[#141b2b]">
-              Explicitly marked illustrative — not a live recording
-            </p>
+            
           </div>
           <div className="divide-y divide-[#e8eef7] p-5 space-y-4">
             {[
@@ -58,9 +56,7 @@ export function AiVoiceBpoRecruitmentVoiceExperience({
               </motion.div>
             ))}
           </div>
-          <p className="border-t border-[#e8eef7] px-5 py-3 text-center text-[0.7rem] font-semibold uppercase tracking-[0.14em] text-[#8a93a8]">
-            Illustrative transcript — not a live product recording
-          </p>
+          
         </div>
       </div>
     </section>

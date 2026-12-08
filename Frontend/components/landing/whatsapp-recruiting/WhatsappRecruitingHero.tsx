@@ -27,35 +27,29 @@ export function WhatsappRecruitingHero({ reduceMotion }: WhatsappRecruitingHeroP
           transition={{ duration: 0.55 }}
         >
           <p className="text-xs font-semibold uppercase tracking-[0.24em] text-[#8eb0ff]">
-            Real-Time Hiring Intelligence™
+            WhatsApp Recruiting
           </p>
           <h1 className="mt-5 max-w-xl text-[2rem] font-bold leading-[1.1] tracking-tight sm:text-[2.45rem] md:text-[3.1rem] lg:text-[3.3rem]">
-            Great Hiring Doesn&apos;t Wait.
-            <span className="mt-2 block text-white/75">It Happens In Real Time.</span>
+            WhatsApp Recruiting with
+            <span className="mt-2 block text-white/75">AI Voice Follow-ups</span>
           </h1>
           <p className="mt-6 max-w-xl text-base leading-relaxed text-white/70 md:text-lg">
-            Exceptional candidates don&apos;t wait days for conversations to begin. They expect
-            hiring experiences that are immediate, contextual, conversational, and meaningful.
+            Engage candidates on WhatsApp with AI voice call handoffs, timed follow-ups and reply
+            tracking so no candidate drops off.
           </p>
           <p className="mt-4 max-w-xl text-base leading-relaxed text-white/70 md:text-lg">
-            Modern organizations don&apos;t lose talent because they lack messaging platforms. They
-            lose talent because hiring momentum breaks between conversations.
-          </p>
-          <p className="mt-8 text-lg font-semibold tracking-tight md:text-xl">
-            Welcome To Real-Time Hiring Intelligence™.
-            <span className="mt-1 block text-base font-medium text-[#8eb0ff] md:text-lg">
-              Built for the future of Human + AI Hiring.
-            </span>
+            When chats stall, voice agents continue in Hindi, English and regional languages —
+            transcripts sync to your ATS while recruiters stay in charge of every handoff.
           </p>
 
           <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-            <BookDemoLink className={primaryCtaClass}>Book Enterprise Demo</BookDemoLink>
-            <Link href="#real-time-hiring" className={secondaryCtaClass}>
-              Explore Real Time Hiring™
+            <Link href="/ai-voice-recruiter" className={primaryCtaClass}>
+              AI Voice Recruiter
             </Link>
-            <Link href="/demo" className={ghostCtaClass}>
-              See Huntlo In Action
+            <Link href="/platform/voice-ai" className={secondaryCtaClass}>
+              Voice AI Platform
             </Link>
+            <BookDemoLink className={ghostCtaClass}>Book Enterprise Demo</BookDemoLink>
           </div>
         </motion.div>
 

@@ -30,22 +30,29 @@ export function AiRecruitmentAutomationRpoHero({
             US Market
           </p>
           <h1 className="mt-5 max-w-xl text-[2rem] font-bold leading-[1.1] tracking-tight text-[#141b2b] sm:text-[2.45rem] md:text-[3.1rem] lg:text-[3.3rem]">
-            When You Recruit for Multiple Clients, Workflow Consistency Becomes a
-            <br />
-            Competitive Advantage.
+            AI recruitment automation for RPO providers
           </h1>
           <p className="mt-6 max-w-xl text-base leading-relaxed text-[#434654] md:text-lg">
-            Recruitment process outsourcing providers operate inside an unusual
-            combination of responsibilities. They must understand the hiring
-            priorities of their clients, maintain candidate relationships,
-            coordinate recruiting teams and deliver a consistent service across
-            different programs.
+            Run consistent screening calls, follow-ups and scheduling across every RPO client
+            program with AI voice agents and per-client workflows.
           </p>
           <p className="mt-4 max-w-xl text-base leading-relaxed text-[#434654] md:text-lg">
-            AI recruitment workflow automation for RPO providers focuses on
-            coordinating repetitive recruitment activities across defined client
-            programs while preserving program-specific rules and human
-            accountability.
+            AI voice agents run on{" "}
+            <Link
+              href="/ai-voice-recruiter"
+              className="font-semibold text-[#0050cb] underline-offset-2 hover:underline"
+            >
+              AI Voice Recruiter
+            </Link>{" "}
+            and{" "}
+            <Link
+              href="/platform/voice-ai"
+              className="font-semibold text-[#0050cb] underline-offset-2 hover:underline"
+            >
+              Voice AI infrastructure
+            </Link>{" "}
+            so screening calls, follow-ups and scheduling stay consistent across every client
+            program you operate.
           </p>
 
           <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
@@ -75,9 +82,6 @@ export function AiRecruitmentAutomationRpoHero({
                     Separate workflows, shared oversight layer
                   </p>
                 </div>
-                <span className="rounded-full border border-[#d7e3f4] bg-[#f0f5ff] px-2.5 py-1 text-[0.6rem] font-semibold uppercase tracking-[0.12em] text-[#0050cb]">
-                  Illustrative
-                </span>
               </div>
               <ol className="mt-5 space-y-0">
                 {[1, 2, 3].map((index) => (

@@ -8,10 +8,12 @@ import {
   AI_INTERVIEW_WORKFLOW_AUTOMATION_SEO,
   aiInterviewWorkflowAutomationMetadata,
 } from "@/lib/aiInterviewWorkflowAutomation";
-import { breadcrumbJsonLd, faqPageJsonLd, featureSoftwareApplicationJsonLd, webPageJsonLd } from "@/lib/jsonLd";
-import { absoluteUrl, OG_IMAGES } from "@/lib/siteMetadata";
+import { faqPageJsonLd, schemaDisplayName, voiceServiceGraphJsonLd } from "@/lib/jsonLd";
+import { absoluteUrl } from "@/lib/siteMetadata";
 
 export const metadata: Metadata = aiInterviewWorkflowAutomationMetadata();
+
+const schemaName = schemaDisplayName(AI_INTERVIEW_WORKFLOW_AUTOMATION_SEO.title);
 
 export default function AiInterviewWorkflowAutomationRoutePage() {
   const pageUrl = absoluteUrl(AI_INTERVIEW_WORKFLOW_AUTOMATION_PATH);
@@ -20,26 +22,18 @@ export default function AiInterviewWorkflowAutomationRoutePage() {
     <>
       <JsonLd
         data={[
-          webPageJsonLd({
-            name: AI_INTERVIEW_WORKFLOW_AUTOMATION_SEO.title,
-            description: AI_INTERVIEW_WORKFLOW_AUTOMATION_SEO.description,
+          voiceServiceGraphJsonLd({
+            pageId: `${pageUrl}#webpage`,
             url: pageUrl,
-            primaryImageOfPage: OG_IMAGES.platform,
-            aboutName: "AI interview workflow automation",
-            mainEntityName: "Huntlo AI Interview Workflow Automation",
-            aboutSoftware: true,
-          }),
-          breadcrumbJsonLd([
-            { name: "Home", href: "/" },
-            {
-              name: "AI Interview Workflow Automation",
-              href: AI_INTERVIEW_WORKFLOW_AUTOMATION_PATH,
-            },
-          ]),
-          featureSoftwareApplicationJsonLd({
-            name: "Huntlo AI Interview Workflow Automation",
+            name: schemaName,
             description: AI_INTERVIEW_WORKFLOW_AUTOMATION_SEO.description,
-            url: pageUrl,
+            serviceType: "interview workflow automation",
+            areaServed: "United States",
+            breadcrumbs: [
+              { name: "Home", item: absoluteUrl("/") },
+              { name: "United States", item: absoluteUrl("/us") },
+              { name: schemaName, item: pageUrl },
+            ],
           }),
           faqPageJsonLd([...AI_INTERVIEW_WORKFLOW_AUTOMATION_FAQS]),
         ]}

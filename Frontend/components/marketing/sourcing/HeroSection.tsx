@@ -62,12 +62,13 @@ export function HeroSection({ reduceMotion = false }: HeroSectionProps) {
               Huntlo AI Sourcing
             </p>
             <h1 className="mt-4 font-[family-name:var(--font-epilogue)] text-[2.15rem] font-bold leading-[1.08] tracking-tight text-[#141b2b] sm:text-[2.75rem] md:text-[3.25rem]">
-              Find Talent in Seconds - Just Describe the Role.
+              AI Candidate Sourcing in Plain Language
             </h1>
             <p className="mt-6 max-w-xl text-lg leading-relaxed text-[#434654] md:text-xl">
-              Stop wasting time manually sifting through profiles. Describe your ideal hire in
-              natural language and Huntlo&apos;s agentic AI returns a ranked list of best-fit
-              candidates from 50+ platforms - scored, enriched, and ready to engage.
+              Describe the role in plain language — no Boolean needed — and Huntlo searches 50+
+              platforms, ranks matches, and hands them straight to AI voice calls for screening in
+              Hindi, English and regional languages. Source → call → shortlist, with transcripts and
+              recruiters in charge of every advance.
             </p>
 
             <div className="mt-9 flex flex-col items-stretch gap-3 sm:flex-row sm:items-center">

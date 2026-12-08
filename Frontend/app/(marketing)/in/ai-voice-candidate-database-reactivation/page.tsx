@@ -4,42 +4,32 @@ import { AiVoiceCandidateDatabaseReactivationPage } from "@/components/landing/a
 import { JsonLd } from "@/components/seo/JsonLd";
 import {
   AI_VOICE_CANDIDATE_DATABASE_REACTIVATION_FAQS,
-  AI_VOICE_CANDIDATE_DATABASE_REACTIVATION_PATH,
   AI_VOICE_CANDIDATE_DATABASE_REACTIVATION_SEO,
   aiVoiceCandidateDatabaseReactivationMetadata,
 } from "@/lib/aiVoiceCandidateDatabaseReactivation";
-import { breadcrumbJsonLd, faqPageJsonLd, featureSoftwareApplicationJsonLd, webPageJsonLd } from "@/lib/jsonLd";
-import { absoluteUrl, OG_IMAGES } from "@/lib/siteMetadata";
+import { faqPageJsonLd, schemaDisplayName, voiceProductGraphJsonLd } from "@/lib/jsonLd";
 
 export const metadata: Metadata = aiVoiceCandidateDatabaseReactivationMetadata();
 
-export default function AiVoiceCandidateDatabaseReactivationRoutePage() {
-  const pageUrl = absoluteUrl(AI_VOICE_CANDIDATE_DATABASE_REACTIVATION_PATH);
+const schemaName = schemaDisplayName(AI_VOICE_CANDIDATE_DATABASE_REACTIVATION_SEO.title);
 
+export default function AiVoiceCandidateDatabaseReactivationRoutePage() {
   return (
     <>
       <JsonLd
         data={[
-          webPageJsonLd({
-            name: AI_VOICE_CANDIDATE_DATABASE_REACTIVATION_SEO.title,
+          voiceProductGraphJsonLd({
+            pageId: "https://www.huntlo.ai/in/ai-voice-candidate-database-reactivation#webpage",
+            url: "https://www.huntlo.ai/in/ai-voice-candidate-database-reactivation",
+            name: schemaName,
             description: AI_VOICE_CANDIDATE_DATABASE_REACTIVATION_SEO.description,
-            url: pageUrl,
-            primaryImageOfPage: OG_IMAGES.platform,
-            aboutName: "AI voice candidate database reactivation",
-            mainEntityName: "Huntlo AI Voice Candidate Database Reactivation",
-            aboutSoftware: true,
-          }),
-          breadcrumbJsonLd([
-            { name: "Home", href: "/" },
-            {
-              name: "AI Voice Candidate Database Reactivation",
-              href: AI_VOICE_CANDIDATE_DATABASE_REACTIVATION_PATH,
-            },
-          ]),
-          featureSoftwareApplicationJsonLd({
-            name: "Huntlo AI Voice Candidate Database Reactivation",
-            description: AI_VOICE_CANDIDATE_DATABASE_REACTIVATION_SEO.description,
-            url: pageUrl,
+            breadcrumbs: [
+              { name: "Home", item: "https://www.huntlo.ai/" },
+              {
+                name: schemaName,
+                item: "https://www.huntlo.ai/in/ai-voice-candidate-database-reactivation",
+              },
+            ],
           }),
           faqPageJsonLd([...AI_VOICE_CANDIDATE_DATABASE_REACTIVATION_FAQS]),
         ]}

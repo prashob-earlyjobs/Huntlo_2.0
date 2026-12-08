@@ -5,19 +5,15 @@ export const AI_RECRUITER_PRODUCTIVITY_PATH = "/us/ai-recruiter-productivity-sof
 export const AI_RECRUITER_PRODUCTIVITY_SEO = {
   title: "AI Recruiter Productivity Software | Huntlo",
   description:
-    "Explore AI recruiter productivity software for reducing repetitive coordination, organizing candidate engagement, and improving recruiting workflows.",
-  ogTitle: "Your Recruiters Were Hired to Recruit. Not to Chase Every Workflow Update.",
-  ogDescription:
-    "AI recruiter productivity software uses AI-assisted workflows to help recruiters organize repetitive activities, coordinate next steps, and maintain visibility into their recruitment work.",
+    "Give recruiters hours back: AI voice agents handle screening calls, scheduling and follow-ups while recruiters focus on closing hires.",
 } as const;
 
 export function aiRecruiterProductivityMetadata() {
   return buildPageMetadata({
     title: AI_RECRUITER_PRODUCTIVITY_SEO.title,
     description: AI_RECRUITER_PRODUCTIVITY_SEO.description,
-    ogTitle: AI_RECRUITER_PRODUCTIVITY_SEO.ogTitle,
-    ogDescription: AI_RECRUITER_PRODUCTIVITY_SEO.ogDescription,
-    ogImage: OG_IMAGES.platform,
+    ogImage: OG_IMAGES.usAiRecruiterProductivitySoftware,
+    ogImageAlt: "AI Recruiter Productivity Software — Huntlo",
     path: AI_RECRUITER_PRODUCTIVITY_PATH,
   });
 }
@@ -155,6 +151,8 @@ export const AI_RECRUITER_PRODUCTIVITY_FAQS = [
 ] as const;
 
 export const INTERNAL_LINKS = [
+  { label: "AI Voice Recruiter", href: "/ai-voice-recruiter" },
+  { label: "Voice AI Infrastructure", href: "/platform/voice-ai" },
   { label: "AI Recruiting Operations Automation", href: "/us/ai-recruiting-operations-automation" },
   { label: "AI Recruiting Agents", href: "/us/ai-recruiting-agents" },
   { label: "AI Recruiting Workflow Orchestration", href: "/us/ai-recruiting-workflow-orchestration" },

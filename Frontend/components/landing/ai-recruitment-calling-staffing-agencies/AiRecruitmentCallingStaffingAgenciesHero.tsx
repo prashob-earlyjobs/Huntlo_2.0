@@ -32,12 +32,23 @@ export function AiRecruitmentCallingStaffingAgenciesHero({
             AI recruitment calling · Staffing agencies · India
           </p>
           <h1 className="mt-5 max-w-xl text-[2rem] font-bold leading-[1.12] tracking-tight text-[#141b2b] sm:text-[2.35rem] md:text-[2.9rem]">
-            Your Recruiters Should Be Closing Hiring Requirements, Not Repeating the Same First
-            Call.
+            AI recruitment calling system for India
           </h1>
           <p className="mt-6 max-w-xl text-base leading-relaxed text-[#5b6478] md:text-lg">
-            AI recruitment calling can help staffing agencies organize repetitive first-contact
-            conversations and create a clearer handoff from candidate outreach to recruiter action.
+            Run high-volume recruitment calls with AI voice agents in Hindi, English and
+            regional languages. Transcripts and recruiter review are built in before
+            consultants take the next step.
+          </p>
+          <p className="mt-4 max-w-xl text-base leading-relaxed text-[#5b6478] md:text-lg">
+            Built on{" "}
+            <Link href="/ai-voice-recruiter" className="font-semibold text-[#0050cb] underline-offset-2 hover:underline">
+              AI Voice Recruiter
+            </Link>{" "}
+            and{" "}
+            <Link href="/platform/voice-ai" className="font-semibold text-[#0050cb] underline-offset-2 hover:underline">
+              Voice AI
+            </Link>{" "}
+            for high-volume agency outreach.
           </p>
           <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
             <Link href="/ai-voice-recruiter" className={primaryCtaClass}>

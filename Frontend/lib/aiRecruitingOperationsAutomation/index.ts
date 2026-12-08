@@ -6,19 +6,15 @@ export const AI_RECRUITING_OPERATIONS_AUTOMATION_PATH =
 export const AI_RECRUITING_OPERATIONS_AUTOMATION_SEO = {
   title: "AI Recruiting Operations Automation | Huntlo",
   description:
-    "Explore AI recruiting operations automation for coordinating candidate workflows, recruiter handoffs, follow-ups, and process visibility.",
-  ogTitle: "Recruiting Operations Should Be the System That Keeps Hiring Moving.",
-  ogDescription:
-    "AI recruiting operations automation focuses on making the activities between recruiting stages more coordinated, visible, and manageable.",
+    "Automate recruiting operations: AI calls, handoffs, follow-ups and status visibility across every requisition, built for TA ops leaders.",
 } as const;
 
 export function aiRecruitingOperationsAutomationMetadata() {
   return buildPageMetadata({
     title: AI_RECRUITING_OPERATIONS_AUTOMATION_SEO.title,
     description: AI_RECRUITING_OPERATIONS_AUTOMATION_SEO.description,
-    ogTitle: AI_RECRUITING_OPERATIONS_AUTOMATION_SEO.ogTitle,
-    ogDescription: AI_RECRUITING_OPERATIONS_AUTOMATION_SEO.ogDescription,
-    ogImage: OG_IMAGES.platform,
+    ogImage: OG_IMAGES.usAiRecruitingOperationsAutomation,
+    ogImageAlt: "AI Recruiting Operations Automation — Huntlo",
     path: AI_RECRUITING_OPERATIONS_AUTOMATION_PATH,
   });
 }
@@ -75,6 +71,8 @@ export const OPERATIONS_WORKFLOW_STAGES = [
 ] as const;
 
 export const OPERATIONS_INTERNAL_LINKS = [
+  { label: "AI Voice Recruiter", href: "/ai-voice-recruiter" },
+  { label: "Voice AI Infrastructure", href: "/platform/voice-ai" },
   {
     label: "AI Recruiting Workflow Orchestration",
     href: "/us/ai-recruiting-workflow-orchestration",

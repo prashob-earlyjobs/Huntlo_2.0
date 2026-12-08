@@ -39,32 +39,29 @@ export function AiInterviewWorkflowAutomationHero({
           transition={{ duration: 0.5 }}
         >
           <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#2563eb]">
-            United States
+            US Market
           </p>
           <h1 className="mt-5 max-w-xl text-[2rem] font-bold leading-[1.12] tracking-tight text-[#0b1220] sm:text-[2.4rem] md:text-[3rem]">
-            Scheduling the Interview Is Only One Part of the Interview Workflow.
+            AI interview workflow automation
           </h1>
           <p className="mt-6 max-w-xl text-base leading-relaxed text-[#5b6478] md:text-lg">
-            A candidate completes an initial screening and is ready for the next
-            stage. The recruiter needs to coordinate with the hiring manager,
-            communicate interview details, confirm attendance, and maintain the
-            candidate&apos;s progress. After the interview, additional actions
-            may be required. Feedback needs to be collected. A second interview
-            may need to be arranged. The candidate may request an update. A
-            hiring manager may need more information before deciding what
-            happens next. Each stage involves a handoff. When those handoffs
-            depend on manual reminders and disconnected tools, the process can
-            become slow and inconsistent.
+            Automate interview workflows with AI voice confirmations, reminders,
+            panel coordination and structured feedback collection. Huntlo
+            coordinates prep, attendance checks, interviewer follow-ups and
+            candidate updates across your interview stages—while recruiters keep
+            evaluation authority and hiring decisions.
           </p>
           <p className="mt-4 max-w-xl text-base leading-relaxed text-[#5b6478] md:text-lg">
-            <strong className="font-semibold text-[#0b1220]">
-              AI interview workflow automation
-            </strong>{" "}
-            focuses on coordinating the activities surrounding interviews, from
-            preparation and communication to follow-up and next-stage routing.
-            It is broader than calendar scheduling. The goal is to make the
-            interview process easier to manage while preserving human
-            responsibility for evaluation and decisions.
+            Run confirmations and reminders through{" "}
+            <Link href="/ai-voice-recruiter" className="font-semibold text-[#2563eb] underline-offset-2 hover:underline">
+              AI Voice Recruiter
+            </Link>{" "}
+            and{" "}
+            <Link href="/platform/voice-ai" className="font-semibold text-[#2563eb] underline-offset-2 hover:underline">
+              Voice AI
+            </Link>{" "}
+            so operational handoffs stay on one timeline from screening through
+            final feedback.
           </p>
 
           <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
@@ -99,9 +96,6 @@ export function AiInterviewWorkflowAutomationHero({
                     End-to-end handoffs across three roles
                   </p>
                 </div>
-                <span className="rounded-full border border-[#e2e8f0] bg-white px-2.5 py-1 text-[0.6rem] font-semibold uppercase tracking-[0.12em] text-[#2563eb]">
-                  Illustrative
-                </span>
               </div>
               <ol className="divide-y divide-[#e8eef7]">
                 {LIFECYCLE.map((item, index) => (

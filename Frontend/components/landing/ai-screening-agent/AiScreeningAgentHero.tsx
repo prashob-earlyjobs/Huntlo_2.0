@@ -27,36 +27,29 @@ export function AiScreeningAgentHero({ reduceMotion }: AiScreeningAgentHeroProps
           transition={{ duration: 0.5 }}
         >
           <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#8eb0ff]">
-            Hiring Decision Intelligence
+            AI Screening Agent
           </p>
           <h1 className="mt-5 max-w-xl text-[2rem] font-bold leading-[1.12] tracking-tight sm:text-[2.35rem] md:text-[3rem] lg:text-[3.25rem]">
-            Great candidates shouldn&apos;t be filtered faster.
-            <span className="mt-2 block text-white/75">They should be better understood.</span>
+            AI Screening Agent for
+            <span className="mt-2 block text-white/75">Phone Screens</span>
           </h1>
           <p className="mt-6 max-w-xl text-base leading-relaxed text-white/70 md:text-lg">
-            Modern hiring isn&apos;t slowed down because organizations cannot screen candidates.
-            It&apos;s slowed down because hiring decisions are often made without sufficient
-            context, intelligence, and business alignment.
+            Huntlo&apos;s AI screening agent calls applicants, asks role-specific questions, checks
+            availability and pay, then scores and shortlists with transcripts.
           </p>
           <p className="mt-4 max-w-xl text-base leading-relaxed text-white/70 md:text-lg">
-            The future of recruiting isn&apos;t becoming screening driven. It&apos;s becoming
-            intelligence driven.
-          </p>
-          <p className="mt-8 text-lg font-semibold tracking-tight md:text-xl">
-            Welcome to Hiring Decision Intelligence.
-            <span className="mt-1 block text-base font-medium text-[#8eb0ff] md:text-lg">
-              Built for the future of Human + AI Hiring.
-            </span>
+            Calls run in Hindi, English and regional languages — recruiters review transcripts, edit
+            scores, and approve every shortlist before it reaches the hiring manager.
           </p>
 
           <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-            <Link href="/talent-intelligence" className={primaryCtaClass}>
-              Explore Hiring Intelligence
+            <Link href="/ai-voice-recruiter" className={primaryCtaClass}>
+              AI Voice Recruiter
             </Link>
-            <BookDemoLink className={secondaryCtaClass}>Book Demo</BookDemoLink>
-            <Link href="/demo" className={ghostCtaClass}>
-              See Huntlo In Action
+            <Link href="/platform/voice-ai" className={secondaryCtaClass}>
+              Voice AI Platform
             </Link>
+            <BookDemoLink className={ghostCtaClass}>Book Demo</BookDemoLink>
           </div>
         </motion.div>
 

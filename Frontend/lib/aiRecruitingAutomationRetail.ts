@@ -6,19 +6,15 @@ export const AI_RECRUITING_AUTOMATION_RETAIL_PATH =
 export const AI_RECRUITING_AUTOMATION_RETAIL_SEO = {
   title: "AI Recruiting Automation for Retail Hiring | Huntlo",
   description:
-    "Explore AI recruiting workflows for retail employers coordinating high-volume candidate engagement, interview scheduling and store-level hiring.",
-  ogTitle: "Every Store Needs People. Your Recruiting Process Needs to Keep Up.",
-  ogDescription:
-    "AI recruiting automation for retail hiring helps organizations structure recurring recruitment activities across stores, candidate groups and hiring teams while preserving local hiring decisions.",
+    "Screen and schedule retail applicants fast with AI voice calls and texts that check shifts, store location and availability, store by store.",
 } as const;
 
 export function aiRecruitingAutomationRetailMetadata() {
   return buildPageMetadata({
     title: AI_RECRUITING_AUTOMATION_RETAIL_SEO.title,
     description: AI_RECRUITING_AUTOMATION_RETAIL_SEO.description,
-    ogTitle: AI_RECRUITING_AUTOMATION_RETAIL_SEO.ogTitle,
-    ogDescription: AI_RECRUITING_AUTOMATION_RETAIL_SEO.ogDescription,
-    ogImage: OG_IMAGES.platform,
+    ogImage: OG_IMAGES.usAiRecruitingAutomationRetail,
+    ogImageAlt: "AI Recruiting Automation for Retail Hiring — Huntlo",
     path: AI_RECRUITING_AUTOMATION_RETAIL_PATH,
   });
 }
@@ -74,6 +70,8 @@ export const RETAIL_HIRING_WORKFLOW_STAGES = [
 ] as const;
 
 export const RETAIL_HIRING_INTERNAL_LINKS = [
+  { label: "AI Voice Recruiter", href: "/ai-voice-recruiter" },
+  { label: "Voice AI Infrastructure", href: "/platform/voice-ai" },
   {
     label: "AI Recruiting Automation for Multi-Location Hiring",
     href: "/us/ai-recruiting-automation-multi-location",

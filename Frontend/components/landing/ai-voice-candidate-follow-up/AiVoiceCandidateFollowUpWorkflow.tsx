@@ -18,10 +18,7 @@ export function AiVoiceCandidateFollowUpWorkflow({
           <h2 className="text-[1.75rem] font-bold tracking-tight text-[#141b2b] sm:text-[2.25rem]">
             A Practical Voice Follow-Up Workflow
           </h2>
-          <p className="mt-6 max-w-xl mx-auto text-base leading-relaxed text-[#434654] md:text-lg">
-            The precise degree of automation must be verified against
-            Huntlo&apos;s current capabilities.
-          </p>
+          
         </div>
 
         <div className="mt-16">

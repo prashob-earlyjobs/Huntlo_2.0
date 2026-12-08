@@ -37,16 +37,16 @@ export function AgenticHiringHero({ reduceMotion }: AgenticHiringHeroProps) {
         >
           <PlatformBreadcrumb current="Agentic Hiring" />
           <p className="text-xs font-semibold uppercase tracking-[0.26em] text-[#8eb0ff]">
-            Manifesto · Agentic Hiring™
+            Manifesto · Agentic Hiring
           </p>
           <h1 className="mt-5 max-w-xl text-[2.05rem] font-bold leading-[1.08] tracking-tight sm:text-[2.55rem] md:text-[3.1rem] lg:text-[3.3rem]">
-            Hiring isn&apos;t becoming automated.
-            <span className="mt-2 block text-[#8eb0ff]">It&apos;s becoming agentic.</span>
+            Agentic Hiring: AI Agents +
+            <span className="mt-2 block text-[#8eb0ff]">Recruiters Together</span>
           </h1>
           <p className="mt-5 max-w-xl text-base leading-relaxed text-white/70 md:text-lg">
-            Agentic Hiring combines AI agents with recruiter judgment so talent discovery,
-            candidate conversations and workflow coordination keep moving without removing people
-            from hiring decisions.
+            Agentic hiring lets AI agents call, screen and schedule candidates while recruiters make
+            the decisions. Huntlo puts it to work in voice-first hiring — Hindi, English and
+            regional languages, with transcripts and humans approving every consequential step.
           </p>
 
           <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">

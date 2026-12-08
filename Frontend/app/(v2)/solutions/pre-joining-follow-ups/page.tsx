@@ -10,8 +10,8 @@ import {
   preJoiningEngagementPageUrl,
 } from "@/lib/agents/preJoiningEngagement";
 import { isIndexableCapability } from "@/lib/agents/types";
-import { breadcrumbJsonLd, faqPageJsonLd, webPageJsonLd } from "@/lib/jsonLd";
-import { OG_IMAGES } from "@/lib/siteMetadata";
+import { faqPageJsonLd, voiceServiceGraphJsonLd } from "@/lib/jsonLd";
+import { absoluteUrl } from "@/lib/siteMetadata";
 
 export const metadata: Metadata = preJoiningEngagementMetadata();
 
@@ -27,20 +27,17 @@ export default function SolutionsPreJoiningFollowUpsPage() {
       {indexable ? (
         <JsonLd
           data={[
-            webPageJsonLd({
+            voiceServiceGraphJsonLd({
+              pageId: `${pageUrl}#webpage`,
+              url: pageUrl,
               name: PRE_JOINING_ENGAGEMENT_SEO.title,
               description: PRE_JOINING_ENGAGEMENT_SEO.description,
-              url: pageUrl,
-              primaryImageOfPage: OG_IMAGES.platform,
-              aboutName: "Pre-Joining Engagement",
-              mainEntityName: "Huntlo Pre-Joining Engagement",
-            }),
-            breadcrumbJsonLd(
-              config.breadcrumbs.map((item) => ({
+              serviceType: "AI Pre-Joining Follow-up Calls",
+              breadcrumbs: config.breadcrumbs.map((item) => ({
                 name: item.name,
-                href: item.href,
-              }))
-            ),
+                item: absoluteUrl(item.href),
+              })),
+            }),
             faqPageJsonLd([...config.faqs]),
           ]}
         />

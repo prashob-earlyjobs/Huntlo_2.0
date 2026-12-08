@@ -5,9 +5,9 @@ import { V2_HOME_PATH } from "@/lib/v2Nav";
 export const CANDIDATE_SOURCING_PATH = "/solutions/candidate-sourcing";
 
 export const CANDIDATE_SOURCING_SEO = {
-  title: "AI Candidate Sourcing Platform | Huntlo",
+  title: "AI Candidate Sourcing with Voice Outreach | Huntlo",
   description:
-    "Discover relevant profiles, build shortlists and connect candidate sourcing to engagement with Huntlo.",
+    "Source candidates across platforms and immediately trigger AI voice or WhatsApp outreach so interest is confirmed before a recruiter steps in.",
 } as const;
 
 export const CANDIDATE_SOURCING: PlatformModuleConfig = {
@@ -20,9 +20,9 @@ export const CANDIDATE_SOURCING: PlatformModuleConfig = {
     { name: "Candidate Sourcing", href: CANDIDATE_SOURCING_PATH },
   ],
   eyebrow: "Huntlo · Candidate Sourcing",
-  h1: "Find relevant candidates. Keep the hiring conversation moving.",
+  h1: "AI Candidate Sourcing with Voice Outreach",
   heroBody:
-    "Search should lead somewhere. Huntlo AI Sourcing helps teams move from role requirements to candidate discovery, focused shortlists and meaningful outreach.",
+    "Source candidates across platforms and immediately trigger AI voice or WhatsApp outreach in Hindi, English and regional languages — so interest is confirmed before a recruiter steps in. Huntlo helps teams move from role requirements to discovery, shortlists and voice-first engagement, with transcripts and response status ready for recruiter review when it is time to call.",
   heroPills: [
     { icon: "search", label: "Discover" },
     { icon: "users", label: "Shortlist" },
@@ -113,9 +113,10 @@ export const CANDIDATE_SOURCING: PlatformModuleConfig = {
   finalCtaBody:
     "Share your role volume, sourcing workflow or shortlist process and review verified product capabilities with the Huntlo team.",
   related: [
+    { label: "AI Voice Recruiter", href: "/ai-voice-recruiter" },
+    { label: "Huntlo Voice AI", href: "/platform/voice-ai" },
     { label: "AI Sourcing (verified)", href: "/sourcing" },
     { label: "AI Engagement", href: "/platform/ai-engagement" },
-    { label: "Huntlo Voice AI", href: "/platform/voice-ai" },
   ],
   aboutName: "Huntlo Candidate Sourcing",
 };
@@ -125,7 +126,8 @@ export function candidateSourcingMetadata() {
     title: CANDIDATE_SOURCING_SEO.title,
     description: CANDIDATE_SOURCING_SEO.description,
     path: CANDIDATE_SOURCING_PATH,
-    ogImage: OG_IMAGES.solutions,
+    ogImage: OG_IMAGES.solutionsCandidateSourcing,
+    ogImageAlt: "AI Candidate Sourcing with Voice Outreach — Huntlo",
   });
 }
 

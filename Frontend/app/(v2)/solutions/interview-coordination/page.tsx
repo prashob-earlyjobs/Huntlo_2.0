@@ -10,8 +10,8 @@ import {
   interviewSchedulingAgentPageUrl,
 } from "@/lib/agents/interviewSchedulingAgent";
 import { isIndexableCapability } from "@/lib/agents/types";
-import { breadcrumbJsonLd, faqPageJsonLd, webPageJsonLd } from "@/lib/jsonLd";
-import { OG_IMAGES } from "@/lib/siteMetadata";
+import { faqPageJsonLd, voiceServiceGraphJsonLd } from "@/lib/jsonLd";
+import { absoluteUrl } from "@/lib/siteMetadata";
 
 export const metadata: Metadata = interviewSchedulingAgentMetadata();
 
@@ -27,20 +27,17 @@ export default function SolutionsInterviewCoordinationPage() {
       {indexable ? (
         <JsonLd
           data={[
-            webPageJsonLd({
+            voiceServiceGraphJsonLd({
+              pageId: `${pageUrl}#webpage`,
+              url: pageUrl,
               name: INTERVIEW_SCHEDULING_AGENT_SEO.title,
               description: INTERVIEW_SCHEDULING_AGENT_SEO.description,
-              url: pageUrl,
-              primaryImageOfPage: OG_IMAGES.platform,
-              aboutName: "Interview Scheduling Agent",
-              mainEntityName: "Huntlo Interview Scheduling Agent",
-            }),
-            breadcrumbJsonLd(
-              config.breadcrumbs.map((item) => ({
+              serviceType: "AI Interview Coordination & Voice Reminders",
+              breadcrumbs: config.breadcrumbs.map((item) => ({
                 name: item.name,
-                href: item.href,
-              }))
-            ),
+                item: absoluteUrl(item.href),
+              })),
+            }),
             faqPageJsonLd([...config.faqs]),
           ]}
         />

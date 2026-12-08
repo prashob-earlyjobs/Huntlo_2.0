@@ -4,21 +4,17 @@ export const AI_RECRUITING_AUTOMATION_MANUFACTURING_PATH =
   "/us/ai-recruiting-automation-manufacturing";
 
 export const AI_RECRUITING_AUTOMATION_MANUFACTURING_SEO = {
-  title: "AI Recruiting Automation for Manufacturing Hiring | Huntlo",
+  title: "AI Recruiting Automation for Manufacturing | Huntlo",
   description:
-    "Explore AI recruiting workflows for manufacturing employers managing plant-level hiring, candidate engagement, screening coordination, and interviews.",
-  ogTitle: "Your Production Schedule Moves Fast. Your Hiring Workflow Should Keep Up.",
-  ogDescription:
-    "AI recruiting automation for manufacturing helps organizations design coordinated recruitment workflows around plant-level hiring requirements, candidate communication, and operational handoffs.",
+    "Hire plant and production workers faster: AI voice calls check shift, location and availability, then schedule interviews across every site.",
 } as const;
 
 export function aiRecruitingAutomationManufacturingMetadata() {
   return buildPageMetadata({
     title: AI_RECRUITING_AUTOMATION_MANUFACTURING_SEO.title,
     description: AI_RECRUITING_AUTOMATION_MANUFACTURING_SEO.description,
-    ogTitle: AI_RECRUITING_AUTOMATION_MANUFACTURING_SEO.ogTitle,
-    ogDescription: AI_RECRUITING_AUTOMATION_MANUFACTURING_SEO.ogDescription,
-    ogImage: OG_IMAGES.platform,
+    ogImage: OG_IMAGES.usAiRecruitingAutomationManufacturing,
+    ogImageAlt: "AI Recruiting Automation for Manufacturing — Huntlo",
     path: AI_RECRUITING_AUTOMATION_MANUFACTURING_PATH,
   });
 }
@@ -75,6 +71,8 @@ export const MANUFACTURING_HIRING_WORKFLOW_STAGES = [
 ] as const;
 
 export const MANUFACTURING_HIRING_INTERNAL_LINKS = [
+  { label: "AI Voice Recruiter", href: "/ai-voice-recruiter" },
+  { label: "Voice AI Infrastructure", href: "/platform/voice-ai" },
   {
     label: "AI Recruiting Automation for Multi-Location Hiring",
     href: "/us/ai-recruiting-automation-multi-location",

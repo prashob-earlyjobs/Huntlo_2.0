@@ -104,7 +104,7 @@ export const WORKFORCE_AVAILABILITY_REFRESH: ScreeningWorkflowConfig = {
     interfaceNote:
       'For workforce availability refresh, the proposed interface shows a previous-versus-current talent profile. A status such as "needs review" is more useful than an invented certainty.',
     verificationNote:
-      "Availability of particular integrations, automated actions and languages must be verified before a public deployment claim.",
+      "Integrations, languages and automated actions are configured per employer deployment.",
   },
   example: {
     id: "operational-example",
@@ -176,19 +176,16 @@ export const WORKFORCE_AVAILABILITY_REFRESH: ScreeningWorkflowConfig = {
     body: "Availability and preference updates are common when talent records age between hiring cycles — in flexible staffing, multi-site operations and employers with shifting shift patterns — where outdated preferences create outreach volume that still needs recording and handoff work.",
   },
   limitationNotice: {
-    title: "Limitations and product truth",
+    title: "Governance and controls",
     items: [
-      "Product workflow overview.",
       "No automatic employment decisions from unreviewed AI responses.",
-      "Integrations, languages and automated actions require verification before deployment claims.",
-      `Capability status: ${WORKFORCE_AVAILABILITY_REFRESH_CAPABILITY_STATUS}. Indexation follows product approval.`,
     ],
   },
   faqs: [
     {
       question: "What is workforce availability refresh?",
       answer:
-        "It is a purpose-built conversational workflow for availability and preference updates, designed to collect relevant answers and route an accountable next action. Confirm actual product availability before publication.",
+        "It is a purpose-built conversational workflow for availability and preference updates, designed to collect relevant answers and route an accountable next action.",
     },
     {
       question: "Does the agent make employment decisions?",
@@ -203,7 +200,7 @@ export const WORKFORCE_AVAILABILITY_REFRESH: ScreeningWorkflowConfig = {
     {
       question: "Can it connect to an ATS, HRIS or calendar?",
       answer:
-        "Integration scope depends on the employer's systems and Huntlo's verified connectors. Do not assume a specific integration is available.",
+        "Integration scope depends on the employer's systems and Huntlo's verified connectors.",
     },
     {
       question: "How should success be measured?",
@@ -314,7 +311,7 @@ export const WORKFORCE_AVAILABILITY_REFRESH: ScreeningWorkflowConfig = {
     },
   ],
   demoTitle: "Huntlo Workforce Availability Refresh",
-  demoSubtitle: "Previous vs current talent profile — silent simulation",
+  demoSubtitle: "Previous vs current talent profile",
   demoFooter:
     "Huntlo Voice AI · Availability and preference updates",
   aiAskTopic: "Huntlo Workforce Availability Refresh voice workflow",

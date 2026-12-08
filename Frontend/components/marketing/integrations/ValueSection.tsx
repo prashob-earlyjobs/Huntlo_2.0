@@ -7,7 +7,7 @@ const benefits = [
   {
     icon: Mail,
     title: "Unified outreach",
-    description: "Email and messaging channels connected to your campaigns.",
+    description: "Voice, email and WhatsApp connected to your campaigns and ATS.",
   },
   {
     icon: Calendar,
@@ -17,12 +17,12 @@ const benefits = [
   {
     icon: MessageCircle,
     title: "Multi-channel engagement",
-    description: "Reach candidates where they respond — inbox or WhatsApp.",
+    description: "Reach candidates where they respond — phone, inbox or WhatsApp.",
   },
   {
     icon: Workflow,
     title: "One workspace",
-    description: "No switching between tools to run your hiring pipeline.",
+    description: "Calls, transcripts and outcomes sync where recruiters already work.",
   },
 ];
 

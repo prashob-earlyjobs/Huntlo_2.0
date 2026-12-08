@@ -3,21 +3,18 @@ import { buildPageMetadata, OG_IMAGES } from "@/lib/siteMetadata";
 export const AI_VOICE_INSIDE_SALES_HIRING_PATH = "/in/ai-voice-inside-sales-hiring";
 
 export const AI_VOICE_INSIDE_SALES_HIRING_SEO = {
-  title: "AI Voice Recruitment for Inside Sales Hiring | Huntlo",
+  title: "AI Voice Hiring for Inside Sales & Telecallers | Huntlo",
   description:
-    "Explore AI voice recruitment workflows for inside sales hiring, including candidate interest checks, initial screening, and interview coordination in India.",
-  ogTitle: "Inside Sales Hiring Needs More Than a Resume. It Starts With a Conversation.",
-  ogDescription:
-    "AI voice recruitment for inside sales hiring focuses on using structured automated conversations to support initial candidate outreach, role interest checks, and routine recruitment coordination.",
+    "Screen inside sales and telecaller candidates with AI voice calls that check communication, language and shift availability.",
 } as const;
 
 export function aiVoiceInsideSalesHiringMetadata() {
   return buildPageMetadata({
     title: AI_VOICE_INSIDE_SALES_HIRING_SEO.title,
     description: AI_VOICE_INSIDE_SALES_HIRING_SEO.description,
-    ogTitle: AI_VOICE_INSIDE_SALES_HIRING_SEO.ogTitle,
-    ogDescription: AI_VOICE_INSIDE_SALES_HIRING_SEO.ogDescription,
-    ogImage: OG_IMAGES.platform,
+    ogImage: OG_IMAGES.inAiVoiceInsideSalesHiring,
+    ogImageAlt:
+      "AI Voice Hiring for Inside Sales & Telecallers with voice waveform — Huntlo",
     path: AI_VOICE_INSIDE_SALES_HIRING_PATH,
   });
 }
@@ -153,6 +150,8 @@ export const AI_VOICE_INSIDE_SALES_HIRING_FAQS = [
 ] as const;
 
 export const INTERNAL_LINKS = [
+  { label: "AI Voice Recruiter", href: "/ai-voice-recruiter" },
+  { label: "Voice AI Infrastructure", href: "/platform/voice-ai" },
   { label: "AI Voice Recruitment for Field Sales Hiring", href: "/in/ai-voice-field-sales-hiring" },
   { label: "AI Voice Candidate Screening", href: "/in/ai-voice-candidate-screening" },
   { label: "AI Voice Interview Scheduling", href: "/in/ai-voice-interview-scheduling" },

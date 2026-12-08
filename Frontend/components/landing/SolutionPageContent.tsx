@@ -129,6 +129,37 @@ export function SolutionPageContent({ page }: Props) {
         </section>
       ) : null}
 
+      {page.id === "staffing-agencies" ? (
+        <section className="border-t border-[#c3c6d6]/20 bg-white px-4 py-12 md:px-8 lg:px-12">
+          <div className="mx-auto max-w-7xl">
+            <h2 className="text-xl font-bold tracking-tight text-[#141b2b]">
+              Related staffing & voice pages
+            </h2>
+            <ul className="mt-4 flex flex-wrap gap-3">
+              {[
+                { label: "AI Recruiting for Staffing Agencies", href: "/ai-recruiting-staffing-agencies" },
+                {
+                  label: "AI Recruitment Calling for Staffing Agencies",
+                  href: "/in/ai-recruitment-calling-staffing-agencies",
+                },
+                { label: "AI Voice Recruiter", href: "/ai-voice-recruiter" },
+                { label: "Platform Voice AI", href: "/platform/voice-ai" },
+                { label: "AI Voice Interviews", href: "/capabilities/ai-voice-interviews" },
+              ].map((link) => (
+                <li key={link.href}>
+                  <Link
+                    href={link.href}
+                    className="inline-flex rounded-full border border-[#c3c6d6]/50 bg-[#faf9ff] px-4 py-2 text-sm font-semibold text-[#141b2b] transition-colors hover:border-[#0050cb]/30 hover:text-[#0050cb]"
+                  >
+                    {link.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+      ) : null}
+
       {related.length > 0 ? (
         <section className="border-t border-[#c3c6d6]/20 bg-[#faf9ff] px-4 py-16 md:px-8 md:py-20 lg:px-12">
           <div className="mx-auto max-w-7xl">

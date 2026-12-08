@@ -4,10 +4,10 @@ export const MARKETING_PAGES = {
   about: {
     path: "/about",
     eyebrow: "Company",
-    title: "About Huntlo — Building Agentic AI Infrastructure for the Future of Recruiting",
+    title: "About Huntlo – Voice AI infrastructure.",
     description:
-      "Huntlo is agentic AI recruiting infrastructure — helping staffing agencies, enterprises & GCCs hire faster with autonomous AI agents.",
-    ogImage: OG_IMAGES.about,
+      "Huntlo builds AI voice agents that call, screen, schedule and follow up with candidates and employees, so recruiters stay in charge.",
+    ogImage: OG_IMAGES.aboutVoice,
   },
   careers: {
     path: "/careers",
@@ -20,10 +20,11 @@ export const MARKETING_PAGES = {
   contact: {
     path: "/contact",
     eyebrow: "Company",
-    title: "Contact Huntlo | Sales, Support & General Enquiries",
+    title: "Contact Huntlo | AI Voice Agents for Hiring",
     description:
-      "Contact Huntlo for product enquiries, AI voice solutions, partnerships, demos and general questions. Connect with our team.",
-    ogImage: OG_IMAGES.platform,
+      "Contact Huntlo to see AI voice agents for screening, scheduling and follow-ups. Book a demo or start a free trial.",
+    ogImage: OG_IMAGES.contactVoice,
+    useTitleAsIs: true,
   },
   faqs: {
     path: "/faqs",
@@ -36,18 +37,20 @@ export const MARKETING_PAGES = {
   documentation: {
     path: "/docs",
     eyebrow: "Resources",
-    title: "Documentation",
+    title: "Huntlo Documentation | AI Voice Agents",
     description:
-      "Product guides and reference for Huntlo sourcing, campaigns, outreach, and integrations.",
+      "Documentation for Huntlo AI voice agents, integrations, workflows and admin settings.",
     ogImage: OG_IMAGES.documentation,
+    robots: { index: false, follow: true },
+    useTitleAsIs: true,
   },
   resources: {
     path: "/resources",
-    eyebrow: "Huntlo · Resources Hub",
-    title: "Resources Hub | Huntlo",
+    eyebrow: "Huntlo · Resources",
+    title: "AI Hiring Resources & Guides | Huntlo",
     description:
-      "Explore Huntlo resources hub workflows, use cases and responsible next steps.",
-    ogImage: OG_IMAGES.resources,
+      "Guides, research and resources on AI voice agents, agentic hiring and building modern recruitment operations.",
+    ogImage: OG_IMAGES.resourcesAiHiring,
   },
   solutions: {
     path: "/solutions",
@@ -76,18 +79,18 @@ export const MARKETING_PAGES = {
   hiringOs: {
     path: "/hiring-os",
     eyebrow: "Category",
-    title: "AI Native Hiring Operating System — Huntlo Hiring OS",
+    title: "Hiring OS: One System for Human + AI Hiring | Huntlo",
     description:
-      "Hiring doesn't need another platform — it needs an operating system. Huntlo is the AI Native Hiring OS connecting AI Hiring Intelligence Infrastructure, Agentic Hiring, and Human + AI Hiring to better outcomes.",
-    ogImage: OG_IMAGES.platform,
+      "Huntlo's hiring OS connects AI voice agents, sourcing, screening and workflows with recruiters approving every decision. Replace tool sprawl with one system.",
+    ogImage: OG_IMAGES.hiringOs,
   },
   agenticHiring: {
     path: "/agentic-hiring",
     eyebrow: "Category",
-    title: "Agentic Hiring™ — The Future of Human + AI Hiring",
+    title: "Agentic Hiring: AI Agents + Recruiters Together | Huntlo",
     description:
-      "Hiring isn't becoming automated — it's becoming Agentic. Agentic Hiring™ is where Human Intelligence and AI continuously move hiring forward through intelligence, workflows, and outcomes.",
-    ogImage: OG_IMAGES.platform,
+      "Agentic hiring lets AI agents call, screen and schedule candidates while recruiters make the decisions. See how Huntlo puts it to work in voice-first hiring.",
+    ogImage: OG_IMAGES.agenticHiring,
   },
   hiringWorkflows: {
     path: "/hiring-workflows",
@@ -124,18 +127,18 @@ export const MARKETING_PAGES = {
   talentOperations: {
     path: "/talent-operations",
     eyebrow: "Category",
-    title: "Hiring Operations Intelligence™ — Enterprise Hiring",
+    title: "Talent Operations Automation for HR Teams | Huntlo",
     description:
-      "Great organizations don't scale hiring teams — they scale hiring intelligence. Huntlo Hiring Operations Intelligence™ continuously improves workflows, confidence, and outcomes for Human + AI Hiring.",
-    ogImage: OG_IMAGES.platform,
+      "Scale talent operations without adding headcount: AI voice agents handle screening, scheduling and follow-up calls while TA ops keeps visibility and control.",
+    ogImage: OG_IMAGES.talentOperations,
   },
   recruitmentOperations: {
     path: "/recruitment-operations",
     eyebrow: "Category",
-    title: "Recruiting Excellence Intelligence™ — Recruiter Productivity",
+    title: "Recruitment Operations Automation",
     description:
-      "Great recruiting teams don't scale processes — they scale recruiting excellence. Huntlo Recruiting Excellence Intelligence™ amplifies recruiter productivity, hiring confidence, and outcomes for Human + AI Hiring.",
-    ogImage: OG_IMAGES.platform,
+      "Run recruitment operations on autopilot: AI voice calls, scheduling, reminders and status updates across every requisition, with reports for TA leaders.",
+    ogImage: OG_IMAGES.recruitmentOperations,
   },
   candidateSourcing: {
     path: "/candidate-sourcing",
@@ -196,10 +199,10 @@ export const MARKETING_PAGES = {
   whatsappRecruiting: {
     path: "/whatsapp-recruiting",
     eyebrow: "Category",
-    title: "Real-Time Hiring Intelligence™ — WhatsApp Recruiting",
+    title: "WhatsApp Recruiting with AI Voice Follow-ups",
     description:
-      "Great hiring doesn't wait for responses — it happens in real time. Huntlo Real-Time Hiring Intelligence™ continuously understands intent, conversations, momentum, and outcomes.",
-    ogImage: OG_IMAGES.platform,
+      "Engage candidates on WhatsApp with AI voice call handoffs, timed follow-ups and reply tracking so no candidate drops off.",
+    ogImage: OG_IMAGES.whatsappRecruiting,
   },
   screeningEngine: {
     path: "/screening-engine",
@@ -228,18 +231,18 @@ export const MARKETING_PAGES = {
   interviewScheduling: {
     path: "/interview-scheduling",
     eyebrow: "Category",
-    title: "Scheduling Intelligence & Interview Scheduling",
+    title: "AI Interview Scheduling with Voice Reminders",
     description:
-      "Huntlo Scheduling Intelligence helps recruiting teams create seamless candidate experiences — combining workflow intelligence, hiring readiness, and interview intelligence for faster hiring velocity.",
-    ogImage: OG_IMAGES.platform,
+      "Self-scheduling plus AI voice confirmation and reminder calls so interviews get booked and attended without back-and-forth.",
+    ogImage: OG_IMAGES.interviewScheduling,
   },
   followUpAutomation: {
     path: "/follow-up-automation",
     eyebrow: "Category",
-    title: "Hiring Momentum Intelligence & Follow-up Automation",
+    title: "AI Follow-Up Automation with Voice Calls",
     description:
-      "Huntlo Hiring Momentum Intelligence helps recruiting teams keep hiring moving — combining conversation intelligence, readiness, and engagement so candidate experiences stay seamless and hiring velocity improves.",
-    ogImage: OG_IMAGES.platform,
+      "Automated AI voice calls, WhatsApp and email follow-ups that keep candidates moving and reduce drop-offs between stages.",
+    ogImage: OG_IMAGES.followUpAutomation,
   },
   aiRecruitingAgent: {
     path: "/ai-recruiting-agent",
@@ -268,50 +271,50 @@ export const MARKETING_PAGES = {
   aiScreeningAgent: {
     path: "/ai-screening-agent",
     eyebrow: "Category",
-    title: "AI Screening Agent & Hiring Decision Intelligence",
+    title: "AI Screening Agent for Phone Screens",
     description:
-      "Huntlo Hiring Decision Intelligence helps recruiting teams make better hiring decisions — combining candidate context, hiring confidence, and business alignment so talent is understood, not just filtered faster.",
-    ogImage: OG_IMAGES.platform,
+      "Huntlo's AI screening agent calls applicants, asks role-specific questions, checks availability and pay, then scores and shortlists with transcripts.",
+    ogImage: OG_IMAGES.aiScreeningAgent,
   },
   aiInterviewAgent: {
     path: "/ai-interview-agent",
     eyebrow: "Category",
-    title: "AI Interview Agent & Hiring Conversation Intelligence",
+    title: "AI Interview Agent for Scheduling & Reminders",
     description:
-      "Huntlo Hiring Conversation Intelligence helps recruiting teams create better hiring conversations — combining candidate context, hiring readiness, and interview intelligence so interviews create confidence, not complexity.",
-    ogImage: OG_IMAGES.platform,
+      "AI agents that schedule interviews, send voice reminders and collect feedback so recruiters stop chasing candidates.",
+    ogImage: OG_IMAGES.aiInterviewAgent,
   },
   aiSchedulingAgent: {
     path: "/ai-scheduling-agent",
     eyebrow: "Category",
-    title: "AI Scheduling Agent & AI Workflow Intelligence",
+    title: "AI Scheduling Agent for Interviews",
     description:
-      "Huntlo AI Workflow Intelligence helps recruiting teams move hiring forward intelligently — combining conversation intelligence, hiring momentum, and workflow orchestration so hiring never waits for fragmented operations.",
-    ogImage: OG_IMAGES.platform,
+      "Automated interview scheduling with AI voice confirmations and reminders across time zones and panels.",
+    ogImage: OG_IMAGES.aiSchedulingAgent,
   },
   recruitingAgents: {
     path: "/recruiting-agents",
     eyebrow: "Category",
-    title: "AI Recruiting Agents & Agentic Hiring — The Future of Hiring",
+    title: "AI Recruiting Agents for Full Hiring Workflow",
     description:
-      "The future of hiring is Human + AI. Huntlo AI Recruiting Agents power Agentic Hiring through AI Hiring Intelligence Infrastructure — continuously moving discovery, conversations, workflows, and outcomes forward.",
-    ogImage: OG_IMAGES.platform,
+      "Deploy AI agents that source, call, screen, schedule and follow up while recruiters stay in control of every decision.",
+    ogImage: OG_IMAGES.recruitingAgents,
   },
   huntlo360: {
     path: "/huntlo360",
     eyebrow: "Product",
-    title: "Huntlo360 — Hiring Operating System",
+    title: "Huntlo360: AI Native Hiring Operating System",
     description:
-      "Huntlo360 is the Hiring Operating System for Human + AI hiring — AI Hiring Intelligence Infrastructure that connects discovery, conversations, workflows, agents, and outcomes in one intelligent layer.",
-    ogImage: OG_IMAGES.platform,
+      "Huntlo360 is the AI native hiring OS that connects voice agents, sourcing, screening and workflows with recruiters approving every decision.",
+    ogImage: OG_IMAGES.huntlo360,
   },
   gccRecruitmentSoftware: {
     path: "/gcc-recruitment-software",
     eyebrow: "Solutions",
-    title: "GCC Recruitment Software — AI Recruiting for Global Capability Centers",
+    title: "GCC Recruitment Software with AI Voice Screening",
     description:
-      "Modern AI recruitment software built for Global Capability Centers. Source candidates, automate screening, build talent pools, and hire faster with Huntlo.",
-    ogImage: OG_IMAGES.platform,
+      "Build GCC teams faster with AI sourcing, voice screening and governed workflows for engineering, data and operations roles.",
+    ogImage: OG_IMAGES.gccRecruitmentSoftware,
   },
   gccHiringPlatform: {
     path: "/gcc-hiring-platform",
@@ -364,18 +367,18 @@ export const MARKETING_PAGES = {
   pricing: {
     path: "/pricing",
     eyebrow: "Pricing",
-    title: "Huntlo Pricing — Agentic AI Recruiting Infrastructure Plans",
+    title: "Pricing for voice AI agents.",
     description:
-      "Transparent, performance-based pricing for agentic AI recruiting — free trial, starter plans from $99/seat/month, and enterprise options for high-volume hiring teams.",
-    ogImage: OG_IMAGES.pricing,
+      "Simple pricing for Huntlo AI voice agents. Start with a 7-day free trial. Call, screen and follow up at scale in Hindi, English and regional languages.",
+    ogImage: OG_IMAGES.pricingVoice,
   },
   demo: {
     path: "/demo",
-    eyebrow: "Product demo",
-    title: "Watch the Huntlo demo",
+    eyebrow: "AI voice agent demo",
+    title: "Book a Huntlo AI Voice Agent Demo | Huntlo",
     description:
-      "See Huntlo in action — AI sourcing, multi-channel outreach, screening, and hiring workflows in one recruiting OS.",
-    ogImage: OG_IMAGES.bookDemo,
+      "See Huntlo's AI voice agents screen candidates in Hindi and English. Book a demo and start a 7-day free trial.",
+    ogImage: OG_IMAGES.demoVoice,
   },
 } as const;
 
@@ -383,10 +386,19 @@ export type MarketingPageKey = keyof typeof MARKETING_PAGES;
 
 export function marketingPageMetadata(key: MarketingPageKey) {
   const page = MARKETING_PAGES[key];
-  return buildPageMetadata({
-    title: `${page.title} | Huntlo`,
+  const rawTitle = page.title.trim();
+  // Keep exact audit titles that already include a pipe (e.g. "Huntlo Documentation | AI Voice Agents").
+  const title = /\|/.test(rawTitle)
+    ? rawTitle
+    : `${rawTitle} | Huntlo`;
+  const base = buildPageMetadata({
+    title,
     description: page.description,
     ogImage: page.ogImage,
     path: page.path,
   });
+  if ("robots" in page && page.robots) {
+    return { ...base, robots: page.robots };
+  }
+  return base;
 }

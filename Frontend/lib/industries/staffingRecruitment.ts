@@ -5,9 +5,9 @@ import { V2_HOME_PATH } from "@/lib/v2Nav";
 export const STAFFING_RECRUITMENT_PATH = "/industries/staffing-recruitment";
 
 export const STAFFING_RECRUITMENT_SEO = {
-  title: "AI Voice Recruiting for Staffing Agencies | Huntlo",
+  title: "AI Staffing Agency Recruitment with Voice Agents | Huntlo",
   description:
-    "Connect candidate sourcing, AI voice engagement, qualification and recruiter follow-ups with Huntlo's staffing agency recruitment workflows.",
+    "AI voice agents screen and follow up with candidates for every client requirement so staffing agencies fill more roles.",
   primaryKeyword: "AI recruitment agency automation",
   secondaryKeywords: [
     "AI voice recruiting",
@@ -32,11 +32,11 @@ export const STAFFING_RECRUITMENT: IndustryLandingConfig = {
   ],
   hero: {
     eyebrow: "AI VOICE FOR STAFFING & RECRUITMENT AGENCIES",
-    h1: "Turn Candidate Databases into Active Hiring Conversations.",
+    h1: "AI Voice Agents Screen and Follow Up for Every Staffing Client Requirement.",
     paragraphs: [
-      "Recruitment agencies already spend significant effort finding candidates. But finding a profile is not the same as reaching an interested, available and qualified candidate.",
-      "Recruiters still need to initiate conversations, understand candidate readiness, collect role-specific information and coordinate the next hiring action.",
-      "Huntlo connects AI sourcing, voice-powered engagement and structured qualification workflows, helping staffing teams move from candidate discovery to recruiter-ready conversations.",
+      "Staffing agencies juggle multiple client briefs, but recruiter time is lost re-calling candidates who never answered or left shift and availability details unclear.",
+      "Huntlo's AI voice agents screen and follow up with candidates for each requirement—checking interest, role fit, shifts, location and compensation expectations—so recruiters work from qualified conversations.",
+      "Pair voice screening with sourcing and qualification workflows to move from database profiles to client-ready shortlists across high-volume agency hiring.",
     ],
     primaryCta: "Book a Huntlo Demo",
     secondaryCta: "Explore AI Sourcing",
@@ -399,11 +399,12 @@ export const STAFFING_RECRUITMENT: IndustryLandingConfig = {
     secondaryCtaHref: "/platform/ai-sourcing",
   },
   related: [
+    { label: "Huntlo Voice AI", href: "/platform/voice-ai" },
+    { label: "AI Voice Recruiter", href: "/ai-voice-recruiter" },
+    { label: "Staffing Agencies", href: "/solutions/staffing-agencies" },
     { label: "AI Sourcing", href: "/platform/ai-sourcing" },
     { label: "AI Engagement", href: "/platform/ai-engagement" },
     { label: "Candidate Qualification", href: "/solutions/candidate-qualification" },
-    { label: "Huntlo Voice AI", href: "/platform/voice-ai" },
-    { label: "Candidate Sourcing", href: "/solutions/candidate-sourcing" },
     { label: "BPO & Support", href: "/industries/bpo-customer-support" },
   ],
   aiAskPrompt: `What is Huntlo AI voice recruiting for staffing agencies on ${STAFFING_RECRUITMENT_PATH} (https://www.huntlo.ai${STAFFING_RECRUITMENT_PATH})? How do AI sourcing, voice engagement and qualification workflows support recruitment agencies?`,
@@ -415,7 +416,8 @@ export function staffingRecruitmentMetadata() {
     title: STAFFING_RECRUITMENT_SEO.title,
     description: STAFFING_RECRUITMENT_SEO.description,
     path: STAFFING_RECRUITMENT_PATH,
-    ogImage: OG_IMAGES.solutions,
+    ogImage: OG_IMAGES.industriesStaffingRecruitment,
+    ogImageAlt: "AI Staffing Agency Recruitment with Voice Agents — Huntlo",
   });
 }
 

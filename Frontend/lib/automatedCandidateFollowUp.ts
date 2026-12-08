@@ -3,24 +3,28 @@ import { buildPageMetadata, OG_IMAGES } from "@/lib/siteMetadata";
 export const AUTOMATED_CANDIDATE_FOLLOW_UP_PATH = "/automated-candidate-follow-up";
 
 export const AUTOMATED_CANDIDATE_FOLLOW_UP_SEO = {
-  title: "Automated Candidate Follow-Up Software | Huntlo",
+  title: "Automated Candidate Follow-up with AI Voice | Huntlo",
   description:
-    "Cut missed conversations with recruiter-led automated candidate follow-up: clear cadence, stop conditions, and human takeover when a reply or opt-out arrives.",
-  ogTitle: "The candidate who did not reply may still be the right candidate.",
-  ogDescription:
-    "Rules-based follow-up with clear cadence, stop conditions, and human takeover - so silence does not end the conversation by accident.",
+    "Automate candidate follow-ups with AI voice calls, WhatsApp and email so no candidate drops off between stages.",
 } as const;
 
 export function automatedCandidateFollowUpMetadata() {
   return buildPageMetadata({
     title: AUTOMATED_CANDIDATE_FOLLOW_UP_SEO.title,
     description: AUTOMATED_CANDIDATE_FOLLOW_UP_SEO.description,
-    ogTitle: AUTOMATED_CANDIDATE_FOLLOW_UP_SEO.ogTitle,
-    ogDescription: AUTOMATED_CANDIDATE_FOLLOW_UP_SEO.ogDescription,
-    ogImage: OG_IMAGES.platform,
+    ogImage: OG_IMAGES.automatedCandidateFollowUp,
+    ogImageAlt: "Automated Candidate Follow-up with AI Voice — Huntlo",
     path: AUTOMATED_CANDIDATE_FOLLOW_UP_PATH,
   });
 }
+
+export const INTERNAL_LINKS = [
+  { label: "AI Voice Recruiter", href: "/ai-voice-recruiter" },
+  { label: "Voice AI Infrastructure", href: "/platform/voice-ai" },
+  { label: "AI Follow-Up Automation", href: "/follow-up-automation" },
+  { label: "Recruiting Workflow Automation", href: "/recruiting-workflow-automation" },
+  { label: "Hiring Workflows", href: "/hiring-workflows" },
+] as const;
 
 export const AUTOMATED_CANDIDATE_FOLLOW_UP_GEO = {
   askTopic: "Huntlo automated candidate follow-up",

@@ -25,8 +25,8 @@ export function AiCandidatePipelineAutomationWorkflow({
             From pipeline stages to operational friction review.
           </h2>
           <p className="mt-5 text-base leading-relaxed text-[#434654] md:text-lg">
-            This is a conceptual workflow model and must be aligned with verified
-            Huntlo capabilities before publication.
+            Move candidates through pipeline stages with clear handoffs and friction review
+            for recruiters.
           </p>
         </div>
 

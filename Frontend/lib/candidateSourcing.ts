@@ -3,21 +3,17 @@ import { buildPageMetadata, OG_IMAGES } from "@/lib/siteMetadata";
 export const CANDIDATE_SOURCING_PATH = "/candidate-sourcing";
 
 export const CANDIDATE_SOURCING_SEO = {
-  title: "AI Native Candidate Discovery™ | AI Candidate Sourcing | Huntlo",
+  title: "AI Candidate Sourcing with Instant Voice Outreach | Huntlo",
   description:
-    "Stop searching for candidates. Start discovering exceptional talent intelligently. Huntlo AI Native Candidate Discovery™ helps recruiting teams understand context, intent, and outcomes — not just keywords and filters.",
-  ogTitle: "Great Hiring Doesn't Begin With Searches. It Begins With Understanding Talent.",
-  ogDescription:
-    "Welcome to AI Native Candidate Discovery™ — built for the future of Human + AI Hiring.",
+    "Source candidates across platforms and immediately trigger AI voice or WhatsApp outreach so interest is confirmed before a recruiter steps in.",
 } as const;
 
 export function candidateSourcingMetadata() {
   return buildPageMetadata({
     title: CANDIDATE_SOURCING_SEO.title,
     description: CANDIDATE_SOURCING_SEO.description,
-    ogTitle: CANDIDATE_SOURCING_SEO.ogTitle,
-    ogDescription: CANDIDATE_SOURCING_SEO.ogDescription,
-    ogImage: OG_IMAGES.platform,
+    ogImage: OG_IMAGES.candidateSourcing,
+    ogImageAlt: "AI Candidate Sourcing with Instant Voice Outreach — Huntlo",
     path: CANDIDATE_SOURCING_PATH,
   });
 }

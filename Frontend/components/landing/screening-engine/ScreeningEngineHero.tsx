@@ -27,26 +27,41 @@ export function ScreeningEngineHero({ reduceMotion }: ScreeningEngineHeroProps) 
           transition={{ duration: 0.55 }}
         >
           <p className="text-xs font-semibold uppercase tracking-[0.24em] text-[#8eb0ff]">
-            Hiring Confidence Intelligence™
+            AI screening engine
           </p>
           <h1 className="mt-5 max-w-xl text-[2rem] font-bold leading-[1.1] tracking-tight sm:text-[2.45rem] md:text-[3.1rem] lg:text-[3.3rem]">
-            Great hiring doesn&apos;t begin with screening.
-            <span className="mt-2 block text-white/75">It begins with hiring confidence.</span>
+            AI Screening Engine:
+            <span className="mt-2 block text-white/75">Voice + Rubric Scoring</span>
           </h1>
           <p className="mt-6 max-w-xl text-base leading-relaxed text-white/70 md:text-lg">
-            Modern organizations don&apos;t struggle because they lack candidate information. They
-            struggle because making exceptional hiring decisions requires understanding far more
-            than resumes, scores, and matching algorithms.
+            Screen every applicant with AI voice calls that ask role-specific questions, then score
+            responses against your rubric so recruiters review a ranked shortlist with transcripts —
+            not an unreadable pile of CVs. Scores, summaries, and full transcripts attach to each
+            profile so hiring managers see the evidence behind every rank.
           </p>
           <p className="mt-4 max-w-xl text-base leading-relaxed text-white/70 md:text-lg">
-            Great hiring continuously understands candidate context, hiring intent, conversation
-            readiness, hiring momentum, business priorities, and hiring outcomes.
-          </p>
-          <p className="mt-8 text-lg font-semibold tracking-tight md:text-xl">
-            Welcome to Hiring Confidence Intelligence™.
-            <span className="mt-1 block text-base font-medium text-[#8eb0ff] md:text-lg">
-              Built for the future of Human + AI Hiring.
-            </span>
+            Built on Huntlo&apos;s{" "}
+            <Link
+              href="/screening"
+              className="font-semibold text-[#8eb0ff] underline-offset-2 hover:underline"
+            >
+              candidate screening
+            </Link>{" "}
+            workflow and powered by the{" "}
+            <Link
+              href="/ai-voice-recruiter"
+              className="font-semibold text-[#8eb0ff] underline-offset-2 hover:underline"
+            >
+              AI Voice Recruiter
+            </Link>{" "}
+            on our{" "}
+            <Link
+              href="/platform/voice-ai"
+              className="font-semibold text-[#8eb0ff] underline-offset-2 hover:underline"
+            >
+              Voice AI
+            </Link>{" "}
+            platform — the same voice layer recruiters use for first-round phone screens at scale.
           </p>
 
           <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:flex-wrap">

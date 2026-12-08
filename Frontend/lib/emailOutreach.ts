@@ -3,21 +3,17 @@ import { buildPageMetadata, OG_IMAGES } from "@/lib/siteMetadata";
 export const EMAIL_OUTREACH_PATH = "/email-outreach";
 
 export const EMAIL_OUTREACH_SEO = {
-  title: "Intent Driven Outreach™ | Email Outreach | Huntlo",
+  title: "Email Outreach That Escalates to Voice | Huntlo",
   description:
-    "Great hiring doesn't send more emails — it starts better conversations. Huntlo Intent Driven Outreach™ continuously understands candidate intent, conversation timing, momentum, and relationships.",
-  ogTitle: "Candidates Don't Ignore Emails. They Ignore Irrelevant Conversations.",
-  ogDescription:
-    "Welcome to Intent Driven Outreach™ — built for the future of Human + AI Hiring.",
+    "Send email sequences that automatically escalate to AI voice calls when candidates don’t reply, so no one falls through.",
 } as const;
 
 export function emailOutreachMetadata() {
   return buildPageMetadata({
     title: EMAIL_OUTREACH_SEO.title,
     description: EMAIL_OUTREACH_SEO.description,
-    ogTitle: EMAIL_OUTREACH_SEO.ogTitle,
-    ogDescription: EMAIL_OUTREACH_SEO.ogDescription,
-    ogImage: OG_IMAGES.platform,
+    ogImage: OG_IMAGES.emailOutreach,
+    ogImageAlt: "Email Outreach That Escalates to Voice — Huntlo",
     path: EMAIL_OUTREACH_PATH,
   });
 }

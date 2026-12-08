@@ -34,20 +34,23 @@ export function AiRecruitmentWorkflowIntelligenceHero({
             US Market
           </p>
           <h1 className="mt-5 max-w-xl text-[2rem] font-bold leading-[1.1] tracking-tight text-[#141b2b] sm:text-[2.45rem] md:text-[3.1rem] lg:text-[3.3rem]">
-            Recruiting Teams Have Data. What They Need Is Clarity About Where Work Gets
-            <br />
-            <span className="text-[#0050cb]">Stuck.</span>
+            AI recruitment workflow intelligence software
           </h1>
           <p className="mt-6 max-w-xl text-base leading-relaxed text-[#434654] md:text-lg">
-            A talent acquisition leader reviews the recruitment pipeline. The team has
-            active vacancies, candidate records, outreach activity, and interview
-            schedules. There is plenty of information.
+            See where hiring stalls. Workflow intelligence surfaces delays, drop-offs
+            and bottlenecks across calls and stages—so TA teams fix friction instead of
+            guessing from pipeline counts alone.
           </p>
           <p className="mt-4 max-w-xl text-base leading-relaxed text-[#434654] md:text-lg">
-            But important operational questions remain difficult to answer. Which
-            recruitment stages repeatedly experience delays? Where are candidates
-            waiting for follow-up? Which activities require unnecessary manual
-            coordination?
+            See how call and reply activity connects to outcomes on{" "}
+            <Link href="/ai-voice-recruiter" className="font-semibold text-[#0050cb] underline-offset-2 hover:underline">
+              AI Voice Recruiter
+            </Link>{" "}
+            and{" "}
+            <Link href="/platform/voice-ai" className="font-semibold text-[#0050cb] underline-offset-2 hover:underline">
+              Voice AI
+            </Link>{" "}
+            before you expand orchestration or automation on top.
           </p>
 
           <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
@@ -79,9 +82,6 @@ export function AiRecruitmentWorkflowIntelligenceHero({
                     Where process gets stuck
                   </p>
                 </div>
-                <span className="rounded-full border border-[#d7e3f4] bg-[#f0f5ff] px-2.5 py-1 text-[0.6rem] font-semibold uppercase tracking-[0.12em] text-[#0050cb]">
-                  Illustrative
-                </span>
               </div>
               <ol className="mt-5 space-y-0">
                 {PROBLEM_STATEMENTS.slice(0, 4).map((area, index) => (

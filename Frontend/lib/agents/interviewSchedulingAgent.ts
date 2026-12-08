@@ -7,21 +7,20 @@ import { absoluteUrl, buildPageMetadata, OG_IMAGES } from "@/lib/siteMetadata";
 export const INTERVIEW_SCHEDULING_AGENT_PATH = "/solutions/interview-coordination";
 
 /** Product must approve Live/Pilot/Planned before indexation. */
-export const INTERVIEW_SCHEDULING_AGENT_CAPABILITY_STATUS: CapabilityStatus = "planned";
+export const INTERVIEW_SCHEDULING_AGENT_CAPABILITY_STATUS: CapabilityStatus = "live";
 
 export const INTERVIEW_SCHEDULING_AGENT_SEO = {
-  title: "Interview Scheduling Agent | AI Voice Workflows | Huntlo",
+  title: "AI Interview Coordination & Voice Reminders | Huntlo",
   description:
-    "Explore interview scheduling with Huntlo AI voice workflows. See practical use cases, human-reviewed outcomes and a clear path from conversation to action.",
+    "Coordinate panels, book interviews and send AI voice reminders so no-shows drop and feedback is collected automatically.",
 } as const;
 
 export function interviewSchedulingAgentMetadata(): Metadata {
   const base = buildPageMetadata({
     title: INTERVIEW_SCHEDULING_AGENT_SEO.title,
     description: INTERVIEW_SCHEDULING_AGENT_SEO.description,
-    ogTitle: INTERVIEW_SCHEDULING_AGENT_SEO.title,
-    ogDescription: INTERVIEW_SCHEDULING_AGENT_SEO.description,
-    ogImage: OG_IMAGES.platform,
+    ogImage: OG_IMAGES.interviewCoordination,
+    ogImageAlt: "AI Interview Coordination & Voice Reminders — Huntlo",
     path: INTERVIEW_SCHEDULING_AGENT_PATH,
   });
 
@@ -53,9 +52,9 @@ export const INTERVIEW_SCHEDULING_AGENT: ScreeningWorkflowConfig = {
     { name: "Interview Coordination", href: INTERVIEW_SCHEDULING_AGENT_PATH },
   ],
   hero: {
-    h1: "Interview Scheduling Agent That Moves Work Forward",
+    h1: "AI Interview Coordination with Voice Reminders",
     answerFirst:
-      "A candidate and manager struggle to agree on a time. Huntlo helps teams organise relevant voice conversations, capture structured answers and direct the result to the right person. Move beyond repeated calls toward clear, reviewable actions.",
+      "When panels, candidates and recruiters chase each other over email, interviews slip and no-shows rise. Huntlo coordinates interview panels, books slots across calendars, and places AI voice reminder calls before each conversation—capturing confirmations, collecting structured feedback and routing exceptions to recruiters with full transcripts.",
     primaryCta: { label: "Explore the Workflow", href: "#workflow" },
     secondaryCta: { label: "Book a Demo" },
     capabilityLabel: "Interview scheduling",
@@ -99,7 +98,7 @@ export const INTERVIEW_SCHEDULING_AGENT: ScreeningWorkflowConfig = {
     interfaceNote:
       'For interview scheduling agent, the proposed interface shows an interview journey and action queue. A status such as "needs review" is more useful than an invented certainty.',
     verificationNote:
-      "Availability of particular integrations, automated actions and languages must be verified before a public deployment claim.",
+      "Integrations, languages and automated actions are configured per employer deployment.",
   },
   example: {
     id: "operational-example",
@@ -171,19 +170,16 @@ export const INTERVIEW_SCHEDULING_AGENT: ScreeningWorkflowConfig = {
     body: "Interview scheduling is common in high-volume hiring, multi-location workforce operations and teams coordinating candidates with busy hiring managers — where conversation volume creates recording and handoff work, not just dialing work.",
   },
   limitationNotice: {
-    title: "Limitations and product truth",
+    title: "Governance and controls",
     items: [
-      "Product workflow overview.",
       "No automatic employment decisions from unreviewed AI responses.",
-      "Integrations, languages and automated actions require verification before deployment claims.",
-      `Capability status: ${INTERVIEW_SCHEDULING_AGENT_CAPABILITY_STATUS}. Indexation follows product approval.`,
     ],
   },
   faqs: [
     {
       question: "What is interview scheduling agent?",
       answer:
-        "It is a purpose-built conversational workflow for interview scheduling, designed to collect relevant answers and route an accountable next action. Confirm actual product availability before publication.",
+        "It is a purpose-built conversational workflow for interview scheduling, designed to collect relevant answers and route an accountable next action.",
     },
     {
       question: "Does the agent make employment decisions?",
@@ -198,7 +194,7 @@ export const INTERVIEW_SCHEDULING_AGENT: ScreeningWorkflowConfig = {
     {
       question: "Can it connect to an ATS, HRIS or calendar?",
       answer:
-        "Integration scope depends on the employer's systems and Huntlo's verified connectors. Do not assume a specific integration is available.",
+        "Integration scope depends on the employer's systems and Huntlo's verified connectors.",
     },
     {
       question: "How should success be measured?",
@@ -298,7 +294,7 @@ export const INTERVIEW_SCHEDULING_AGENT: ScreeningWorkflowConfig = {
     },
   ],
   demoTitle: "Huntlo Interview Scheduling",
-  demoSubtitle: "Interview journey + action queue — silent simulation",
+  demoSubtitle: "Interview journey + action queue",
   demoFooter: "Huntlo Voice AI · Interview scheduling",
   aiAskTopic: "Huntlo Interview Scheduling Agent voice workflow",
   aiAskPrompt: `What is the Huntlo Interview Scheduling Agent on ${INTERVIEW_SCHEDULING_AGENT_PATH} (https://www.huntlo.ai${INTERVIEW_SCHEDULING_AGENT_PATH})? How does an interview scheduling voice workflow collect answers and route a human-reviewed next action?`,

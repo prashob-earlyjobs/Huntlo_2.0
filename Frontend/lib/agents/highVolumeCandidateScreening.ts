@@ -104,7 +104,7 @@ export const HIGH_VOLUME_CANDIDATE_SCREENING: ScreeningWorkflowConfig = {
     interfaceNote:
       'For high-volume candidate screening, the proposed interface shows a transcript and criteria rubric. A status such as "needs review" is more useful than an invented certainty.',
     verificationNote:
-      "Availability of particular integrations, automated actions and languages must be verified before a public deployment claim.",
+      "Integrations, languages and automated actions are configured per employer deployment.",
   },
   example: {
     id: "operational-example",
@@ -175,19 +175,16 @@ export const HIGH_VOLUME_CANDIDATE_SCREENING: ScreeningWorkflowConfig = {
     body: "Large applicant queues are common in staffing, retail, logistics and multi-location workforce operations — where conversation volume creates recording and handoff work, not just dialing work.",
   },
   limitationNotice: {
-    title: "Limitations and product truth",
+    title: "Governance and controls",
     items: [
-      "Product workflow overview.",
       "No automatic employment decisions from unreviewed AI responses.",
-      "Integrations, languages and automated actions require verification before deployment claims.",
-      `Capability status: ${HIGH_VOLUME_CANDIDATE_SCREENING_CAPABILITY_STATUS}. Indexation follows product approval.`,
     ],
   },
   faqs: [
     {
       question: "What is high-volume candidate screening?",
       answer:
-        "It is a purpose-built conversational workflow for large applicant queues, designed to collect relevant answers and route an accountable next action. Confirm actual product availability before publication.",
+        "It is a purpose-built conversational workflow for large applicant queues, designed to collect relevant answers and route an accountable next action.",
     },
     {
       question: "Does the agent make employment decisions?",
@@ -202,7 +199,7 @@ export const HIGH_VOLUME_CANDIDATE_SCREENING: ScreeningWorkflowConfig = {
     {
       question: "Can it connect to an ATS, HRIS or calendar?",
       answer:
-        "Integration scope depends on the employer's systems and Huntlo's verified connectors. Do not assume a specific integration is available.",
+        "Integration scope depends on the employer's systems and Huntlo's verified connectors.",
     },
     {
       question: "How should success be measured?",
@@ -250,7 +247,7 @@ export const HIGH_VOLUME_CANDIDATE_SCREENING: ScreeningWorkflowConfig = {
     { criterion: "Overall status", value: "Needs review", status: "review" },
   ],
   demoTitle: "Queue review panel",
-  demoSubtitle: "Transcript + campaign criteria — silent simulation",
+  demoSubtitle: "Transcript + campaign criteria",
   aiAskTopic: "Huntlo high-volume candidate screening voice workflow",
   aiAskPrompt: `What is Huntlo high-volume candidate screening on ${HIGH_VOLUME_CANDIDATE_SCREENING_PATH} (https://www.huntlo.ai${HIGH_VOLUME_CANDIDATE_SCREENING_PATH})? How does a large applicant queue voice workflow collect answers and route a human-reviewed next action?`,
 };

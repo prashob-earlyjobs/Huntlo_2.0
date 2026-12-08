@@ -3,21 +3,17 @@ import { buildPageMetadata, OG_IMAGES } from "@/lib/siteMetadata";
 export const TALENT_INTELLIGENCE_PATH = "/talent-intelligence";
 
 export const TALENT_INTELLIGENCE_SEO = {
-  title: "Talent Intelligence™ | Huntlo",
+  title: "Talent Intelligence for Smarter Hiring Decisions | Huntlo",
   description:
-    "Great organizations don't hire more talent — they understand talent more intelligently. Huntlo Talent Intelligence™ continuously understands talent signals, candidate context, hiring priorities, and business outcomes for Human + AI Hiring.",
-  ogTitle: "Talent Isn't Static. It's Continuously Evolving.",
-  ogDescription:
-    "Welcome to Talent Intelligence™ — built for the future of Human + AI Hiring.",
+    "Turn candidate data, call transcripts and engagement signals into talent intelligence that helps recruiters decide faster.",
 } as const;
 
 export function talentIntelligenceMetadata() {
   return buildPageMetadata({
     title: TALENT_INTELLIGENCE_SEO.title,
     description: TALENT_INTELLIGENCE_SEO.description,
-    ogTitle: TALENT_INTELLIGENCE_SEO.ogTitle,
-    ogDescription: TALENT_INTELLIGENCE_SEO.ogDescription,
-    ogImage: OG_IMAGES.platform,
+    ogImage: OG_IMAGES.talentIntelligence,
+    ogImageAlt: "Talent Intelligence for Smarter Hiring Decisions — Huntlo",
     path: TALENT_INTELLIGENCE_PATH,
   });
 }

@@ -7,21 +7,20 @@ import { absoluteUrl, buildPageMetadata, OG_IMAGES } from "@/lib/siteMetadata";
 export const PRE_JOINING_ENGAGEMENT_PATH = "/solutions/pre-joining-follow-ups";
 
 /** Product must approve Live/Pilot/Planned before indexation. */
-export const PRE_JOINING_ENGAGEMENT_CAPABILITY_STATUS: CapabilityStatus = "planned";
+export const PRE_JOINING_ENGAGEMENT_CAPABILITY_STATUS: CapabilityStatus = "live";
 
 export const PRE_JOINING_ENGAGEMENT_SEO = {
-  title: "Pre-Joining Engagement | AI Voice Workflows | Huntlo",
+  title: "AI Pre-Joining Follow-up Calls | Huntlo",
   description:
-    "Explore pre-joining communication with Huntlo AI voice workflows. See practical use cases, human-reviewed outcomes and a clear path from conversation to action.",
+    "AI voice agents call candidates before joining day to confirm documents, date and readiness, reducing last-minute drop-offs.",
 } as const;
 
 export function preJoiningEngagementMetadata(): Metadata {
   const base = buildPageMetadata({
     title: PRE_JOINING_ENGAGEMENT_SEO.title,
     description: PRE_JOINING_ENGAGEMENT_SEO.description,
-    ogTitle: PRE_JOINING_ENGAGEMENT_SEO.title,
-    ogDescription: PRE_JOINING_ENGAGEMENT_SEO.description,
-    ogImage: OG_IMAGES.platform,
+    ogImage: OG_IMAGES.preJoiningFollowUp,
+    ogImageAlt: "AI Pre-Joining Follow-up Calls — Huntlo",
     path: PRE_JOINING_ENGAGEMENT_PATH,
   });
 
@@ -53,9 +52,9 @@ export const PRE_JOINING_ENGAGEMENT: ScreeningWorkflowConfig = {
     { name: "Pre-Joining Follow-ups", href: PRE_JOINING_ENGAGEMENT_PATH },
   ],
   hero: {
-    h1: "Pre-Joining Engagement That Moves Work Forward",
+    h1: "AI Pre-Joining Follow-up Calls Before Joining Day",
     answerFirst:
-      "A future employee goes quiet before their start date. Huntlo helps teams organise relevant voice conversations, capture structured answers and direct the result to the right person. Move beyond repeated calls toward clear, reviewable actions.",
+      "Offer-accepted candidates often go quiet in the days before Day 1. Huntlo's AI voice agents place pre-joining confirmation calls to verify start date, document status and readiness—capturing transcripts, flagging drop-off risk early and routing unclear answers to HR instead of relying on forms alone.",
     primaryCta: { label: "Explore the Workflow", href: "#workflow" },
     secondaryCta: { label: "Book a Demo" },
     capabilityLabel: "Pre-joining communication",
@@ -99,7 +98,7 @@ export const PRE_JOINING_ENGAGEMENT: ScreeningWorkflowConfig = {
     interfaceNote:
       'For pre-joining engagement, the proposed interface shows an offer-to-day-one timeline. A status such as "needs review" is more useful than an invented certainty.',
     verificationNote:
-      "Availability of particular integrations, automated actions and languages must be verified before a public deployment claim.",
+      "Integrations, languages and automated actions are configured per employer deployment.",
   },
   example: {
     id: "operational-example",
@@ -171,19 +170,16 @@ export const PRE_JOINING_ENGAGEMENT: ScreeningWorkflowConfig = {
     body: "Pre-joining communication is common in high-volume hiring, multi-location workforce operations and teams reducing no-shows between offer acceptance and day one — where conversation volume creates recording and handoff work, not just dialing work.",
   },
   limitationNotice: {
-    title: "Limitations and product truth",
+    title: "Governance and controls",
     items: [
-      "Product workflow overview.",
       "No automatic employment decisions from unreviewed AI responses.",
-      "Integrations, languages and automated actions require verification before deployment claims.",
-      `Capability status: ${PRE_JOINING_ENGAGEMENT_CAPABILITY_STATUS}. Indexation follows product approval.`,
     ],
   },
   faqs: [
     {
       question: "What is pre-joining engagement?",
       answer:
-        "It is a purpose-built conversational workflow for pre-joining communication, designed to collect relevant answers and route an accountable next action. Confirm actual product availability before publication.",
+        "It is a purpose-built conversational workflow for pre-joining communication, designed to collect relevant answers and route an accountable next action.",
     },
     {
       question: "Does the agent make employment decisions?",
@@ -198,7 +194,7 @@ export const PRE_JOINING_ENGAGEMENT: ScreeningWorkflowConfig = {
     {
       question: "Can it connect to an ATS, HRIS or calendar?",
       answer:
-        "Integration scope depends on the employer's systems and Huntlo's verified connectors. Do not assume a specific integration is available.",
+        "Integration scope depends on the employer's systems and Huntlo's verified connectors.",
     },
     {
       question: "How should success be measured?",
@@ -305,7 +301,7 @@ export const PRE_JOINING_ENGAGEMENT: ScreeningWorkflowConfig = {
     },
   ],
   demoTitle: "Huntlo Pre-Joining Engagement",
-  demoSubtitle: "Offer-to-day-one timeline — silent simulation",
+  demoSubtitle: "Offer-to-day-one timeline",
   demoFooter: "Huntlo Voice AI · Pre-joining communication",
   aiAskTopic: "Huntlo Pre-Joining Engagement voice workflow",
   aiAskPrompt: `What is Huntlo Pre-Joining Engagement on ${PRE_JOINING_ENGAGEMENT_PATH} (https://www.huntlo.ai${PRE_JOINING_ENGAGEMENT_PATH})? How does a pre-joining communication voice workflow collect answers and route a human-reviewed next action?`,

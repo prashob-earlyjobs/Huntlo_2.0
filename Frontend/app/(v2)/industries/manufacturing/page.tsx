@@ -8,34 +8,32 @@ import {
   manufacturingMetadata,
   manufacturingPageUrl,
 } from "@/lib/industries/manufacturing";
-import { breadcrumbJsonLd, faqPageJsonLd, organizationJsonLd, webPageJsonLd } from "@/lib/jsonLd";
-import { OG_IMAGES } from "@/lib/siteMetadata";
+import { faqPageJsonLd, schemaDisplayName, voiceServiceGraphJsonLd } from "@/lib/jsonLd";
+import { absoluteUrl } from "@/lib/siteMetadata";
 
 export const metadata: Metadata = manufacturingMetadata();
 
-export default function ManufacturingIndustryPage() {
+export default function ManufacturingPage() {
   const pageUrl = manufacturingPageUrl();
   const config = MANUFACTURING;
+  const schemaName = schemaDisplayName(MANUFACTURING_SEO.title);
 
   return (
     <>
       <JsonLd
         data={[
-          organizationJsonLd(),
-          webPageJsonLd({
-            name: MANUFACTURING_SEO.title,
-            description: MANUFACTURING_SEO.description,
+          voiceServiceGraphJsonLd({
+            pageId: `${pageUrl}#webpage`,
             url: pageUrl,
-            primaryImageOfPage: OG_IMAGES.solutions,
-            aboutName: config.aboutName,
-            mainEntityName: config.aboutName,
+            name: schemaName,
+            description: MANUFACTURING_SEO.description,
+            serviceType: "manufacturing hiring software",
+            breadcrumbs: [
+              { name: "Home", item: absoluteUrl("/") },
+              { name: "Industries", item: absoluteUrl("/industries") },
+              { name: schemaName, item: pageUrl },
+            ],
           }),
-          breadcrumbJsonLd(
-            config.breadcrumbs.map((item) => ({
-              name: item.name,
-              href: item.href,
-            })),
-          ),
           faqPageJsonLd([...config.faqs.items]),
         ]}
       />

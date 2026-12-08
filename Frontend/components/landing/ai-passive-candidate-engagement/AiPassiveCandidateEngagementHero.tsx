@@ -34,33 +34,27 @@ export function AiPassiveCandidateEngagementHero({
             US Market
           </p>
           <h1 className="mt-5 max-w-xl text-[2rem] font-bold leading-[1.1] tracking-tight text-[#141b2b] sm:text-[2.45rem] md:text-[3.1rem] lg:text-[3.3rem]">
-            The Best Candidate for Your Next Role May Not Be Looking for a Job.
+            AI passive candidate engagement software
           </h1>
           <p className="mt-6 max-w-xl text-base leading-relaxed text-[#434654] md:text-lg">
-            A recruiter begins searching for candidates for a difficult-to-fill
-            position. The role requires specific experience, and the available
-            applicant pool is limited. Some potentially relevant professionals
-            are not actively applying for jobs. They may be satisfied in their
-            current roles, focused on ongoing projects, or simply not considering
-            a career move. A traditional job advertisement may never reach them.
+            Engage passive talent with personalised AI outreach, reply handling
+            and recruiter-led follow-up, so warm prospects never go cold. Huntlo
+            helps recruiters prepare contextual messages, sort interest from
+            declines, and route nuanced questions to humans—not high-volume
+            campaigns that damage the relationship. US teams use it when the strongest
+            match is not applying—and every touch still needs recruiter oversight
+            before outreach goes out.
           </p>
           <p className="mt-4 max-w-xl text-base leading-relaxed text-[#434654] md:text-lg">
-            The recruiter needs a different approach: identify relevant
-            professionals, understand why the opportunity might matter to them,
-            and begin a respectful conversation. That process takes preparation.
-            A generic outreach message rarely explains why a particular person
-            should pay attention. A poorly timed follow-up can make the
-            experience worse.
-          </p>
-          <p className="mt-4 max-w-xl text-base leading-relaxed text-[#434654] md:text-lg">
-            <span className="font-semibold text-[#141b2b]">
-              AI passive candidate engagement
-            </span>{" "}
-            refers to using AI-assisted recruiting workflows to support relevant
-            outreach, organize responses, and coordinate appropriate follow-ups
-            with professionals who are not actively seeking work. The objective
-            is not to contact every available profile. It is to make thoughtful
-            candidate engagement more manageable.
+            Extend outreach and touchpoints with{" "}
+            <Link href="/ai-voice-recruiter" className="font-semibold text-[#0050cb] underline-offset-2 hover:underline">
+              AI Voice Recruiter
+            </Link>{" "}
+            and{" "}
+            <Link href="/platform/voice-ai" className="font-semibold text-[#0050cb] underline-offset-2 hover:underline">
+              Voice AI infrastructure
+            </Link>{" "}
+            when a phone conversation is the right next step.
           </p>
 
           <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
@@ -92,9 +86,6 @@ export function AiPassiveCandidateEngagementHero({
                     Discover → personalize → engage → route
                   </p>
                 </div>
-                <span className="rounded-full border border-[#d7e3f4] bg-[#f0f5ff] px-2.5 py-1 text-[0.6rem] font-semibold uppercase tracking-[0.12em] text-[#0050cb]">
-                  Illustrative
-                </span>
               </div>
 
               <div className="mt-5 space-y-3">

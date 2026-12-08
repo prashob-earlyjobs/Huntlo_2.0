@@ -5,9 +5,9 @@ import { V2_HOME_PATH } from "@/lib/v2Nav";
 export const PLATFORM_AI_ENGAGEMENT_PATH = "/platform/ai-engagement";
 
 export const PLATFORM_AI_ENGAGEMENT_SEO = {
-  title: "AI Candidate Engagement & Outreach | Huntlo",
+  title: "AI Candidate Engagement & Follow-Up Calls | Huntlo",
   description:
-    "See how Huntlo connects candidate outreach, follow-ups, replies and recruiter handoffs.",
+    "Keep every candidate moving with AI voice calls, WhatsApp and email follow-ups, reply handling and clean recruiter handoffs, all logged on one timeline.",
 } as const;
 
 export const PLATFORM_AI_ENGAGEMENT: PlatformModuleConfig = {
@@ -19,21 +19,21 @@ export const PLATFORM_AI_ENGAGEMENT: PlatformModuleConfig = {
     { name: "AI Engagement", href: PLATFORM_AI_ENGAGEMENT_PATH },
   ],
   eyebrow: "Huntlo · AI Engagement",
-  h1: "A candidate found is not a conversation started.",
+  h1: "AI Candidate Engagement & Follow-Up Calls",
   heroBody:
-    "A strong shortlist means little without a reply. Coordinate relevant outreach, follow-ups and candidate responses so recruiters can act with context.",
+    "Keep every candidate moving with AI voice calls, WhatsApp and email follow-ups, reply handling and clean recruiter handoffs — all logged on one timeline with transcripts in Hindi, English and regional languages where voice is used.",
   heroPills: [
     { icon: "users", label: "Audience" },
-    { icon: "clipboard", label: "Message" },
-    { icon: "userCheck", label: "Reply" },
+    { icon: "clipboard", label: "Voice & message" },
+    { icon: "userCheck", label: "Handoff" },
   ],
   problemBody:
-    "When outreach drafts, channel replies and follow-up ownership sit in different tools, recruiting teams spend more time reconstructing who was contacted and what they said than moving the conversation forward. A clearer engagement workflow keeps the permitted audience, the response captured, and the next responsible action visible — without inventing performance metrics.",
+    "When outreach drafts, channel replies and follow-up ownership sit in different tools, recruiting teams spend more time reconstructing who was contacted and what they said than moving the conversation forward. A clearer engagement workflow keeps the permitted audience, the voice or message response captured, and the next responsible action visible.",
   answerH2: "What is AI Engagement?",
   answerBody:
-    "AI Engagement is presented here as a coordinated candidate outreach and response workflow. Exact operational capabilities must match the live product and be confirmed before publishing.",
+    "AI Engagement coordinates AI voice calls, WhatsApp and email follow-ups, reply handling and recruiter handoffs on one timeline so every candidate keeps moving without losing context.",
   answerNote:
-    "Verified first-party outreach context remains available on the Candidate Outreach capability page. This module page focuses on coordinating outreach, replies and recruiter handoffs.",
+    "Verified first-party outreach context remains available on the Candidate Outreach capability page. This module page focuses on coordinating voice, replies and recruiter handoffs.",
   howStages: [
     {
       title: "Permitted audience",
@@ -42,21 +42,21 @@ export const PLATFORM_AI_ENGAGEMENT: PlatformModuleConfig = {
       owner: "Recruiter confirms audience scope",
     },
     {
-      title: "Message",
+      title: "Message or call",
       source: "Role context and outreach intent",
-      captured: "Relevant message draft for review",
-      owner: "Recruiter owns message framing",
+      captured: "Voice script or message draft for review",
+      owner: "Recruiter owns framing",
     },
     {
       title: "Supported channel",
-      source: "Email, WhatsApp or voice-labelled path",
-      captured: "Channel selection and send status",
+      source: "AI voice, WhatsApp or email",
+      captured: "Channel selection, call status or send status",
       owner: "Recruiter chooses the channel",
     },
     {
       title: "Response",
-      source: "Candidate reply or no-response signal",
-      captured: "Reply content and outcome status",
+      source: "Candidate reply, call outcome or no-response signal",
+      captured: "Reply content, transcript and outcome status",
       owner: "Recruiter reviews the response",
     },
     {
@@ -67,7 +67,7 @@ export const PLATFORM_AI_ENGAGEMENT: PlatformModuleConfig = {
     },
     {
       title: "Human follow-up",
-      source: "Reply context ready for action",
+      source: "Reply or transcript ready for action",
       captured: "Assigned next step with owner",
       owner: "Recruiter owns consequential follow-up",
     },
@@ -103,7 +103,7 @@ export const PLATFORM_AI_ENGAGEMENT: PlatformModuleConfig = {
     {
       question: "What is AI Engagement?",
       answer:
-        "A strong shortlist means little without a reply. Coordinate relevant outreach, follow-ups and candidate responses so recruiters can act with context.",
+        "Keep every candidate moving with AI voice calls, WhatsApp and email follow-ups, reply handling and clean recruiter handoffs, all logged on one timeline.",
     },
     {
       question: "Does the website include a live voice demo?",
@@ -124,9 +124,10 @@ export const PLATFORM_AI_ENGAGEMENT: PlatformModuleConfig = {
   finalCtaBody:
     "Share your outreach volume, channel mix or follow-up workflow and review verified product capabilities with the Huntlo team.",
   related: [
+    { label: "AI Voice Recruiter", href: "/ai-voice-recruiter" },
+    { label: "Voice AI Infrastructure", href: "/platform/voice-ai" },
+    { label: "AI Voice Interviews", href: "/capabilities/ai-voice-interviews" },
     { label: "Candidate Outreach (verified)", href: "/candidate-outreach" },
-    { label: "AI Sourcing", href: "/platform/ai-sourcing" },
-    { label: "Conversation Intelligence", href: "/platform/conversation-intelligence" },
   ],
   aboutName: "Huntlo AI Engagement",
 };
@@ -136,7 +137,8 @@ export function platformAiEngagementMetadata() {
     title: PLATFORM_AI_ENGAGEMENT_SEO.title,
     description: PLATFORM_AI_ENGAGEMENT_SEO.description,
     path: PLATFORM_AI_ENGAGEMENT_PATH,
-    ogImage: OG_IMAGES.platform,
+    ogImage: OG_IMAGES.platformAiEngagement,
+    ogImageAlt: "AI Candidate Engagement & Follow-Up Calls — Huntlo",
   });
 }
 

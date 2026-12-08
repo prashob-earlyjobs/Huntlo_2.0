@@ -8,35 +8,29 @@ import {
   AGENTIC_HIRING_SEO,
   agenticHiringMetadata,
 } from "@/lib/agenticHiring";
-import {
-  breadcrumbJsonLd,
-  faqPageJsonLd,
-  webPageJsonLd,
-} from "@/lib/jsonLd";
-import { absoluteUrl, OG_IMAGES } from "@/lib/siteMetadata";
+import { faqPageJsonLd, schemaDisplayName, voiceProductGraphJsonLd } from "@/lib/jsonLd";
+import { absoluteUrl } from "@/lib/siteMetadata";
 
 export const metadata: Metadata = agenticHiringMetadata();
 
 export default function AgenticHiringRoutePage() {
   const pageUrl = absoluteUrl(AGENTIC_HIRING_PATH);
+  const schemaName = schemaDisplayName(AGENTIC_HIRING_SEO.title);
 
   return (
     <>
       <JsonLd
         data={[
-          webPageJsonLd({
-            name: AGENTIC_HIRING_SEO.title,
-            description: AGENTIC_HIRING_SEO.description,
+          voiceProductGraphJsonLd({
+            pageId: `${pageUrl}#webpage`,
             url: pageUrl,
-            primaryImageOfPage: OG_IMAGES.platform,
-            aboutName: "Agentic Hiring™",
-            mainEntityName: "Huntlo Agentic Hiring™",
+            name: schemaName,
+            description: AGENTIC_HIRING_SEO.description,
+            breadcrumbs: [
+              { name: "Home", item: absoluteUrl("/") },
+              { name: schemaName, item: pageUrl },
+            ],
           }),
-          breadcrumbJsonLd([
-            { name: "Home", href: "/" },
-            { name: "Platform", href: "/platform" },
-            { name: "Agentic Hiring", href: AGENTIC_HIRING_PATH },
-          ]),
           faqPageJsonLd([...AGENTIC_HIRING_FAQS]),
         ]}
       />

@@ -27,40 +27,42 @@ export function TalentDiscoveryHero({ reduceMotion }: TalentDiscoveryHeroProps) 
           transition={{ duration: 0.55 }}
         >
           <p className="text-xs font-semibold uppercase tracking-[0.24em] text-[#8eb0ff]">
-            Talent Discovery Intelligence™
+            AI Talent Discovery
           </p>
           <h1 className="mt-5 max-w-xl text-[2rem] font-bold leading-[1.1] tracking-tight sm:text-[2.45rem] md:text-[3.1rem] lg:text-[3.3rem]">
-            The future of hiring doesn&apos;t begin with search.
-            <span className="mt-2 block text-white/75">It begins with understanding talent.</span>
+            AI Talent Discovery for
+            <span className="mt-2 block text-white/75">Passive Candidates</span>
           </h1>
           <p className="mt-6 max-w-xl text-base leading-relaxed text-white/70 md:text-lg">
-            Modern recruiting teams have never had more access to candidates. Yet hiring has never
-            felt more difficult.
+            When exceptional talent is not actively applying, discovery still has to start
+            somewhere. Huntlo surfaces passive candidates from signals across your pools and
+            channels, ranks who matches the role, and queues the best fits for AI voice outreach so
+            interest is confirmed before your team reaches out manually.
           </p>
           <p className="mt-4 max-w-xl text-base leading-relaxed text-white/70 md:text-lg">
-            The problem isn&apos;t access to talent. It&apos;s understanding who matters, when
-            conversations should begin, what creates exceptional hiring outcomes, and how hiring
-            momentum should be maintained.
-          </p>
-          <p className="mt-4 max-w-xl text-base leading-relaxed text-white/70 md:text-lg">
-            Great hiring doesn&apos;t discover talent through filters and databases. It discovers
-            talent through intelligence.
-          </p>
-          <p className="mt-8 text-lg font-semibold tracking-tight md:text-xl">
-            Welcome to Talent Discovery Intelligence™.
-            <span className="mt-1 block text-base font-medium text-[#8eb0ff] md:text-lg">
-              Built for Human + AI Hiring.
-            </span>
+            Recruiters review transcripts from Hindi, English and regional-language calls, prioritize
+            responders, and move qualified people into{" "}
+            <Link href="/screening" className="text-[#8eb0ff] underline-offset-2 hover:underline">
+              screening
+            </Link>{" "}
+            — powered by the same{" "}
+            <Link
+              href="/platform/voice-ai"
+              className="text-[#8eb0ff] underline-offset-2 hover:underline"
+            >
+              voice AI platform
+            </Link>{" "}
+            that runs your phone screens end to end.
           </p>
 
           <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-            <BookDemoLink className={primaryCtaClass}>Book Enterprise Demo</BookDemoLink>
+            <Link href="/ai-voice-recruiter" className={primaryCtaClass}>
+              AI Voice Recruiter
+            </Link>
             <Link href="#talent-discovery" className={secondaryCtaClass}>
               Explore Talent Discovery
             </Link>
-            <Link href="/demo" className={ghostCtaClass}>
-              See Huntlo In Action
-            </Link>
+            <BookDemoLink className={ghostCtaClass}>Book Demo</BookDemoLink>
           </div>
         </motion.div>
 

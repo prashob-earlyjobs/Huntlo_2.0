@@ -34,20 +34,22 @@ export function AiVoiceCandidateAvailabilityScreeningHero({
             India Market
           </p>
           <h1 className="mt-5 max-w-xl text-[2rem] font-bold leading-[1.1] tracking-tight text-[#141b2b] sm:text-[2.45rem] md:text-[3.1rem] lg:text-[3.3rem]">
-            A Candidate Can Match the Role and Still Be Unavailable for the
-            <br />
-            <span className="text-[#0050cb]">Opportunity.</span>
+            AI voice candidate availability screening
           </h1>
           <p className="mt-6 max-w-xl text-base leading-relaxed text-[#434654] md:text-lg">
-            A recruiter identifies a candidate with relevant experience. The profile
-            looks promising. The location appears suitable. But the recruiter still
-            needs to answer a practical question. Is the candidate available for
-            this opportunity now?
+            AI calls confirm availability, joining date, location and notice period
+            before interviews, so recruiters only spend time on candidates who can join.
           </p>
           <p className="mt-4 max-w-xl text-base leading-relaxed text-[#434654] md:text-lg">
-            The candidate may be completing a notice period. They may have recently
-            accepted another position. They may be available for interviews but
-            unable to join within the expected timeline.
+            See{" "}
+            <Link href="/ai-voice-recruiter" className="font-semibold text-[#0050cb] underline-offset-2 hover:underline">
+              AI Voice Recruiter
+            </Link>{" "}
+            and{" "}
+            <Link href="/platform/voice-ai" className="font-semibold text-[#0050cb] underline-offset-2 hover:underline">
+              Voice AI
+            </Link>{" "}
+            for Hindi, English and regional availability calls with transcripts for review.
           </p>
 
           <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
@@ -79,9 +81,6 @@ export function AiVoiceCandidateAvailabilityScreeningHero({
                     Current status vs historical record
                   </p>
                 </div>
-                <span className="rounded-full border border-[#d7e3f4] bg-[#f0f5ff] px-2.5 py-1 text-[0.6rem] font-semibold uppercase tracking-[0.12em] text-[#0050cb]">
-                  Illustrative
-                </span>
               </div>
               <ol className="mt-5 space-y-0">
                 {PROBLEM_STATEMENTS.slice(0, 4).map((area, index) => (

@@ -22,9 +22,6 @@ export function FollowUpThreadVisual({ reduceMotion }: FollowUpThreadVisualProps
             <p className="text-[0.65rem] font-semibold uppercase tracking-[0.18em] text-[#0050cb]">
               Candidate thread
             </p>
-            <span className="rounded-full border border-[#d7e3f4] bg-[#f0f5ff] px-2 py-0.5 text-[0.55rem] font-semibold uppercase tracking-[0.1em] text-[#0050cb]">
-              Illustrative
-            </span>
           </div>
           <p className="mt-1 text-sm font-semibold text-[#141b2b]">Alex Rivera · Product Eng</p>
 

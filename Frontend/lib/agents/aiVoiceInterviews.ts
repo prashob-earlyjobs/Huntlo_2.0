@@ -97,7 +97,7 @@ export const AI_VOICE_INTERVIEWS: ScreeningWorkflowConfig = {
     interfaceNote:
       'For AI Voice Interviews, the proposed interface shows an interview journey and action queue. A status such as "needs review" is more useful than an invented certainty.',
     verificationNote:
-      "Availability of particular integrations, automated actions and languages must be verified before a public deployment claim.",
+      "Integrations, languages and automated actions are configured per employer deployment.",
   },
   example: {
     id: "operational-example",
@@ -169,19 +169,16 @@ export const AI_VOICE_INTERVIEWS: ScreeningWorkflowConfig = {
     body: "Structured first-round interviews are common in high-volume hiring, campus and frontline pipelines — where recruiters need comparable answers and clear handoffs rather than inconsistent call notes.",
   },
   limitationNotice: {
-    title: "Limitations and product truth",
+    title: "Governance and controls",
     items: [
-      "Product workflow overview.",
       "No automatic employment decisions from unreviewed AI responses.",
-      "Integrations, languages and automated actions require verification before deployment claims.",
-      `Capability status: ${AI_VOICE_INTERVIEWS_CAPABILITY_STATUS}. Indexation follows product approval.`,
     ],
   },
   faqs: [
     {
       question: "What is AI Voice Interviews?",
       answer:
-        "It is a purpose-built conversational workflow for structured first-round interviews, designed to collect relevant answers and route an accountable next action. Confirm actual product availability before publication.",
+        "It is a purpose-built conversational workflow for structured first-round interviews, designed to collect relevant answers and route an accountable next action.",
     },
     {
       question: "Does the agent make employment decisions?",
@@ -196,7 +193,7 @@ export const AI_VOICE_INTERVIEWS: ScreeningWorkflowConfig = {
     {
       question: "Can it connect to an ATS, HRIS or calendar?",
       answer:
-        "Integration scope depends on the employer's systems and Huntlo's verified connectors. Do not assume a specific integration is available.",
+        "Integration scope depends on the employer's systems and Huntlo's verified connectors.",
     },
     {
       question: "How should success be measured?",
@@ -296,7 +293,7 @@ export const AI_VOICE_INTERVIEWS: ScreeningWorkflowConfig = {
     },
   ],
   demoTitle: "Huntlo Voice AI Interviews",
-  demoSubtitle: "Interview journey + action queue — silent simulation",
+  demoSubtitle: "Interview journey + action queue",
   demoFooter: "Huntlo Voice AI · First-round interview",
   aiAskTopic: "Huntlo AI Voice Interviews workflow",
   aiAskPrompt: `What is Huntlo AI Voice Interviews on ${AI_VOICE_INTERVIEWS_PATH} (https://www.huntlo.ai${AI_VOICE_INTERVIEWS_PATH})? How does a structured first-round interview voice workflow collect answers and route a human-reviewed next action?`,

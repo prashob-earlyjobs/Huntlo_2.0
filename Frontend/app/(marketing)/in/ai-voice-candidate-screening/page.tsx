@@ -4,44 +4,33 @@ import { AiVoiceCandidateScreeningPage } from "@/components/landing/ai-voice-can
 import { JsonLd } from "@/components/seo/JsonLd";
 import {
   AI_VOICE_CANDIDATE_SCREENING_FAQS,
-  AI_VOICE_CANDIDATE_SCREENING_PATH,
   AI_VOICE_CANDIDATE_SCREENING_SEO,
   aiVoiceCandidateScreeningMetadata,
 } from "@/lib/aiVoiceCandidateScreening";
-import { breadcrumbJsonLd, faqPageJsonLd, featureSoftwareApplicationJsonLd, webPageJsonLd } from "@/lib/jsonLd";
-import { absoluteUrl, OG_IMAGES } from "@/lib/siteMetadata";
+import { faqPageJsonLd, schemaDisplayName, voiceProductGraphJsonLd } from "@/lib/jsonLd";
 
 export const metadata: Metadata = aiVoiceCandidateScreeningMetadata();
 
-export default function AiVoiceCandidateScreeningRoutePage() {
-  const pageUrl = absoluteUrl(AI_VOICE_CANDIDATE_SCREENING_PATH);
+const schemaName = schemaDisplayName(AI_VOICE_CANDIDATE_SCREENING_SEO.title);
 
+export default function AiVoiceCandidateScreeningRoutePage() {
   return (
     <>
       <JsonLd
         data={[
-          webPageJsonLd({
-            name: AI_VOICE_CANDIDATE_SCREENING_SEO.title,
+          voiceProductGraphJsonLd({
+            pageId: "https://www.huntlo.ai/in/ai-voice-candidate-screening#webpage",
+            url: "https://www.huntlo.ai/in/ai-voice-candidate-screening",
+            name: schemaName,
             description: AI_VOICE_CANDIDATE_SCREENING_SEO.description,
-            url: pageUrl,
-            primaryImageOfPage: OG_IMAGES.platform,
-            aboutName: "AI voice candidate screening",
-            mainEntityName: "Huntlo AI Voice Candidate Screening",
-            aboutSoftware: true,
+            breadcrumbs: [
+              { name: "Home", item: "https://www.huntlo.ai/" },
+              {
+                name: schemaName,
+                item: "https://www.huntlo.ai/in/ai-voice-candidate-screening",
+              },
+            ],
           }),
-          breadcrumbJsonLd([
-            { name: "Home", href: "/" },
-            {
-              name: "AI Voice Candidate Screening",
-              href: AI_VOICE_CANDIDATE_SCREENING_PATH,
-            },
-          ]),
-          featureSoftwareApplicationJsonLd({
-            name: "Huntlo AI Voice Candidate Screening",
-            description: AI_VOICE_CANDIDATE_SCREENING_SEO.description,
-            url: pageUrl,
-          }),
-
           faqPageJsonLd([...AI_VOICE_CANDIDATE_SCREENING_FAQS]),
         ]}
       />

@@ -8,30 +8,29 @@ import {
   GCC_TALENT_INTELLIGENCE_SEO,
   gccTalentIntelligenceMetadata,
 } from "@/lib/gccTalentIntelligence";
-import { breadcrumbJsonLd, faqPageJsonLd, webPageJsonLd } from "@/lib/jsonLd";
-import { absoluteUrl, OG_IMAGES } from "@/lib/siteMetadata";
+import { faqPageJsonLd, schemaDisplayName, voiceProductGraphJsonLd } from "@/lib/jsonLd";
+import { absoluteUrl } from "@/lib/siteMetadata";
 
 export const metadata: Metadata = gccTalentIntelligenceMetadata();
 
 export default function GccTalentIntelligenceRoutePage() {
   const pageUrl = absoluteUrl(GCC_TALENT_INTELLIGENCE_PATH);
+  const schemaName = schemaDisplayName(GCC_TALENT_INTELLIGENCE_SEO.title);
 
   return (
     <>
       <JsonLd
         data={[
-          webPageJsonLd({
-            name: GCC_TALENT_INTELLIGENCE_SEO.title,
-            description: GCC_TALENT_INTELLIGENCE_SEO.description,
+          voiceProductGraphJsonLd({
+            pageId: `${pageUrl}#webpage`,
             url: pageUrl,
-            primaryImageOfPage: OG_IMAGES.platform,
-            aboutName: "GCC Talent Intelligence Platform",
-            mainEntityName: "Huntlo GCC Talent Intelligence",
+            name: schemaName,
+            description: GCC_TALENT_INTELLIGENCE_SEO.description,
+            breadcrumbs: [
+              { name: "Home", item: absoluteUrl("/") },
+              { name: schemaName, item: pageUrl },
+            ],
           }),
-          breadcrumbJsonLd([
-            { name: "Home", href: "/" },
-            { name: "GCC Talent Intelligence", href: GCC_TALENT_INTELLIGENCE_PATH },
-          ]),
           faqPageJsonLd([...GCC_TALENT_INTELLIGENCE_FAQS]),
         ]}
       />

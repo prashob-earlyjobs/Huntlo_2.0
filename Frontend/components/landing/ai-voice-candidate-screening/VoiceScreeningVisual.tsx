@@ -20,7 +20,7 @@ export function VoiceScreeningVisual({ reduceMotion }: VoiceScreeningVisualProps
             <p className="mt-0.5 text-sm font-semibold text-[#141b2b]">Customer support · Pune</p>
           </div>
           <span className="rounded-full border border-[#d7e3f4] bg-[#f0f5ff] px-2.5 py-1 text-[0.6rem] font-semibold uppercase tracking-[0.12em] text-[#0050cb]">
-            Live · Illustrative
+            Live 
           </span>
         </div>
 

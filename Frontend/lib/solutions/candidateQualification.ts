@@ -6,9 +6,9 @@ import { V2_HOME_PATH } from "@/lib/v2Nav";
 export const CANDIDATE_QUALIFICATION_PATH = "/solutions/candidate-qualification";
 
 export const CANDIDATE_QUALIFICATION_SEO = {
-  title: "AI Candidate Qualification Software | Huntlo",
+  title: "AI Candidate Qualification with Voice Screening | Huntlo",
   description:
-    "Qualify candidates through AI voice conversations and structured workflows. Capture job fit, availability and hiring readiness with Huntlo.",
+    "Qualify candidates faster with AI voice calls that check skills, availability and fit, then shortlist with scores and transcripts.",
 } as const;
 
 export const CANDIDATE_QUALIFICATION: PlatformModuleConfig = {
@@ -21,9 +21,9 @@ export const CANDIDATE_QUALIFICATION: PlatformModuleConfig = {
     { name: "Candidate Qualification", href: CANDIDATE_QUALIFICATION_PATH },
   ],
   eyebrow: "Huntlo · AI Candidate Qualification",
-  h1: "Qualify Candidates Through AI Voice Conversations",
+  h1: "AI Candidate Qualification with Voice Screening",
   heroBody:
-    "Know which candidates are ready before your recruiters call. Huntlo uses voice-powered AI agents and structured workflows to engage candidates, gather role-specific information and organise qualification results for recruiter review.",
+    "Qualify candidates faster with AI voice calls in Hindi, English and regional languages that check skills, availability and role fit — then deliver scores and transcripts so recruiters stay in charge. Huntlo's voice agents run structured screening conversations, capture responses against your criteria and shortlist ready candidates for recruiter review before anyone dials again.",
   heroPills: [
     { icon: "clipboard", label: "Role requirements" },
     { icon: "users", label: "Voice engagement" },
@@ -133,9 +133,10 @@ export const CANDIDATE_QUALIFICATION: PlatformModuleConfig = {
   finalCtaBody:
     "See how Huntlo connects AI voice conversations with candidate qualification workflows.",
   related: [
+    { label: "AI Voice Recruiter", href: "/ai-voice-recruiter" },
+    { label: "Huntlo Voice AI", href: "/platform/voice-ai" },
     { label: "AI Hiring Agents", href: "/solutions/ai-hiring-agents" },
     { label: "AI Sourcing", href: CANDIDATE_SOURCING_PATH },
-    { label: "Huntlo Voice AI", href: "/platform/voice-ai" },
   ],
   aboutName: "Huntlo AI Candidate Qualification",
 };
@@ -145,7 +146,8 @@ export function candidateQualificationMetadata() {
     title: CANDIDATE_QUALIFICATION_SEO.title,
     description: CANDIDATE_QUALIFICATION_SEO.description,
     path: CANDIDATE_QUALIFICATION_PATH,
-    ogImage: OG_IMAGES.solutions,
+    ogImage: OG_IMAGES.solutionsCandidateQualification,
+    ogImageAlt: "AI Candidate Qualification with Voice Screening — Huntlo",
   });
 }
 

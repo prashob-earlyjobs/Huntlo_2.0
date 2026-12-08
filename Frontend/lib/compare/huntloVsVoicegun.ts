@@ -385,7 +385,8 @@ export function huntloVsVoicegunMetadata() {
       title: HUNTLO_VS_VOICEGUN_SEO.title,
       description: HUNTLO_VS_VOICEGUN_SEO.description,
       path: HUNTLO_VS_VOICEGUN_PATH,
-      ogImage: OG_IMAGES.solutions,
+      ogImage: OG_IMAGES.compare,
+      ogImageAlt: HUNTLO_VS_VOICEGUN_SEO.title,
     }),
     keywords: [
       HUNTLO_VS_VOICEGUN_SEO.primaryKeyword,

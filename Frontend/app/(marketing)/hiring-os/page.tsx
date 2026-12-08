@@ -8,35 +8,29 @@ import {
   HIRING_OS_SEO,
   hiringOsMetadata,
 } from "@/lib/hiringOs";
-import {
-  breadcrumbJsonLd,
-  faqPageJsonLd,
-  webPageJsonLd,
-} from "@/lib/jsonLd";
-import { absoluteUrl, OG_IMAGES } from "@/lib/siteMetadata";
+import { faqPageJsonLd, schemaDisplayName, voiceProductGraphJsonLd } from "@/lib/jsonLd";
+import { absoluteUrl } from "@/lib/siteMetadata";
 
 export const metadata: Metadata = hiringOsMetadata();
 
 export default function HiringOsRoutePage() {
   const pageUrl = absoluteUrl(HIRING_OS_PATH);
+  const schemaName = schemaDisplayName(HIRING_OS_SEO.title);
 
   return (
     <>
       <JsonLd
         data={[
-          webPageJsonLd({
-            name: HIRING_OS_SEO.title,
-            description: HIRING_OS_SEO.description,
+          voiceProductGraphJsonLd({
+            pageId: `${pageUrl}#webpage`,
             url: pageUrl,
-            primaryImageOfPage: OG_IMAGES.platform,
-            aboutName: "AI Native Hiring Operating System",
-            mainEntityName: "Huntlo Hiring OS",
+            name: schemaName,
+            description: HIRING_OS_SEO.description,
+            breadcrumbs: [
+              { name: "Home", item: absoluteUrl("/") },
+              { name: schemaName, item: pageUrl },
+            ],
           }),
-          breadcrumbJsonLd([
-            { name: "Home", href: "/" },
-            { name: "Platform", href: "/platform" },
-            { name: "Huntlo360", href: HIRING_OS_PATH },
-          ]),
           faqPageJsonLd([...HIRING_OS_FAQS]),
         ]}
       />

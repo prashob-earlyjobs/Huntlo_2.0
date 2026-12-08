@@ -3,7 +3,37 @@
 import Image from "next/image";
 import { motion } from "motion/react";
 
-const integrations = [
+type IntegrationItem = {
+  name: string;
+  provider: string;
+  description: string;
+  status: "Available" | "Coming soon";
+  logo?: string;
+  mark?: string;
+};
+
+const integrations: IntegrationItem[] = [
+  {
+    name: "Zoho Recruit",
+    provider: "ATS",
+    logo: "/logos/zoho-mail.png",
+    description: "Sync openings, candidates, calls and screening outcomes with Zoho Recruit.",
+    status: "Available",
+  },
+  {
+    name: "Greenhouse",
+    provider: "ATS",
+    mark: "Gh",
+    description: "Keep AI voice transcripts and shortlist outcomes aligned with Greenhouse pipelines.",
+    status: "Available",
+  },
+  {
+    name: "Workday",
+    provider: "ATS / HCM",
+    logo: "/integrations/workday.png",
+    description: "Connect workforce hiring workflows so voice outcomes reach Workday recruiters.",
+    status: "Available",
+  },
   {
     name: "Gmail",
     provider: "Google",
@@ -26,6 +56,14 @@ const integrations = [
     status: "Available",
   },
   {
+    name: "Telephony",
+    provider: "Phone numbers",
+    mark: "Tel",
+    description:
+      "Connect phone numbers so AI voice agents place screening and follow-up calls with recordings and transcripts.",
+    status: "Available",
+  },
+  {
     name: "LinkedIn",
     provider: "LinkedIn",
     logo: "/logos/linkedin.svg",
@@ -43,7 +81,7 @@ export function IntegrationsGrid() {
             Integrations Built For Recruiting Workflows
           </h2>
         </div>
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl mx-auto">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-5xl mx-auto">
           {integrations.map((item, i) => (
             <motion.div
               key={item.name}
@@ -55,7 +93,11 @@ export function IntegrationsGrid() {
             >
               <div className="flex items-start gap-4">
                 <div className="w-14 h-14 rounded-2xl bg-slate-50 border border-slate-100 flex items-center justify-center shrink-0">
-                  <Image src={item.logo} alt={item.name} width={32} height={32} className="h-8 w-auto" />
+                  {item.logo ? (
+                    <Image src={item.logo} alt={item.name} width={32} height={32} className="h-8 w-auto" />
+                  ) : (
+                    <span className="text-sm font-bold text-blue-600">{item.mark}</span>
+                  )}
                 </div>
                 <div className="flex-1 min-w-0">
                   <div className="flex items-center gap-2 mb-1">

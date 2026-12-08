@@ -88,7 +88,7 @@ export function MultilingualRecruitmentStory({
             transition={{ duration: 0.4 }}
           >
             <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#8eb0ff]">
-              Illustrative recruiter flow
+              Recruiter flow
             </p>
             <ul className="mt-4 space-y-3 text-sm leading-relaxed text-white/80">
               <li>1. Select an approved leads list for a local hiring drive.</li>

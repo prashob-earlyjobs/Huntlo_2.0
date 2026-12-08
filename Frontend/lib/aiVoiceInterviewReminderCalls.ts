@@ -4,21 +4,18 @@ export const AI_VOICE_INTERVIEW_REMINDER_CALLS_PATH =
   "/in/ai-voice-interview-reminder-calls";
 
 export const AI_VOICE_INTERVIEW_REMINDER_CALLS_SEO = {
-  title: "AI Voice Interview Reminder Call Software | Huntlo",
+  title: "AI Interview Reminder Calls in Hindi & English | Huntlo",
   description:
-    "Cut no-shows with AI voice interview reminder calls: confirm attendance, answer scheduling questions, and escalate exceptions to recruiters before interview day.",
-  ogTitle: "An Interview Is Scheduled. The Coordination Work Isn't Finished.",
-  ogDescription:
-    "AI voice interview reminder calls use structured automated conversations to support attendance confirmations, scheduling-related communication, and recruiter review.",
+    "Cut interview no-shows with AI reminder calls that confirm attendance, answer questions in Hindi, English or regional languages and flag drop-offs.",
 } as const;
 
 export function aiVoiceInterviewReminderCallsMetadata() {
   return buildPageMetadata({
     title: AI_VOICE_INTERVIEW_REMINDER_CALLS_SEO.title,
     description: AI_VOICE_INTERVIEW_REMINDER_CALLS_SEO.description,
-    ogTitle: AI_VOICE_INTERVIEW_REMINDER_CALLS_SEO.ogTitle,
-    ogDescription: AI_VOICE_INTERVIEW_REMINDER_CALLS_SEO.ogDescription,
-    ogImage: OG_IMAGES.platform,
+    ogImage: OG_IMAGES.inAiVoiceInterviewReminders,
+    ogImageAlt:
+      "AI Interview Reminder Calls in Hindi & English with voice waveform — Huntlo",
     path: AI_VOICE_INTERVIEW_REMINDER_CALLS_PATH,
   });
 }
@@ -133,6 +130,8 @@ export const REMINDER_DISCIPLINE = [
 ] as const;
 
 export const REMINDER_INTERNAL_LINKS = [
+  { label: "AI Voice Recruiter", href: "/ai-voice-recruiter" },
+  { label: "Voice AI Infrastructure", href: "/platform/voice-ai" },
   {
     label: "AI Voice Interview Scheduling",
     href: "/in/ai-voice-interview-scheduling",

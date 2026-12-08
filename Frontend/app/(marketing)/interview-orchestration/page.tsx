@@ -8,30 +8,29 @@ import {
   INTERVIEW_ORCHESTRATION_SEO,
   interviewOrchestrationMetadata,
 } from "@/lib/interviewOrchestration";
-import { breadcrumbJsonLd, faqPageJsonLd, webPageJsonLd } from "@/lib/jsonLd";
-import { absoluteUrl, OG_IMAGES } from "@/lib/siteMetadata";
+import { faqPageJsonLd, schemaDisplayName, voiceProductGraphJsonLd } from "@/lib/jsonLd";
+import { absoluteUrl } from "@/lib/siteMetadata";
 
 export const metadata: Metadata = interviewOrchestrationMetadata();
 
 export default function InterviewOrchestrationRoutePage() {
   const pageUrl = absoluteUrl(INTERVIEW_ORCHESTRATION_PATH);
+  const schemaName = schemaDisplayName(INTERVIEW_ORCHESTRATION_SEO.title);
 
   return (
     <>
       <JsonLd
         data={[
-          webPageJsonLd({
-            name: INTERVIEW_ORCHESTRATION_SEO.title,
-            description: INTERVIEW_ORCHESTRATION_SEO.description,
+          voiceProductGraphJsonLd({
+            pageId: `${pageUrl}#webpage`,
             url: pageUrl,
-            primaryImageOfPage: OG_IMAGES.platform,
-            aboutName: "Interview Intelligence™",
-            mainEntityName: "Huntlo Interview Intelligence™",
+            name: schemaName,
+            description: INTERVIEW_ORCHESTRATION_SEO.description,
+            breadcrumbs: [
+              { name: "Home", item: absoluteUrl("/") },
+              { name: schemaName, item: pageUrl },
+            ],
           }),
-          breadcrumbJsonLd([
-            { name: "Home", href: "/" },
-            { name: "Interview Intelligence™", href: INTERVIEW_ORCHESTRATION_PATH },
-          ]),
           faqPageJsonLd([...INTERVIEW_ORCHESTRATION_FAQS]),
         ]}
       />

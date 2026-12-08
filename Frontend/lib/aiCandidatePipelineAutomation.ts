@@ -3,21 +3,17 @@ import { buildPageMetadata, OG_IMAGES } from "@/lib/siteMetadata";
 export const AI_CANDIDATE_PIPELINE_AUTOMATION_PATH = "/us/ai-candidate-pipeline-automation";
 
 export const AI_CANDIDATE_PIPELINE_AUTOMATION_SEO = {
-  title: "AI Candidate Pipeline Automation Software | Huntlo",
+  title: "AI Candidate Pipeline Automation | Huntlo",
   description:
-    "Keep pipelines moving with AI candidate pipeline automation: stage triggers, follow-ups, and recruiter handoffs so candidates advance without manual chasing.",
-  ogTitle: "A Recruiting Pipeline Is Only Useful When Candidates Keep Moving Through It.",
-  ogDescription:
-    "AI-assisted candidate pipeline automation that coordinates recurring recruiting activities across pipeline stages so candidates, recruiters, and hiring managers have a clearer path to the next action.",
+    "Move candidates through the pipeline automatically with AI voice calls, follow-ups and clear recruiter handoffs at every stage.",
 } as const;
 
 export function aiCandidatePipelineAutomationMetadata() {
   return buildPageMetadata({
     title: AI_CANDIDATE_PIPELINE_AUTOMATION_SEO.title,
     description: AI_CANDIDATE_PIPELINE_AUTOMATION_SEO.description,
-    ogTitle: AI_CANDIDATE_PIPELINE_AUTOMATION_SEO.ogTitle,
-    ogDescription: AI_CANDIDATE_PIPELINE_AUTOMATION_SEO.ogDescription,
-    ogImage: OG_IMAGES.platform,
+    ogImage: OG_IMAGES.usAiCandidatePipelineAutomation,
+    ogImageAlt: "AI Candidate Pipeline Automation — Huntlo",
     path: AI_CANDIDATE_PIPELINE_AUTOMATION_PATH,
   });
 }
@@ -202,6 +198,8 @@ export const CANDIDATE_EXPERIENCE_POINTS = [
 ] as const;
 
 export const INTERNAL_LINKS = [
+  { label: "AI Voice Recruiter", href: "/ai-voice-recruiter" },
+  { label: "Voice AI Infrastructure", href: "/platform/voice-ai" },
   { label: "AI Recruiting Operations Automation", href: "/us/ai-recruiting-operations-automation" },
   { label: "AI Interview Workflow Automation", href: "/us/ai-interview-workflow-automation" },
   { label: "Agentic AI Recruiting Software", href: "/us/agentic-ai-recruiting-software" },

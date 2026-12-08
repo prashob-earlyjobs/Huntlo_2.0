@@ -72,10 +72,7 @@ export function AiVoiceRecruitmentLogisticsWarehouseVoiceExperience() {
               Yes, I can work those hours. I&apos;m interested in moving
               forward.
             </p>
-            <p className="mt-6 text-xs text-[#8a93a8] italic">
-              Illustrative call transcript. Actual system behavior must be
-              verified.
-            </p>
+            
           </div>
         </div>
       </div>

@@ -3,21 +3,17 @@ import { buildPageMetadata, OG_IMAGES } from "@/lib/siteMetadata";
 export const TALENT_PIPELINE_PATH = "/talent-pipeline";
 
 export const TALENT_PIPELINE_SEO = {
-  title: "Talent Intelligence Networks™ | Huntlo",
+  title: "Talent Pipeline Management with AI Voice | Huntlo",
   description:
-    "Great hiring doesn't build talent pipelines — it builds Talent Intelligence Networks™. Huntlo continuously understands talent relationships, candidate intent, hiring momentum, and business outcomes for Human + AI Hiring.",
-  ogTitle: "Great Talent Doesn't Live Inside Pipelines. It Lives Inside Relationships.",
-  ogDescription:
-    "Welcome to Talent Intelligence Networks™ — built for the future of Human + AI Hiring.",
+    "Build and maintain a talent pipeline. AI voice outreach keeps passive candidates engaged until the right role appears.",
 } as const;
 
 export function talentPipelineMetadata() {
   return buildPageMetadata({
     title: TALENT_PIPELINE_SEO.title,
     description: TALENT_PIPELINE_SEO.description,
-    ogTitle: TALENT_PIPELINE_SEO.ogTitle,
-    ogDescription: TALENT_PIPELINE_SEO.ogDescription,
-    ogImage: OG_IMAGES.platform,
+    ogImage: OG_IMAGES.talentPipeline,
+    ogImageAlt: "Talent Pipeline Management with AI Voice — Huntlo",
     path: TALENT_PIPELINE_PATH,
   });
 }

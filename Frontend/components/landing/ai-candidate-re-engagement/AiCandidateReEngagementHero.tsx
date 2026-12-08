@@ -34,20 +34,24 @@ export function AiCandidateReEngagementHero({
             US Market
           </p>
           <h1 className="mt-5 max-w-xl text-[2rem] font-bold leading-[1.1] tracking-tight text-[#141b2b] sm:text-[2.45rem] md:text-[3.1rem] lg:text-[3.3rem]">
-            Your Next Great Candidate Might Already Be in Your Database.
+            AI candidate re-engagement with voice agents
           </h1>
           <p className="mt-6 max-w-xl text-base leading-relaxed text-[#434654] md:text-lg">
-            A new hiring requirement arrives. The recruiter opens the applicant
-            tracking system, reviews the job description and begins searching for
-            candidates. At the same time, the company may already have hundreds
-            of people who applied for similar positions, completed earlier
-            interviews or expressed interest in future opportunities.
+            US-focused AI candidate re-engagement where voice agents revive dormant talent
+            and follow up by phone while recruiters approve every step. Huntlo matches
+            previous applicants to open roles, runs structured voice outreach, and
+            surfaces interest with full transcripts—not another mass email blast.
           </p>
           <p className="mt-4 max-w-xl text-base leading-relaxed text-[#434654] md:text-lg">
-            Their information remains in the database. Their current
-            availability does not. AI candidate re-engagement uses AI-assisted
-            workflows to identify relevant previous candidates, coordinate
-            appropriate outreach and help recruiters manage responses.
+            Pair this workflow with{" "}
+            <Link href="/ai-voice-recruiter" className="font-semibold text-[#0050cb] underline-offset-2 hover:underline">
+              AI Voice Recruiter
+            </Link>{" "}
+            and{" "}
+            <Link href="/platform/voice-ai" className="font-semibold text-[#0050cb] underline-offset-2 hover:underline">
+              Voice AI
+            </Link>{" "}
+            to keep rediscovery and follow-up on one timeline.
           </p>
 
           <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
@@ -77,9 +81,6 @@ export function AiCandidateReEngagementHero({
                     Rediscover → verify → engage → route
                   </p>
                 </div>
-                <span className="rounded-full border border-[#d7e3f4] bg-[#f0f5ff] px-2.5 py-1 text-[0.6rem] font-semibold uppercase tracking-[0.12em] text-[#0050cb]">
-                  Illustrative
-                </span>
               </div>
               <ol className="mt-5 space-y-0">
                 {[1, 2, 3, 4, 5, 6].map((index) => (

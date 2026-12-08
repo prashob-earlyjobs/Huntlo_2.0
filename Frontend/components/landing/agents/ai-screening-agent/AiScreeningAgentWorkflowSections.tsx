@@ -73,13 +73,12 @@ export function AiScreeningAgentWorkflowHero() {
             AI Voice Workflows · Capability {AI_SCREENING_AGENT_WORKFLOW_CAPABILITY_STATUS}
           </Eyebrow>
           <h1 className="asa-font-display-tight asa-fs-h1 mt-6 text-foreground">
-            AI Screening Agent That Moves Work{" "}
-            <em className="not-italic text-primary">Forward</em>
+            {HERO.h1}
           </h1>
           <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted-foreground">
             {HERO.answerFirst}
           </p>
-          <div className="relative z-10 mt-8 flex flex-col gap-3 sm:flex-row">
+          <div className="relative z-10 mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
             <Link
               href={HERO.primaryCta.href}
               className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-primary px-6 py-3 text-sm font-semibold text-primary-foreground transition-colors hover:bg-[var(--primary-hover)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
@@ -90,6 +89,18 @@ export function AiScreeningAgentWorkflowHero() {
             <BookDemoLink className="inline-flex min-h-11 items-center justify-center rounded-full border border-border bg-background px-6 py-3 text-sm font-semibold text-foreground transition-colors hover:bg-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
               {HERO.secondaryCta.label}
             </BookDemoLink>
+            <Link
+              href="/ai-voice-recruiter"
+              className="inline-flex min-h-11 items-center justify-center rounded-full border border-border bg-background px-6 py-3 text-sm font-semibold text-foreground transition-colors hover:bg-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+            >
+              AI Voice Recruiter
+            </Link>
+            <Link
+              href="/platform/voice-ai"
+              className="inline-flex min-h-11 items-center justify-center rounded-full border border-border bg-background px-6 py-3 text-sm font-semibold text-foreground transition-colors hover:bg-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+            >
+              Voice AI Platform
+            </Link>
           </div>
         </div>
         <AsaScreeningDemo />

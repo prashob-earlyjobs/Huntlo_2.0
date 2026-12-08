@@ -198,6 +198,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       priority: 0.99,
     },
     {
+      url: `${SITE_URL}/in/ai-recruiting-agent`,
+      lastModified: new Date(),
+      changeFrequency: "weekly",
+      priority: 0.98,
+    },
+    {
       url: `${SITE_URL}/ai-sourcing-agent`,
       lastModified: new Date(),
       changeFrequency: "weekly",
@@ -253,12 +259,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     },
     {
       url: `${SITE_URL}/us/ai-candidate-re-engagement`,
-      lastModified: new Date(),
-      changeFrequency: "weekly",
-      priority: 0.96,
-    },
-    {
-      url: `${SITE_URL}/us/ai-interview-scheduling-automation`,
       lastModified: new Date(),
       changeFrequency: "weekly",
       priority: 0.96,
@@ -762,7 +762,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     })),
   ];
 
-  return [
+  const allRoutes = [
     ...staticRoutes,
     ...platformCategoryRoutes,
     ...capabilityRoutes,
@@ -773,4 +773,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...blogRoutes,
     ...compareRoutes,
   ];
+
+  // Keep first occurrence when the same absolute URL appears more than once.
+  const seen = new Set<string>();
+  return allRoutes.filter((entry) => {
+    if (seen.has(entry.url)) return false;
+    seen.add(entry.url);
+    return true;
+  });
 }

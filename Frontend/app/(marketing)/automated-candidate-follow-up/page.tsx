@@ -8,40 +8,29 @@ import {
   AUTOMATED_CANDIDATE_FOLLOW_UP_SEO,
   automatedCandidateFollowUpMetadata,
 } from "@/lib/automatedCandidateFollowUp";
-import { breadcrumbJsonLd, faqPageJsonLd, featureSoftwareApplicationJsonLd, webPageJsonLd } from "@/lib/jsonLd";
-import { absoluteUrl, OG_IMAGES } from "@/lib/siteMetadata";
+import { faqPageJsonLd, schemaDisplayName, voiceProductGraphJsonLd } from "@/lib/jsonLd";
+import { absoluteUrl } from "@/lib/siteMetadata";
 
 export const metadata: Metadata = automatedCandidateFollowUpMetadata();
 
 export default function AutomatedCandidateFollowUpRoutePage() {
   const pageUrl = absoluteUrl(AUTOMATED_CANDIDATE_FOLLOW_UP_PATH);
+  const schemaName = schemaDisplayName(AUTOMATED_CANDIDATE_FOLLOW_UP_SEO.title);
 
   return (
     <>
       <JsonLd
         data={[
-          webPageJsonLd({
-            name: AUTOMATED_CANDIDATE_FOLLOW_UP_SEO.title,
-            description: AUTOMATED_CANDIDATE_FOLLOW_UP_SEO.description,
+          voiceProductGraphJsonLd({
+            pageId: `${pageUrl}#webpage`,
             url: pageUrl,
-            primaryImageOfPage: OG_IMAGES.platform,
-            aboutName: "Automated candidate follow-up",
-            mainEntityName: "Huntlo Automated Candidate Follow-Up",
-            aboutSoftware: true,
-          }),
-          breadcrumbJsonLd([
-            { name: "Home", href: "/" },
-            {
-              name: "Automated Candidate Follow-Up",
-              href: AUTOMATED_CANDIDATE_FOLLOW_UP_PATH,
-            },
-          ]),
-          featureSoftwareApplicationJsonLd({
-            name: "Huntlo Automated Candidate Follow-Up",
+            name: schemaName,
             description: AUTOMATED_CANDIDATE_FOLLOW_UP_SEO.description,
-            url: pageUrl,
+            breadcrumbs: [
+              { name: "Home", item: absoluteUrl("/") },
+              { name: schemaName, item: pageUrl },
+            ],
           }),
-
           faqPageJsonLd([...AUTOMATED_CANDIDATE_FOLLOW_UP_FAQS]),
         ]}
       />

@@ -29,12 +29,7 @@ export function AiVoiceFieldSalesHiringDefinition({
             voice process can help the recruitment team maintain consistent
             initial communication while using territory-specific questions.
           </p>
-          <p className="mt-4 max-w-3xl text-base leading-relaxed text-[#434654] md:text-lg">
-            However, the process should not treat all locations as identical.
-            Candidates need accurate information about the particular opportunity.
-            Language accessibility may also matter, but support for specific
-            Indian languages must be verified before publication.
-          </p>
+          
         </motion.div>
 
         <motion.div

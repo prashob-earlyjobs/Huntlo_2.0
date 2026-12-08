@@ -55,12 +55,26 @@ export function GccHiringPlatformSystems({
               Agents support sourcing, outreach, screening, interviews, and analytics — while hiring
               decisions stay human.
             </GccLead>
-            <Link
-              href="/ai-recruiting-for-gccs"
-              className="mt-6 inline-flex text-sm font-semibold text-[#0050cb] underline-offset-4 hover:underline"
-            >
-              AI recruiting for GCCs
-            </Link>
+            <div className="mt-6 flex flex-wrap gap-x-5 gap-y-2 text-sm">
+              <Link
+                href="/ai-recruiting-for-gccs"
+                className="font-semibold text-[#0050cb] underline-offset-4 hover:underline"
+              >
+                AI recruiting for GCCs
+              </Link>
+              <Link
+                href="/ai-voice-recruiter"
+                className="font-semibold text-[#0050cb] underline-offset-4 hover:underline"
+              >
+                AI voice recruiter
+              </Link>
+              <Link
+                href="/platform/voice-ai"
+                className="font-semibold text-[#0050cb] underline-offset-4 hover:underline"
+              >
+                Voice AI infrastructure
+              </Link>
+            </div>
           </div>
           <ul className="divide-y divide-[#c3c6d6]/30 border-y border-[#c3c6d6]/30">
             {AI_AGENT_CARDS.map((agent) => (

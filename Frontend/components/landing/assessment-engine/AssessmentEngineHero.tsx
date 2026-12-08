@@ -27,26 +27,48 @@ export function AssessmentEngineHero({ reduceMotion }: AssessmentEngineHeroProps
           transition={{ duration: 0.55 }}
         >
           <p className="text-xs font-semibold uppercase tracking-[0.24em] text-[#8eb0ff]">
-            Capability Intelligence™
+            AI assessment engine
           </p>
           <h1 className="mt-5 max-w-xl text-[2rem] font-bold leading-[1.1] tracking-tight sm:text-[2.45rem] md:text-[3.1rem] lg:text-[3.3rem]">
-            Great hiring doesn&apos;t measure skills.
-            <span className="mt-2 block text-white/75">It understands capability.</span>
+            AI Assessment Engine for Hiring
           </h1>
           <p className="mt-6 max-w-xl text-base leading-relaxed text-white/70 md:text-lg">
-            Modern organizations don&apos;t struggle because they lack assessments. They struggle
-            because exceptional hiring decisions require understanding far more than scores,
-            certifications, and technical evaluations.
+            Measure job capability with role-based tests tailored to each opening, then add
+            voice-based communication checks that evaluate fluency and clarity in real conversation
+            — not only multiple-choice scores. Results score automatically and attach to each
+            candidate&apos;s profile alongside screening and interview signals recruiters already
+            review.
           </p>
           <p className="mt-4 max-w-xl text-base leading-relaxed text-white/70 md:text-lg">
-            Great hiring continuously understands candidate capabilities, problem-solving abilities,
-            hiring intent, learning potential, business priorities, and hiring outcomes.
-          </p>
-          <p className="mt-8 text-lg font-semibold tracking-tight md:text-xl">
-            Welcome to Capability Intelligence™.
-            <span className="mt-1 block text-base font-medium text-[#8eb0ff] md:text-lg">
-              Built for the future of Human + AI Hiring.
-            </span>
+            Pair assessments with{" "}
+            <Link
+              href="/screening"
+              className="font-semibold text-[#8eb0ff] underline-offset-2 hover:underline"
+            >
+              candidate screening
+            </Link>{" "}
+            for a complete readiness picture, or deploy standalone tests through{" "}
+            <Link
+              href="/assessments"
+              className="font-semibold text-[#8eb0ff] underline-offset-2 hover:underline"
+            >
+              Huntlo Assessments
+            </Link>
+            . Voice-based fluency checks use the same{" "}
+            <Link
+              href="/platform/voice-ai"
+              className="font-semibold text-[#8eb0ff] underline-offset-2 hover:underline"
+            >
+              Voice AI
+            </Link>{" "}
+            layer as the{" "}
+            <Link
+              href="/ai-voice-recruiter"
+              className="font-semibold text-[#8eb0ff] underline-offset-2 hover:underline"
+            >
+              AI Voice Recruiter
+            </Link>{" "}
+            when spoken communication matters for the role.
           </p>
 
           <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:flex-wrap">

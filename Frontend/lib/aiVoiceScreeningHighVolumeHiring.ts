@@ -105,9 +105,6 @@ export const WORKFLOW_STAGES = [
   },
 ] as const;
 
-export const ILLUSTRATIVE_WORKFLOW_LABEL =
-  "Proposed / illustrative workflow for a customer support hiring team - not a documented case study.";
-
 export const TRANSCRIPT_LINES = [
   {
     speaker: "System",

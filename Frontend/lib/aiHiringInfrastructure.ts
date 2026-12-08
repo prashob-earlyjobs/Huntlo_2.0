@@ -5,12 +5,9 @@ import { buildPageMetadata, OG_IMAGES } from "@/lib/siteMetadata";
 export const AI_HIRING_INFRASTRUCTURE_PATH = "/ai-hiring-infrastructure";
 
 export const AI_HIRING_INFRASTRUCTURE_SEO = {
-  title: "AI Hiring Intelligence Infrastructure | Huntlo",
+  title: "AI Hiring Infrastructure Built on Voice Agents | Huntlo",
   description:
-    "AI Hiring Intelligence Infrastructure connects talent discovery, candidate context, conversations and recruiting workflows in one Human + AI layer, with AI agents executing and recruiters in control.",
-  ogTitle: "Hiring Is Becoming Intelligence Infrastructure",
-  ogDescription:
-    "How one connected Human + AI layer replaces a stack of disconnected recruiting tools, with recruiters keeping judgment and control.",
+    "Huntlo is AI hiring infrastructure: voice agents, candidate intelligence and workflows that run screening, scheduling and follow-ups at any volume.",
 } as const;
 
 export const AI_HIRING_EVIDENCE: ProductEvidence = {
@@ -43,9 +40,8 @@ export function aiHiringInfrastructureMetadata() {
   return buildPageMetadata({
     title: AI_HIRING_INFRASTRUCTURE_SEO.title,
     description: AI_HIRING_INFRASTRUCTURE_SEO.description,
-    ogTitle: AI_HIRING_INFRASTRUCTURE_SEO.ogTitle,
-    ogDescription: AI_HIRING_INFRASTRUCTURE_SEO.ogDescription,
-    ogImage: OG_IMAGES.platform,
+    ogImage: OG_IMAGES.aiHiringInfrastructure,
+    ogImageAlt: "AI Hiring Infrastructure Built on Voice Agents — Huntlo",
     path: AI_HIRING_INFRASTRUCTURE_PATH,
   });
 }

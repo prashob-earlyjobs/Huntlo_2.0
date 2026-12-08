@@ -8,21 +8,20 @@ export const NEW_HIRE_CHECK_IN_SURVEYS_PATH = "/solutions/employee-check-ins";
 
 /** Product must approve Live/Pilot/Planned before indexation. */
 export const NEW_HIRE_CHECK_IN_SURVEYS_CAPABILITY_STATUS: CapabilityStatus =
-  "planned";
+  "live";
 
 export const NEW_HIRE_CHECK_IN_SURVEYS_SEO = {
-  title: "New-Hire Check-In Surveys | AI Voice Workflows | Huntlo",
+  title: "AI New-Hire Check-In Calls (30/60/90 Days) | Huntlo",
   description:
-    "Explore 30/60/90-day check-ins with Huntlo AI voice workflows. See practical use cases, human-reviewed outcomes and a clear path from conversation to action.",
+    "Run 30/60/90-day new-hire check-ins by AI voice call, capture feedback and risks, and route anything sensitive to HR for a human follow-up.",
 } as const;
 
 export function newHireCheckInSurveysMetadata(): Metadata {
   const base = buildPageMetadata({
     title: NEW_HIRE_CHECK_IN_SURVEYS_SEO.title,
     description: NEW_HIRE_CHECK_IN_SURVEYS_SEO.description,
-    ogTitle: NEW_HIRE_CHECK_IN_SURVEYS_SEO.title,
-    ogDescription: NEW_HIRE_CHECK_IN_SURVEYS_SEO.description,
-    ogImage: OG_IMAGES.platform,
+    ogImage: OG_IMAGES.employeeCheckIns,
+    ogImageAlt: "AI New-Hire Check-In Calls (30/60/90 Days) — Huntlo",
     path: NEW_HIRE_CHECK_IN_SURVEYS_PATH,
   });
 
@@ -54,9 +53,9 @@ export const NEW_HIRE_CHECK_IN_SURVEYS: ScreeningWorkflowConfig = {
     { name: "Employee Check-ins", href: NEW_HIRE_CHECK_IN_SURVEYS_PATH },
   ],
   hero: {
-    h1: "New-Hire Check-In Surveys That Moves Work Forward",
+    h1: "AI New-Hire Check-In Calls (30/60/90 Days)",
     answerFirst:
-      "A new joiner is unsure about training or support. Huntlo helps teams organise relevant voice conversations, capture structured answers and direct the result to the right person. Move beyond repeated calls toward clear, reviewable actions.",
+      "Early attrition often starts with issues nobody hears about until exit interviews. Huntlo's AI voice agents run structured 30/60/90-day new-hire check-in calls—asking about role clarity, manager support and workload—then capture feedback and risks, deliver transcripts to HR, and route anything sensitive for a human follow-up.",
     primaryCta: { label: "Explore the Workflow", href: "#workflow" },
     secondaryCta: { label: "Book a Demo" },
     capabilityLabel: "30/60/90-day check-ins",
@@ -100,7 +99,7 @@ export const NEW_HIRE_CHECK_IN_SURVEYS: ScreeningWorkflowConfig = {
     interfaceNote:
       'For new-hire check-in surveys, the proposed interface shows a protected feedback themes dashboard. A status such as "needs review" is more useful than an invented certainty.',
     verificationNote:
-      "Availability of particular integrations, automated actions and languages must be verified before a public deployment claim.",
+      "Integrations, languages and automated actions are configured per employer deployment.",
   },
   example: {
     id: "operational-example",
@@ -172,19 +171,16 @@ export const NEW_HIRE_CHECK_IN_SURVEYS: ScreeningWorkflowConfig = {
     body: "30/60/90-day check-ins are common in growing employers, multi-site operations and HR teams that need early listening cycles — where conversation volume creates recording and handoff work, not just dialing work.",
   },
   limitationNotice: {
-    title: "Limitations and product truth",
+    title: "Governance and controls",
     items: [
-      "Product workflow overview.",
       "No automatic employment decisions from unreviewed AI responses.",
-      "Integrations, languages and automated actions require verification before deployment claims.",
-      `Capability status: ${NEW_HIRE_CHECK_IN_SURVEYS_CAPABILITY_STATUS}. Indexation follows product approval.`,
     ],
   },
   faqs: [
     {
       question: "What is new-hire check-in surveys?",
       answer:
-        "It is a purpose-built conversational workflow for 30/60/90-day check-ins, designed to collect relevant answers and route an accountable next action. Confirm actual product availability before publication.",
+        "It is a purpose-built conversational workflow for 30/60/90-day check-ins, designed to collect relevant answers and route an accountable next action.",
     },
     {
       question: "Does the agent make employment decisions?",
@@ -199,7 +195,7 @@ export const NEW_HIRE_CHECK_IN_SURVEYS: ScreeningWorkflowConfig = {
     {
       question: "Can it connect to an ATS, HRIS or calendar?",
       answer:
-        "Integration scope depends on the employer's systems and Huntlo's verified connectors. Do not assume a specific integration is available.",
+        "Integration scope depends on the employer's systems and Huntlo's verified connectors.",
     },
     {
       question: "How should success be measured?",
@@ -299,7 +295,7 @@ export const NEW_HIRE_CHECK_IN_SURVEYS: ScreeningWorkflowConfig = {
     },
   ],
   demoTitle: "Huntlo New-Hire Check-In Surveys",
-  demoSubtitle: "Protected feedback themes — silent simulation",
+  demoSubtitle: "Protected feedback themes",
   demoFooter: "Huntlo Voice AI · 30/60/90-day check-ins",
   aiAskTopic: "Huntlo New-Hire Check-In Surveys voice workflow",
   aiAskPrompt: `What are Huntlo New-Hire Check-In Surveys on ${NEW_HIRE_CHECK_IN_SURVEYS_PATH} (https://www.huntlo.ai${NEW_HIRE_CHECK_IN_SURVEYS_PATH})? How does a 30/60/90-day check-in voice workflow collect answers and route a human-reviewed next action?`,

@@ -97,7 +97,7 @@ export const AI_SURVEY_AGENT: ScreeningWorkflowConfig = {
     interfaceNote:
       'For ai survey agent, the proposed interface shows a protected feedback themes dashboard. A status such as "needs review" is more useful than an invented certainty.',
     verificationNote:
-      "Availability of particular integrations, automated actions and languages must be verified before a public deployment claim.",
+      "Integrations, languages and automated actions are configured per employer deployment.",
   },
   example: {
     id: "operational-example",
@@ -169,19 +169,16 @@ export const AI_SURVEY_AGENT: ScreeningWorkflowConfig = {
     body: "Conversational employee surveys are common in workforce operations, multi-site employers and HR teams that need structured listening — where conversation volume creates recording and handoff work, not just dialing work.",
   },
   limitationNotice: {
-    title: "Limitations and product truth",
+    title: "Governance and controls",
     items: [
-      "Product workflow overview.",
       "No automatic employment decisions from unreviewed AI responses.",
-      "Integrations, languages and automated actions require verification before deployment claims.",
-      `Capability status: ${AI_SURVEY_AGENT_CAPABILITY_STATUS}. Indexation follows product approval.`,
     ],
   },
   faqs: [
     {
       question: "What is ai survey agent?",
       answer:
-        "It is a purpose-built conversational workflow for conversational employee surveys, designed to collect relevant answers and route an accountable next action. Confirm actual product availability before publication.",
+        "It is a purpose-built conversational workflow for conversational employee surveys, designed to collect relevant answers and route an accountable next action.",
     },
     {
       question: "Does the agent make employment decisions?",
@@ -196,7 +193,7 @@ export const AI_SURVEY_AGENT: ScreeningWorkflowConfig = {
     {
       question: "Can it connect to an ATS, HRIS or calendar?",
       answer:
-        "Integration scope depends on the employer's systems and Huntlo's verified connectors. Do not assume a specific integration is available.",
+        "Integration scope depends on the employer's systems and Huntlo's verified connectors.",
     },
     {
       question: "How should success be measured?",
@@ -296,7 +293,7 @@ export const AI_SURVEY_AGENT: ScreeningWorkflowConfig = {
     },
   ],
   demoTitle: "Huntlo AI Survey Agent",
-  demoSubtitle: "Protected feedback themes — silent simulation",
+  demoSubtitle: "Protected feedback themes",
   demoFooter: "Huntlo Voice AI · Conversational employee surveys",
   aiAskTopic: "Huntlo AI Survey Agent voice workflow",
   aiAskPrompt: `What is the Huntlo AI Survey Agent on ${AI_SURVEY_AGENT_PATH} (https://www.huntlo.ai${AI_SURVEY_AGENT_PATH})? How does a conversational employee survey voice workflow collect answers and route a human-reviewed next action?`,

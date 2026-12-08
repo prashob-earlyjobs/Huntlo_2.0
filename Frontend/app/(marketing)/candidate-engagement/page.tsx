@@ -8,37 +8,29 @@ import {
   CANDIDATE_ENGAGEMENT_SEO,
   candidateEngagementMetadata,
 } from "@/lib/candidateEngagement";
-import {
-  breadcrumbJsonLd,
-  faqPageJsonLd,
-  webPageJsonLd,
-} from "@/lib/jsonLd";
-import { absoluteUrl, OG_IMAGES } from "@/lib/siteMetadata";
+import { faqPageJsonLd, schemaDisplayName, voiceProductGraphJsonLd } from "@/lib/jsonLd";
+import { absoluteUrl } from "@/lib/siteMetadata";
 
 export const metadata: Metadata = candidateEngagementMetadata();
 
 export default function CandidateEngagementRoutePage() {
   const pageUrl = absoluteUrl(CANDIDATE_ENGAGEMENT_PATH);
+  const schemaName = schemaDisplayName(CANDIDATE_ENGAGEMENT_SEO.title);
 
   return (
     <>
       <JsonLd
         data={[
-          webPageJsonLd({
-            name: CANDIDATE_ENGAGEMENT_SEO.title,
-            description: CANDIDATE_ENGAGEMENT_SEO.description,
+          voiceProductGraphJsonLd({
+            pageId: `${pageUrl}#webpage`,
             url: pageUrl,
-            primaryImageOfPage: OG_IMAGES.platform,
-            aboutName: "Candidate Relationship Intelligence™",
-            mainEntityName: "Huntlo Candidate Relationship Intelligence™",
+            name: schemaName,
+            description: CANDIDATE_ENGAGEMENT_SEO.description,
+            breadcrumbs: [
+              { name: "Home", item: absoluteUrl("/") },
+              { name: schemaName, item: pageUrl },
+            ],
           }),
-          breadcrumbJsonLd([
-            { name: "Home", href: "/" },
-            {
-              name: "Candidate Relationship Intelligence™",
-              href: CANDIDATE_ENGAGEMENT_PATH,
-            },
-          ]),
           faqPageJsonLd([...CANDIDATE_ENGAGEMENT_FAQS]),
         ]}
       />

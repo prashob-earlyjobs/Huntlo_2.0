@@ -14,7 +14,7 @@ type ProductEvidenceSectionProps = {
   children?: ReactNode;
 };
 
-/** Answer-first explanation beside an illustrative product surface. */
+/** Answer-first explanation beside a product surface. */
 export function ProductEvidenceSection({
   evidence,
   tone = "light",

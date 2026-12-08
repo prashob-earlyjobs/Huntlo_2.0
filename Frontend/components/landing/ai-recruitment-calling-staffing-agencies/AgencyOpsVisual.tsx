@@ -37,7 +37,7 @@ export function AgencyOpsVisual({ reduceMotion }: AgencyOpsVisualProps) {
           <p className="text-[0.65rem] font-semibold uppercase tracking-[0.16em] text-[#0050cb]">
             Candidate call
           </p>
-          <p className="mt-2 text-sm font-semibold text-[#141b2b]">Ravi M. · Illustrative</p>
+          <p className="mt-2 text-sm font-semibold text-[#141b2b]">Ravi M. </p>
           <p className="mt-2 rounded-xl bg-[#f0f5ff] px-3 py-2 text-xs leading-relaxed text-[#5b6478]">
             Interested in night shift. Requests recruiter callback after 6pm.
           </p>

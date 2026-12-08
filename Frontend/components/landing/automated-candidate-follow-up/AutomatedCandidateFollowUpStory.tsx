@@ -92,10 +92,7 @@ export function AutomatedCandidateFollowUpStory({
             <h2 className="mt-4 text-[1.7rem] font-bold leading-tight tracking-tight text-[#141b2b] md:text-[2.35rem]">
               A sequence with a clear beginning and end
             </h2>
-            <p className="mt-5 text-base leading-relaxed text-[#5b6478] md:text-lg">
-              Illustrative product engineering outreach - opening, context reminder, closing
-              touch, and an explicit reply → pause branch.
-            </p>
+            
           </div>
 
           <ol className="hidden space-y-3 md:block">

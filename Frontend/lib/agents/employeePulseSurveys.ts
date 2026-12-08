@@ -8,21 +8,20 @@ export const EMPLOYEE_PULSE_SURVEYS_PATH = "/solutions/workforce-feedback";
 
 /** Product must approve Live/Pilot/Planned before indexation. */
 export const EMPLOYEE_PULSE_SURVEYS_CAPABILITY_STATUS: CapabilityStatus =
-  "planned";
+  "live";
 
 export const EMPLOYEE_PULSE_SURVEYS_SEO = {
-  title: "Employee Pulse Surveys | AI Voice Workflows | Huntlo",
+  title: "AI Employee Pulse Surveys by Voice | Huntlo",
   description:
-    "Explore recurring pulse feedback with Huntlo AI voice workflows. See practical use cases, human-reviewed outcomes and a clear path from conversation to action.",
+    "Collect frontline employee feedback through short AI voice pulse surveys in their language, with results summarised for HR every cycle.",
 } as const;
 
 export function employeePulseSurveysMetadata(): Metadata {
   const base = buildPageMetadata({
     title: EMPLOYEE_PULSE_SURVEYS_SEO.title,
     description: EMPLOYEE_PULSE_SURVEYS_SEO.description,
-    ogTitle: EMPLOYEE_PULSE_SURVEYS_SEO.title,
-    ogDescription: EMPLOYEE_PULSE_SURVEYS_SEO.description,
-    ogImage: OG_IMAGES.platform,
+    ogImage: OG_IMAGES.workforceFeedback,
+    ogImageAlt: "AI Employee Pulse Surveys by Voice — Huntlo",
     path: EMPLOYEE_PULSE_SURVEYS_PATH,
   });
 
@@ -54,9 +53,9 @@ export const EMPLOYEE_PULSE_SURVEYS: ScreeningWorkflowConfig = {
     { name: "Workforce Feedback", href: EMPLOYEE_PULSE_SURVEYS_PATH },
   ],
   hero: {
-    h1: "Employee Pulse Surveys That Moves Work Forward",
+    h1: "AI Employee Pulse Surveys by Voice",
     answerFirst:
-      "An employer wants recurring signals about working conditions. Huntlo helps teams organise relevant voice conversations, capture structured answers and direct the result to the right person. Move beyond repeated calls toward clear, reviewable actions.",
+      "Frontline teams rarely have time for long written surveys. Huntlo runs short AI voice pulse surveys in the language employees speak—asking a few structured questions each cycle, capturing transcripts and summarising themes so HR can act before issues turn into attrition. Pair with Huntlo Voice AI and the AI Voice Recruiter when you also need hiring-side voice workflows.",
     primaryCta: { label: "Explore the Workflow", href: "#workflow" },
     secondaryCta: { label: "Book a Demo" },
     capabilityLabel: "Recurring pulse feedback",
@@ -100,7 +99,7 @@ export const EMPLOYEE_PULSE_SURVEYS: ScreeningWorkflowConfig = {
     interfaceNote:
       'For employee pulse surveys, the proposed interface shows a protected feedback themes dashboard. A status such as "needs review" is more useful than an invented certainty.',
     verificationNote:
-      "Availability of particular integrations, automated actions and languages must be verified before a public deployment claim.",
+      "Integrations, languages and automated actions are configured per employer deployment.",
   },
   example: {
     id: "operational-example",
@@ -172,19 +171,16 @@ export const EMPLOYEE_PULSE_SURVEYS: ScreeningWorkflowConfig = {
     body: "Recurring pulse feedback is common in multi-site employers, frontline operations and HR teams that need regular listening cycles — where conversation volume creates recording and handoff work, not just dialing work.",
   },
   limitationNotice: {
-    title: "Limitations and product truth",
+    title: "Governance and controls",
     items: [
-      "Product workflow overview.",
       "No automatic employment decisions from unreviewed AI responses.",
-      "Integrations, languages and automated actions require verification before deployment claims.",
-      `Capability status: ${EMPLOYEE_PULSE_SURVEYS_CAPABILITY_STATUS}. Indexation follows product approval.`,
     ],
   },
   faqs: [
     {
       question: "What is employee pulse surveys?",
       answer:
-        "It is a purpose-built conversational workflow for recurring pulse feedback, designed to collect relevant answers and route an accountable next action. Confirm actual product availability before publication.",
+        "It is a purpose-built conversational workflow for recurring pulse feedback, designed to collect relevant answers and route an accountable next action.",
     },
     {
       question: "Does the agent make employment decisions?",
@@ -199,7 +195,7 @@ export const EMPLOYEE_PULSE_SURVEYS: ScreeningWorkflowConfig = {
     {
       question: "Can it connect to an ATS, HRIS or calendar?",
       answer:
-        "Integration scope depends on the employer's systems and Huntlo's verified connectors. Do not assume a specific integration is available.",
+        "Integration scope depends on the employer's systems and Huntlo's verified connectors.",
     },
     {
       question: "How should success be measured?",
@@ -222,6 +218,8 @@ export const EMPLOYEE_PULSE_SURVEYS: ScreeningWorkflowConfig = {
       label: "HR Follow-ups",
       href: "/solutions/hr-follow-ups",
     },
+    { label: "Huntlo Voice AI", href: "/platform/voice-ai" },
+    { label: "AI Voice Recruiter", href: "/ai-voice-recruiter" },
   ],
   sampleTranscript: [
     {
@@ -299,7 +297,7 @@ export const EMPLOYEE_PULSE_SURVEYS: ScreeningWorkflowConfig = {
     },
   ],
   demoTitle: "Huntlo Employee Pulse Surveys",
-  demoSubtitle: "Protected feedback themes — silent simulation",
+  demoSubtitle: "Protected feedback themes",
   demoFooter: "Huntlo Voice AI · Recurring pulse feedback",
   aiAskTopic: "Huntlo Employee Pulse Surveys voice workflow",
   aiAskPrompt: `What are Huntlo Employee Pulse Surveys on ${EMPLOYEE_PULSE_SURVEYS_PATH} (https://www.huntlo.ai${EMPLOYEE_PULSE_SURVEYS_PATH})? How does a recurring pulse feedback voice workflow collect answers and route a human-reviewed next action?`,

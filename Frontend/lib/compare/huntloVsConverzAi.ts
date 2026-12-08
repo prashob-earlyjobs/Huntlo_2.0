@@ -327,7 +327,7 @@ export const HUNTLO_VS_CONVERZAI: CompareVsCompetitorContent = {
   },
   productExperience: {
     h2: "See the Hiring Context Across Candidate Conversations.",
-    label: "Staffing workflow — fictional data.",
+    label: "Staffing workflow",
     candidate: "Sneha K.",
     role: "Customer Support Associate",
     conversationOutcome: "Conversation completed.",
@@ -436,7 +436,8 @@ export function huntloVsConverzAiMetadata() {
       title: HUNTLO_VS_CONVERZAI_SEO.title,
       description: HUNTLO_VS_CONVERZAI_SEO.description,
       path: HUNTLO_VS_CONVERZAI_PATH,
-      ogImage: OG_IMAGES.solutions,
+      ogImage: OG_IMAGES.compare,
+      ogImageAlt: HUNTLO_VS_CONVERZAI_SEO.title,
     }),
     keywords: [
       HUNTLO_VS_CONVERZAI_SEO.primaryKeyword,

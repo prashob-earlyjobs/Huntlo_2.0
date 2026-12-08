@@ -21,10 +21,7 @@ export function AiRecruitmentWorkflowIntelligenceWorkflow({
           <h2 className="mt-4 text-[1.75rem] font-bold leading-tight tracking-tight text-[#141b2b] md:text-[2.5rem]">
             Seven steps to move from operational confusion to informed improvement.
           </h2>
-          <p className="mt-5 text-base leading-relaxed text-[#434654] md:text-lg">
-            This is an analytical framework, not a claim that Huntlo currently provides
-            every described capability.
-          </p>
+          
         </div>
 
         <div className="mt-12 space-y-6">

@@ -8,10 +8,12 @@ import {
   AI_RECRUITING_STAFFING_AGENCIES_SEO,
   aiRecruitingStaffingAgenciesMetadata,
 } from "@/lib/aiRecruitingStaffingAgencies";
-import { breadcrumbJsonLd, faqPageJsonLd, featureSoftwareApplicationJsonLd, webPageJsonLd } from "@/lib/jsonLd";
-import { absoluteUrl, OG_IMAGES } from "@/lib/siteMetadata";
+import { faqPageJsonLd, schemaDisplayName, voiceProductGraphJsonLd } from "@/lib/jsonLd";
+import { absoluteUrl } from "@/lib/siteMetadata";
 
 export const metadata: Metadata = aiRecruitingStaffingAgenciesMetadata();
+
+const schemaName = schemaDisplayName(AI_RECRUITING_STAFFING_AGENCIES_SEO.title);
 
 export default function AiRecruitingStaffingAgenciesRoutePage() {
   const pageUrl = absoluteUrl(AI_RECRUITING_STAFFING_AGENCIES_PATH);
@@ -20,28 +22,16 @@ export default function AiRecruitingStaffingAgenciesRoutePage() {
     <>
       <JsonLd
         data={[
-          webPageJsonLd({
-            name: AI_RECRUITING_STAFFING_AGENCIES_SEO.title,
-            description: AI_RECRUITING_STAFFING_AGENCIES_SEO.description,
+          voiceProductGraphJsonLd({
+            pageId: `${pageUrl}#webpage`,
             url: pageUrl,
-            primaryImageOfPage: OG_IMAGES.platform,
-            aboutName: "AI Recruiting Workflows for Staffing Agencies",
-            mainEntityName: "Huntlo AI Recruiting for Staffing Agencies",
-            aboutSoftware: true,
-          }),
-          breadcrumbJsonLd([
-            { name: "Home", href: "/" },
-            {
-              name: "AI Recruiting for Staffing Agencies",
-              href: AI_RECRUITING_STAFFING_AGENCIES_PATH,
-            },
-          ]),
-          featureSoftwareApplicationJsonLd({
-            name: "Huntlo AI Recruiting for Staffing Agencies",
+            name: schemaName,
             description: AI_RECRUITING_STAFFING_AGENCIES_SEO.description,
-            url: pageUrl,
+            breadcrumbs: [
+              { name: "Home", item: absoluteUrl("/") },
+              { name: schemaName, item: pageUrl },
+            ],
           }),
-
           faqPageJsonLd([...AI_RECRUITING_STAFFING_AGENCIES_FAQS]),
         ]}
       />

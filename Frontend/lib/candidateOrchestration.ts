@@ -3,21 +3,17 @@ import { buildPageMetadata, OG_IMAGES } from "@/lib/siteMetadata";
 export const CANDIDATE_ORCHESTRATION_PATH = "/candidate-orchestration";
 
 export const CANDIDATE_ORCHESTRATION_SEO = {
-  title: "Candidate Experience Intelligence™ | Huntlo",
+  title: "Candidate Orchestration Across the Hiring Journey | Huntlo",
   description:
-    "Great hiring doesn't move candidates through pipelines — it creates exceptional experiences. Huntlo Candidate Experience Intelligence™ orchestrates conversations, momentum, and hiring outcomes for Human + AI Hiring.",
-  ogTitle: "Candidates Don't Experience Hiring Pipelines. They Experience Conversations.",
-  ogDescription:
-    "Welcome to Candidate Experience Intelligence™ — built for the future of Human + AI Hiring.",
+    "Move candidates through every stage with AI voice calls, WhatsApp and email, with clear handoffs to recruiters.",
 } as const;
 
 export function candidateOrchestrationMetadata() {
   return buildPageMetadata({
     title: CANDIDATE_ORCHESTRATION_SEO.title,
     description: CANDIDATE_ORCHESTRATION_SEO.description,
-    ogTitle: CANDIDATE_ORCHESTRATION_SEO.ogTitle,
-    ogDescription: CANDIDATE_ORCHESTRATION_SEO.ogDescription,
-    ogImage: OG_IMAGES.platform,
+    ogImage: OG_IMAGES.candidateOrchestration,
+    ogImageAlt: "Candidate Orchestration Across the Hiring Journey — Huntlo",
     path: CANDIDATE_ORCHESTRATION_PATH,
   });
 }

@@ -36,9 +36,9 @@ export function HeroSection() {
             transition={{ duration: 0.5, delay: 0.1 }}
             className="text-4xl sm:text-5xl md:text-[56px] lg:text-[72px] leading-[1.1] font-black text-slate-900 tracking-tight"
           >
-            Qualify Faster.
+            Lead with
             <br />
-            <span className="text-blue-600">Screen Smarter.</span>
+            <span className="text-blue-600">voice screening.</span>
           </motion.h1>
 
           <motion.p
@@ -47,8 +47,9 @@ export function HeroSection() {
             transition={{ duration: 0.5, delay: 0.2 }}
             className="text-lg md:text-xl text-slate-500 leading-relaxed max-w-xl"
           >
-            Automate candidate screening, evaluate qualifications against role criteria, and surface
-            qualified talent before interviews.
+            Huntlo&apos;s AI voice agent calls every applicant, asks role-specific questions, checks
+            availability and pay, then scores and shortlists with full transcripts — while recruiters
+            stay in charge.
           </motion.p>
 
           <motion.div
@@ -68,6 +69,20 @@ export function HeroSection() {
               Book Demo
             </BookDemoLink>
           </motion.div>
+          <div className="flex flex-wrap gap-3 pt-2 text-sm">
+            <Link href="/ai-voice-recruiter" className="font-semibold text-blue-600 hover:underline">
+              AI Voice Recruiter
+            </Link>
+            <Link href="/platform/voice-ai" className="font-semibold text-blue-600 hover:underline">
+              Platform Voice AI
+            </Link>
+            <Link
+              href="/capabilities/ai-voice-interviews"
+              className="font-semibold text-blue-600 hover:underline"
+            >
+              AI Voice Interviews
+            </Link>
+          </div>
         </div>
 
         <div className="w-full lg:w-[45%] relative">

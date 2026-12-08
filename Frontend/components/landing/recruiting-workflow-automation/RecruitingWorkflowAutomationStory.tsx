@@ -107,10 +107,7 @@ export function RecruitingWorkflowAutomationStory({
             <h2 className="mt-4 text-[1.7rem] font-bold leading-tight tracking-tight text-[#141b2b] md:text-[2.35rem]">
               A practical workflow, from search to response
             </h2>
-            <p className="mt-5 text-base leading-relaxed text-[#5b6478] md:text-lg">
-              Illustrative Monday for a staffing team - one vacancy, one connected path, with a
-              human review gate before advancement.
-            </p>
+            
           </div>
 
           <ol className="mt-10 flex flex-col gap-3 lg:flex-row lg:items-stretch lg:gap-2">

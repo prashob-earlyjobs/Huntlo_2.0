@@ -3,29 +3,25 @@ import { buildPageMetadata, OG_IMAGES } from "@/lib/siteMetadata";
 export const WHATSAPP_RECRUITING_PATH = "/whatsapp-recruiting";
 
 export const WHATSAPP_RECRUITING_SEO = {
-  title: "Real-Time Hiring Intelligence™ | WhatsApp Recruiting | Huntlo",
+  title: "WhatsApp Recruiting with AI Voice Follow-ups | Huntlo",
   description:
-    "Great hiring doesn't wait for responses — it happens in real time. Huntlo Real-Time Hiring Intelligence™ continuously understands intent, conversations, momentum, and outcomes.",
-  ogTitle: "Great Hiring Doesn't Wait. It Happens In Real Time.",
-  ogDescription:
-    "Welcome to Real-Time Hiring Intelligence™ — built for the future of Human + AI Hiring.",
+    "Engage candidates on WhatsApp with AI voice call handoffs, timed follow-ups and reply tracking so no candidate drops off.",
 } as const;
 
 export function whatsappRecruitingMetadata() {
   return buildPageMetadata({
     title: WHATSAPP_RECRUITING_SEO.title,
     description: WHATSAPP_RECRUITING_SEO.description,
-    ogTitle: WHATSAPP_RECRUITING_SEO.ogTitle,
-    ogDescription: WHATSAPP_RECRUITING_SEO.ogDescription,
-    ogImage: OG_IMAGES.platform,
+    ogImage: OG_IMAGES.whatsappRecruiting,
+    ogImageAlt: "WhatsApp Recruiting with AI Voice Follow-ups — Huntlo",
     path: WHATSAPP_RECRUITING_PATH,
   });
 }
 
 export const WHATSAPP_RECRUITING_GEO = {
-  askTopic: "Huntlo Real-Time Hiring Intelligence™",
+  askTopic: "Huntlo WhatsApp Recruiting with AI Voice",
   askPrompt:
-    "What is Huntlo Real-Time Hiring Intelligence™ on /whatsapp-recruiting (https://www.huntlo.ai/whatsapp-recruiting)? How is it different from WhatsApp automation, bulk messaging, or recruitment messaging tools?",
+    "What is Huntlo WhatsApp recruiting on /whatsapp-recruiting (https://www.huntlo.ai/whatsapp-recruiting)? How do AI voice call handoffs, timed follow-ups and reply tracking reduce candidate drop-off?",
 } as const;
 
 export const HERO_FLOW = [
@@ -69,15 +65,15 @@ export const REALTIME_UNDERSTANDS = [
 
 export const BENTO_CARDS = [
   {
-    title: "Real Time Engagement",
-    description: "Create meaningful candidate experiences instantly.",
-    href: "/candidate-engagement",
+    title: "AI Voice Recruiter",
+    description: "Voice handoffs when WhatsApp chats need a human touch.",
+    href: "/ai-voice-recruiter",
     span: "md:col-span-2",
   },
   {
-    title: "Candidate Intent",
-    description: "Understand conversation readiness intelligently.",
-    href: "/candidate-intelligence",
+    title: "Voice AI Infrastructure",
+    description: "WhatsApp threads, voice calls and transcripts in sync.",
+    href: "/platform/voice-ai",
     span: "",
   },
   {
