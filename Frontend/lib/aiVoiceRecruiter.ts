@@ -3,21 +3,17 @@ import { buildPageMetadata, OG_IMAGES } from "@/lib/siteMetadata";
 export const AI_VOICE_RECRUITER_PATH = "/ai-voice-recruiter";
 
 export const AI_VOICE_RECRUITER_SEO = {
-  title: "AI Voice Interview Screening Software | Huntlo",
+  title: "AI Voice Recruiter: Hindi & English Phone Screens | Huntlo",
   description:
-    "Automate first-round screens: Huntlo’s AI Voice Recruiter runs structured phone screens, qualifies intent, and delivers transcripts so recruiters focus on hiring decisions.",
-  ogTitle: "The AI Recruiter that screens every candidate before your team picks up the phone.",
-  ogDescription:
-    "Stop screening candidates manually. Huntlo calls, qualifies, and shortlists — then your recruiters interview.",
+    "Huntlo's AI voice recruiter calls every applicant 24/7 in Hindi, English and regional languages, then screens, scores and books interviews for recruiters.",
 } as const;
 
 export function aiVoiceRecruiterMetadata() {
   return buildPageMetadata({
     title: AI_VOICE_RECRUITER_SEO.title,
     description: AI_VOICE_RECRUITER_SEO.description,
-    ogTitle: AI_VOICE_RECRUITER_SEO.ogTitle,
-    ogDescription: AI_VOICE_RECRUITER_SEO.ogDescription,
-    ogImage: OG_IMAGES.platform,
+    ogImage: OG_IMAGES.aiVoiceRecruiter,
+    ogImageAlt: "AI Voice Recruiter: Hindi & English Phone Screens — Huntlo",
     path: AI_VOICE_RECRUITER_PATH,
   });
 }
@@ -236,16 +232,77 @@ export const AI_VOICE_FEATURES = [
 ] as const;
 
 export const AI_VOICE_INTERNAL_LINKS = [
-  { href: "/sourcing", label: "AI Candidate Sourcing", note: "Find & enrich talent at scale" },
-  { href: "/candidate-engagement", label: "Candidate Engagement", note: "Multi-channel outreach automation" },
+  { href: "/platform/voice-ai", label: "Voice AI Infrastructure", note: "Platform depth for hiring & HR teams" },
+  { href: "/capabilities/ai-voice-interviews", label: "AI Voice Interviews", note: "Feature specs for structured screens" },
   { href: "/demo", label: "Book a Demo", note: "See the voice recruiter in action" },
 ] as const;
 
 export const AI_VOICE_RELATED = [
-  { href: "/ai-voice-candidate-screening", label: "AI Voice Candidate Screening", note: "Global capability page" },
+  { href: "/platform/voice-ai", label: "Voice AI Infrastructure", note: "Languages, latency, APIs & workflows" },
+  { href: "/capabilities/ai-voice-interviews", label: "AI Voice Interviews", note: "Screening criteria & transcripts" },
   { href: "/ai-voice-screening-high-volume-hiring", label: "AI Voice Screening for High Volume", note: "Volume-focused screening" },
   { href: "/bulk-ai-calling-recruitment", label: "Bulk AI Calling for Recruitment", note: "Mass outreach campaigns" },
-  { href: "/ai-recruitment-calling-staffing-agencies", label: "AI Recruitment Calling for Staffing", note: "Agency-focused workflows" },
+] as const;
+
+/** Explicit capacity / language proof points for the commercial pillar page. */
+export const AI_VOICE_SPECS = [
+  {
+    label: "Languages",
+    value: "Hindi, English & regional languages",
+  },
+  {
+    label: "Latency",
+    value: "Sub-second turn-taking on live calls",
+  },
+  {
+    label: "Typical volume",
+    value: "Hundreds of structured calls/day per workspace",
+  },
+  {
+    label: "Control",
+    value: "Recruiters review scores, transcripts & next steps",
+  },
+] as const;
+
+/** Competitor comparison for the commercial pillar (high-level, not a full compare page). */
+export const AI_VOICE_COMPARISON = [
+  {
+    name: "Huntlo",
+    highlight: true,
+    points: [
+      "AI voice recruiter built for hiring workflows",
+      "Hindi, English & regional language screens",
+      "Scores, transcripts and interview booking for recruiters",
+      "Recruiters stay in charge of every hire",
+    ],
+  },
+  {
+    name: "Hunar.ai",
+    highlight: false,
+    points: [
+      "Voice AI for recruitment conversations",
+      "Stronger as a general voice layer than HR-owned workflows",
+      "Less emphasis on recruiter-reviewed hiring outcomes",
+    ],
+  },
+  {
+    name: "Bolna",
+    highlight: false,
+    points: [
+      "Developer-centric voice agent platform",
+      "Flexible telephony building blocks",
+      "Requires more custom work for hiring-specific screens",
+    ],
+  },
+  {
+    name: "Blue Machines",
+    highlight: false,
+    points: [
+      "Voice automation for business calls",
+      "Broader ops use cases beyond recruiting",
+      "Not positioned as an AI voice recruiter for TA teams",
+    ],
+  },
 ] as const;
 
 export const AI_VOICE_SCORE_ROWS = [

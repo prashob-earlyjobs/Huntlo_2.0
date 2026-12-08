@@ -866,6 +866,21 @@ export function PlatformModuleAnswer({ config }: ConfigProps) {
           {config.answerNote ? (
             <p className="mt-4 text-sm leading-relaxed text-muted-foreground">{config.answerNote}</p>
           ) : null}
+          {config.proofPoints?.length ? (
+            <ul className="mt-8 grid gap-3 sm:grid-cols-2">
+              {config.proofPoints.map((point) => (
+                <li
+                  key={point.label}
+                  className="rounded-2xl border border-border bg-secondary px-4 py-3"
+                >
+                  <p className="text-xs font-medium uppercase tracking-[0.14em] text-muted-foreground">
+                    {point.label}
+                  </p>
+                  <p className="mt-1 text-sm font-medium text-foreground">{point.value}</p>
+                </li>
+              ))}
+            </ul>
+          ) : null}
         </Reveal>
       </div>
     </section>

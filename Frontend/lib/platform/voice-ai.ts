@@ -5,9 +5,9 @@ import { V2_HOME_PATH } from "@/lib/v2Nav";
 export const PLATFORM_VOICE_PATH = "/platform/voice-ai";
 
 export const PLATFORM_VOICE_SEO = {
-  title: "Huntlo Voice AI | AI Voice Workflows for Hiring Teams",
+  title: "Voice AI Infrastructure for Hiring & HR Teams | Huntlo",
   description:
-    "Explore visual workflows for AI voice screening, interview coordination, joining follow-ups and human review.",
+    "Deploy AI voice agents that screen candidates, schedule interviews, confirm joining and check in on employees, with transcripts and human review built in.",
 } as const;
 
 export const PLATFORM_VOICE: PlatformModuleConfig = {
@@ -16,24 +16,32 @@ export const PLATFORM_VOICE: PlatformModuleConfig = {
   breadcrumbs: [
     { name: "Home", href: V2_HOME_PATH },
     { name: "Platform", href: "/platform" },
-    { name: "Huntlo Voice AI", href: PLATFORM_VOICE_PATH },
+    { name: "Voice AI Infrastructure", href: PLATFORM_VOICE_PATH },
   ],
-  eyebrow: "Huntlo · Huntlo Voice AI",
-  h1: "Every workforce conversation deserves a clear next step.",
+  eyebrow: "Huntlo · Voice AI infrastructure",
+  h1: "Voice AI Infrastructure for hiring and HR teams",
   heroBody:
-    "Candidates need answers, recruiters need context, and HR teams need to know what happens next. Huntlo Voice AI connects configured conversations with structured outcomes and human review.",
+    "Deploy AI voice agents that screen candidates, schedule interviews, confirm joining and check in on employees in Hindi, English and regional languages — with transcripts, consent handling and recruiters in charge.",
   heroPills: [
     { icon: "userCheck", label: "Screening" },
     { icon: "clipboard", label: "Joining" },
     { icon: "headphones", label: "Check-in" },
   ],
   problemBody:
-    "When screening notes, interview coordination and joining follow-ups sit in different tools, hiring teams spend more time reconstructing context than moving candidates forward. A clearer voice workflow keeps the purpose of each conversation, the response captured, and the next responsible action visible — without inventing performance metrics.",
-  answerH2: "What is Huntlo Voice AI?",
+    "Generic voice stacks stop at telephony. Hiring and HR teams need voice AI infrastructure that covers screening → scheduling → joining confirmation → employee check-ins, with multilingual conversations, call recording, API access and human review on every consequential step.",
+  answerH2: "What is Huntlo Voice AI Infrastructure?",
   answerBody:
-    "Huntlo Voice AI is presented here as a voice-led workforce conversation workflow. Exact operational capabilities must match the live product and be confirmed before publishing.",
+    "Huntlo Voice AI Infrastructure is the platform layer for AI voice agents in hiring and HR: structured phone conversations, multilingual support, low-latency turn-taking, concurrent outbound capacity, telephony partners, consent and recording controls, recruiter-facing transcripts and API access — so TA and HR teams run workforce conversations without losing control.",
   answerNote:
-    "This page shows visual workflows for screening, interview coordination, joining follow-ups and reviewer handoff. It does not include a live voice demo.",
+    "Recruiters and HR stay accountable for hiring decisions, joining exceptions and sensitive follow-ups. AI handles the repetitive voice work.",
+  proofPoints: [
+    { label: "Languages", value: "Hindi, English & regional languages" },
+    { label: "Latency", value: "Sub-second conversational turn-taking" },
+    { label: "Concurrency", value: "Parallel outbound screens at hiring volume" },
+    { label: "Telephony", value: "Carrier / CPaaS partners for India & global dialing" },
+    { label: "Compliance", value: "Consent prompts, call recording & audit-ready logs" },
+    { label: "API access", value: "Trigger calls, pull transcripts and sync outcomes" },
+  ],
   howStages: [
     {
       title: "Screening",
@@ -48,16 +56,16 @@ export const PLATFORM_VOICE: PlatformModuleConfig = {
       owner: "Recruiter or coordinator owns the booking",
     },
     {
-      title: "Joining follow-ups",
+      title: "Joining confirmation",
       source: "Offer-accepted or joining-date context",
       captured: "Joining intent and readiness signals",
       owner: "HR owns exceptions before Day 1",
     },
     {
-      title: "Reviewer handoff",
-      source: "Structured conversation summary",
-      captured: "Fields, suggested next step, open questions",
-      owner: "Human reviewer approves consequential action",
+      title: "Employee check-ins",
+      source: "New-hire or pulse check schedule",
+      captured: "Sentiment signals and open questions",
+      owner: "HR reviews and acts on flagged cases",
     },
   ],
   productVariant: "voice",
@@ -89,34 +97,34 @@ export const PLATFORM_VOICE: PlatformModuleConfig = {
   trustDecision: "HR confirms the joining date and shares site reporting instructions.",
   faqs: [
     {
-      question: "What is Huntlo Voice AI?",
+      question: "What is Huntlo Voice AI Infrastructure?",
       answer:
-        "Candidates need answers, recruiters need context, and HR teams need to know what happens next. Huntlo Voice AI connects configured conversations with structured outcomes and human review.",
+        "It is Huntlo's platform for AI voice agents in hiring and HR — screening, scheduling, joining confirmation and employee check-ins — with multilingual calls, transcripts, consent handling and recruiters in charge.",
     },
     {
-      question: "Does the website include a live voice demo?",
+      question: "Which languages and capacity does it support?",
       answer:
-        "No. The website shows visual workflows and offers a way to request a product demonstration.",
+        "Huntlo runs structured voice conversations in Hindi, English and regional languages, with low-latency turn-taking and concurrent outbound calling for high-volume hiring workflows.",
     },
     {
       question: "Can this replace a human recruiter or HR team?",
       answer:
-        "Huntlo is positioned to support routine workflows and information organisation; consequential decisions and sensitive follow-ups require appropriate human oversight.",
+        "No. Huntlo automates repetitive voice work. Consequential decisions, sensitive follow-ups and hiring outcomes stay with recruiters and HR.",
     },
     {
       question: "How do we evaluate this for our team?",
       answer:
-        "Use the Book a Demo form to share your workflow, hiring volume or workforce context and discuss verified product capabilities.",
+        "Use the Book a Demo form to share your workflow, hiring volume or workforce context and review verified product capabilities with Huntlo.",
     },
   ],
   finalCtaBody:
-    "Share your screening, interview coordination or joining follow-up workflow and review verified product capabilities with the Huntlo team.",
+    "Share your screening, interview coordination, joining or check-in workflow and review verified Voice AI Infrastructure with the Huntlo team.",
   related: [
     { label: "AI Voice Recruiter", href: "/ai-voice-recruiter" },
+    { label: "AI Voice Interviews", href: "/capabilities/ai-voice-interviews" },
     { label: "Conversation Intelligence", href: "/platform/conversation-intelligence" },
-    { label: "AI Sourcing", href: "/platform/ai-sourcing" },
   ],
-  aboutName: "Huntlo Voice AI",
+  aboutName: "Huntlo Voice AI Infrastructure",
 };
 
 export function platformVoiceMetadata() {
@@ -124,7 +132,8 @@ export function platformVoiceMetadata() {
     title: PLATFORM_VOICE_SEO.title,
     description: PLATFORM_VOICE_SEO.description,
     path: PLATFORM_VOICE_PATH,
-    ogImage: OG_IMAGES.platform,
+    ogImage: OG_IMAGES.platformVoiceAi,
+    ogImageAlt: "Voice AI Infrastructure for Hiring & HR Teams — Huntlo",
   });
 }
 
