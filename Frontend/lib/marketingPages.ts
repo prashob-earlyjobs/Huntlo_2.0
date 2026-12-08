@@ -4,10 +4,10 @@ export const MARKETING_PAGES = {
   about: {
     path: "/about",
     eyebrow: "Company",
-    title: "About Huntlo — Building Agentic AI Infrastructure for the Future of Recruiting",
+    title: "About Huntlo – Voice AI infrastructure.",
     description:
-      "Huntlo is agentic AI recruiting infrastructure — helping staffing agencies, enterprises & GCCs hire faster with autonomous AI agents.",
-    ogImage: OG_IMAGES.about,
+      "Huntlo builds AI voice agents that call, screen, schedule and follow up with candidates and employees, so recruiters stay in charge.",
+    ogImage: OG_IMAGES.aboutVoice,
   },
   careers: {
     path: "/careers",
@@ -364,10 +364,10 @@ export const MARKETING_PAGES = {
   pricing: {
     path: "/pricing",
     eyebrow: "Pricing",
-    title: "Huntlo Pricing — Agentic AI Recruiting Infrastructure Plans",
+    title: "Pricing for voice AI agents.",
     description:
-      "Transparent, performance-based pricing for agentic AI recruiting — free trial, starter plans from $99/seat/month, and enterprise options for high-volume hiring teams.",
-    ogImage: OG_IMAGES.pricing,
+      "Simple pricing for Huntlo AI voice agents. Start with a 7-day free trial. Call, screen and follow up at scale in Hindi, English and regional languages.",
+    ogImage: OG_IMAGES.pricingVoice,
   },
   demo: {
     path: "/demo",

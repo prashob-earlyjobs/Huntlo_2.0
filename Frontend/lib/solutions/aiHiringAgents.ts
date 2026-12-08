@@ -6,9 +6,9 @@ import { V2_HOME_PATH } from "@/lib/v2Nav";
 export const AI_HIRING_AGENTS_PATH = "/solutions/ai-hiring-agents";
 
 export const AI_HIRING_AGENTS_SEO = {
-  title: "AI Hiring Agents for Recruiting Teams | Huntlo",
+  title: "AI Hiring Agents for End-to-End Recruiting | Huntlo",
   description:
-    "Explore candidate outreach, screening, qualification and interview coordination workflows.",
+    "Deploy AI voice agents that source, screen, schedule and follow up, while recruiters approve every decision.",
 } as const;
 
 export const AI_HIRING_AGENTS: PlatformModuleConfig = {
@@ -20,9 +20,9 @@ export const AI_HIRING_AGENTS: PlatformModuleConfig = {
     { name: "AI Hiring Agents", href: AI_HIRING_AGENTS_PATH },
   ],
   eyebrow: "Huntlo · AI Hiring Agents",
-  h1: "A candidate applied. The conversation shouldn't have to wait.",
+  h1: "AI hiring agents.",
   heroBody:
-    "Connect outreach, screening and interview coordination into one hiring journey, with recruiters accountable for important decisions.",
+    "Deploy AI voice agents that source, screen, schedule and follow up in Hindi, English and regional languages — while recruiters approve every decision.",
   heroPills: [
     { icon: "users", label: "Outreach" },
     { icon: "clipboard", label: "Screening" },
@@ -126,10 +126,10 @@ export const AI_HIRING_AGENTS: PlatformModuleConfig = {
   finalCtaBody:
     "Share your hiring volume, screening workflow or interview coordination context and review verified product capabilities with the Huntlo team.",
   related: [
-    { label: "Candidate Qualification", href: "/solutions/candidate-qualification" },
-    { label: "AI Hiring Agent", href: "/agents/ai-hiring-agent" },
-    { label: "AI Screening Agent", href: AI_SCREENING_AGENT_WORKFLOW_PATH },
+    { label: "AI Voice Recruiter", href: "/ai-voice-recruiter" },
     { label: "Huntlo Voice AI", href: "/platform/voice-ai" },
+    { label: "AI Voice Interviews", href: "/capabilities/ai-voice-interviews" },
+    { label: "AI Screening Agent", href: AI_SCREENING_AGENT_WORKFLOW_PATH },
   ],
   aboutName: "Huntlo AI Hiring Agents",
 };
@@ -139,7 +139,8 @@ export function aiHiringAgentsMetadata() {
     title: AI_HIRING_AGENTS_SEO.title,
     description: AI_HIRING_AGENTS_SEO.description,
     path: AI_HIRING_AGENTS_PATH,
-    ogImage: OG_IMAGES.solutions,
+    ogImage: OG_IMAGES.aiHiringAgents,
+    ogImageAlt: "AI Hiring Agents for End-to-End Recruiting — Huntlo",
   });
 }
 

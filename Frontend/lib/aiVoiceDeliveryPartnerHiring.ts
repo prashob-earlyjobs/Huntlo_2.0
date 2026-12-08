@@ -4,21 +4,17 @@ export const AI_VOICE_DELIVERY_PARTNER_HIRING_PATH =
   "/in/ai-voice-delivery-partner-hiring";
 
 export const AI_VOICE_DELIVERY_PARTNER_HIRING_SEO = {
-  title: "AI Voice Recruitment for Delivery Partner Hiring | Huntlo",
+  title: "AI Voice Hiring for Delivery Partners | Huntlo",
   description:
-    "Explore AI voice calling workflows for delivery partner recruitment, including candidate interest checks, location preferences, and onboarding coordination.",
-  ogTitle: "Delivery Partner Hiring Happens at the Speed of Local Demand.",
-  ogDescription:
-    "AI voice recruitment for delivery partner hiring focuses on structured automated conversations that support candidate interest checks, location-related questions, and routine recruitment coordination — while keeping recruiters responsible for review and onboarding decisions.",
+    "Screen delivery and logistics partners with AI voice calls that check availability, location, vehicle and experience, with full transcripts.",
 } as const;
 
 export function aiVoiceDeliveryPartnerHiringMetadata() {
   return buildPageMetadata({
     title: AI_VOICE_DELIVERY_PARTNER_HIRING_SEO.title,
     description: AI_VOICE_DELIVERY_PARTNER_HIRING_SEO.description,
-    ogTitle: AI_VOICE_DELIVERY_PARTNER_HIRING_SEO.ogTitle,
-    ogDescription: AI_VOICE_DELIVERY_PARTNER_HIRING_SEO.ogDescription,
-    ogImage: OG_IMAGES.platform,
+    ogImage: OG_IMAGES.inAiVoiceDeliveryPartnerHiring,
+    ogImageAlt: "AI Voice Hiring for Delivery Partners — Huntlo",
     path: AI_VOICE_DELIVERY_PARTNER_HIRING_PATH,
   });
 }
@@ -147,17 +143,12 @@ export const RESPONSIBLE_CALLING = [
 ] as const;
 
 export const AI_VOICE_DELIVERY_PARTNER_HIRING_INTERNAL_LINKS = [
-  {
-    label: "AI Voice Recruitment for Logistics Hiring",
-    href: "/in/ai-voice-logistics-warehouse-hiring",
-  },
+  { label: "AI Voice Recruiter", href: "/ai-voice-recruiter" },
+  { label: "Huntlo Voice AI", href: "/platform/voice-ai" },
+  { label: "AI Voice Interviews", href: "/capabilities/ai-voice-interviews" },
   {
     label: "AI Voice Candidate Screening",
     href: "/in/ai-voice-candidate-screening",
-  },
-  {
-    label: "AI Recruitment Calling for Staffing Agencies",
-    href: "/in/ai-recruitment-calling-staffing-agencies",
   },
 ] as const;
 

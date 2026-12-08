@@ -96,11 +96,11 @@ export function FaqsPageContent() {
               Support
             </p>
             <h1 className="mt-3 text-3xl font-bold tracking-tight text-[#141b2b] md:text-5xl">
-              Agentic AI Recruiting FAQ — Everything About Huntlo&apos;s Hiring Infrastructure
+              Frequently asked questions.
             </h1>
             <p className="mx-auto mt-5 max-w-3xl text-base leading-relaxed text-[#434654] md:text-lg">
-              Everything you need to know about Huntlo&apos;s agentic AI recruiting
-              infrastructure — autonomous sourcing, outreach, screening, and hiring workflows.
+              Answers about Huntlo AI voice agents, languages, pricing, ATS integration, transcripts
+              and how recruiters stay in control across the hiring workflow.
             </p>
           </div>
 

@@ -436,7 +436,8 @@ export function huntloVsConverzAiMetadata() {
       title: HUNTLO_VS_CONVERZAI_SEO.title,
       description: HUNTLO_VS_CONVERZAI_SEO.description,
       path: HUNTLO_VS_CONVERZAI_PATH,
-      ogImage: OG_IMAGES.solutions,
+      ogImage: OG_IMAGES.compare,
+      ogImageAlt: HUNTLO_VS_CONVERZAI_SEO.title,
     }),
     keywords: [
       HUNTLO_VS_CONVERZAI_SEO.primaryKeyword,

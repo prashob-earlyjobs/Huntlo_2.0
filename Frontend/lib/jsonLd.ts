@@ -124,6 +124,161 @@ export function voiceProductGraphJsonLd({
   };
 }
 
+export type VoiceServiceGraphInput = VoiceProductGraphInput & {
+  serviceType?: string;
+};
+
+/** WebPage + Service + BreadcrumbList graph for voice solution/service pages. */
+export function voiceServiceGraphJsonLd({
+  pageId,
+  url,
+  name,
+  description,
+  breadcrumbs,
+  serviceType = "AI Voice Hiring for Staffing Agencies",
+}: VoiceServiceGraphInput) {
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": pageId,
+        url,
+        name,
+        description,
+        isPartOf: { "@id": "https://www.huntlo.ai/#website" },
+        publisher: { "@id": "https://www.huntlo.ai/#organization" },
+      },
+      {
+        "@type": "Service",
+        name,
+        serviceType,
+        description,
+        url,
+        provider: { "@id": "https://www.huntlo.ai/#organization" },
+        areaServed: "Worldwide",
+      },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: breadcrumbs.map((crumb, index) => ({
+          "@type": "ListItem",
+          position: index + 1,
+          name: crumb.name,
+          item: crumb.item,
+        })),
+      },
+    ],
+  };
+}
+
+export type VoiceOfferGraphInput = VoiceProductGraphInput;
+
+/** WebPage + Offer + BreadcrumbList graph for pricing. */
+export function voiceOfferGraphJsonLd({
+  pageId,
+  url,
+  name,
+  description,
+  breadcrumbs,
+}: VoiceOfferGraphInput) {
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": pageId,
+        url,
+        name,
+        description,
+        isPartOf: { "@id": "https://www.huntlo.ai/#website" },
+        publisher: { "@id": "https://www.huntlo.ai/#organization" },
+      },
+      {
+        "@type": "Offer",
+        name,
+        description,
+        url,
+        price: "0",
+        priceCurrency: "USD",
+        availability: "https://schema.org/InStock",
+        seller: { "@id": "https://www.huntlo.ai/#organization" },
+      },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: breadcrumbs.map((crumb, index) => ({
+          "@type": "ListItem",
+          position: index + 1,
+          name: crumb.name,
+          item: crumb.item,
+        })),
+      },
+    ],
+  };
+}
+
+export type AboutPageGraphInput = {
+  pageId: string;
+  url: string;
+  name: string;
+  description: string;
+  breadcrumbs: { name: string; item: string }[];
+};
+
+/** AboutPage + Organization + BreadcrumbList graph. */
+export function aboutPageGraphJsonLd({
+  pageId,
+  url,
+  name,
+  description,
+  breadcrumbs,
+}: AboutPageGraphInput) {
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "AboutPage",
+        "@id": pageId,
+        url,
+        name,
+        description,
+        isPartOf: { "@id": "https://www.huntlo.ai/#website" },
+        publisher: { "@id": "https://www.huntlo.ai/#organization" },
+        about: { "@id": "https://www.huntlo.ai/#organization" },
+      },
+      {
+        "@type": "Organization",
+        "@id": "https://www.huntlo.ai/#organization",
+        name: "Huntlo",
+        url: "https://www.huntlo.ai/",
+        logo: "https://www.huntlo.ai/huntlologo.png",
+        description,
+        parentOrganization: {
+          "@type": "Organization",
+          name: "Victa EarlyJobs Technologies Pvt Ltd",
+        },
+        address: {
+          "@type": "PostalAddress",
+          addressLocality: "Bengaluru",
+          addressCountry: "IN",
+        },
+        sameAs: [
+          "https://www.linkedin.com/company/huntlo-ai",
+          "https://www.instagram.com/huntlo.ai/",
+        ],
+      },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: breadcrumbs.map((crumb, index) => ({
+          "@type": "ListItem",
+          position: index + 1,
+          name: crumb.name,
+          item: crumb.item,
+        })),
+      },
+    ],
+  };
+}
+
 export function organizationJsonLd() {
   return {
     "@context": "https://schema.org",

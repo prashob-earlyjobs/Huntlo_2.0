@@ -40,19 +40,12 @@ export function AiVoiceDeliveryPartnerHiringHero({
             India · Delivery Partner Hiring
           </p>
           <h1 className="mt-5 max-w-xl text-[2rem] font-bold leading-[1.12] tracking-tight text-[#0b1220] sm:text-[2.4rem] md:text-[3rem]">
-            Delivery Partner Hiring Happens at the Speed of Local Demand.
+            Voice screening for delivery partners.
           </h1>
           <p className="mt-6 max-w-xl text-base leading-relaxed text-[#5b6478] md:text-lg">
-            A logistics or delivery business needs additional delivery partners
-            in several service areas. The requirement may vary by location. One
-            area needs more workers during peak hours. Another needs candidates
-            who can begin the onboarding process soon. A third has interested
-            applicants who have not yet confirmed their availability. The
-            recruitment team has candidate contacts, but it still needs to
-            establish who is interested and ready for the next step. That often
-            means repeated phone calls. Some candidates want information about
-            the work area. Others ask about the nature of the opportunity. Some
-            are interested but need a callback.
+            Screen delivery and logistics partners with AI voice calls that check
+            availability, location, vehicle and experience — then shortlist with
+            full transcripts while recruiters stay in charge.
           </p>
           <p className="mt-4 max-w-xl text-base leading-relaxed text-[#5b6478] md:text-lg">
             <strong className="font-semibold text-[#0b1220]">

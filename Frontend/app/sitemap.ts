@@ -198,6 +198,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       priority: 0.99,
     },
     {
+      url: `${SITE_URL}/in/ai-recruiting-agent`,
+      lastModified: new Date(),
+      changeFrequency: "weekly",
+      priority: 0.98,
+    },
+    {
       url: `${SITE_URL}/ai-sourcing-agent`,
       lastModified: new Date(),
       changeFrequency: "weekly",

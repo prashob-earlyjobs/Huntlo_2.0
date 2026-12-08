@@ -23,6 +23,22 @@ export const OG_IMAGES = {
   aiVoiceBpoRecruitment: "/og_image/ai-voice-bpo-recruitment.jpg",
   joiningConfirmation: "/og_image/joining-confirmation.jpg",
   compare: "/og_image/compare.jpg",
+  compareHub: "/og_image/compare-hub.jpg",
+  screening: "/og_image/screening.jpg",
+  platformHub: "/og_image/platform-hub.jpg",
+  conversationIntelligence: "/og_image/conversation-intelligence.jpg",
+  aiHiringInfrastructure: "/og_image/ai-hiring-infrastructure.jpg",
+  staffingAgencies: "/og_image/staffing-agencies.jpg",
+  inAiRecruitingAgent: "/og_image/in-ai-recruiting-agent.jpg",
+  inAiVoiceCandidateScreening: "/og_image/in-ai-voice-candidate-screening.jpg",
+  inAiVoiceDeliveryPartnerHiring: "/og_image/in-ai-voice-delivery-partner-hiring.jpg",
+  inAiVoiceCandidateDatabaseReactivation: "/og_image/in-ai-voice-candidate-database-reactivation.jpg",
+  aiHiringAgents: "/og_image/ai-hiring-agents.jpg",
+  aiOnboardingAgents: "/og_image/ai-onboarding-agents.jpg",
+  aiRetentionAgents: "/og_image/ai-retention-agents.jpg",
+  pricingVoice: "/og_image/pricing-voice.jpg",
+  aboutVoice: "/og_image/about-voice.jpg",
+  faqsVoice: "/og_image/faqs-voice.jpg",
 } as const;
 
 /** Fallback when a page has no dedicated OG image in `public/og_image/`. */
@@ -103,7 +119,7 @@ export function buildPageMetadata({
       card: "summary_large_image",
       title: resolvedTwitterTitle,
       description: twitterDesc,
-      images: [imageUrl],
+      images: [{ url: imageUrl, alt: imageAlt }],
     },
   };
 }

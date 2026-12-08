@@ -32,12 +32,11 @@ export function AiVoiceCandidateScreeningHero({
             AI voice candidate screening · India
           </p>
           <h1 className="mt-5 max-w-xl text-[2rem] font-bold leading-[1.12] tracking-tight text-[#141b2b] sm:text-[2.35rem] md:text-[2.9rem]">
-            Thousands of Applications. Hundreds of Calls. Too Little Time to Speak to Everyone.
+            Voice candidate screening.
           </h1>
           <p className="mt-6 max-w-xl text-base leading-relaxed text-[#5b6478] md:text-lg">
-            AI voice candidate screening offers a way to structure these initial conversations,
-            collect relevant information and help recruiters focus their attention where it is
-            needed most.
+            AI voice agents call every applicant in Hindi and English, check skills, availability
+            and pay, then shortlist with transcripts and scores — while recruiters stay in charge.
           </p>
           <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
             <Link href="/ai-voice-recruiter" className={primaryCtaClass}>

@@ -5,9 +5,9 @@ import { V2_HOME_PATH } from "@/lib/v2Nav";
 export const PLATFORM_CONVERSATION_INTELLIGENCE_PATH = "/platform/conversation-intelligence";
 
 export const PLATFORM_CONVERSATION_INTELLIGENCE_SEO = {
-  title: "Conversation Intelligence for Recruiting | Huntlo",
+  title: "Conversation Intelligence for Recruiting Calls | Huntlo",
   description:
-    "Explore structured workforce conversation insights, reviewable summaries and follow-up actions.",
+    "Every AI and recruiter call becomes structured data: transcripts, summaries, intent, availability and red flags, ready for review and the next action.",
 } as const;
 
 export const PLATFORM_CONVERSATION_INTELLIGENCE: PlatformModuleConfig = {
@@ -19,21 +19,21 @@ export const PLATFORM_CONVERSATION_INTELLIGENCE: PlatformModuleConfig = {
     { name: "Conversation Intelligence", href: PLATFORM_CONVERSATION_INTELLIGENCE_PATH },
   ],
   eyebrow: "Huntlo · Conversation Intelligence",
-  h1: "When the conversation ends, the information shouldn't disappear.",
+  h1: "Call intelligence that turns every conversation into the next action.",
   heroBody:
-    "A candidate shares availability; a new hire raises a question; an employee reports a concern. Organise relevant statements into reviewable fields, summaries and next actions.",
+    "Every AI and recruiter call becomes structured data: transcripts, summaries, intent, availability and red flags — ready for review, with recruiters deciding what happens next.",
   heroPills: [
-    { icon: "headphones", label: "Statement" },
-    { icon: "clipboard", label: "Fields" },
-    { icon: "userCheck", label: "Confirm" },
+    { icon: "headphones", label: "Transcript" },
+    { icon: "clipboard", label: "Intent & flags" },
+    { icon: "userCheck", label: "Next action" },
   ],
   problemBody:
-    "When conversation notes, extracted fields and follow-up owners sit in different tools, people teams spend more time reconstructing what was said than deciding what happens next. A clearer conversation-intelligence workflow keeps the source statement, the reviewable fields and the next responsible action visible — without inventing performance metrics.",
+    "When call notes, extracted fields and follow-up owners sit in different tools, people teams spend more time reconstructing what was said than deciding what happens next. Call intelligence keeps the transcript, structured outputs and the next responsible action visible — without inventing unverified performance metrics.",
   answerH2: "What is Conversation Intelligence?",
   answerBody:
-    "Conversation Intelligence is presented here as a structured way to review information from workforce conversations. Exact operational capabilities must match the live product and be confirmed before publishing.",
+    "Conversation Intelligence turns AI and recruiter calls into structured hiring data: full transcripts, summaries, intent signals, availability, pay expectations and red flags. Example structured outputs include availability windows, notice period, expected CTC, shift preference, location fit and flagged concerns — each tied back to the source statement for recruiter confirmation.",
   answerNote:
-    "This module page focuses on reviewable fields, summaries and human confirmation. It does not claim automated decisions or unverified analytics outcomes.",
+    "This module focuses on reviewable fields, summaries and human confirmation. Consequential hiring decisions stay with recruiters.",
   howStages: [
     {
       title: "Source statement",
@@ -112,9 +112,9 @@ export const PLATFORM_CONVERSATION_INTELLIGENCE: PlatformModuleConfig = {
   finalCtaBody:
     "Share your conversation review, screening summary or follow-up workflow and discuss verified product capabilities with the Huntlo team.",
   related: [
-    { label: "Huntlo Voice AI", href: "/platform/voice-ai" },
-    { label: "AI Engagement", href: "/platform/ai-engagement" },
     { label: "AI Voice Recruiter", href: "/ai-voice-recruiter" },
+    { label: "Huntlo Voice AI", href: "/platform/voice-ai" },
+    { label: "AI Voice Interviews", href: "/capabilities/ai-voice-interviews" },
   ],
   aboutName: "Huntlo Conversation Intelligence",
 };
@@ -124,7 +124,8 @@ export function platformConversationIntelligenceMetadata() {
     title: PLATFORM_CONVERSATION_INTELLIGENCE_SEO.title,
     description: PLATFORM_CONVERSATION_INTELLIGENCE_SEO.description,
     path: PLATFORM_CONVERSATION_INTELLIGENCE_PATH,
-    ogImage: OG_IMAGES.platform,
+    ogImage: OG_IMAGES.conversationIntelligence,
+    ogImageAlt: "Conversation Intelligence for Recruiting Calls — Huntlo",
   });
 }
 

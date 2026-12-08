@@ -69,52 +69,52 @@ const SOLUTION_PAGES: Record<string, SolutionPageData> = {
     id: "staffing-agencies",
     title: "For Staffing Agencies",
     description:
-      "Manage multiple client mandates, source candidates faster, and automate recruiter workflows.",
+      "AI voice agents screen and follow up for every client requirement, beside your ATS.",
     href: "/solutions/staffing-agencies",
-    h1: "Agentic AI Hiring Infrastructure for Staffing Agencies",
-    metaTitle: "Agentic AI Hiring Infrastructure for Staffing Agencies | Huntlo AI",
+    h1: "Voice AI hiring for staffing agencies.",
+    metaTitle: "Voice AI Hiring for Staffing Agencies | Huntlo",
     metaDescription:
-      "Huntlo AI is an Agentic AI Hiring Infrastructure for staffing agencies. Automate candidate sourcing, outreach, AI voice screening, AI video interviews, recruiter workflows, and hiring operations while keeping recruiters in control.",
+      "AI voice agents screen and follow up with candidates for every client requirement, beside your ATS, so agencies fill more roles per recruiter.",
     ogDescription:
-      "Automate sourcing, outreach, AI interviews, recruiter workflows and hiring operations with Huntlo AI's Agentic AI Hiring Infrastructure for staffing agencies.",
+      "AI voice agents screen and follow up with candidates for every client requirement, beside your ATS, so agencies fill more roles per recruiter.",
     twitterDescription:
-      "Modern Agentic AI Hiring Infrastructure helping staffing agencies automate sourcing, outreach, AI interviews and recruiter workflows.",
-    ogSiteName: "Huntlo AI",
-    geoAskTopic: "Huntlo AI for Staffing Agencies",
+      "AI voice agents screen and follow up with candidates for every client requirement, beside your ATS, so agencies fill more roles per recruiter.",
+    ogSiteName: "Huntlo",
+    geoAskTopic: "Huntlo Voice AI for Staffing Agencies",
     geoAskPrompt:
-      "What is Huntlo AI Agentic AI Hiring Infrastructure for Staffing Agencies (https://huntlo.ai/solutions/staffing-agencies)? Explain how it helps staffing agencies automate candidate sourcing, outreach, AI voice screening, AI video interviews and recruiter workflows.",
+      "What is Huntlo Voice AI hiring for staffing agencies (https://www.huntlo.ai/solutions/staffing-agencies)? How do AI voice agents screen and follow up for every client requirement while recruiters stay in control beside the ATS?",
     faq: [
       {
-        question: "What is Huntlo AI for staffing agencies?",
+        question: "What is Huntlo for staffing agencies?",
         answer:
-          "Huntlo AI is an Agentic AI Hiring Infrastructure built for staffing agencies. It automates candidate sourcing, outreach, AI voice screening, AI video interviews, recruiter collaboration and hiring workflows while allowing recruiters to stay in control.",
+          "Huntlo deploys AI voice agents that call, screen and follow up with candidates for every client requirement in Hindi, English and regional languages, with full transcripts and recruiters in charge of every placement decision.",
       },
       {
-        question: "Is Huntlo AI recruitment software or an ATS?",
+        question: "Does Huntlo replace our ATS?",
         answer:
-          "Huntlo AI goes beyond traditional recruitment software and ATS platforms. It acts as an Agentic AI Hiring Infrastructure where AI agents automate repetitive recruiting tasks while recruiters focus on relationship building and placements.",
+          "No. Huntlo works beside your ATS. Voice screening, follow-ups and structured candidate data feed your existing staffing workflows without replacing the system of record.",
       },
       {
-        question: "How does Huntlo AI help staffing agencies hire faster?",
+        question: "How does voice AI help agencies fill more roles per recruiter?",
         answer:
-          "Huntlo AI automates candidate sourcing, multichannel outreach, AI screening, interview scheduling and recruiter coordination, reducing manual work and accelerating placements.",
+          "AI voice agents handle first-contact screening and follow-ups at volume, so recruiters spend time on shortlisted candidates, client relationships and placements instead of dialing every applicant.",
       },
       {
-        question: "Can Huntlo AI work alongside existing ATS or CRM systems?",
+        question: "Can Huntlo support multi-client staffing desks?",
         answer:
-          "Yes. Huntlo AI complements existing ATS and recruitment CRM systems by adding AI-powered automation and agentic workflows without replacing established recruiting processes.",
+          "Yes. Agencies can run voice screening and follow-up workflows per client requirement, review transcripts and scores, then move warm candidates into the right pipeline.",
       },
     ],
-    heroAccent: "Fill every client mandate faster—with one recruiting workspace.",
+    heroAccent: "Fill more client roles per recruiter with voice AI.",
     heroLead:
-      "Huntlo AI is Agentic AI Hiring Infrastructure for staffing agencies—going beyond traditional AI Recruitment Software, Recruitment Platforms, ATS, and Recruitment CRM tools. It automates candidate sourcing, outreach, AI voice screening, AI video interviews, recruiter workflows, and hiring operations while keeping recruiters in control.",
+      "AI voice agents screen and follow up with candidates for every client requirement, beside your ATS, so staffing agencies fill more roles per recruiter — with full transcripts and recruiters in control.",
     heroSupport:
-      "Whether you run high-volume temp or contract staffing, every client mandate gets its own campaign workspace—sourcing sessions, outreach sequences, reply tracking, and manager visibility in one place.",
+      "Whether you run high-volume temp or contract staffing, every client mandate gets voice-first outreach and screening, with recruiter review before anything advances.",
     heroPills: [
-      "Multi-mandate campaigns",
-      "Email + WhatsApp outreach",
-      "AI voice & video screening",
-      "ATS / CRM complementary",
+      "AI voice screening calls",
+      "Multi-mandate follow-ups",
+      "Full transcripts & scores",
+      "Works beside your ATS",
     ],
     heroPreview: {
       label: "Staffing workspace",
@@ -162,17 +162,17 @@ const SOLUTION_PAGES: Record<string, SolutionPageData> = {
       "Hard to show clients consistent pipeline activity and response rates",
     ],
     capabilities: [
-      "AI candidate search with natural-language prompts per client role",
+      "AI voice agents that screen candidates for every client requirement",
       "Campaign-based outreach across Email and WhatsApp with follow-up sequences",
-      "AI voice screening and AI video interviews for faster shortlisting",
+      "Full transcripts, scores and shortlists for recruiter review",
       "Contact reveal and enrichment to reach candidates faster",
       "Shared candidate pools and session history across your recruiting team",
-      "Workflows that complement existing ATS and recruitment CRM systems",
+      "Works beside your ATS and complements staffing desk workflows",
     ],
     outcomes: [
       "Fill more reqs per recruiter without expanding the team",
       "Respond to new client mandates in hours, not days",
-      "Keep candidates warm with automated no-reply follow-ups",
+      "Keep candidates warm with automated voice and message follow-ups",
       "Present a modern, proactive recruiting motion to clients",
     ],
   },

@@ -51,14 +51,20 @@ function Hero() {
         <p className="mt-5 max-w-2xl text-base leading-relaxed text-white/70 md:text-lg">{PLATFORM_HUB_HERO.body}</p>
         <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
           <BookDemoLink className={primaryCtaClass}>{CTA.demo}</BookDemoLink>
-          <Link href={CTA.product.href} className={secondaryCtaClass}>
-            {CTA.product.label}
+          <Link href="/platform/voice-ai" className={secondaryCtaClass}>
+            Explore Voice AI
           </Link>
           <Link
-            href={CTA.trial.href}
+            href="/ai-voice-recruiter"
             className="inline-flex min-h-11 items-center justify-center px-2 text-sm font-semibold text-[#8eb0ff] underline-offset-4 hover:underline"
           >
-            {CTA.trial.label}
+            AI Voice Recruiter
+          </Link>
+          <Link
+            href="/capabilities/ai-voice-interviews"
+            className="inline-flex min-h-11 items-center justify-center px-2 text-sm font-semibold text-[#8eb0ff] underline-offset-4 hover:underline"
+          >
+            AI Voice Interviews
           </Link>
         </div>
       </div>

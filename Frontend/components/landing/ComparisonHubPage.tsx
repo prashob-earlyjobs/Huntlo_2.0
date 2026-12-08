@@ -20,14 +20,14 @@ export function ComparisonHubPage() {
         </nav>
 
         <h1 className="landing-compare-hero-title">
-          Huntlo vs competitors: AI recruiting platform comparisons
+          Compare Huntlo Voice AI with recruiting platforms
         </h1>
 
         <div className="landing-compare-hero-intro">
           <p>
-            Compare Huntlo with leading AI recruiting, sourcing, interview automation, and talent
-            intelligence platforms. Each guide covers features, workflows, AI capabilities, and
-            best-fit use cases for modern hiring teams.
+            See how Huntlo AI voice agents stack up for screening calls, transcripts, Hindi and
+            English support, and recruiter-in-charge workflows. Each guide covers features, hiring
+            workflows, and best-fit use cases for modern teams.
           </p>
         </div>
       </div>

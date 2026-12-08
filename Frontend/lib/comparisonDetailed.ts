@@ -14,9 +14,9 @@ const LEGACY_COMPARISON_PAGES: DetailedComparisonPage[] = [
   page({
     slug: "prism",
     name: "Prism",
-    metaTitle: "Huntlo AI vs Prism: Hiring Infrastructure vs AI Recruiting Agency | Huntlo AI",
+    metaTitle: "Huntlo vs Prism | AI Voice Hiring Infrastructure",
     metaDescription:
-      "Compare Huntlo AI and Prism (tryprism.com) for AI-powered hiring. See how Huntlo AI's Agentic AI Hiring Infrastructure, run by your own team, compares to Prism's AI-native recruiting agency model with contingency-based pricing.",
+      "Compare Huntlo AI voice agents with Prism's recruiting agency model. Screening calls, transcripts, and recruiter-in-charge workflows vs contingency hiring.",
     ogDescription:
       "See how Huntlo AI's self-operated Agentic AI Hiring Infrastructure compares to Prism's AI-native recruiting agency model across sourcing, screening, pricing, and control.",
     twitterDescription:
@@ -249,9 +249,9 @@ const LEGACY_COMPARISON_PAGES: DetailedComparisonPage[] = [
   page({
     slug: "contrario",
     name: "Contrario",
-    metaTitle: "Huntlo AI vs Contrario: Hiring Infrastructure vs Recruiter Network | Huntlo AI",
+    metaTitle: "Huntlo vs Contrario | AI Voice Hiring Platform",
     metaDescription:
-      "Compare Huntlo AI and Contrario for AI-powered hiring. See how Huntlo AI's self-operated Agentic AI Hiring Infrastructure compares to Contrario's marketplace model, which routes roles to a network of expert recruiters augmented by AI agents.",
+      "Compare Huntlo AI voice agents with Contrario's recruiter network. Screening calls, transcripts, and recruiter-controlled workflows vs network hiring.",
     ogDescription:
       "See how Huntlo AI's self-operated Agentic AI Hiring Infrastructure compares to Contrario's recruiter-network-plus-AI marketplace model across sourcing, screening, and control.",
     twitterDescription:
@@ -483,9 +483,9 @@ const LEGACY_COMPARISON_PAGES: DetailedComparisonPage[] = [
   page({
     slug: "qureos",
     name: "Qureos",
-    metaTitle: "Huntlo AI vs Qureos: Agentic Hiring Infrastructure Compared | Huntlo AI",
+    metaTitle: "Huntlo vs Qureos | AI Voice Recruiting Platform",
     metaDescription:
-      "Compare Huntlo AI and Qureos for agentic AI recruiting. See how Huntlo AI's configurable Agentic AI Hiring Infrastructure compares to Qureos's Iris platform across sourcing, screening, AI interviews, and ATS integrations.",
+      "Compare Huntlo AI voice agents with Qureos Iris. Screening calls, transcripts, Hindi and English support, and recruiter-in-charge hiring workflows.",
     ogDescription:
       "See how Huntlo AI's Agentic AI Hiring Infrastructure compares to Qureos's Iris platform across candidate sourcing, screening, outreach, AI interviews, and integrations.",
     twitterDescription:

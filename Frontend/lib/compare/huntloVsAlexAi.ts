@@ -332,7 +332,8 @@ export function huntloVsAlexAiMetadata() {
       title: HUNTLO_VS_ALEX_AI_SEO.title,
       description: HUNTLO_VS_ALEX_AI_SEO.description,
       path: HUNTLO_VS_ALEX_AI_PATH,
-      ogImage: OG_IMAGES.solutions,
+      ogImage: OG_IMAGES.compare,
+      ogImageAlt: HUNTLO_VS_ALEX_AI_SEO.title,
     }),
     keywords: [
       HUNTLO_VS_ALEX_AI_SEO.primaryKeyword,

@@ -8,6 +8,7 @@ import {
   breadcrumbJsonLd,
   faqPageJsonLd,
   serviceJsonLd,
+  voiceServiceGraphJsonLd,
   webPageJsonLd,
 } from "@/lib/jsonLd";
 import { getSolutionPage } from "@/lib/solutionPages";
@@ -24,13 +25,20 @@ export function legacySolutionMetadata(slug: string): Metadata {
   if (!page) {
     return { title: "Solution not found | Huntlo" };
   }
+  const ogImage =
+    slug === "staffing-agencies" ? OG_IMAGES.staffingAgencies : OG_IMAGES.solutions;
+
   return buildPageMetadata({
     title: page.metaTitle,
     description: page.metaDescription,
     ogDescription: page.ogDescription,
     twitterDescription: page.twitterDescription,
     siteName: page.ogSiteName,
-    ogImage: OG_IMAGES.solutions,
+    ogImage,
+    ogImageAlt:
+      slug === "staffing-agencies"
+        ? "Voice AI Hiring for Staffing Agencies — Huntlo"
+        : page.metaTitle,
     path: page.href,
   });
 }
@@ -81,11 +89,11 @@ export function LegacySolutionPage({ slug }: { slug: string }) {
         "Huntlo AI provides Agentic AI Hiring Infrastructure for recruitment firms by automating sourcing, outreach, AI interviews and placement workflows.",
     },
     "staffing-agencies": {
-      serviceName: "Agentic AI Hiring Infrastructure for Staffing Agencies",
+      serviceName: "Voice AI Hiring for Staffing Agencies",
       serviceDescription:
-        "Huntlo AI helps staffing agencies automate sourcing, outreach, AI voice interviews, AI video interviews, recruiter collaboration and hiring workflows while keeping recruiters in control.",
+        "AI voice agents screen and follow up with candidates for every client requirement, beside your ATS, so agencies fill more roles per recruiter.",
       webPageDescription:
-        "Huntlo AI provides Agentic AI Hiring Infrastructure for staffing agencies by automating sourcing, outreach, AI interviews and recruiter workflows.",
+        "AI voice agents screen and follow up with candidates for every client requirement, beside your ATS, so agencies fill more roles per recruiter.",
     },
     startups: {
       serviceName: "Agentic AI Hiring Infrastructure for Startups",
@@ -97,7 +105,23 @@ export function LegacySolutionPage({ slug }: { slug: string }) {
   };
 
   const schema = solutionSchemas[slug];
-  if (schema) {
+  if (slug === "staffing-agencies" && schema) {
+    jsonLdBlocks.length = 0;
+    jsonLdBlocks.push(
+      voiceServiceGraphJsonLd({
+        pageId: `${pageUrl}#webpage`,
+        url: pageUrl,
+        name: page.metaTitle,
+        description: page.metaDescription,
+        serviceType: "Voice AI Hiring for Staffing Agencies",
+        breadcrumbs: [
+          { name: "Home", item: "https://www.huntlo.ai/" },
+          { name: "Solutions", item: "https://www.huntlo.ai/solutions" },
+          { name: "Staffing Agencies", item: pageUrl },
+        ],
+      }),
+    );
+  } else if (schema) {
     jsonLdBlocks.push(
       serviceJsonLd({
         name: schema.serviceName,

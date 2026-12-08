@@ -139,6 +139,21 @@ export const FAQ_SECTIONS: FaqSection[] = [
         answer:
           "Absolutely. Recruiters maintain full visibility into candidate evaluations, voice screening transcripts, response scores, and qualification outcomes. Every AI screening action is logged in the candidate's campaign record, giving hiring teams complete audit trails and the ability to override or refine AI assessments.",
       },
+      {
+        question: "Which languages do Huntlo AI voice agents support?",
+        answer:
+          "Huntlo AI voice agents call and screen candidates in Hindi, English and regional languages, so Indian and multilingual hiring teams can run high-volume screens without language barriers.",
+      },
+      {
+        question: "Do recruiters stay in control of AI voice hiring decisions?",
+        answer:
+          "Yes. AI voice agents handle calling, screening, scheduling and follow-ups. Recruiters review transcripts, scores and shortlists, then approve every consequential hiring decision.",
+      },
+      {
+        question: "Are full call transcripts available after AI voice screens?",
+        answer:
+          "Yes. Every AI voice conversation produces a transcript and structured summary so recruiters can audit what was asked, what the candidate said, and how the score was derived before advancing anyone.",
+      },
     ],
   },
   {

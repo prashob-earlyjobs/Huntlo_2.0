@@ -26,7 +26,7 @@ export default function HuntloVsVaamiComparePage() {
             name: HUNTLO_VS_VAAMI_SEO.title,
             description: HUNTLO_VS_VAAMI_SEO.description,
             url: pageUrl,
-            primaryImageOfPage: OG_IMAGES.solutions,
+            primaryImageOfPage: OG_IMAGES.compare,
             aboutName: config.aboutName,
             mainEntityName: config.aboutName,
           }),

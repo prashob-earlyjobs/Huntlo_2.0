@@ -40,19 +40,25 @@ export function AiHiringHero({ reduceMotion }: AiHiringHeroProps) {
             Category · AI Hiring Intelligence Infrastructure
           </p>
           <h1 className="mt-5 max-w-xl text-[2.05rem] font-bold leading-[1.08] tracking-tight sm:text-[2.55rem] md:text-[3.1rem] lg:text-[3.3rem]">
-            Hiring is becoming
-            <span className="mt-2 block text-[#8eb0ff]">intelligence infrastructure.</span>
+            Voice-based
+            <span className="mt-2 block text-[#8eb0ff]">hiring infrastructure.</span>
           </h1>
           <p className="mt-5 max-w-xl text-base leading-relaxed text-white/70 md:text-lg">
-            Connect talent discovery, candidate context, conversations and recruiting workflows in
-            one Human + AI layer that keeps hiring moving while recruiters retain judgment and
-            control.
+            Huntlo is AI hiring infrastructure built on voice agents, candidate intelligence and
+            workflows that run screening, scheduling and follow-ups at any volume — with recruiters
+            in charge.
           </p>
 
           <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
             <BookDemoLink className={primaryCtaClass}>{CTA.demo}</BookDemoLink>
-            <Link href={CTA.product.href} className={secondaryCtaClass}>
-              {CTA.product.label}
+            <Link href="/platform/voice-ai" className={secondaryCtaClass}>
+              Explore Voice AI
+            </Link>
+            <Link
+              href="/ai-voice-recruiter"
+              className="inline-flex min-h-11 items-center justify-center px-2 text-sm font-semibold text-[#8eb0ff] underline-offset-4 hover:underline"
+            >
+              AI Voice Recruiter
             </Link>
           </div>
         </motion.div>

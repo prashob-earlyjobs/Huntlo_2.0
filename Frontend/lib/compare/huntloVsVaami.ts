@@ -358,7 +358,8 @@ export function huntloVsVaamiMetadata() {
       title: HUNTLO_VS_VAAMI_SEO.title,
       description: HUNTLO_VS_VAAMI_SEO.description,
       path: HUNTLO_VS_VAAMI_PATH,
-      ogImage: OG_IMAGES.solutions,
+      ogImage: OG_IMAGES.compare,
+      ogImageAlt: HUNTLO_VS_VAAMI_SEO.title,
     }),
     keywords: [
       HUNTLO_VS_VAAMI_SEO.primaryKeyword,

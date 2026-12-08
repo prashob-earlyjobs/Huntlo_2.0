@@ -5,17 +5,16 @@ export type CompareRelatedLink = {
 
 /** Verified Huntlo platform and solution URLs for compare-page internal linking. */
 export const COMPARE_PAGE_RELATED_LINKS: readonly CompareRelatedLink[] = [
+  { label: "AI Voice Recruiter", href: "/ai-voice-recruiter" },
   { label: "Huntlo Voice AI", href: "/platform/voice-ai" },
-  { label: "AI Sourcing", href: "/platform/ai-sourcing" },
-  { label: "AI Engagement", href: "/platform/ai-engagement" },
+  { label: "AI Voice Interviews", href: "/capabilities/ai-voice-interviews" },
   { label: "Conversation Intelligence", href: "/platform/conversation-intelligence" },
   { label: "AI Hiring Agents", href: "/solutions/ai-hiring-agents" },
   { label: "AI Onboarding Agents", href: "/solutions/ai-onboarding-agents" },
   { label: "AI Retention Agents", href: "/solutions/ai-retention-agents" },
-  { label: "Candidate Sourcing", href: "/solutions/candidate-sourcing" },
+  { label: "AI Sourcing", href: "/platform/ai-sourcing" },
+  { label: "AI Engagement", href: "/platform/ai-engagement" },
   { label: "Candidate Qualification", href: "/solutions/candidate-qualification" },
-  { label: "HR Coordination", href: "/solutions/hr-coordination" },
-  { label: "HR Follow-Ups", href: "/solutions/hr-follow-ups" },
 ] as const;
 
 export type CompareMethodology = {

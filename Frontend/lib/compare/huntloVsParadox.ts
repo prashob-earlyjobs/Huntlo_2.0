@@ -331,7 +331,8 @@ export function huntloVsParadoxMetadata() {
       title: HUNTLO_VS_PARADOX_SEO.title,
       description: HUNTLO_VS_PARADOX_SEO.description,
       path: HUNTLO_VS_PARADOX_PATH,
-      ogImage: OG_IMAGES.solutions,
+      ogImage: OG_IMAGES.compare,
+      ogImageAlt: HUNTLO_VS_PARADOX_SEO.title,
     }),
     keywords: [
       HUNTLO_VS_PARADOX_SEO.primaryKeyword,
