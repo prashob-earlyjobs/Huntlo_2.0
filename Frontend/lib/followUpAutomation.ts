@@ -149,6 +149,7 @@ export const STRATEGIC_STACK = [
 ] as const;
 
 export const ENTERPRISE_BUILT_FOR = [
+  { label: "AI Engagement", href: "/platform/ai-engagement" },
   { label: "Enterprise hiring", href: "/solutions/enterprise-hiring" },
   { label: "GCC hiring", href: "/solutions/global-capability-centers" },
   { label: "Technical hiring", href: "/solutions/startups" },

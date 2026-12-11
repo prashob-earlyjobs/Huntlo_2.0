@@ -73,6 +73,9 @@ export function Hero() {
             <Link href="/screening" className="font-semibold text-blue-600 hover:underline">
               AI Voice Screening
             </Link>
+            <Link href="/interview-scheduling" className="font-semibold text-blue-600 hover:underline">
+              AI Interview Scheduling
+            </Link>
           </div>
         </div>
 

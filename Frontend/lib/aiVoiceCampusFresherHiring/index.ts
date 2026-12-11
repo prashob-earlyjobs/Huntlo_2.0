@@ -6,7 +6,7 @@ export const AI_VOICE_CAMPUS_FRESHER_HIRING_PATH =
 export const AI_VOICE_CAMPUS_FRESHER_HIRING_SEO = {
   title: "AI Voice Screening for Campus Freshers | Huntlo",
   description:
-    "Screen campus freshers with AI voice calls that check skills, availability and interest.",
+    "Call thousands of students and freshers with AI: confirm interest, eligibility and drive attendance, run quick screens and schedule interviews.",
 } as const;
 
 export function aiVoiceCampusFresherHiringMetadata() {

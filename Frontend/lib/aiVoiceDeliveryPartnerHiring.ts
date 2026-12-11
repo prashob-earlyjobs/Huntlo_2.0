@@ -6,7 +6,7 @@ export const AI_VOICE_DELIVERY_PARTNER_HIRING_PATH =
 export const AI_VOICE_DELIVERY_PARTNER_HIRING_SEO = {
   title: "AI Voice Hiring for Delivery Partners | Huntlo",
   description:
-    "Screen delivery and logistics partners with AI voice calls that check availability, location, vehicle and experience, with full transcripts.",
+    "Onboard delivery partners at local-demand speed: AI calls check interest, location, vehicle and documents in their language, then confirm joining.",
 } as const;
 
 export function aiVoiceDeliveryPartnerHiringMetadata() {

@@ -309,6 +309,7 @@ export const MANUFACTURING: IndustryLandingConfig = {
     cta: "Book a Workforce Demo",
   },
   related: [
+    { label: "Manufacturing Recruitment", href: "/solutions/manufacturing-recruitment" },
     { label: "Huntlo Voice AI", href: "/platform/voice-ai" },
     { label: "AI Voice Recruiter", href: "/ai-voice-recruiter" },
     { label: "HR Coordination", href: "/solutions/hr-coordination" },

@@ -8,7 +8,7 @@ import {
   AI_RECRUITING_AUTOMATION_MULTI_LOCATION_SEO,
   aiRecruitingAutomationMultiLocationMetadata,
 } from "@/lib/aiRecruitingAutomationMultiLocation";
-import { breadcrumbJsonLd, faqPageJsonLd, featureSoftwareApplicationJsonLd, webPageJsonLd } from "@/lib/jsonLd";
+import { breadcrumbJsonLd, faqPageJsonLd, featureSoftwareApplicationJsonLd, schemaDisplayName, webPageJsonLd } from "@/lib/jsonLd";
 import { absoluteUrl, OG_IMAGES } from "@/lib/siteMetadata";
 
 export const metadata: Metadata = aiRecruitingAutomationMultiLocationMetadata();
@@ -21,11 +21,11 @@ export default function AiRecruitingAutomationMultiLocationRoutePage() {
       <JsonLd
         data={[
           webPageJsonLd({
-            name: AI_RECRUITING_AUTOMATION_MULTI_LOCATION_SEO.title,
+            name: schemaDisplayName(AI_RECRUITING_AUTOMATION_MULTI_LOCATION_SEO.title),
             description:
               AI_RECRUITING_AUTOMATION_MULTI_LOCATION_SEO.description,
             url: pageUrl,
-            primaryImageOfPage: OG_IMAGES.platform,
+            primaryImageOfPage: OG_IMAGES.usAiRecruitingAutomationMultiLocation,
             aboutName: "AI recruiting automation for multi-location hiring",
             mainEntityName: "Huntlo AI Recruiting Automation for Multi-Location Hiring",
             aboutSoftware: true,

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 
 import { GccRecruitmentSoftwarePage } from "@/components/landing/gcc-recruitment-software/GccRecruitmentSoftwarePage";
 import { JsonLd } from "@/components/seo/JsonLd";
-import { faqPageJsonLd, voiceProductGraphJsonLd } from "@/lib/jsonLd";
+import { faqPageJsonLd, schemaDisplayName, voiceProductGraphJsonLd } from "@/lib/jsonLd";
 import {
   GCC_RECRUITMENT_SOFTWARE_FAQS,
   GCC_RECRUITMENT_SOFTWARE_PATH,
@@ -23,7 +23,7 @@ export default function GccRecruitmentSoftwareRoutePage() {
           voiceProductGraphJsonLd({
             pageId: `${pageUrl}#webpage`,
             url: pageUrl,
-            name: GCC_RECRUITMENT_SOFTWARE_SEO.title,
+            name: schemaDisplayName(GCC_RECRUITMENT_SOFTWARE_SEO.title),
             description: GCC_RECRUITMENT_SOFTWARE_SEO.description,
             breadcrumbs: [
               { name: "Home", item: absoluteUrl("/") },

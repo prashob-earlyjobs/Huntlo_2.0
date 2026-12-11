@@ -10,7 +10,7 @@ import {
   preJoiningEngagementPageUrl,
 } from "@/lib/agents/preJoiningEngagement";
 import { isIndexableCapability } from "@/lib/agents/types";
-import { faqPageJsonLd, voiceServiceGraphJsonLd } from "@/lib/jsonLd";
+import { faqPageJsonLd, schemaDisplayName, voiceServiceGraphJsonLd } from "@/lib/jsonLd";
 import { absoluteUrl } from "@/lib/siteMetadata";
 
 export const metadata: Metadata = preJoiningEngagementMetadata();
@@ -30,7 +30,7 @@ export default function SolutionsPreJoiningFollowUpsPage() {
             voiceServiceGraphJsonLd({
               pageId: `${pageUrl}#webpage`,
               url: pageUrl,
-              name: PRE_JOINING_ENGAGEMENT_SEO.title,
+              name: schemaDisplayName(PRE_JOINING_ENGAGEMENT_SEO.title),
               description: PRE_JOINING_ENGAGEMENT_SEO.description,
               serviceType: "AI Pre-Joining Follow-up Calls",
               breadcrumbs: config.breadcrumbs.map((item) => ({

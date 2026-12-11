@@ -18,7 +18,8 @@ export function aiVoiceScreeningHighVolumeHiringMetadata() {
     description: AI_VOICE_SCREENING_HIGH_VOLUME_HIRING_SEO.description,
     ogTitle: AI_VOICE_SCREENING_HIGH_VOLUME_HIRING_SEO.ogTitle,
     ogDescription: AI_VOICE_SCREENING_HIGH_VOLUME_HIRING_SEO.ogDescription,
-    ogImage: OG_IMAGES.platform,
+    ogImage: OG_IMAGES.aiVoiceScreeningHighVolumeHiring,
+    ogImageAlt: "AI Voice Screening for High-Volume Hiring — Huntlo",
     path: AI_VOICE_SCREENING_HIGH_VOLUME_HIRING_PATH,
   });
 }

@@ -32,7 +32,7 @@ export const HOMEPAGE_FAQS: HomepageFaqItem[] = [
   {
     question: "How much does Huntlo cost?",
     answer:
-      "Huntlo offers a 7-day free trial with 3 active roles and 30 candidate searches. Paid plans start at $99 per seat per month (₹8,999/month in India). Enterprise pricing is available for high-volume teams. See full plan details on our pricing page or book a demo for a tailored quote.",
+      "Huntlo starts with a 7-day free trial, then Growth from $99 a month. Enterprise pricing is custom for high-volume teams. See the pricing page or book a demo for a tailored quote.",
   },
   {
     question: "Does Huntlo include human recruiter support?",

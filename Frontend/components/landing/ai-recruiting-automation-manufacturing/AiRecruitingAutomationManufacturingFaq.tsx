@@ -1,9 +1,11 @@
 "use client";
 
+import Link from "next/link";
 import { motion } from "motion/react";
 
 import {
   AI_RECRUITING_AUTOMATION_MANUFACTURING_FAQS,
+  MANUFACTURING_HIRING_INTERNAL_LINKS,
 } from "@/lib/aiRecruitingAutomationManufacturing";
 
 export function AiRecruitingAutomationManufacturingFaq() {
@@ -53,6 +55,17 @@ export function AiRecruitingAutomationManufacturingFaq() {
                 </div>
               </details>
             </motion.div>
+          ))}
+        </div>
+        <div className="mt-12 flex flex-wrap gap-4">
+          {MANUFACTURING_HIRING_INTERNAL_LINKS.map((link) => (
+            <Link
+              key={link.href}
+              href={link.href}
+              className="text-sm font-semibold text-[#0050cb] underline-offset-4 hover:underline"
+            >
+              {link.label}
+            </Link>
           ))}
         </div>
       </div>

@@ -11,9 +11,9 @@ export const AI_VOICE_INTERVIEWS_PATH = "/agents/ai-voice-interviews";
 export const AI_VOICE_INTERVIEWS_CAPABILITY_STATUS: CapabilityStatus = "planned";
 
 export const AI_VOICE_INTERVIEWS_SEO = {
-  title: "AI Voice Interviews | AI Voice Workflows | Huntlo",
+  title: "AI Voice Interviews for First-Round Screening | Huntlo",
   description:
-    "Explore structured first-round interviews with Huntlo AI voice workflows. See practical use cases, human-reviewed outcomes and a clear path from conversation to action.",
+    "AI voice interviews that collect comparable first-round answers, capture transcripts and hand structured results to recruiters for review.",
 } as const;
 
 export function aiVoiceInterviewsMetadata(): Metadata {
@@ -22,7 +22,8 @@ export function aiVoiceInterviewsMetadata(): Metadata {
     description: AI_VOICE_INTERVIEWS_SEO.description,
     ogTitle: AI_VOICE_INTERVIEWS_SEO.title,
     ogDescription: AI_VOICE_INTERVIEWS_SEO.description,
-    ogImage: OG_IMAGES.platform,
+    ogImage: OG_IMAGES.agentsAiVoiceInterviews,
+    ogImageAlt: "AI Voice Interviews for First-Round Screening — Huntlo",
     path: AI_VOICE_INTERVIEWS_PATH,
   });
 
@@ -51,7 +52,7 @@ export const AI_VOICE_INTERVIEWS: ScreeningWorkflowConfig = {
     { name: "AI Voice Interviews", href: AI_VOICE_INTERVIEWS_PATH },
   ],
   hero: {
-    h1: "AI Voice Interviews That Moves Work Forward",
+    h1: "AI Voice Interviews for First-Round Screening",
     answerFirst:
       "A recruiter needs comparable first-round responses. Huntlo helps teams organise relevant voice conversations, capture structured answers and direct the result to the right person. Move beyond repeated calls toward clear, reviewable actions.",
     primaryCta: { label: "Explore the Workflow", href: "#workflow" },

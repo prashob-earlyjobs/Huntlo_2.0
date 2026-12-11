@@ -4,34 +4,28 @@ import { AiScreeningAgentWorkflowPage } from "@/components/landing/agents/ai-scr
 import { JsonLd } from "@/components/seo/JsonLd";
 import {
   AI_SCREENING_AGENT_WORKFLOW_BREADCRUMBS,
-  AI_SCREENING_AGENT_WORKFLOW_CAPABILITY_STATUS,
   AI_SCREENING_AGENT_WORKFLOW_FAQS,
   AI_SCREENING_AGENT_WORKFLOW_SEO,
   aiScreeningAgentWorkflowMetadata,
   aiScreeningAgentWorkflowPageUrl,
 } from "@/lib/agents/aiScreeningAgentWorkflow";
-import { isIndexableCapability } from "@/lib/agents/types";
-import { breadcrumbJsonLd, faqPageJsonLd, webPageJsonLd } from "@/lib/jsonLd";
+import { breadcrumbJsonLd, faqPageJsonLd, schemaDisplayName, webPageJsonLd } from "@/lib/jsonLd";
 import { OG_IMAGES } from "@/lib/siteMetadata";
 
 export const metadata: Metadata = aiScreeningAgentWorkflowMetadata();
 
 export default function AgentsAiScreeningAgentPage() {
   const pageUrl = aiScreeningAgentWorkflowPageUrl();
-  const indexable = isIndexableCapability(
-    AI_SCREENING_AGENT_WORKFLOW_CAPABILITY_STATUS
-  );
 
   return (
     <>
-      {indexable ? (
-        <JsonLd
+      <JsonLd
           data={[
             webPageJsonLd({
-              name: AI_SCREENING_AGENT_WORKFLOW_SEO.title,
+              name: schemaDisplayName(AI_SCREENING_AGENT_WORKFLOW_SEO.title),
               description: AI_SCREENING_AGENT_WORKFLOW_SEO.description,
               url: pageUrl,
-              primaryImageOfPage: OG_IMAGES.platform,
+              primaryImageOfPage: OG_IMAGES.agentsAiScreeningAgent,
               aboutName: "AI Screening Agent",
               mainEntityName: "Huntlo AI Screening Agent",
             }),
@@ -43,8 +37,7 @@ export default function AgentsAiScreeningAgentPage() {
             ),
             faqPageJsonLd([...AI_SCREENING_AGENT_WORKFLOW_FAQS]),
           ]}
-        />
-      ) : null}
+      />
       <AiScreeningAgentWorkflowPage />
     </>
   );

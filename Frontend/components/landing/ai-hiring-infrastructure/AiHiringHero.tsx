@@ -35,18 +35,16 @@ export function AiHiringHero({ reduceMotion }: AiHiringHeroProps) {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6 }}
         >
-          <PlatformBreadcrumb current="AI Hiring Intelligence Infrastructure" />
+          <PlatformBreadcrumb current="AI Hiring Infrastructure" />
           <p className="text-xs font-semibold uppercase tracking-[0.26em] text-[#8eb0ff]">
-            Category · AI Hiring Intelligence Infrastructure
+            Category · AI Hiring Infrastructure
           </p>
           <h1 className="mt-5 max-w-xl text-[2.05rem] font-bold leading-[1.08] tracking-tight sm:text-[2.55rem] md:text-[3.1rem] lg:text-[3.3rem]">
-            Voice-based
-            <span className="mt-2 block text-[#8eb0ff]">hiring infrastructure.</span>
+            AI Hiring Infrastructure Built on Voice Agents
           </h1>
           <p className="mt-5 max-w-xl text-base leading-relaxed text-white/70 md:text-lg">
-            Huntlo is AI hiring infrastructure built on voice agents, candidate intelligence and
-            workflows that run screening, scheduling and follow-ups at any volume — with recruiters
-            in charge.
+            Huntlo is AI hiring infrastructure: voice agents, candidate intelligence and workflows
+            that run screening, scheduling and follow-ups at any volume.
           </p>
 
           <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">

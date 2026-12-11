@@ -3,9 +3,7 @@ import Link from "next/link";
 import { MaterialIcon } from "@/components/landing/MaterialIcon";
 import { COMPARISON_HUB_ENTRIES } from "@/lib/comparisons";
 
-const sortedEntries = [...COMPARISON_HUB_ENTRIES].sort((a, b) =>
-  a.name.localeCompare(b.name)
-);
+const sortedEntries = COMPARISON_HUB_ENTRIES;
 
 export function ComparisonHubPage() {
   return (

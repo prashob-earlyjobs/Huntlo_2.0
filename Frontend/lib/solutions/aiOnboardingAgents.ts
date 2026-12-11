@@ -6,9 +6,9 @@ import { V2_HOME_PATH } from "@/lib/v2Nav";
 export const AI_ONBOARDING_AGENTS_PATH = "/solutions/ai-onboarding-agents";
 
 export const AI_ONBOARDING_AGENTS_SEO = {
-  title: "AI Onboarding Agents with Voice Confirmation | Huntlo",
+  title: "AI Onboarding Agents: Joining & Day-1 Calls | Huntlo",
   description:
-    "AI voice agents confirm joining dates, collect documents and reduce no-shows with automated onboarding calls and transcripts.",
+    "AI voice agents confirm joining, chase documents, prepare new hires for Day 1 and flag drop-off risk before the start date. HR sees every outcome.",
 } as const;
 
 export const AI_ONBOARDING_AGENTS: PlatformModuleConfig = {
@@ -20,9 +20,9 @@ export const AI_ONBOARDING_AGENTS: PlatformModuleConfig = {
     { name: "AI Onboarding Agents", href: AI_ONBOARDING_AGENTS_PATH },
   ],
   eyebrow: "Huntlo · AI Onboarding Agents",
-  h1: "Voice-powered onboarding agents.",
+  h1: "AI Onboarding Agents with Voice Confirmation",
   heroBody:
-    "AI voice agents confirm joining dates, collect documents and reduce no-shows with automated onboarding calls and transcripts — while HR stays in charge.",
+    "AI voice agents confirm joining, chase documents, prepare new hires for Day 1 and flag drop-off risk before the start date. HR sees every outcome.",
   heroPills: [
     { icon: "clipboard", label: "Instructions" },
     { icon: "userCheck", label: "Confirmation" },
@@ -32,9 +32,9 @@ export const AI_ONBOARDING_AGENTS: PlatformModuleConfig = {
     "When joining instructions, confirmation replies and Day 1 blockers sit in different tools, HR and people teams spend more time reconstructing who is joining and what is pending than moving the joining journey forward. A clearer onboarding-agent workflow keeps the purpose of each step, the response captured, and the next responsible action visible — without inventing performance metrics.",
   answerH2: "What is AI Onboarding Agents?",
   answerBody:
-    "AI Onboarding Agents is presented here as a joining-readiness and HR follow-up solution. Exact operational capabilities must match the live product and be confirmed before publishing.",
+    "AI onboarding agents confirm joining, chase documents, prepare new hires for Day 1 and flag drop-off risk before the start date. HR sees every outcome and owns sensitive follow-up.",
   answerNote:
-    "This page focuses on joining confirmation, readiness questions and HR follow-up. It does not claim unverified Day 1 completion rates.",
+    "Joining confirmation, readiness questions and HR follow-up stay visible so people teams can act before Day 1.",
   howStages: [
     {
       title: "Offer accepted",
@@ -130,6 +130,8 @@ export const AI_ONBOARDING_AGENTS: PlatformModuleConfig = {
     { label: "Huntlo Voice AI", href: "/platform/voice-ai" },
     { label: "AI Voice Interviews", href: "/capabilities/ai-voice-interviews" },
     { label: "Joining Confirmation", href: JOINING_CONFIRMATION_PATH },
+    { label: "AI Hiring Agents", href: "/solutions/ai-hiring-agents" },
+    { label: "AI Retention Agents", href: "/solutions/ai-retention-agents" },
   ],
   aboutName: "Huntlo AI Onboarding Agents",
 };
@@ -140,7 +142,7 @@ export function aiOnboardingAgentsMetadata() {
     description: AI_ONBOARDING_AGENTS_SEO.description,
     path: AI_ONBOARDING_AGENTS_PATH,
     ogImage: OG_IMAGES.aiOnboardingAgents,
-    ogImageAlt: "AI Onboarding Agents with Voice Confirmation — Huntlo",
+    ogImageAlt: "AI Onboarding Agents: Joining & Day-1 Calls — Huntlo",
   });
 }
 

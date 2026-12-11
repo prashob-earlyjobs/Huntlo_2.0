@@ -198,6 +198,7 @@ export const FINAL_CTA = {
 } as const;
 
 export const RELATED_LINKS = [
+  { label: "AI Candidate Screening", href: "/screening" },
   { label: "AI Voice Recruiter", href: "/ai-voice-recruiter" },
   { label: "Huntlo Voice AI", href: "/platform/voice-ai" },
   { label: "AI Hiring Agents", href: "/solutions/ai-hiring-agents" },

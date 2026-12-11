@@ -23,10 +23,10 @@ export function AboutPageContent() {
   return (
     <div className="landing-legal-body mt-8">
       <p>
-        Huntlo is agentic AI recruiting infrastructure built for high-growth hiring teams. After
-        seeing firsthand how broken manual recruiting processes were, we built Huntlo to give every
-        hiring organization autonomous AI agents that source, engage, screen, and schedule — without
-        requiring manual recruiter intervention at every step.
+        Huntlo builds AI voice agents that call, screen, schedule and follow up with candidates and
+        employees, so recruiters stay in charge. After seeing firsthand how broken manual recruiting
+        processes were, we built Huntlo to give every hiring organization AI agents that source,
+        engage, screen, and schedule, with recruiters making the decisions.
       </p>
       <p>
         Instead of relying on job postings and manual sourcing, Huntlo proactively discovers,
@@ -65,6 +65,42 @@ export function AboutPageContent() {
             <li key={item}>{item}</li>
           ))}
         </ul>
+      </section>
+
+      <section className="landing-legal-section">
+        <h2>Company details</h2>
+        <p>
+          Huntlo is built by the EarlyJobs team. The legal entity is Victa EarlyJobs Technologies
+          Private Limited. The registered office is 53, HustleHub, 5th Cross, 4th Block,
+          Koramangala, Bengaluru, Karnataka 560034, India.
+        </p>
+        <p>
+          Founding team:{" "}
+          <a
+            href="https://www.linkedin.com/in/mesauravkumar"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Saurav Kumar
+          </a>
+          ,{" "}
+          <a
+            href="https://www.linkedin.com/in/raviprakashkumar"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Ravi Prakash Kumar
+          </a>{" "}
+          and{" "}
+          <a
+            href="https://www.linkedin.com/in/thesurbhirani"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Surbhi Rani
+          </a>
+          .
+        </p>
       </section>
 
       <section className="landing-legal-section">

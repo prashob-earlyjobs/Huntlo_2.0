@@ -55,7 +55,9 @@ export function SolutionPageContent({ page }: Props) {
               How Huntlo helps
             </h2>
             <p className="mt-3 text-base text-[#434654]">
-              Purpose-built workflows for sourcing, outreach, and hiring operations.
+              {page.id === "staffing-agencies"
+                ? "Voice screening, follow-up and recruiter review for every client requirement."
+                : "Purpose-built workflows for sourcing, outreach, and hiring operations."}
             </p>
           </div>
           <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
@@ -129,23 +131,33 @@ export function SolutionPageContent({ page }: Props) {
         </section>
       ) : null}
 
-      {page.id === "staffing-agencies" ? (
+      {page.id === "staffing-agencies" ||
+      page.id === "enterprise-hiring" ||
+      page.id === "recruitment-firms" ||
+      page.id === "startups" ? (
         <section className="border-t border-[#c3c6d6]/20 bg-white px-4 py-12 md:px-8 lg:px-12">
           <div className="mx-auto max-w-7xl">
             <h2 className="text-xl font-bold tracking-tight text-[#141b2b]">
-              Related staffing & voice pages
+              {page.id === "staffing-agencies" ? "Related staffing & voice pages" : "Related voice pages"}
             </h2>
             <ul className="mt-4 flex flex-wrap gap-3">
-              {[
-                { label: "AI Recruiting for Staffing Agencies", href: "/ai-recruiting-staffing-agencies" },
-                {
-                  label: "AI Recruitment Calling for Staffing Agencies",
-                  href: "/in/ai-recruitment-calling-staffing-agencies",
-                },
-                { label: "AI Voice Recruiter", href: "/ai-voice-recruiter" },
-                { label: "Platform Voice AI", href: "/platform/voice-ai" },
-                { label: "AI Voice Interviews", href: "/capabilities/ai-voice-interviews" },
-              ].map((link) => (
+              {(page.id === "staffing-agencies"
+                ? [
+                    { label: "AI Recruiting for Staffing Agencies", href: "/ai-recruiting-staffing-agencies" },
+                    {
+                      label: "AI Recruitment Calling for Staffing Agencies",
+                      href: "/in/ai-recruitment-calling-staffing-agencies",
+                    },
+                    { label: "AI Voice Recruiter", href: "/ai-voice-recruiter" },
+                    { label: "Platform Voice AI", href: "/platform/voice-ai" },
+                    { label: "AI Voice Interviews", href: "/capabilities/ai-voice-interviews" },
+                  ]
+                : [
+                    { label: "AI Voice Recruiter", href: "/ai-voice-recruiter" },
+                    { label: "Platform Voice AI", href: "/platform/voice-ai" },
+                    { label: "AI Voice Interviews", href: "/capabilities/ai-voice-interviews" },
+                  ]
+              ).map((link) => (
                 <li key={link.href}>
                   <Link
                     href={link.href}

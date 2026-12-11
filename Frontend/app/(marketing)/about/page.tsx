@@ -4,7 +4,7 @@ import Link from "next/link";
 import { AboutPageContent } from "@/components/landing/AboutPageContent";
 import { MarketingPageShell } from "@/components/landing/MarketingPageShell";
 import { JsonLd } from "@/components/seo/JsonLd";
-import { aboutPageGraphJsonLd } from "@/lib/jsonLd";
+import { aboutPageGraphJsonLd, schemaDisplayName } from "@/lib/jsonLd";
 import { MARKETING_PAGES } from "@/lib/marketingPages";
 import { buildPageMetadata, OG_IMAGES } from "@/lib/siteMetadata";
 
@@ -12,7 +12,7 @@ const page = MARKETING_PAGES.about;
 const title = "About Huntlo | Voice AI for Hiring & HR";
 const description =
   "Huntlo builds AI voice agents that call, screen, schedule and follow up with candidates and employees, so recruiters stay in charge.";
-const schemaName = "About Huntlo | Voice AI for Hiring & HR";
+const schemaName = schemaDisplayName(title);
 
 export const metadata: Metadata = buildPageMetadata({
   title,

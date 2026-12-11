@@ -209,6 +209,7 @@ export const ONBOARDING_DOCUMENT_READINESS: ScreeningWorkflowConfig = {
     subhead: "Book a Huntlo workflow discussion.",
   },
   relatedLinks: [
+    { label: "AI Voice Recruiter", href: "/ai-voice-recruiter" },
     { label: "AI Onboarding Agents", href: "/solutions/ai-onboarding-agents" },
     {
       label: "Joining Confirmation",

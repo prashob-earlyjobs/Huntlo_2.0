@@ -11,9 +11,9 @@ export const AI_ONBOARDING_AGENT_PATH = "/agents/ai-onboarding-agent";
 export const AI_ONBOARDING_AGENT_CAPABILITY_STATUS: CapabilityStatus = "planned";
 
 export const AI_ONBOARDING_AGENT_SEO = {
-  title: "AI Onboarding Agent | AI Voice Workflows | Huntlo",
+  title: "AI Onboarding Agent for Offer-to-Joining | Huntlo",
   description:
-    "Explore offer-to-joining readiness with Huntlo AI voice workflows. See practical use cases, human-reviewed outcomes and a clear path from conversation to action.",
+    "AI voice onboarding agent that checks offer-to-joining readiness, follows up on documents and flags drop-off risk for HR.",
 } as const;
 
 export function aiOnboardingAgentMetadata(): Metadata {
@@ -22,7 +22,8 @@ export function aiOnboardingAgentMetadata(): Metadata {
     description: AI_ONBOARDING_AGENT_SEO.description,
     ogTitle: AI_ONBOARDING_AGENT_SEO.title,
     ogDescription: AI_ONBOARDING_AGENT_SEO.description,
-    ogImage: OG_IMAGES.platform,
+    ogImage: OG_IMAGES.agentsAiOnboardingAgent,
+    ogImageAlt: "AI Onboarding Agent for Offer-to-Joining — Huntlo",
     path: AI_ONBOARDING_AGENT_PATH,
   });
 
@@ -51,7 +52,7 @@ export const AI_ONBOARDING_AGENT: ScreeningWorkflowConfig = {
     { name: "AI Onboarding Agent", href: AI_ONBOARDING_AGENT_PATH },
   ],
   hero: {
-    h1: "AI Onboarding Agent That Moves Work Forward",
+    h1: "AI Onboarding Agent for Offer-to-Joining",
     answerFirst:
       "An offer is accepted but the candidate still has questions. Huntlo helps teams organise relevant voice conversations, capture structured answers and direct the result to the right person. Move beyond repeated calls toward clear, reviewable actions.",
     primaryCta: { label: "Explore the Workflow", href: "#workflow" },

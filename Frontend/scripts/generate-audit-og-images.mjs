@@ -274,7 +274,7 @@ const PAGES = [
   },
   {
     file: "staffing-agencies.jpg",
-    headline: "AI Recruiting for Staffing Agencies",
+    headline: "Voice AI Hiring for Staffing Agencies",
     sub: "Voice agents screen & follow up per client requirement",
   },
   // Solutions

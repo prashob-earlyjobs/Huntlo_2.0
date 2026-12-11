@@ -1566,6 +1566,11 @@ const BPO: SolutionPage = {
       description: "AI voice agents for screening, scheduling and follow-ups.",
     },
     {
+      title: "AI Voice BPO Recruitment",
+      href: "/in/ai-voice-bpo-recruitment",
+      description: "Voice screening for BPO and call centre hiring.",
+    },
+    {
       title: "Huntlo Voice AI",
       href: "/platform/voice-ai",
       description: "Platform layer for Huntlo voice agents.",

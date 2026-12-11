@@ -132,7 +132,62 @@ export const HUNTLO_VS_COMPARISON_HUB_ENTRIES: ComparisonHubEntry[] = [
   },
 ];
 
-export const COMPARISON_HUB_ENTRIES: ComparisonHubEntry[] = [
+export const VOICE_VENDOR_COMPARISON_HUB_ENTRIES: ComparisonHubEntry[] = [
+  {
+    slug: "bolna",
+    name: "Bolna",
+    shortName: "Bolna",
+    summary:
+      "Compare Huntlo and Bolna: Bolna is a voice toolkit; Huntlo is a hiring system for the recruiting workflow around the call.",
+    href: "/compare/bolna",
+  },
+  {
+    slug: "blue-machines",
+    name: "Blue Machines",
+    shortName: "Blue Machines",
+    summary:
+      "Compare Huntlo and Blue Machines for HR-specific hiring, onboarding and retention agents versus a horizontal enterprise voice platform.",
+    href: "/compare/blue-machines",
+  },
+  {
+    slug: "jivika",
+    name: "Jivika",
+    shortName: "Jivika",
+    summary:
+      "Compare Huntlo and Jivika for frontline hiring AI in India, including screening, scheduling, joining and check-in voice workflows.",
+    href: "/compare/jivika",
+  },
+  {
+    slug: "vahan",
+    name: "Vahan",
+    shortName: "Vahan",
+    summary:
+      "Compare Huntlo and Vahan: Vahan supplies candidates; Huntlo is infrastructure employers and agencies run on their own pipelines.",
+    href: "/compare/vahan",
+  },
+];
+
+const VOICE_VENDOR_HUB_ORDER = [
+  "huntlo-vs-hunar-ai",
+  "bolna",
+  "blue-machines",
+  "jivika",
+  "vahan",
+  "huntlo-vs-heymilo",
+  "huntlo-vs-voicegun",
+  "huntlo-vs-alex-ai",
+  "huntlo-vs-converzai",
+  "huntlo-vs-tenzo-ai",
+  "huntlo-vs-classet",
+  "huntlo-vs-mishuk-labs",
+  "huntlo-vs-hirin-ai",
+  "huntlo-vs-vaami",
+  "huntlo-vs-hire-vani",
+  "huntlo-vs-recruit-bud-ai",
+] as const;
+
+const ALL_COMPARISON_HUB_ENTRIES: ComparisonHubEntry[] = [
+  ...VOICE_VENDOR_COMPARISON_HUB_ENTRIES,
   ...HUNTLO_VS_COMPARISON_HUB_ENTRIES,
   ...DETAILED_COMPARISON_PAGES.map((c) => ({
     slug: c.slug,
@@ -141,6 +196,19 @@ export const COMPARISON_HUB_ENTRIES: ComparisonHubEntry[] = [
     summary: c.intro[0] || c.metaDescription,
     href: `/compare/${c.slug}`,
   })),
+];
+
+export const COMPARISON_HUB_ENTRIES: ComparisonHubEntry[] = [
+  ...VOICE_VENDOR_HUB_ORDER.map((slug) => {
+    const entry = ALL_COMPARISON_HUB_ENTRIES.find((item) => item.slug === slug);
+    if (!entry) {
+      throw new Error(`Missing comparison hub entry for slug: ${slug}`);
+    }
+    return entry;
+  }),
+  ...ALL_COMPARISON_HUB_ENTRIES.filter(
+    (entry) => !VOICE_VENDOR_HUB_ORDER.includes(entry.slug as (typeof VOICE_VENDOR_HUB_ORDER)[number]),
+  ),
 ];
 
 /**

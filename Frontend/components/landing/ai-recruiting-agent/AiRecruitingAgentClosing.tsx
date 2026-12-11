@@ -20,10 +20,10 @@ export function AiRecruitingAgentEnterprise() {
       <div className="mx-auto max-w-6xl">
         <div className="max-w-3xl">
           <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#8eb0ff]">
-            Enterprise ready
+            Built for hiring teams
           </p>
           <h2 className="mt-4 text-[1.75rem] font-bold leading-tight tracking-tight md:text-[2.5rem]">
-            Enterprise Ready.
+            Built for teams that screen at volume.
           </h2>
         </div>
 
@@ -47,7 +47,7 @@ export function AiRecruitingAgentEnterprise() {
           </div>
           <div>
             <h3 className="text-sm font-semibold uppercase tracking-[0.16em] text-[#8eb0ff]">
-              Supporting
+              What recruiters get
             </h3>
             <ul className="mt-4 grid gap-2 sm:grid-cols-2">
               {ENTERPRISE_SUPPORTS.map((item) => (
@@ -70,13 +70,13 @@ export function AiRecruitingAgentEnterprise() {
                 href="/agentic-hiring"
                 className="text-sm font-semibold text-[#8eb0ff] underline-offset-4 hover:underline"
               >
-                Agentic Hiring™
+                Human + AI Hiring
               </Link>
               <Link
                 href="/ai-hiring-infrastructure"
                 className="text-sm font-semibold text-[#8eb0ff] underline-offset-4 hover:underline"
               >
-                AI Hiring Infrastructure™
+                AI Hiring Infrastructure
               </Link>
             </div>
           </div>
@@ -92,20 +92,20 @@ export function AiRecruitingAgentInfrastructure() {
       <div className="mx-auto max-w-6xl">
         <div className="max-w-3xl">
           <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#0050cb]">
-            Becoming infrastructure
+            What changes
           </p>
           <h2 className="mt-4 text-[1.75rem] font-bold leading-tight tracking-tight text-[#141b2b] md:text-[2.5rem]">
-            Hiring Intelligence Is Becoming Infrastructure.
+            First contact becomes a voice workflow.
           </h2>
           <p className="mt-5 text-base leading-relaxed text-[#434654] md:text-lg">
-            Everything begins with Intelligence.
+            The agent calls, screens, books and follows up. Recruiters review the handoff.
           </p>
         </div>
 
         <div className="mt-8 grid gap-6 lg:grid-cols-2">
           <div className="rounded-2xl border border-[#c3c6d6]/35 bg-white p-6">
             <h3 className="text-sm font-semibold uppercase tracking-[0.16em] text-[#434654]">
-              Won&apos;t optimize
+              Leaves behind
             </h3>
             <ul className="mt-4 space-y-2">
               {INFRA_NOT.map((item) => (
@@ -120,7 +120,7 @@ export function AiRecruitingAgentInfrastructure() {
           </div>
           <div className="rounded-2xl border border-[#0050cb]/25 bg-[#0050cb]/8 p-6">
             <h3 className="text-sm font-semibold uppercase tracking-[0.16em] text-[#0050cb]">
-              Will optimize
+              Puts in place
             </h3>
             <ul className="mt-4 space-y-2">
               {INFRA_YES.map((item) => (
@@ -142,22 +142,22 @@ export function AiRecruitingAgentFuture() {
       <div className="mx-auto max-w-6xl">
         <div className="max-w-3xl">
           <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#0050cb]">
-            The future starts here
+            Recruiter time
           </p>
           <h2 className="mt-4 text-[1.75rem] font-bold leading-tight tracking-tight text-[#141b2b] md:text-[2.5rem]">
-            Recruitment became software.
-            <span className="mt-2 block text-[#0050cb]">Hiring is becoming intelligence.</span>
+            Recruiters stop placing every first call.
+            <span className="mt-2 block text-[#0050cb]">They review qualified candidates.</span>
           </h2>
           <p className="mt-5 text-base leading-relaxed text-[#434654] md:text-lg">
-            The next generation of organizations won&apos;t build recruiting software, hiring
-            operations, or recruitment automation.
+            The AI recruiting agent handles the repetitive voice work that sits between an
+            application and a recruiter conversation.
           </p>
         </div>
 
         <div className="mt-8 grid gap-6 lg:grid-cols-2">
           <div className="rounded-2xl border border-[#c3c6d6]/35 bg-[#f7f8fc] p-6">
             <h3 className="text-sm font-semibold uppercase tracking-[0.16em] text-[#434654]">
-              Won&apos;t build
+              No longer required for every applicant
             </h3>
             <ul className="mt-4 space-y-2">
               {FUTURE_NOT.map((item) => (
@@ -172,7 +172,7 @@ export function AiRecruitingAgentFuture() {
           </div>
           <div className="rounded-2xl border border-[#0050cb]/25 bg-[#0050cb]/8 p-6">
             <h3 className="text-sm font-semibold uppercase tracking-[0.16em] text-[#0050cb]">
-              Will build
+              What the agent covers
             </h3>
             <ul className="mt-4 space-y-2">
               {FUTURE_YES.map((item) => (
@@ -185,7 +185,7 @@ export function AiRecruitingAgentFuture() {
         </div>
 
         <p className="mt-10 text-xl font-semibold text-[#141b2b] md:text-2xl">
-          Welcome To The Future Of Hiring.
+          Qualified candidates, with transcripts, ready for recruiter review.
         </p>
       </div>
     </section>
@@ -198,11 +198,11 @@ export function AiRecruitingAgentFaq() {
       <div className="mx-auto max-w-3xl">
         <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#0050cb]">FAQ</p>
         <h2 className="mt-4 text-[1.75rem] font-bold leading-tight tracking-tight text-[#141b2b] md:text-[2.5rem]">
-          Questions about AI Hiring Intelligence Agents™
+          Questions about the AI recruiting agent
         </h2>
         <p className="mt-4 text-base leading-relaxed text-[#434654] md:text-lg">
-          Clear answers for teams evaluating AI Hiring Intelligence Agents™ — not AI recruiters or
-          hiring automation software.
+          Clear answers for teams evaluating an AI recruiting agent that calls, screens, books
+          interviews and follows up.
         </p>
 
         <div className="mt-10 space-y-3">
@@ -238,24 +238,24 @@ export function AiRecruitingAgentFinalCta() {
       />
       <div className="relative mx-auto max-w-3xl text-center">
         <p className="text-xs font-semibold uppercase tracking-[0.28em] text-[#8eb0ff]">
-          Human + AI
+          AI recruiting agent
         </p>
         <h2 className="mt-5 text-[1.85rem] font-bold leading-tight tracking-tight md:text-[2.75rem]">
-          Human Intelligence.
-          <span className="mt-2 block">Artificial Intelligence.</span>
-          <span className="mt-2 block text-white/75">Better Hiring Outcomes.</span>
+          Call applicants.
+          <span className="mt-2 block">Screen them by voice.</span>
+          <span className="mt-2 block text-white/75">Hand qualified candidates to recruiters.</span>
         </h2>
         <p className="mx-auto mt-6 max-w-2xl text-base leading-relaxed text-white/65 md:text-lg">
-          Discover how Huntlo is building AI Hiring Intelligence Infrastructure™ for the future of
-          Human + AI Hiring.
+          See Huntlo&apos;s AI recruiting agent call, screen, book interviews and follow up, with
+          recruiters in charge of every hiring decision.
         </p>
         <div className="mt-10 flex flex-col items-stretch justify-center gap-3 sm:flex-row sm:items-center">
           <BookDemoLink className={primaryCtaClass}>Book Enterprise Demo</BookDemoLink>
-          <Link href="/agentic-hiring" className={secondaryCtaClass}>
-            Explore Agentic Hiring™
+          <Link href="/ai-voice-recruiter" className={secondaryCtaClass}>
+            Explore AI Voice Recruiter
           </Link>
-          <Link href="#ai-hiring-intelligence-agents" className={ghostCtaClass}>
-            Meet AI Hiring Intelligence Agents™
+          <Link href="#ai-recruiting-agent-workflow" className={ghostCtaClass}>
+            See how the agent calls and screens
           </Link>
         </div>
       </div>

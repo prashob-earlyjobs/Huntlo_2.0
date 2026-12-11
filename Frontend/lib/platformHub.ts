@@ -25,7 +25,7 @@ export const PLATFORM_HUB_GEO = {
 
 export const PLATFORM_HUB_HERO = {
   eyebrow: "Huntlo Platform · Voice-first AI hiring",
-  title: "A voice-first platform for hiring and HR.",
+  title: "Huntlo Platform: Voice AI Agents for Hiring & HR",
   body: "One platform for AI voice agents across the workforce journey: sourcing, screening calls, interview scheduling, joining confirmation and employee check-ins — with recruiters in charge of every decision.",
 } as const;
 
@@ -78,8 +78,8 @@ export const PLATFORM_MAP = {
         badge: "Platform",
       },
       {
-        title: "Agentic Hiring™",
-        description: "AI agents keep discovery, conversations and coordination moving alongside recruiters.",
+        title: "Agentic Hiring",
+        description: "AI agents call, screen and schedule candidates while recruiters make the decisions.",
         href: "/agentic-hiring",
         badge: "Agentic AI",
       },
@@ -102,8 +102,8 @@ export const PLATFORM_MAP = {
     intro: "The category and system architecture.",
     links: [
       {
-        title: "AI Hiring Intelligence Infrastructure",
-        description: "The connected layer that links talent discovery, candidate context, conversations and workflows.",
+        title: "AI Hiring Infrastructure",
+        description: "Voice agents, candidate intelligence and workflows that run screening, scheduling and follow-ups.",
         href: "/ai-hiring-infrastructure",
         badge: "Category",
       },

@@ -139,6 +139,8 @@ export const OUTCOME_IMPROVES = [
 ] as const;
 
 export const ENTERPRISE_BUILT_FOR = [
+  { label: "AI Candidate Sourcing", href: "/sourcing" },
+  { label: "People Scout", href: "/people-scout" },
   { label: "Enterprises", href: "/solutions/enterprise-hiring" },
   { label: "GCCs", href: "/solutions/global-capability-centers" },
   { label: "Recruitment agencies", href: "/solutions/recruitment-firms" },

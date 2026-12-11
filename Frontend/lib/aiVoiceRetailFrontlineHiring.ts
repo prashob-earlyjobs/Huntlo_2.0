@@ -5,7 +5,7 @@ export const AI_VOICE_RETAIL_FRONTLINE_HIRING_PATH = "/in/ai-voice-retail-frontl
 export const AI_VOICE_RETAIL_FRONTLINE_HIRING_SEO = {
   title: "AI Voice Screening for Retail Frontline | Huntlo",
   description:
-    "Screen retail candidates with AI voice calls for shifts, location and communication.",
+    "AI voice calls screen retail store candidates for shift, store location and availability, then book interviews with store managers in their language.",
 } as const;
 
 export function aiVoiceRetailFrontlineHiringMetadata() {

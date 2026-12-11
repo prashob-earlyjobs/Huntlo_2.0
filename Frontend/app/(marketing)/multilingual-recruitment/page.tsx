@@ -8,7 +8,7 @@ import {
   MULTILINGUAL_RECRUITMENT_SEO,
   multilingualRecruitmentMetadata,
 } from "@/lib/multilingualRecruitment";
-import { breadcrumbJsonLd, faqPageJsonLd, featureSoftwareApplicationJsonLd, webPageJsonLd } from "@/lib/jsonLd";
+import { breadcrumbJsonLd, faqPageJsonLd, featureSoftwareApplicationJsonLd, schemaDisplayName, webPageJsonLd } from "@/lib/jsonLd";
 import { absoluteUrl, OG_IMAGES } from "@/lib/siteMetadata";
 
 export const metadata: Metadata = multilingualRecruitmentMetadata();
@@ -21,10 +21,10 @@ export default function MultilingualRecruitmentRoutePage() {
       <JsonLd
         data={[
           webPageJsonLd({
-            name: MULTILINGUAL_RECRUITMENT_SEO.title,
+            name: schemaDisplayName(MULTILINGUAL_RECRUITMENT_SEO.title),
             description: MULTILINGUAL_RECRUITMENT_SEO.description,
             url: pageUrl,
-            primaryImageOfPage: OG_IMAGES.platform,
+            primaryImageOfPage: OG_IMAGES.multilingualRecruitment,
             aboutName: "Multilingual AI Recruitment in India",
             mainEntityName: "Huntlo Multilingual Recruitment",
             aboutSoftware: true,

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 
 import { Huntlo360Page } from "@/components/landing/huntlo360/Huntlo360Page";
 import { JsonLd } from "@/components/seo/JsonLd";
-import { faqPageJsonLd, voiceProductGraphJsonLd } from "@/lib/jsonLd";
+import { faqPageJsonLd, schemaDisplayName, voiceProductGraphJsonLd } from "@/lib/jsonLd";
 import {
   HUNTLO360_FAQS,
   HUNTLO360_PATH,
@@ -23,7 +23,7 @@ export default function Huntlo360RoutePage() {
           voiceProductGraphJsonLd({
             pageId: `${pageUrl}#webpage`,
             url: pageUrl,
-            name: HUNTLO360_SEO.title,
+            name: schemaDisplayName(HUNTLO360_SEO.title),
             description: HUNTLO360_SEO.description,
             breadcrumbs: [
               { name: "Home", item: absoluteUrl("/") },

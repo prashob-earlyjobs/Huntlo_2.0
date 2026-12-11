@@ -6,9 +6,9 @@ import { V2_HOME_PATH } from "@/lib/v2Nav";
 export const AI_RETENTION_AGENTS_PATH = "/solutions/ai-retention-agents";
 
 export const AI_RETENTION_AGENTS_SEO = {
-  title: "AI Retention Agents for Employee Check-ins | Huntlo",
+  title: "AI Employee Retention & Check-In Calls | Huntlo",
   description:
-    "AI voice agents run employee check-ins, pulse surveys and retention calls, surfacing issues early with transcripts for HR.",
+    "AI voice check-ins at 30/60/90 days capture employee feedback, spot attrition risk early and route concerns to HR for a human follow-up.",
 } as const;
 
 export const AI_RETENTION_AGENTS: PlatformModuleConfig = {
@@ -16,25 +16,25 @@ export const AI_RETENTION_AGENTS: PlatformModuleConfig = {
   seo: AI_RETENTION_AGENTS_SEO,
   breadcrumbs: [
     { name: "Home", href: V2_HOME_PATH },
-    { name: "Solutions", href: "/solutions/ai-retention-agents" },
+    { name: "Solutions", href: "/solutions/ai-hiring-agents" },
     { name: "AI Retention Agents", href: AI_RETENTION_AGENTS_PATH },
   ],
   eyebrow: "Huntlo · AI Retention Agents",
-  h1: "Voice agents for retention.",
+  h1: "AI Retention Agents for Employee Check-ins",
   heroBody:
-    "AI voice agents run employee check-ins, pulse surveys and retention calls, surfacing issues early with transcripts for HR — while people teams stay in charge.",
+    "Huntlo AI employee retention uses AI employee check-in calls at 30/60/90 days to capture employee feedback, surface possible attrition risk early and route concerns to HR for a human follow-up. People teams stay in charge of every sensitive next step.",
   heroPills: [
     { icon: "headphones", label: "Check-in" },
     { icon: "clipboard", label: "Feedback" },
     { icon: "userCheck", label: "HR review" },
   ],
   problemBody:
-    "When check-in replies, concern notes and follow-up owners sit in different tools, HR teams spend more time reconstructing what was said than deciding who should respond. A clearer retention-agent workflow keeps the purpose of the check-in, the response captured, and the next responsible action visible — without inventing performance metrics or resignation predictions.",
+    "When check-in replies, concern notes and follow-up owners sit in different tools, HR teams spend more time reconstructing what was said than deciding who should respond. Voice-based employee retention keeps the purpose of each check-in call, the feedback captured, and the next responsible action visible — without inventing performance metrics or promising that attrition will fall.",
   answerH2: "What is AI Retention Agents?",
   answerBody:
-    "AI Retention Agents is presented here as an employee check-in and feedback follow-up solution. Exact operational capabilities must match the live product and be confirmed before publishing.",
+    "AI Retention Agents support AI employee retention through structured employee check-in calls. Huntlo can run 30/60/90-day voice check-ins, capture employee feedback, flag possible attrition risk for review, and route employee concerns to HR for a human follow-up.",
   answerNote:
-    "This page focuses on structured check-ins, privacy notices and human review. It does not claim mood scoring, resignation prediction or unverified retention outcomes.",
+    "This page focuses on structured check-ins, privacy notices and human review. It does not claim mood scoring, resignation prediction, or guaranteed attrition reduction.",
   howStages: [
     {
       title: "Check-in invitation",
@@ -72,7 +72,7 @@ export const AI_RETENTION_AGENTS: PlatformModuleConfig = {
     {
       icon: "users",
       title: "Retail frontline teams",
-      body: "Support structured check-ins where site concerns can be routed to authorised reviewers without inventing attrition forecasts.",
+      body: "Support structured check-ins and frontline employee feedback where site concerns can be routed to authorised reviewers without inventing attrition forecasts.",
       href: "/in/ai-voice-retail-frontline-hiring",
       linkLabel: "Retail frontline page",
     },
@@ -99,7 +99,7 @@ export const AI_RETENTION_AGENTS: PlatformModuleConfig = {
     {
       question: "What is AI Retention Agents?",
       answer:
-        "Structured employee check-ins can help teams hear concerns and route them to authorised HR reviewers, without pretending AI can predict resignations.",
+        "AI Retention Agents support AI employee retention with structured employee check-in calls. Teams can hear concerns, capture feedback and route them to authorised HR reviewers, without pretending AI can predict resignations or guarantee attrition reduction.",
     },
     {
       question: "Does the website include a live voice demo?",
@@ -124,6 +124,7 @@ export const AI_RETENTION_AGENTS: PlatformModuleConfig = {
     { label: "Huntlo Voice AI", href: "/platform/voice-ai" },
     { label: "AI Voice Interviews", href: "/capabilities/ai-voice-interviews" },
     { label: "Employee Pulse Surveys", href: EMPLOYEE_PULSE_SURVEYS_PATH },
+    { label: "Employee Check-ins", href: "/solutions/employee-check-ins" },
   ],
   aboutName: "Huntlo AI Retention Agents",
 };
@@ -134,7 +135,8 @@ export function aiRetentionAgentsMetadata() {
     description: AI_RETENTION_AGENTS_SEO.description,
     path: AI_RETENTION_AGENTS_PATH,
     ogImage: OG_IMAGES.aiRetentionAgents,
-    ogImageAlt: "AI Retention Agents for Employee Check-ins — Huntlo",
+    ogImageAlt:
+      "AI employee retention visual with 30/60/90-day voice check-in calls, a voice waveform, and concerns routed to HR",
   });
 }
 

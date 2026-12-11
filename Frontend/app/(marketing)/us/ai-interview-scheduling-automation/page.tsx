@@ -8,7 +8,7 @@ import {
   AI_INTERVIEW_SCHEDULING_AUTOMATION_SEO,
   aiInterviewSchedulingAutomationMetadata,
 } from "@/lib/aiInterviewSchedulingAutomation";
-import { faqPageJsonLd, voiceProductGraphJsonLd } from "@/lib/jsonLd";
+import { faqPageJsonLd, schemaDisplayName, voiceProductGraphJsonLd } from "@/lib/jsonLd";
 import { absoluteUrl } from "@/lib/siteMetadata";
 
 export const metadata: Metadata = aiInterviewSchedulingAutomationMetadata();
@@ -23,7 +23,7 @@ export default function AiInterviewSchedulingAutomationRoutePage() {
           voiceProductGraphJsonLd({
             pageId: `${pageUrl}#webpage`,
             url: pageUrl,
-            name: AI_INTERVIEW_SCHEDULING_AUTOMATION_SEO.title,
+            name: schemaDisplayName(AI_INTERVIEW_SCHEDULING_AUTOMATION_SEO.title),
             description: AI_INTERVIEW_SCHEDULING_AUTOMATION_SEO.description,
             breadcrumbs: [
               { name: "Home", item: absoluteUrl("/") },

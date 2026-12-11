@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 
 import { PlatformModulePage } from "@/components/huntlo/platform/PlatformModulePage";
 import { JsonLd } from "@/components/seo/JsonLd";
-import { faqPageJsonLd, voiceServiceGraphJsonLd } from "@/lib/jsonLd";
+import { faqPageJsonLd, schemaDisplayName, voiceServiceGraphJsonLd } from "@/lib/jsonLd";
 import {
   HR_COORDINATION,
   HR_COORDINATION_SEO,
@@ -21,7 +21,7 @@ export default function HrCoordinationPage() {
           voiceServiceGraphJsonLd({
             pageId: "https://www.huntlo.ai/solutions/hr-coordination#webpage",
             url: "https://www.huntlo.ai/solutions/hr-coordination",
-            name: HR_COORDINATION_SEO.title,
+            name: schemaDisplayName(HR_COORDINATION_SEO.title),
             description: HR_COORDINATION_SEO.description,
             serviceType: "AI HR Coordination with Voice Agents",
             breadcrumbs: [

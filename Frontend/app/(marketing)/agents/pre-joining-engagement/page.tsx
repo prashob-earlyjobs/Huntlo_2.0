@@ -4,34 +4,28 @@ import { ScreeningWorkflowPage } from "@/components/landing/agents/screening-wor
 import { JsonLd } from "@/components/seo/JsonLd";
 import {
   PRE_JOINING_ENGAGEMENT,
-  PRE_JOINING_ENGAGEMENT_CAPABILITY_STATUS,
   PRE_JOINING_ENGAGEMENT_SEO,
   preJoiningEngagementMetadata,
   preJoiningEngagementPageUrl,
 } from "@/lib/agents/preJoiningEngagement";
-import { isIndexableCapability } from "@/lib/agents/types";
-import { breadcrumbJsonLd, faqPageJsonLd, webPageJsonLd } from "@/lib/jsonLd";
+import { breadcrumbJsonLd, faqPageJsonLd, schemaDisplayName, webPageJsonLd } from "@/lib/jsonLd";
 import { OG_IMAGES } from "@/lib/siteMetadata";
 
 export const metadata: Metadata = preJoiningEngagementMetadata();
 
 export default function PreJoiningEngagementPage() {
   const pageUrl = preJoiningEngagementPageUrl();
-  const indexable = isIndexableCapability(
-    PRE_JOINING_ENGAGEMENT_CAPABILITY_STATUS
-  );
   const config = PRE_JOINING_ENGAGEMENT;
 
   return (
     <>
-      {indexable ? (
-        <JsonLd
+      <JsonLd
           data={[
             webPageJsonLd({
-              name: PRE_JOINING_ENGAGEMENT_SEO.title,
+              name: schemaDisplayName(PRE_JOINING_ENGAGEMENT_SEO.title),
               description: PRE_JOINING_ENGAGEMENT_SEO.description,
               url: pageUrl,
-              primaryImageOfPage: OG_IMAGES.platform,
+              primaryImageOfPage: OG_IMAGES.agentsPreJoiningEngagement,
               aboutName: "Pre-Joining Engagement",
               mainEntityName: "Huntlo Pre-Joining Engagement",
             }),
@@ -43,8 +37,7 @@ export default function PreJoiningEngagementPage() {
             ),
             faqPageJsonLd([...config.faqs]),
           ]}
-        />
-      ) : null}
+      />
       <ScreeningWorkflowPage config={config} />
     </>
   );

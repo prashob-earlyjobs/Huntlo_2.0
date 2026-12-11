@@ -71,6 +71,7 @@ export const MANUFACTURING_HIRING_WORKFLOW_STAGES = [
 ] as const;
 
 export const MANUFACTURING_HIRING_INTERNAL_LINKS = [
+  { label: "Manufacturing Recruitment", href: "/solutions/manufacturing-recruitment" },
   { label: "AI Voice Recruiter", href: "/ai-voice-recruiter" },
   { label: "Voice AI Infrastructure", href: "/platform/voice-ai" },
   {

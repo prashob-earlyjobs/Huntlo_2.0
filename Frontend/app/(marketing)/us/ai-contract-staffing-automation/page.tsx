@@ -8,7 +8,7 @@ import {
   AI_CONTRACT_STAFFING_AUTOMATION_SEO,
   aiContractStaffingAutomationMetadata,
 } from "@/lib/aiContractStaffingAutomation";
-import { faqPageJsonLd, voiceProductGraphJsonLd } from "@/lib/jsonLd";
+import { faqPageJsonLd, schemaDisplayName, voiceProductGraphJsonLd } from "@/lib/jsonLd";
 import { absoluteUrl } from "@/lib/siteMetadata";
 
 export const metadata: Metadata = aiContractStaffingAutomationMetadata();
@@ -23,7 +23,7 @@ export default function AiContractStaffingAutomationRoutePage() {
           voiceProductGraphJsonLd({
             pageId: `${pageUrl}#webpage`,
             url: pageUrl,
-            name: AI_CONTRACT_STAFFING_AUTOMATION_SEO.title,
+            name: schemaDisplayName(AI_CONTRACT_STAFFING_AUTOMATION_SEO.title),
             description: AI_CONTRACT_STAFFING_AUTOMATION_SEO.description,
             breadcrumbs: [
               { name: "Home", item: absoluteUrl("/") },

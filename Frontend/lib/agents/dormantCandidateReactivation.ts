@@ -13,9 +13,9 @@ export const DORMANT_CANDIDATE_REACTIVATION_CAPABILITY_STATUS: CapabilityStatus 
   "planned";
 
 export const DORMANT_CANDIDATE_REACTIVATION_SEO = {
-  title: "Dormant Candidate Reactivation | AI Voice Workflows | Huntlo",
+  title: "Dormant Candidate Reactivation by Voice | Huntlo",
   description:
-    "Explore past applicant outreach with Huntlo AI voice workflows. See practical use cases, human-reviewed outcomes and a clear path from conversation to action.",
+    "AI voice calls that re-engage past applicants, confirm interest and availability, and route warm candidates to recruiters.",
 } as const;
 
 export function dormantCandidateReactivationMetadata(): Metadata {
@@ -24,7 +24,8 @@ export function dormantCandidateReactivationMetadata(): Metadata {
     description: DORMANT_CANDIDATE_REACTIVATION_SEO.description,
     ogTitle: DORMANT_CANDIDATE_REACTIVATION_SEO.title,
     ogDescription: DORMANT_CANDIDATE_REACTIVATION_SEO.description,
-    ogImage: OG_IMAGES.platform,
+    ogImage: OG_IMAGES.agentsDormantCandidateReactivation,
+    ogImageAlt: "Dormant Candidate Reactivation by Voice — Huntlo",
     path: DORMANT_CANDIDATE_REACTIVATION_PATH,
   });
 
@@ -58,7 +59,7 @@ export const DORMANT_CANDIDATE_REACTIVATION: ScreeningWorkflowConfig = {
     },
   ],
   hero: {
-    h1: "Dormant Candidate Reactivation That Moves Work Forward",
+    h1: "Dormant Candidate Reactivation by Voice",
     answerFirst:
       "A previous applicant pool may contain interested talent. Huntlo helps teams organise relevant voice conversations, capture structured answers and direct the result to the right person. Move beyond repeated calls toward clear, reviewable actions.",
     primaryCta: { label: "Explore the Workflow", href: "#workflow" },

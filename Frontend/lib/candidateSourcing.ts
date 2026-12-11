@@ -125,6 +125,7 @@ export const HUNTLO_DELIVERS = [
 ] as const;
 
 export const ENTERPRISE_BUILT_FOR = [
+  { label: "AI Candidate Sourcing", href: "/sourcing" },
   { label: "Enterprises", href: "/solutions/enterprise-hiring" },
   { label: "GCCs", href: "/solutions/global-capability-centers" },
   { label: "Staffing firms", href: "/solutions/staffing-agencies" },

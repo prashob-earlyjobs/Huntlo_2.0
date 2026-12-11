@@ -111,7 +111,7 @@ export default async function CapabilityPage({ params }: PageProps) {
       ]
     : [
         webPageJsonLd({
-          name: page.seo.title,
+          name: schemaName,
           description: page.seo.description,
           url: pageUrl,
           primaryImageOfPage: imagePath,

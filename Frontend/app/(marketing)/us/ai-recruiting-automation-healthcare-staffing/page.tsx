@@ -8,7 +8,7 @@ import {
   AI_RECRUITING_AUTOMATION_HEALTHCARE_STAFFING_SEO,
   aiRecruitingAutomationHealthcareStaffingMetadata,
 } from "@/lib/aiRecruitingAutomationHealthcareStaffing";
-import { breadcrumbJsonLd, faqPageJsonLd, featureSoftwareApplicationJsonLd, webPageJsonLd } from "@/lib/jsonLd";
+import { breadcrumbJsonLd, faqPageJsonLd, featureSoftwareApplicationJsonLd, schemaDisplayName, webPageJsonLd } from "@/lib/jsonLd";
 import { absoluteUrl, OG_IMAGES } from "@/lib/siteMetadata";
 
 export const metadata: Metadata = aiRecruitingAutomationHealthcareStaffingMetadata();
@@ -21,11 +21,11 @@ export default function AiRecruitingAutomationHealthcareStaffingRoutePage() {
       <JsonLd
         data={[
           webPageJsonLd({
-            name: AI_RECRUITING_AUTOMATION_HEALTHCARE_STAFFING_SEO.title,
+            name: schemaDisplayName(AI_RECRUITING_AUTOMATION_HEALTHCARE_STAFFING_SEO.title),
             description:
               AI_RECRUITING_AUTOMATION_HEALTHCARE_STAFFING_SEO.description,
             url: pageUrl,
-            primaryImageOfPage: OG_IMAGES.platform,
+            primaryImageOfPage: OG_IMAGES.usAiRecruitingAutomationHealthcareStaffing,
             aboutName: "AI recruiting automation for healthcare staffing",
             mainEntityName: "Huntlo AI Recruiting Automation for Healthcare Staffing",
             aboutSoftware: true,

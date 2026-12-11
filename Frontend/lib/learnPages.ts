@@ -14,7 +14,10 @@ export const LEARN_SEO = {
 
 export const LEARN_OG_IMAGE = OG_IMAGES.learnHub;
 
-const LEARN_EDITORIAL_AUTHOR = { name: "Huntlo Team", jobTitle: "Editorial" } as const;
+const LEARN_EDITORIAL_AUTHOR = {
+  name: "Saurav Kumar",
+  jobTitle: "Founding team, Huntlo",
+} as const;
 
 export const LEARN_PAGE_OG_IMAGES: Record<string, (typeof OG_IMAGES)[keyof typeof OG_IMAGES]> = {
   "what-is-ai-hiring-intelligence": OG_IMAGES.learnWhatIsAiHiringIntelligence,

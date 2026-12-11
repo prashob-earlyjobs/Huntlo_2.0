@@ -19,6 +19,7 @@ export function automatedCandidateFollowUpMetadata() {
 }
 
 export const INTERNAL_LINKS = [
+  { label: "AI Engagement", href: "/platform/ai-engagement" },
   { label: "AI Voice Recruiter", href: "/ai-voice-recruiter" },
   { label: "Voice AI Infrastructure", href: "/platform/voice-ai" },
   { label: "AI Follow-Up Automation", href: "/follow-up-automation" },

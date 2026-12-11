@@ -39,7 +39,7 @@ export const MARKETING_PAGES = {
     eyebrow: "Resources",
     title: "Huntlo Documentation | AI Voice Agents",
     description:
-      "Documentation for Huntlo AI voice agents, integrations, workflows and admin settings.",
+      "Product documentation for Huntlo: set up AI voice agents, call flows, telephony, ATS integrations, sourcing, outreach and workspace admin.",
     ogImage: OG_IMAGES.documentation,
     robots: { index: false, follow: true },
     useTitleAsIs: true,
@@ -367,7 +367,7 @@ export const MARKETING_PAGES = {
   pricing: {
     path: "/pricing",
     eyebrow: "Pricing",
-    title: "Pricing for voice AI agents.",
+    title: "Huntlo Pricing for AI Voice Agents",
     description:
       "Simple pricing for Huntlo AI voice agents. Start with a 7-day free trial. Call, screen and follow up at scale in Hindi, English and regional languages.",
     ogImage: OG_IMAGES.pricingVoice,

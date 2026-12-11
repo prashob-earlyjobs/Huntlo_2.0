@@ -8,7 +8,7 @@ import {
   RECRUITMENT_AGENCY_AUTOMATION_SEO,
   RecruitmentAgencyAutomationMetadata,
 } from "@/lib/recruitmentAgencyAutomation";
-import { faqPageJsonLd, voiceProductGraphJsonLd } from "@/lib/jsonLd";
+import { faqPageJsonLd, schemaDisplayName, voiceProductGraphJsonLd } from "@/lib/jsonLd";
 import { absoluteUrl } from "@/lib/siteMetadata";
 
 export const metadata: Metadata = RecruitmentAgencyAutomationMetadata();
@@ -23,7 +23,7 @@ export default function RecruitmentAgencyAutomationRoutePage() {
           voiceProductGraphJsonLd({
             pageId: `${pageUrl}#webpage`,
             url: pageUrl,
-            name: RECRUITMENT_AGENCY_AUTOMATION_SEO.title,
+            name: schemaDisplayName(RECRUITMENT_AGENCY_AUTOMATION_SEO.title),
             description: RECRUITMENT_AGENCY_AUTOMATION_SEO.description,
             breadcrumbs: [
               { name: "Home", item: absoluteUrl("/") },

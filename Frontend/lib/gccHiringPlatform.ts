@@ -5,7 +5,7 @@ export const GCC_HIRING_PLATFORM_PATH = "/gcc-hiring-platform";
 export const GCC_HIRING_PLATFORM_SEO = {
   title: "GCC Hiring Platform with AI Voice Screening | Huntlo",
   description:
-    "Build GCC teams faster with AI sourcing, voice screening and governed hiring workflows for engineering, data and operations roles.",
+    "One hiring platform for every GCC workflow: sourcing, AI voice screening, interviews and recruiter operations with enterprise governance.",
 } as const;
 
 export function gccHiringPlatformMetadata() {

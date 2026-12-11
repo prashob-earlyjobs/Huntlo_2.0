@@ -36,8 +36,8 @@ const PAGES = [
   },
   {
     file: "ai-recruiting-agent.jpg",
-    headline: "AI Recruiting Agent for India Hiring",
-    sub: "Call, screen & follow up in Hindi, English & regional languages",
+    headline: "AI Recruiting Agent That Calls and Screens",
+    sub: "Call applicants, screen by voice, book interviews and follow up",
   },
   {
     file: "in-ai-voice-candidate-screening.jpg",
@@ -51,28 +51,28 @@ const PAGES = [
   },
   {
     file: "in-ai-voice-candidate-database-reactivation.jpg",
-    headline: "Reactivate Candidate Database with AI Voice",
-    sub: "Re-engage past applicants and move warm talent into pipelines",
+    headline: "AI Voice Calls to Reactivate Candidate Databases",
+    sub: "Confirm interest and availability, then route warm candidates",
   },
   {
     file: "ai-hiring-agents.jpg",
-    headline: "AI Hiring Agents for End-to-End Recruiting",
-    sub: "Source, screen, schedule & follow up — recruiters approve every decision",
+    headline: "AI Voice Hiring Agents for Recruiting Teams",
+    sub: "Call new applicants, qualify them and book interviews",
   },
   {
     file: "ai-onboarding-agents.jpg",
-    headline: "AI Onboarding Agents with Voice Confirmation",
-    sub: "Confirm joining details, documents & day-one readiness by voice",
+    headline: "AI Onboarding Agents: Joining & Day-1 Calls",
+    sub: "Confirm joining, chase documents and prepare new hires for Day 1",
   },
   {
     file: "ai-retention-agents.jpg",
-    headline: "AI Retention Agents for Employee Check-ins",
-    sub: "Voice check-ins that surface issues early with human follow-up",
+    headline: "AI Employee Retention & Check-In Calls",
+    sub: "30/60/90 day check-ins that route concerns to HR",
   },
   {
     file: "pricing-voice.jpg",
-    headline: "Huntlo Pricing for AI Voice Agents",
-    sub: "Simple plans with a 7-day free trial — scale screening & follow-ups",
+    headline: "Huntlo Pricing: AI Voice Agent Plans",
+    sub: "7-day free trial, Growth from $99 a month, custom Enterprise",
   },
   {
     file: "about-voice.jpg",
@@ -81,8 +81,8 @@ const PAGES = [
   },
   {
     file: "faqs-voice.jpg",
-    headline: "Huntlo FAQs: AI Voice Agents for Hiring",
-    sub: "Languages, pricing, ATS, transcripts & recruiter control",
+    headline: "Huntlo FAQ: Voice AI Hiring, Pricing & Integrations",
+    sub: "Languages, call quality, consent, integrations and pricing",
   },
 ];
 

@@ -115,7 +115,8 @@ export const CANDIDATE_SOURCING: PlatformModuleConfig = {
   related: [
     { label: "AI Voice Recruiter", href: "/ai-voice-recruiter" },
     { label: "Huntlo Voice AI", href: "/platform/voice-ai" },
-    { label: "AI Sourcing (verified)", href: "/sourcing" },
+    { label: "AI Candidate Sourcing", href: "/sourcing" },
+    { label: "AI Sourcing platform", href: "/platform/ai-sourcing" },
     { label: "AI Engagement", href: "/platform/ai-engagement" },
   ],
   aboutName: "Huntlo Candidate Sourcing",
@@ -128,6 +129,7 @@ export function candidateSourcingMetadata() {
     path: CANDIDATE_SOURCING_PATH,
     ogImage: OG_IMAGES.solutionsCandidateSourcing,
     ogImageAlt: "AI Candidate Sourcing with Voice Outreach — Huntlo",
+    canonical: "https://www.huntlo.ai/candidate-sourcing",
   });
 }
 

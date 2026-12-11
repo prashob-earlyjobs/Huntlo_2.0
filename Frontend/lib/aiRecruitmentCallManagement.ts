@@ -6,7 +6,7 @@ export const AI_RECRUITMENT_CALL_MANAGEMENT_PATH =
 export const AI_RECRUITMENT_CALL_MANAGEMENT_SEO = {
   title: "AI Recruitment Call Management System | Huntlo",
   description:
-    "Manage recruitment calls with AI voice agents, transcripts, scoring and recruiter handoff.",
+    "Track every recruitment call in one place: AI and recruiter calls, outcomes, transcripts, callbacks and next steps, with no spreadsheet tracking.",
 } as const;
 
 export function aiRecruitmentCallManagementMetadata() {

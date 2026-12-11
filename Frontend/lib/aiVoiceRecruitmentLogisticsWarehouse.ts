@@ -6,7 +6,7 @@ export const AI_VOICE_LOGISTICS_WAREHOUSE_HIRING_PATH =
 export const AI_VOICE_LOGISTICS_WAREHOUSE_HIRING_SEO = {
   title: "AI Voice Screening for Logistics & Warehouse | Huntlo",
   description:
-    "Screen logistics and warehouse candidates with AI voice calls that check shifts, location and availability.",
+    "AI voice calls ask warehouse and logistics candidates about location, shift and availability, screen them and book joining dates at volume.",
 } as const;
 
 export function aiVoiceLogisticsWarehouseHiringMetadata() {

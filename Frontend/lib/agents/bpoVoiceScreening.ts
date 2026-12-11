@@ -11,9 +11,9 @@ export const BPO_VOICE_SCREENING_PATH = "/agents/bpo-voice-screening";
 export const BPO_VOICE_SCREENING_CAPABILITY_STATUS: CapabilityStatus = "planned";
 
 export const BPO_VOICE_SCREENING_SEO = {
-  title: "BPO Voice Screening | AI Voice Workflows | Huntlo",
+  title: "BPO Voice Screening for Support Hiring | Huntlo",
   description:
-    "Explore BPO and customer-support hiring with Huntlo AI voice workflows. See practical use cases, human-reviewed outcomes and a clear path from conversation to action.",
+    "AI voice screening for BPO and customer-support hiring that checks communication, shifts and availability before recruiter review.",
 } as const;
 
 export function bpoVoiceScreeningMetadata(): Metadata {
@@ -22,7 +22,8 @@ export function bpoVoiceScreeningMetadata(): Metadata {
     description: BPO_VOICE_SCREENING_SEO.description,
     ogTitle: BPO_VOICE_SCREENING_SEO.title,
     ogDescription: BPO_VOICE_SCREENING_SEO.description,
-    ogImage: OG_IMAGES.platform,
+    ogImage: OG_IMAGES.agentsBpoVoiceScreening,
+    ogImageAlt: "BPO Voice Screening for Support Hiring — Huntlo",
     path: BPO_VOICE_SCREENING_PATH,
   });
 
@@ -51,7 +52,7 @@ export const BPO_VOICE_SCREENING: ScreeningWorkflowConfig = {
     { name: "BPO Voice Screening", href: BPO_VOICE_SCREENING_PATH },
   ],
   hero: {
-    h1: "BPO Voice Screening That Moves Work Forward",
+    h1: "BPO Voice Screening for Support Hiring",
     answerFirst:
       "A contact centre needs to confirm shift expectations and communication requirements. Huntlo helps teams organise relevant voice conversations, capture structured answers and direct the result to the right person. Move beyond repeated calls toward clear, reviewable actions.",
     primaryCta: { label: "Explore the Workflow", href: "#workflow" },

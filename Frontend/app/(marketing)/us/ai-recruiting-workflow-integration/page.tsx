@@ -8,7 +8,7 @@ import {
   AI_RECRUITING_WORKFLOW_INTEGRATION_SEO,
   aiRecruitingWorkflowIntegrationMetadata,
 } from "@/lib/aiRecruitingWorkflowIntegration";
-import { breadcrumbJsonLd, faqPageJsonLd, featureSoftwareApplicationJsonLd, webPageJsonLd } from "@/lib/jsonLd";
+import { breadcrumbJsonLd, faqPageJsonLd, featureSoftwareApplicationJsonLd, schemaDisplayName, webPageJsonLd } from "@/lib/jsonLd";
 import { absoluteUrl, OG_IMAGES } from "@/lib/siteMetadata";
 
 export const metadata: Metadata = aiRecruitingWorkflowIntegrationMetadata();
@@ -21,10 +21,10 @@ export default function AiRecruitingWorkflowIntegrationRoutePage() {
       <JsonLd
         data={[
           webPageJsonLd({
-            name: AI_RECRUITING_WORKFLOW_INTEGRATION_SEO.title,
+            name: schemaDisplayName(AI_RECRUITING_WORKFLOW_INTEGRATION_SEO.title),
             description: AI_RECRUITING_WORKFLOW_INTEGRATION_SEO.description,
             url: pageUrl,
-            primaryImageOfPage: OG_IMAGES.platform,
+            primaryImageOfPage: OG_IMAGES.usAiRecruitingWorkflowIntegration,
             aboutName: "AI recruiting workflow integration",
             mainEntityName: "Huntlo AI Recruiting Workflow Integration",
             aboutSoftware: true,

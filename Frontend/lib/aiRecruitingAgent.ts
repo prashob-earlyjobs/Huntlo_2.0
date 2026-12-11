@@ -3,9 +3,9 @@ import { buildPageMetadata, OG_IMAGES } from "@/lib/siteMetadata";
 export const AI_RECRUITING_AGENT_PATH = "/ai-recruiting-agent";
 
 export const AI_RECRUITING_AGENT_SEO = {
-  title: "AI Recruiting Agent for India Hiring | Huntlo",
+  title: "AI Recruiting Agent That Calls and Screens | Huntlo",
   description:
-    "Huntlo's AI recruiting agent calls, screens and follows up with candidates in Hindi, English and regional languages, with recruiters in full control.",
+    "Huntlo's AI recruiting agent calls applicants, screens them by voice, books interviews and follows up, then hands qualified candidates to your recruiters.",
 } as const;
 
 export function aiRecruitingAgentMetadata() {
@@ -13,394 +13,281 @@ export function aiRecruitingAgentMetadata() {
     title: AI_RECRUITING_AGENT_SEO.title,
     description: AI_RECRUITING_AGENT_SEO.description,
     ogImage: OG_IMAGES.aiRecruitingAgent,
-    ogImageAlt: "AI Recruiting Agent for India Hiring — Huntlo",
+    ogImageAlt: "AI Recruiting Agent That Calls and Screens — Huntlo",
     path: AI_RECRUITING_AGENT_PATH,
   });
 }
 
 export const AI_RECRUITING_AGENT_GEO = {
-  askTopic: "Huntlo AI Hiring Intelligence Agents™",
+  askTopic: "Huntlo AI recruiting agent",
   askPrompt:
-    "What are Huntlo AI Hiring Intelligence Agents™ on /ai-recruiting-agent (https://www.huntlo.ai/ai-recruiting-agent)? How do they differ from AI recruiters, and how do they enable Human + AI Hiring™ and Agentic Hiring™?",
+    "What is Huntlo's AI recruiting agent on /ai-recruiting-agent (https://www.huntlo.ai/ai-recruiting-agent)? How does it call applicants, screen them by voice, book interviews and follow up before handing qualified candidates to recruiters?",
 } as const;
 
 export const HERO_FLOW = [
-  "Hiring Intelligence",
-  "Candidate Discovery",
-  "Talent Intelligence",
-  "Conversation Intelligence",
-  "Workflow Intelligence",
-  "Hiring Confidence",
-  "Hiring Momentum",
-  "Hiring Outcomes",
-  "Huntlo",
+  "Applicant applies",
+  "Voice call placed",
+  "Role questions asked",
+  "Availability checked",
+  "Interview booked",
+  "Follow-up completed",
+  "Qualified handoff",
+  "Recruiters decide",
 ] as const;
 
 export const AGENT_CARDS = [
   {
-    title: "AI Discovery Agents™",
-    description: "Discover exceptional talent intelligently.",
-    href: "/ai-sourcing-agent",
-    span: "md:col-span-2",
-  },
-  {
-    title: "AI Conversation Agents™",
-    description: "Create meaningful candidate experiences.",
-    href: "/ai-outreach-agent",
-    span: "",
-  },
-  {
-    title: "AI Hiring Agents™",
-    description: "Improve hiring confidence continuously.",
+    title: "Voice screening calls",
+    description: "Call applicants and ask role-specific questions by voice.",
     href: "/ai-screening-agent",
+    span: "md:col-span-2",
+  },
+  {
+    title: "Availability and pay checks",
+    description: "Capture notice period, shifts, location and compensation on the call.",
+    href: "/ai-voice-recruiter",
     span: "",
   },
   {
-    title: "AI Workflow Agents™",
-    description: "Move hiring intelligently.",
+    title: "Interview booking",
+    description: "Offer slots and book interviews after a candidate qualifies.",
     href: "/ai-scheduling-agent",
-    span: "md:col-span-2",
-  },
-  {
-    title: "AI Intelligence Agents™",
-    description: "Continuously understand talent.",
-    href: "/talent-intelligence",
     span: "",
   },
   {
-    title: "AI Momentum Agents™",
-    description: "Maintain candidate engagement continuously.",
+    title: "Follow-up calls",
+    description: "Follow up when candidates miss a call or need the next step confirmed.",
     href: "/follow-up-automation",
-    span: "",
-  },
-  {
-    title: "AI Confidence Agents™",
-    description: "Improve hiring outcomes intelligently.",
-    href: "/screening-engine",
     span: "md:col-span-2",
   },
   {
-    title: "Human + AI Hiring™",
-    description: "Built around recruiters.",
-    href: "/agentic-hiring",
+    title: "Transcripts and scores",
+    description: "Return structured answers, scores and transcripts for review.",
+    href: "/platform/conversation-intelligence",
+    span: "",
+  },
+  {
+    title: "Recruiter handoff",
+    description: "Hand qualified candidates to recruiters before anyone advances.",
+    href: "/ai-voice-recruiter",
+    span: "",
+  },
+  {
+    title: "Languages",
+    description: "Speak with candidates in Hindi, English and regional languages.",
+    href: "/in/ai-recruiting-agent",
+    span: "md:col-span-2",
+  },
+  {
+    title: "Works beside your ATS",
+    description: "Keep your ATS as the system of record while the agent runs the calls.",
+    href: "/platform",
     span: "md:col-span-2",
   },
 ] as const;
 
 export const HUMAN_AI_EQUATION = [
-  "Human Intelligence",
-  "AI Intelligence",
-  "Hiring Intelligence",
-  "Workflow Intelligence",
-  "Conversation Intelligence",
+  "AI voice call",
+  "Screening answers",
+  "Interview booking",
+  "Follow-up",
+  "Recruiter review",
 ] as const;
 
 export const LEARNING_LOOP = [
-  "Candidate Intent",
-  "Talent Discovery",
-  "Candidate Context",
-  "Conversation Intelligence",
-  "Workflow Intelligence",
-  "Hiring Momentum",
-  "Hiring Confidence",
-  "Business Outcomes",
-  "Huntlo",
+  "New applicant",
+  "Outbound voice call",
+  "Role-specific screening",
+  "Availability and interest",
+  "Interview booked",
+  "Follow-up if needed",
+  "Transcript and score",
+  "Recruiter decides",
 ] as const;
 
 export const NEVER_SLEEP_SIGNALS = [
-  "Candidate Intent",
-  "Hiring Intent",
-  "Conversation Readiness",
-  "Talent Signals",
-  "Hiring Momentum",
-  "Candidate Experiences",
-  "Business Priorities",
-  "Hiring Outcomes",
+  "Applicant intake",
+  "Screening questions",
+  "Availability",
+  "Compensation",
+  "Interview slots",
+  "Missed-call follow-up",
+  "Transcript review",
+  "Qualified handoff",
 ] as const;
 
 export const NEVER_SLEEP_ACROSS = [
-  "Hiring workflows",
-  "Conversations",
-  "Candidate experiences",
-  "Talent discovery",
-  "Enterprise hiring operations",
+  "High-volume applicant queues",
+  "Voice screening calls",
+  "Interview booking",
+  "Candidate follow-ups",
+  "Recruiter review queues",
 ] as const;
 
 export const INTELLIGENCE_LAYER = [
   {
-    title: "Talent Discovery™",
-    description: "Discover exceptional talent.",
-    href: "/talent-discovery",
+    title: "Call applicants",
+    description: "Reach new applicants by voice instead of waiting for a manual dial.",
+    href: "/ai-voice-recruiter",
     span: "md:col-span-2",
   },
   {
-    title: "Candidate Intelligence™",
-    description: "Understand talent continuously.",
-    href: "/candidate-intelligence",
+    title: "Screen by voice",
+    description: "Ask role questions and capture answers with transcripts.",
+    href: "/ai-screening-agent",
     span: "",
   },
   {
-    title: "Conversation Intelligence™",
-    description: "Create meaningful experiences.",
-    href: "/outreach-engine",
+    title: "Book interviews",
+    description: "Move qualified candidates into interview slots.",
+    href: "/ai-interview-agent",
     span: "",
   },
   {
-    title: "Hiring Confidence™",
-    description: "Improve hiring decisions.",
-    href: "/screening-engine",
+    title: "Follow up",
+    description: "Call back candidates who missed the first conversation.",
+    href: "/follow-up-automation",
     span: "md:col-span-2",
   },
   {
-    title: "Workflow Intelligence™",
-    description: "Move hiring intelligently.",
-    href: "/workflow-orchestration",
+    title: "Score and shortlist",
+    description: "Prepare a reviewable shortlist from the screening conversation.",
+    href: "/screening",
     span: "",
   },
   {
-    title: "Capability Intelligence™",
-    description: "Understand candidate capabilities.",
-    href: "/assessment-engine",
+    title: "Keep recruiters in charge",
+    description: "Recruiters review transcripts and make every hiring decision.",
+    href: "/human-ai-hiring",
     span: "",
   },
   {
-    title: "Interview Intelligence™",
-    description: "Improve hiring outcomes.",
-    href: "/interview-orchestration",
+    title: "Schedule reminders",
+    description: "Confirm interviews with voice reminders after booking.",
+    href: "/ai-scheduling-agent",
     span: "md:col-span-2",
   },
   {
-    title: "Human + AI Hiring™",
-    description: "Built around people.",
-    href: "/agentic-hiring",
+    title: "Platform modules",
+    description: "Use the same voice agents across sourcing, screening and scheduling.",
+    href: "/platform",
     span: "md:col-span-2",
   },
 ] as const;
 
 export const ENTERPRISE_BUILT_FOR = [
-  { label: "Fortune 500", href: "/solutions/enterprise-hiring" },
-  { label: "Enterprises", href: "/solutions/enterprise-hiring" },
+  { label: "Enterprise hiring teams", href: "/solutions/enterprise-hiring" },
+  { label: "High-volume hiring", href: "/ai-voice-screening-high-volume-hiring" },
   { label: "GCCs", href: "/solutions/global-capability-centers" },
-  { label: "Global Hiring Teams", href: "/industries" },
-  { label: "Staffing Firms", href: "/solutions/staffing-agencies" },
-  { label: "Executive Hiring", href: "/solutions/executive-search" },
-  { label: "Technical Hiring", href: "/solutions/startups" },
+  { label: "India hiring teams", href: "/in/ai-recruiting-agent" },
+  { label: "Staffing firms", href: "/solutions/staffing-agencies" },
+  { label: "Recruitment agencies", href: "/ai-recruiting-staffing-agencies" },
+  { label: "BPO hiring", href: "/in/ai-voice-bpo-recruitment" },
 ] as const;
 
 export const ENTERPRISE_SUPPORTS = [
-  "Governance",
-  "Compliance",
-  "AI Native Hiring",
-  "Enterprise Intelligence",
-  "Scalability",
-  "Integrations",
+  "Recruiter review gates",
+  "Call transcripts",
+  "Screening scores",
+  "ATS beside the workflow",
+  "Hindi, English and regional languages",
+  "Follow-up after missed calls",
 ] as const;
 
 export const STACK_TODAY = [
-  "Recruiters",
-  "Recruitment software",
-  "Hiring operations",
-  "Operational complexity",
-  "Hiring",
+  "Applications arrive",
+  "Recruiters dial one by one",
+  "Notes sit in separate tools",
+  "Interviews wait on first contact",
+  "Qualified candidates go cold",
 ] as const;
 
 export const STACK_TOMORROW = [
-  "Human + AI Hiring™",
-  "AI Hiring Intelligence Agents™",
-  "Hiring Intelligence™",
-  "Agentic Hiring™",
-  "Hiring Outcomes™",
-  "AI Hiring Infrastructure™",
+  "AI recruiting agent calls applicants",
+  "Voice screening captures fit and availability",
+  "Interviews are booked for qualified candidates",
+  "Follow-ups keep candidates moving",
+  "Recruiters review transcripts and decide",
 ] as const;
 
 export const INFRA_NOT = [
-  "Recruiter utilization",
-  "Hiring processes",
-  "Operational complexity",
-  "Recruitment software",
+  "Manual first-call lists",
+  "Unstructured screening notes",
+  "Missed follow-ups",
+  "Recruiters dialing every applicant",
 ] as const;
 
 export const INFRA_YES = [
-  "Hiring intelligence",
-  "Candidate experiences",
-  "Hiring confidence",
-  "Hiring outcomes",
-  "Recruiter productivity",
-  "Business success",
+  "Voice screening at applicant volume",
+  "Interview booking after qualification",
+  "Follow-up calls with transcripts",
+  "Qualified handoff to recruiters",
+  "Recruiter control of every decision",
+  "Hindi, English and regional language calls",
 ] as const;
 
 export const FUTURE_NOT = [
-  "Recruiting software",
-  "Hiring operations",
-  "Recruitment automation",
+  "Waiting for a recruiter to place every first call",
+  "Screening answers scattered across inboxes",
+  "Interview booking left until later",
 ] as const;
 
 export const FUTURE_YES = [
-  "AI Hiring Intelligence Agents™",
-  "Human + AI Hiring™",
-  "Agentic Hiring™",
-  "Better Hiring Outcomes™",
+  "AI recruiting agent calls and screens",
+  "Qualified candidates booked for interview",
+  "Follow-ups completed with transcripts",
+  "Recruiters decide who moves forward",
 ] as const;
 
 export const AI_RECRUITING_AGENT_FAQS = [
   {
-    question: "What are AI Hiring Intelligence Agents™?",
+    question: "What does Huntlo's AI recruiting agent do?",
     answer:
-      "They are how Human Intelligence and Artificial Intelligence continuously work together across discovery, conversations, workflows, confidence, momentum, and outcomes — not AI recruiters replacing people.",
+      "Huntlo's AI recruiting agent calls applicants, screens them by voice, books interviews and follows up, then hands qualified candidates to your recruiters.",
   },
   {
-    question: "How is Huntlo different from AI recruiting software?",
+    question: "How does the AI recruiting agent screen candidates?",
     answer:
-      "AI recruiting software often sells automation or AI recruiters. Huntlo sells AI Hiring Intelligence Agents™, Human + AI Hiring™, Agentic Hiring™, and AI Hiring Infrastructure™.",
+      "The agent places a voice call, asks role-specific questions, checks availability and pay, and returns transcripts and scores so recruiters can review who is qualified.",
   },
   {
-    question: "Does Huntlo replace human recruiters?",
+    question: "Does the AI recruiting agent replace recruiters?",
     answer:
-      "No. The future of hiring won't be defined by AI recruiters replacing humans. It will be defined by Human + AI Hiring™ creating exceptional outcomes together.",
+      "No. The agent handles calling, screening, booking and follow-up. Recruiters review transcripts and scores, then make every hiring decision.",
   },
   {
-    question: "What is Agentic Hiring™?",
+    question: "Can the agent book interviews?",
     answer:
-      "Agentic Hiring™ is hiring that continuously understands talent, orchestrates workflows, improves confidence, and accelerates outcomes — powered by AI Hiring Intelligence Agents™.",
+      "Yes. After a candidate qualifies on the screening call, the agent can book an interview and follow up so the candidate reaches your recruiters with the next step already arranged.",
   },
   {
-    question: "What is Human + AI Hiring™?",
+    question: "What happens after a candidate is screened?",
     answer:
-      "Future organizations won't choose humans or artificial intelligence. They'll choose Human + AI Hiring™ — continuous collaboration for better hiring outcomes.",
+      "Qualified candidates are handed to recruiters with the call transcript, screening answers and score. Recruiters decide whether the candidate advances.",
   },
   {
-    question: "How do AI Discovery Agents™ work?",
+    question: "Which languages can the AI recruiting agent use?",
     answer:
-      "AI Discovery Agents™ discover exceptional talent intelligently — connecting intent and talent signals into Candidate Discovery and Talent Intelligence.",
+      "Huntlo AI voice agents call and screen candidates in Hindi, English and regional languages.",
   },
   {
-    question: "How do AI Conversation Agents™ work?",
+    question: "Does Huntlo work with our ATS?",
     answer:
-      "AI Conversation Agents™ create meaningful candidate experiences through Conversation Intelligence™ — not bulk messaging automation.",
+      "Yes. Your ATS stays the system of record. The AI recruiting agent runs calling, screening, booking and follow-up beside it, and recruiters keep control of outcomes.",
   },
   {
-    question: "How do AI Workflow Agents™ work?",
+    question: "Can this handle high-volume applicant queues?",
     answer:
-      "AI Workflow Agents™ move hiring intelligently through Workflow Intelligence™ — reducing operational complexity without recruiter micromanagement.",
+      "Yes. The agent can call applicants at volume, screen them by voice and follow up, so recruiters spend time on qualified candidates instead of first-contact dialing.",
   },
   {
-    question: "Do AI Hiring Intelligence Agents sleep?",
+    question: "What do recruiters receive after each call?",
     answer:
-      "No. They continuously understand candidate intent, hiring intent, readiness, talent signals, momentum, experiences, priorities, and outcomes — 24/7 across hiring operations.",
-  },
-  {
-    question: "What is the one intelligence layer?",
-    answer:
-      "One Intelligence Layer spanning Talent Discovery™, Candidate Intelligence™, Conversation Intelligence™, Hiring Confidence™, Workflow Intelligence™, Capability Intelligence™, Interview Intelligence™, and Human + AI Hiring™.",
-  },
-  {
-    question: "Is this AI automation?",
-    answer:
-      "No. This page sells AI Hiring Intelligence Agents™ and Agentic Hiring™ — not AI automation diagrams, robots, or recruiter replacement narratives.",
-  },
-  {
-    question: "How does this relate to Agentic Hiring /agentic-hiring?",
-    answer:
-      "/agentic-hiring owns the Human + AI Hiring category narrative. /ai-recruiting-agent is Huntlo's flagship page for AI Hiring Intelligence Agents™.",
-  },
-  {
-    question: "How does this relate to AI Hiring Infrastructure?",
-    answer:
-      "AI Hiring Intelligence Agents™ are how organizations experience the infrastructure layer — connecting agents to Hiring Outcomes™ and AI Hiring Infrastructure™.",
-  },
-  {
-    question: "Who is this built for?",
-    answer:
-      "Fortune 500, enterprises, GCCs, global hiring teams, staffing firms, executive hiring, and technical hiring.",
-  },
-  {
-    question: "What does enterprise ready include?",
-    answer:
-      "Governance, compliance, AI native hiring, Enterprise Intelligence, scalability, and integrations.",
-  },
-  {
-    question: "What is the future hiring stack?",
-    answer:
-      "Today: recruiters → recruitment software → hiring operations → operational complexity → hiring. Tomorrow: Human + AI Hiring™ → AI Hiring Intelligence Agents™ → Hiring Intelligence™ → Agentic Hiring™ → Hiring Outcomes™ → AI Hiring Infrastructure™.",
-  },
-  {
-    question: "Hiring intelligence is becoming infrastructure — what does that mean?",
-    answer:
-      "Organizations that define the next decade won't optimize recruiter utilization and recruitment software. They'll optimize intelligence, experiences, confidence, outcomes, productivity, and business success.",
-  },
-  {
-    question: "Recruitment became software. Hiring is becoming intelligence — explain?",
-    answer:
-      "The next generation won't build recruiting software and automation. They'll build AI Hiring Intelligence Agents™, Human + AI Hiring™, Agentic Hiring™, and better hiring outcomes.",
-  },
-  {
-    question: "Does Agentic Hiring never stop learning?",
-    answer:
-      "Yes. From candidate intent through discovery, context, conversations, workflows, momentum, confidence, and business outcomes — everything continuously improving into Huntlo.",
-  },
-  {
-    question: "No recruiter micromanagement — what does that mean?",
-    answer:
-      "Agentic Hiring removes operational complexity. Everything stays intelligently connected so recruiters amplify outcomes instead of managing fragmented tools.",
+      "Recruiters receive structured screening answers, a score and a transcript, plus the booked interview or follow-up status when those steps apply.",
   },
   {
     question: "How do I get started?",
     answer:
-      "Book an enterprise demo, meet AI Hiring Intelligence Agents™, see Huntlo in action, or explore Agentic Hiring™.",
-  },
-  {
-    question: "What should visitors believe after this page?",
-    answer:
-      "That hiring isn't becoming automated — it's becoming agentic. Huntlo owns AI Hiring Intelligence Agents™ for Human + AI Hiring.",
-  },
-  {
-    question: "Is this Huntlo's core narrative page?",
-    answer:
-      "Yes. This is Huntlo's billion-dollar narrative: AI Hiring Intelligence Agents™ → Human + AI Hiring™ → Agentic Hiring™ → AI Hiring Infrastructure™.",
-  },
-  {
-    question: "How does Hiring Confidence™ connect to agents?",
-    answer:
-      "AI Hiring Agents™ and AI Confidence Agents™ continuously improve hiring confidence so decisions create exceptional business outcomes.",
-  },
-  {
-    question: "Can technical and executive hiring use AI Hiring Intelligence Agents?",
-    answer:
-      "Yes. Built for technical hiring, executive hiring, enterprises, GCCs, and staffing firms.",
-  },
-  {
-    question: "What does “everything continuously moving” mean?",
-    answer:
-      "Human + AI continuously flows through hiring intelligence, discovery, talent, conversations, workflows, confidence, momentum, and outcomes into Huntlo.",
-  },
-  {
-    question: "Welcome to the future of hiring — what does that mean?",
-    answer:
-      "Organizations stop building recruitment automation and start building AI Hiring Intelligence Agents™ for Human + AI Hiring.",
-  },
-  {
-    question: "Does Huntlo show robots or AI recruiter avatars?",
-    answer:
-      "No. This page strictly avoids robots, AI recruiters, candidate cards, dashboards, ATS visuals, and automation diagrams.",
-  },
-  {
-    question: "How does Conversation Intelligence fit?",
-    answer:
-      "Conversation Intelligence™ is a core layer — AI Conversation Agents™ create meaningful candidate experiences within Human + AI Hiring.",
-  },
-  {
-    question: "How does Workflow Intelligence fit?",
-    answer:
-      "Workflow Intelligence™ is how AI Workflow Agents™ move hiring intelligently without operational complexity.",
-  },
-  {
-    question: "What is AI Hiring Intelligence Infrastructure™?",
-    answer:
-      "The foundation Huntlo is building so organizations run Human + AI Hiring™ with agents, intelligence layers, and measurable hiring outcomes.",
-  },
-  {
-    question: "Future organizations won't simply hire faster — what will they do?",
-    answer:
-      "They'll continuously understand talent better, create meaningful conversations, orchestrate workflows, improve confidence, and accelerate business outcomes.",
+      "Book a demo or start a 7-day free trial to see the AI recruiting agent call, screen, book and follow up with applicants.",
   },
 ] as const;

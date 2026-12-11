@@ -63,7 +63,7 @@ export function AiHiringStory({ reduceMotion }: AiHiringStoryProps) {
               Category creation
             </p>
             <h2 className="mt-4 text-[1.5rem] font-bold leading-tight tracking-tight md:text-[2rem]">
-              Introducing AI Hiring Intelligence Infrastructure.
+              Introducing AI Hiring Infrastructure.
             </h2>
             <p className="mt-4 text-base leading-relaxed text-white/65 md:text-lg">
               We believe hiring shouldn&apos;t feel like more software. Modern hiring should feel

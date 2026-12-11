@@ -4,34 +4,28 @@ import { ScreeningWorkflowPage } from "@/components/landing/agents/screening-wor
 import { JsonLd } from "@/components/seo/JsonLd";
 import {
   INTERVIEW_SCHEDULING_AGENT,
-  INTERVIEW_SCHEDULING_AGENT_CAPABILITY_STATUS,
   INTERVIEW_SCHEDULING_AGENT_SEO,
   interviewSchedulingAgentMetadata,
   interviewSchedulingAgentPageUrl,
 } from "@/lib/agents/interviewSchedulingAgent";
-import { isIndexableCapability } from "@/lib/agents/types";
-import { breadcrumbJsonLd, faqPageJsonLd, webPageJsonLd } from "@/lib/jsonLd";
+import { breadcrumbJsonLd, faqPageJsonLd, schemaDisplayName, webPageJsonLd } from "@/lib/jsonLd";
 import { OG_IMAGES } from "@/lib/siteMetadata";
 
 export const metadata: Metadata = interviewSchedulingAgentMetadata();
 
 export default function InterviewSchedulingAgentPage() {
   const pageUrl = interviewSchedulingAgentPageUrl();
-  const indexable = isIndexableCapability(
-    INTERVIEW_SCHEDULING_AGENT_CAPABILITY_STATUS
-  );
   const config = INTERVIEW_SCHEDULING_AGENT;
 
   return (
     <>
-      {indexable ? (
-        <JsonLd
+      <JsonLd
           data={[
             webPageJsonLd({
-              name: INTERVIEW_SCHEDULING_AGENT_SEO.title,
+              name: schemaDisplayName(INTERVIEW_SCHEDULING_AGENT_SEO.title),
               description: INTERVIEW_SCHEDULING_AGENT_SEO.description,
               url: pageUrl,
-              primaryImageOfPage: OG_IMAGES.platform,
+              primaryImageOfPage: OG_IMAGES.agentsInterviewSchedulingAgent,
               aboutName: "Interview Scheduling Agent",
               mainEntityName: "Huntlo Interview Scheduling Agent",
             }),
@@ -43,8 +37,7 @@ export default function InterviewSchedulingAgentPage() {
             ),
             faqPageJsonLd([...config.faqs]),
           ]}
-        />
-      ) : null}
+      />
       <ScreeningWorkflowPage config={config} />
     </>
   );

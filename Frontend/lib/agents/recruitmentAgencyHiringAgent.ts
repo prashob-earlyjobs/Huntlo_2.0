@@ -13,9 +13,9 @@ export const RECRUITMENT_AGENCY_HIRING_AGENT_CAPABILITY_STATUS: CapabilityStatus
   "planned";
 
 export const RECRUITMENT_AGENCY_HIRING_AGENT_SEO = {
-  title: "Recruitment Agency Hiring Agent | AI Voice Workflows | Huntlo",
+  title: "Recruitment Agency Hiring Agent by Voice | Huntlo",
   description:
-    "Explore agency hiring operations with Huntlo AI voice workflows. See practical use cases, human-reviewed outcomes and a clear path from conversation to action.",
+    "AI voice hiring agent for recruitment agencies that coordinates candidate conversations and returns reviewable next steps.",
 } as const;
 
 export function recruitmentAgencyHiringAgentMetadata(): Metadata {
@@ -24,7 +24,8 @@ export function recruitmentAgencyHiringAgentMetadata(): Metadata {
     description: RECRUITMENT_AGENCY_HIRING_AGENT_SEO.description,
     ogTitle: RECRUITMENT_AGENCY_HIRING_AGENT_SEO.title,
     ogDescription: RECRUITMENT_AGENCY_HIRING_AGENT_SEO.description,
-    ogImage: OG_IMAGES.platform,
+    ogImage: OG_IMAGES.agentsRecruitmentAgencyHiringAgent,
+    ogImageAlt: "Recruitment Agency Hiring Agent by Voice — Huntlo",
     path: RECRUITMENT_AGENCY_HIRING_AGENT_PATH,
   });
 
@@ -58,7 +59,7 @@ export const RECRUITMENT_AGENCY_HIRING_AGENT: ScreeningWorkflowConfig = {
     },
   ],
   hero: {
-    h1: "Recruitment Agency Hiring Agent That Moves Work Forward",
+    h1: "Recruitment Agency Hiring Agent by Voice",
     answerFirst:
       "An agency must coordinate candidate and client feedback. Huntlo helps teams organise relevant voice conversations, capture structured answers and direct the result to the right person. Move beyond repeated calls toward clear, reviewable actions.",
     primaryCta: { label: "Explore the Workflow", href: "#workflow" },

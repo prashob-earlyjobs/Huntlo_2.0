@@ -122,6 +122,7 @@ export const REVIEW_ROWS = [
 ] as const;
 
 export const INTERNAL_LINKS = [
+  { label: "Voice AI Hiring for Staffing Agencies", href: "/solutions/staffing-agencies" },
   { label: "AI Voice Recruiter", href: "/ai-voice-recruiter" },
   { label: "Voice AI Infrastructure", href: "/platform/voice-ai" },
   { label: "AI Voice Candidate Screening", href: "/in/ai-voice-candidate-screening" },

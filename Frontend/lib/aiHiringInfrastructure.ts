@@ -12,9 +12,9 @@ export const AI_HIRING_INFRASTRUCTURE_SEO = {
 
 export const AI_HIRING_EVIDENCE: ProductEvidence = {
   eyebrow: "Definition",
-  title: "What is AI Hiring Intelligence Infrastructure?",
+  title: "What is AI Hiring Infrastructure?",
   intro:
-    "AI Hiring Intelligence Infrastructure is a connected layer where talent discovery, candidate context, conversations and recruiting workflows share one state. AI agents execute repetitive work across stages, and recruiters govern the system and make every hiring decision.",
+    "AI hiring infrastructure is a connected layer where voice agents, candidate intelligence and workflows share one state. AI agents execute screening, scheduling and follow-ups across stages, and recruiters govern the system and make every hiring decision.",
   points: [
     {
       title: "Channels in, context shared",
@@ -47,9 +47,9 @@ export function aiHiringInfrastructureMetadata() {
 }
 
 export const AI_HIRING_GEO = {
-  askTopic: "Huntlo AI Hiring Intelligence Infrastructure",
+  askTopic: "Huntlo AI hiring infrastructure",
   askPrompt:
-    "What is Huntlo AI Hiring Intelligence Infrastructure on /ai-hiring-infrastructure (https://www.huntlo.ai/ai-hiring-infrastructure)? How does it differ from recruiting software or automation, and how does it power Human + AI Hiring, Agentic Hiring, and hiring outcomes?",
+    "What is Huntlo AI hiring infrastructure on /ai-hiring-infrastructure (https://www.huntlo.ai/ai-hiring-infrastructure)? How do voice agents, candidate intelligence and workflows run screening, scheduling and follow-ups with recruiters in control?",
 } as const;
 
 export const HERO_FLOW = [
@@ -217,7 +217,7 @@ export const STACK_TODAY = [
 ] as const;
 
 export const STACK_TOMORROW = [
-  "AI Hiring Intelligence Infrastructure",
+  "AI Hiring Infrastructure",
   "Human + AI Hiring",
   "Agentic Hiring",
   "AI Recruiting Agents",
@@ -239,9 +239,9 @@ export const FUTURE_YES = [
 
 export const AI_HIRING_FAQS = [
   {
-    question: "What is AI Hiring Intelligence Infrastructure?",
+    question: "What is AI Hiring Infrastructure?",
     answer:
-      "AI Hiring Intelligence Infrastructure is a connected layer where talent discovery, candidate context, conversations and recruiting workflows share one state. AI agents execute repetitive work across stages; recruiters govern the system and make every hiring decision.",
+      "AI hiring infrastructure is a connected layer where voice agents, candidate intelligence and workflows share one state. AI agents execute screening, scheduling and follow-ups across stages; recruiters govern the system and make every hiring decision.",
   },
   {
     question: "How is it different from recruiting software?",

@@ -33,7 +33,7 @@ export function AutomatedCandidateFollowUpHero({
             Automated candidate follow-up
           </p>
           <h1 className="mt-5 max-w-xl text-[2rem] font-bold leading-[1.12] tracking-tight text-[#141b2b] sm:text-[2.4rem] md:text-[3rem]">
-            The candidate who did not reply may still be the right candidate.
+            Automated Candidate Follow-up with AI Voice
           </h1>
           <p className="mt-6 max-w-xl text-base leading-relaxed text-[#5b6478] md:text-lg">
             Reduce missed conversations with a thoughtful follow-up process - clear cadence, stop

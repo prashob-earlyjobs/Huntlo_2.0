@@ -6,9 +6,9 @@ import { V2_HOME_PATH } from "@/lib/v2Nav";
 export const AI_HIRING_AGENTS_PATH = "/solutions/ai-hiring-agents";
 
 export const AI_HIRING_AGENTS_SEO = {
-  title: "AI Hiring Agents for End-to-End Recruiting | Huntlo",
+  title: "AI Voice Hiring Agents for Recruiting Teams | Huntlo",
   description:
-    "Deploy AI voice agents that source, screen, schedule and follow up, while recruiters approve every decision.",
+    "AI voice agents call new applicants within minutes, qualify them, answer questions and book interviews, so no candidate waits for a recruiter.",
 } as const;
 
 export const AI_HIRING_AGENTS: PlatformModuleConfig = {
@@ -20,9 +20,9 @@ export const AI_HIRING_AGENTS: PlatformModuleConfig = {
     { name: "AI Hiring Agents", href: AI_HIRING_AGENTS_PATH },
   ],
   eyebrow: "Huntlo · AI Hiring Agents",
-  h1: "AI hiring agents.",
+  h1: "AI Hiring Agents for End-to-End Recruiting",
   heroBody:
-    "Deploy AI voice agents that source, screen, schedule and follow up in Hindi, English and regional languages — while recruiters approve every decision.",
+    "AI voice agents call new applicants within minutes, qualify them, answer questions and book interviews, so no candidate waits for a recruiter.",
   heroPills: [
     { icon: "users", label: "Outreach" },
     { icon: "clipboard", label: "Screening" },
@@ -32,9 +32,9 @@ export const AI_HIRING_AGENTS: PlatformModuleConfig = {
     "When applicant replies, screening notes and interview coordination sit in different tools, recruiting teams spend more time reconstructing who applied and what was asked than moving the hiring journey forward. A clearer hiring-agent workflow keeps the purpose of each step, the response captured, and the next responsible action visible — without inventing performance metrics.",
   answerH2: "What is AI Hiring Agents?",
   answerBody:
-    "AI Hiring Agents is presented here as an applicant-to-interview coordination solution. Exact operational capabilities must match the live product and be confirmed before publishing.",
+    "AI hiring agents call new applicants within minutes, qualify them, answer questions and book interviews, so no candidate waits for a recruiter. Recruiters review outcomes and decide who advances.",
   answerNote:
-    "This page focuses on connecting outreach, screening and interview coordination with recruiter oversight. It does not claim unverified automation outcomes.",
+    "Outreach, screening and interview coordination stay connected, with recruiters accountable for hiring decisions.",
   howStages: [
     {
       title: "Applicant",
@@ -130,6 +130,8 @@ export const AI_HIRING_AGENTS: PlatformModuleConfig = {
     { label: "Huntlo Voice AI", href: "/platform/voice-ai" },
     { label: "AI Voice Interviews", href: "/capabilities/ai-voice-interviews" },
     { label: "AI Screening Agent", href: AI_SCREENING_AGENT_WORKFLOW_PATH },
+    { label: "AI Onboarding Agents", href: "/solutions/ai-onboarding-agents" },
+    { label: "AI Retention Agents", href: "/solutions/ai-retention-agents" },
   ],
   aboutName: "Huntlo AI Hiring Agents",
 };
@@ -140,7 +142,7 @@ export function aiHiringAgentsMetadata() {
     description: AI_HIRING_AGENTS_SEO.description,
     path: AI_HIRING_AGENTS_PATH,
     ogImage: OG_IMAGES.aiHiringAgents,
-    ogImageAlt: "AI Hiring Agents for End-to-End Recruiting — Huntlo",
+    ogImageAlt: "AI Voice Hiring Agents for Recruiting Teams — Huntlo",
   });
 }
 

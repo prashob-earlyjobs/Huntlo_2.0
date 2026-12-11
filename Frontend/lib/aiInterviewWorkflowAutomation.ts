@@ -144,6 +144,7 @@ export const CANDIDATE_EXPERIENCE_POINTS = [
 ] as const;
 
 export const AI_INTERVIEW_WORKFLOW_AUTOMATION_INTERNAL_LINKS = [
+  { label: "AI Interview Scheduling", href: "/interview-scheduling" },
   { label: "AI Voice Recruiter", href: "/ai-voice-recruiter" },
   { label: "Voice AI Infrastructure", href: "/platform/voice-ai" },
   {

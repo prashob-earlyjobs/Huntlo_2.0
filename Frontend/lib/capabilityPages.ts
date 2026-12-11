@@ -397,6 +397,12 @@ export const CAPABILITY_PAGES: CapabilityPageContent[] = [
       },
     ],
     related: [
+      {
+        name: "AI Candidate Sourcing",
+        href: "/sourcing",
+        icon: "person_search",
+        description: "Sourcing pillar for source, call and shortlist workflows.",
+      },
       LINKS.vibe,
       LINKS.outreach,
       LINKS.screening,
@@ -650,16 +656,16 @@ export const CAPABILITY_PAGES: CapabilityPageContent[] = [
   {
     slug: "ai-candidate-screening",
     name: "AI Candidate Screening",
-    h1: "AI Candidate Screening by Voice Call",
+    h1: "AI Candidate Screening Software with Voice",
     seo: {
-      title: "AI Candidate Screening by Voice Call | Huntlo",
+      title: "AI Candidate Screening Software with Voice | Huntlo",
       description:
-        "Huntlo's AI voice agent calls every applicant, asks role-specific questions, checks availability and pay, then scores and shortlists with full transcripts.",
-      ogTitle: "AI Candidate Screening by Voice Call | Huntlo",
+        "Screen inbound and sourced candidates with context-aware rubrics and AI voice interviews, so every applicant is assessed the same way.",
+      ogTitle: "AI Candidate Screening Software with Voice | Huntlo",
       ogDescription:
-        "Huntlo's AI voice agent calls every applicant, asks role-specific questions, checks availability and pay, then scores and shortlists with full transcripts.",
+        "Screen inbound and sourced candidates with context-aware rubrics and AI voice interviews, so every applicant is assessed the same way.",
       ogImage: "/og_image/capabilities-ai-candidate-screening.jpg",
-      ogImageAlt: "AI Candidate Screening by Voice Call — Huntlo",
+      ogImageAlt: "AI Candidate Screening Software with Voice — Huntlo",
     },
     hero: {
       summary:
@@ -849,6 +855,12 @@ export const CAPABILITY_PAGES: CapabilityPageContent[] = [
     ],
     related: [
       {
+        name: "AI Candidate Screening",
+        href: "/screening",
+        icon: "fact_check",
+        description: "Screening pillar for AI candidate screening by phone call.",
+      },
+      {
         name: "AI Voice Recruiter",
         href: "/ai-voice-recruiter",
         icon: "record_voice_over",
@@ -860,8 +872,8 @@ export const CAPABILITY_PAGES: CapabilityPageContent[] = [
         icon: "hub",
         description: "Platform depth: languages, latency, APIs and HR workflows.",
       },
-      LINKS.matching,
       LINKS.voice,
+      LINKS.matching,
     ],
     cta: {
       title: "Screen every candidate by voice call",
@@ -1100,20 +1112,20 @@ export const CAPABILITY_PAGES: CapabilityPageContent[] = [
   {
     slug: "ai-candidate-outreach",
     name: "AI Candidate Outreach",
-    h1: "AI Candidate Outreach: Voice, WhatsApp & Email",
+    h1: "AI Candidate Outreach Automation Software",
     seo: {
-      title: "AI Candidate Outreach: Voice, WhatsApp & Email | Huntlo",
+      title: "AI Candidate Outreach Automation Software | Huntlo",
       description:
-        "Reach candidates on the channel they answer: AI voice calls, WhatsApp and email sequences with timed follow-ups, reply tracking and recruiter handoff.",
-      ogTitle: "AI Candidate Outreach: Voice, WhatsApp & Email | Huntlo",
+        "How Huntlo outreach works: personalised multi-touch sequences across AI voice, WhatsApp and email, built from each profile and stopped on reply.",
+      ogTitle: "AI Candidate Outreach Automation Software | Huntlo",
       ogDescription:
-        "Reach candidates on the channel they answer: AI voice calls, WhatsApp and email sequences with timed follow-ups, reply tracking and recruiter handoff.",
+        "How Huntlo outreach works: personalised multi-touch sequences across AI voice, WhatsApp and email, built from each profile and stopped on reply.",
       ogImage: "/og_image/capabilities-ai-candidate-outreach.jpg",
-      ogImageAlt: "AI Candidate Outreach: Voice, WhatsApp & Email — Huntlo",
+      ogImageAlt: "AI Candidate Outreach Automation Software — Huntlo",
     },
     hero: {
       summary:
-        "Reach candidates on the channel they answer: AI voice calls, WhatsApp and email sequences with timed follow-ups, reply tracking and recruiter handoff.",
+        "How Huntlo outreach works: personalised multi-touch sequences across AI voice, WhatsApp and email, built from each profile and stopped on reply.",
       chips: ["AI voice calls", "WhatsApp", "Email sequences", "Recruiter handoff"],
     },
     visual: {
@@ -2909,20 +2921,20 @@ export const CAPABILITY_PAGES: CapabilityPageContent[] = [
   {
     slug: "recruitment-workflow-automation",
     name: "Recruitment Workflow Automation",
-    h1: "Recruitment Workflow Automation with AI Voice",
+    h1: "Recruitment Workflow Automation: How It Works",
     seo: {
-      title: "Recruitment Workflow Automation with AI Voice | Huntlo",
+      title: "Recruitment Workflow Automation: Features | Huntlo",
       description:
-        "Automate recruiting workflows so AI voice agents handle screening, scheduling and follow-ups while recruiters approve the decisions.",
-      ogTitle: "Recruitment Workflow Automation with AI Voice",
+        "How Huntlo workflow automation works: triggers, stop rules, AI voice steps and recruiter approvals that move candidates between hiring stages.",
+      ogTitle: "Recruitment Workflow Automation: Features | Huntlo",
       ogDescription:
-        "Automate recruiting workflows so AI voice agents handle screening, scheduling and follow-ups while recruiters approve the decisions.",
+        "How Huntlo workflow automation works: triggers, stop rules, AI voice steps and recruiter approvals that move candidates between hiring stages.",
       ogImage: "/og_image/capabilities-recruitment-workflow-automation.jpg",
-      ogImageAlt: "Recruitment Workflow Automation with AI Voice — Huntlo",
+      ogImageAlt: "Recruitment Workflow Automation: Features — Huntlo",
     },
     hero: {
       summary:
-        "Automate recruiting workflows so AI voice agents handle screening, scheduling and follow-ups while recruiters approve the decisions.",
+        "How Huntlo workflow automation works: triggers, stop rules, AI voice steps and recruiter approvals that move candidates between hiring stages.",
       chips: ["Cross-stage triggers", "Automated follow-ups", "Status progression", "Reusable playbooks"],
     },
     visual: {

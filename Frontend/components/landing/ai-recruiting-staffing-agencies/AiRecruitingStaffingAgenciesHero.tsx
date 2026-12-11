@@ -32,7 +32,7 @@ export function AiRecruitingStaffingAgenciesHero({
             For staffing agencies
           </p>
           <h1 className="mt-5 max-w-xl text-[2rem] font-bold leading-[1.1] tracking-tight sm:text-[2.45rem] md:text-[3.1rem]">
-            AI recruiting for staffing agencies
+            AI Recruiting Software for Staffing Agencies
           </h1>
           <p className="mt-6 max-w-xl text-base leading-relaxed text-white/70 md:text-lg">
             AI voice agents screen and follow up with candidates for every client requirement so

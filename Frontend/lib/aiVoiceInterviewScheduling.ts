@@ -5,7 +5,7 @@ export const AI_VOICE_INTERVIEW_SCHEDULING_PATH = "/in/ai-voice-interview-schedu
 export const AI_VOICE_INTERVIEW_SCHEDULING_SEO = {
   title: "AI Interview Scheduling with Voice Confirmations | Huntlo",
   description:
-    "Schedule interviews and send AI voice confirmations and reminders in Hindi and English so candidates show up.",
+    "AI voice calls confirm candidate interest, pick an interview slot, send reminders and reschedule automatically, in Hindi, English and more.",
 } as const;
 
 export function aiVoiceInterviewSchedulingMetadata() {
@@ -83,6 +83,7 @@ export const VOICE_INTERVIEW_USE_CASES = [
 ] as const;
 
 export const VOICE_INTERVIEW_INTERNAL_LINKS = [
+  { label: "AI Interview Scheduling", href: "/interview-scheduling" },
   { label: "AI Voice Recruiter", href: "/ai-voice-recruiter" },
   { label: "Voice AI Infrastructure", href: "/platform/voice-ai" },
   { label: "AI Voice Candidate Screening", href: "/in/ai-voice-candidate-screening" },

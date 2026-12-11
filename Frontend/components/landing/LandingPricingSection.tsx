@@ -14,6 +14,11 @@ import {
 
 type Props = {
   pricingPlans: PricingPlansPayload | null;
+  /** Pricing-page only: explain monthly plan quotas without inventing usage rates. */
+  showPlanContext?: boolean;
+  /** Keep a single page H1 on /pricing; homepage keeps the existing heading level. */
+  headingAsH1?: boolean;
+  heading?: string;
 };
 
 function PricingCheckIcon({ featured }: { featured: boolean }) {
@@ -149,9 +154,15 @@ function PricingCard({ tier }: { tier: PricingTier }) {
   );
 }
 
-export function LandingPricingSection({ pricingPlans }: Props) {
+export function LandingPricingSection({
+  pricingPlans,
+  showPlanContext = false,
+  headingAsH1 = true,
+  heading = "Pricing for voice AI agents.",
+}: Props) {
   const allTiers = pricingPlans?.tiers ?? [];
   const tiers = landingDisplayTiers(allTiers);
+  const HeadingTag = headingAsH1 ? "h1" : "h2";
 
   return (
     <section
@@ -160,9 +171,9 @@ export function LandingPricingSection({ pricingPlans }: Props) {
     >
       <div className="mx-auto max-w-7xl">
         <div className="mb-14 text-center">
-          <h1 className="text-3xl font-bold tracking-tight text-[#141b2b] md:text-4xl">
-            Pricing for voice AI agents.
-          </h1>
+          <HeadingTag className="text-3xl font-bold tracking-tight text-[#141b2b] md:text-4xl">
+            {heading}
+          </HeadingTag>
           {pricingPlans?.intro ? (
             <p className="mx-auto mt-4 max-w-2xl text-base leading-relaxed text-[#434654]">
               {pricingPlans.intro}
@@ -186,6 +197,14 @@ export function LandingPricingSection({ pricingPlans }: Props) {
             ))}
           </div>
         )}
+
+        {showPlanContext ? (
+          <p className="mx-auto mt-10 max-w-3xl text-center text-sm leading-relaxed text-[#434654]">
+            Plans are billed monthly. The 7-day free trial and Growth plan include a set number of
+            AI voice minutes for screening, scheduling and follow-up calls. Huntlo does not publish
+            separate per-call or per-minute usage prices in ₹ or $.
+          </p>
+        ) : null}
       </div>
     </section>
   );

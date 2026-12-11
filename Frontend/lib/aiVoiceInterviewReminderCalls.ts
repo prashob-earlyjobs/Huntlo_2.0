@@ -130,6 +130,7 @@ export const REMINDER_DISCIPLINE = [
 ] as const;
 
 export const REMINDER_INTERNAL_LINKS = [
+  { label: "AI Interview Scheduling", href: "/interview-scheduling" },
   { label: "AI Voice Recruiter", href: "/ai-voice-recruiter" },
   { label: "Voice AI Infrastructure", href: "/platform/voice-ai" },
   {

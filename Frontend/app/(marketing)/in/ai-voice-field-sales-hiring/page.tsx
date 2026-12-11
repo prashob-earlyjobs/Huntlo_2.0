@@ -32,7 +32,7 @@ export default function AiVoiceFieldSalesHiringRoutePage() {
             availableLanguage: ["en", "hi"],
             breadcrumbs: [
               { name: "Home", item: absoluteUrl("/") },
-              { name: "India", item: absoluteUrl("/in") },
+              { name: "India", item: absoluteUrl("/in/ai-recruiting-agent") },
               { name: schemaName, item: pageUrl },
             ],
           }),

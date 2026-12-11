@@ -72,6 +72,7 @@ export const VOICE_FOLLOW_UP_WORKFLOW_STAGES = [
 ] as const;
 
 export const VOICE_FOLLOW_UP_INTERNAL_LINKS = [
+  { label: "AI Engagement", href: "/platform/ai-engagement" },
   { label: "AI Voice Recruiter", href: "/ai-voice-recruiter" },
   { label: "Voice AI Infrastructure", href: "/platform/voice-ai" },
   { label: "AI Voice Interview Scheduling", href: "/in/ai-voice-interview-scheduling" },

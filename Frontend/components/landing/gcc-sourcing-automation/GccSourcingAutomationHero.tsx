@@ -30,8 +30,7 @@ export function GccSourcingAutomationHero({ reduceMotion }: GccSourcingAutomatio
             GCC Sourcing Automation
           </p>
           <h1 className="mt-5 max-w-xl text-[2.1rem] font-bold leading-[1.08] tracking-tight sm:text-[2.6rem] md:text-[3.1rem]">
-            Stop searching for talent.
-            <span className="mt-2 block text-white/70">Start discovering it.</span>
+            GCC Sourcing Automation with AI
           </h1>
           <p className="mt-6 max-w-lg text-base leading-relaxed text-white/65 md:text-lg">
             Automate candidate discovery, enrichment, and ranking so GCC recruiters spend time on

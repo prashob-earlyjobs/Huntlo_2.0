@@ -34,6 +34,10 @@ export const OG_IMAGES = {
   joiningConfirmation: "/og_image/joining-confirmation.jpg",
   compare: "/og_image/compare.jpg",
   compareHub: "/og_image/compare-hub.jpg",
+  compareBolna: "/og_image/compare-bolna.jpg",
+  compareBlueMachines: "/og_image/compare-blue-machines.jpg",
+  compareJivika: "/og_image/compare-jivika.jpg",
+  compareVahan: "/og_image/compare-vahan.jpg",
   screening: "/og_image/screening.jpg",
   platformHub: "/og_image/platform-hub.jpg",
   conversationIntelligence: "/og_image/conversation-intelligence.jpg",
@@ -46,7 +50,7 @@ export const OG_IMAGES = {
   inAiVoiceCandidateDatabaseReactivation: "/og_image/in-ai-voice-candidate-database-reactivation.jpg",
   aiHiringAgents: "/og_image/ai-hiring-agents.jpg",
   aiOnboardingAgents: "/og_image/ai-onboarding-agents.jpg",
-  aiRetentionAgents: "/og_image/ai-retention-agents.jpg",
+  aiRetentionAgents: "/og_image/solutions-ai-retention-agents.jpg",
   pricingVoice: "/og_image/pricing-voice.jpg",
   aboutVoice: "/og_image/about-voice.jpg",
   faqsVoice: "/og_image/faqs-voice.jpg",
@@ -181,6 +185,39 @@ export const OG_IMAGES = {
   toolsHub: "/og_image/tools-hub.jpg",
   toolsCostPerHireCalculator: "/og_image/tools-cost-per-hire-calculator.jpg",
   toolsRecruitmentAutomationRoiCalculator: "/og_image/tools-recruitment-automation-roi-calculator.jpg",
+  usAiRecruitingAutomationMultiLocation: "/og_image/us-ai-recruiting-automation-multi-location.jpg",
+  usAiRecruitingAutomationHealthcareStaffing:
+    "/og_image/us-ai-recruiting-automation-healthcare-staffing.jpg",
+  usAiRecruitingWorkflowIntegration: "/og_image/us-ai-recruiting-workflow-integration.jpg",
+  agentsHub: "/og_image/agents-hub.jpg",
+  agentsAiHiringAgent: "/og_image/agents-ai-hiring-agent.jpg",
+  agentsAiVoiceInterviews: "/og_image/agents-ai-voice-interviews.jpg",
+  agentsAiSurveyAgent: "/og_image/agents-ai-survey-agent.jpg",
+  agentsAiRehiringAgent: "/og_image/agents-ai-rehiring-agent.jpg",
+  agentsAiOnboardingAgent: "/og_image/agents-ai-onboarding-agent.jpg",
+  agentsBpoVoiceScreening: "/og_image/agents-bpo-voice-screening.jpg",
+  agentsCandidateExperienceSurveys: "/og_image/agents-candidate-experience-surveys.jpg",
+  agentsHighVolumeCandidateScreening: "/og_image/agents-high-volume-candidate-screening.jpg",
+  agentsHighVolumeHiringWorkflows: "/og_image/agents-high-volume-hiring-workflows.jpg",
+  agentsExitInterviewAgent: "/og_image/agents-exit-interview-agent.jpg",
+  agentsDormantCandidateReactivation: "/og_image/agents-dormant-candidate-reactivation.jpg",
+  agentsFrontlineCandidateScreening: "/og_image/agents-frontline-candidate-screening.jpg",
+  agentsFrontlineWorkforceOnboarding: "/og_image/agents-frontline-workforce-onboarding.jpg",
+  agentsSeasonalWorkforceRehiring: "/og_image/agents-seasonal-workforce-rehiring.jpg",
+  agentsStaffingAgencyScreening: "/og_image/agents-staffing-agency-screening.jpg",
+  agentsWorkforceAvailabilityRefresh: "/og_image/agents-workforce-availability-refresh.jpg",
+  agentsRecruitmentAgencyHiringAgent: "/og_image/agents-recruitment-agency-hiring-agent.jpg",
+  agentsFormerEmployeeRehiring: "/og_image/agents-former-employee-rehiring.jpg",
+  aiVoiceScreeningHighVolumeHiring: "/og_image/ai-voice-screening-high-volume-hiring.jpg",
+  bulkAiCallingRecruitment: "/og_image/bulk-ai-calling-recruitment.jpg",
+  multilingualRecruitment: "/og_image/multilingual-recruitment.jpg",
+  agentsInterviewSchedulingAgent: "/og_image/agents-interview-scheduling-agent.jpg",
+  agentsJoiningConfirmation: "/og_image/agents-joining-confirmation.jpg",
+  agentsPreJoiningEngagement: "/og_image/agents-pre-joining-engagement.jpg",
+  agentsOnboardingDocumentReadiness: "/og_image/agents-onboarding-document-readiness.jpg",
+  agentsNewHireCheckInSurveys: "/og_image/agents-new-hire-check-in-surveys.jpg",
+  agentsEmployeePulseSurveys: "/og_image/agents-employee-pulse-surveys.jpg",
+  agentsAiScreeningAgent: "/og_image/agents-ai-screening-agent.jpg",
 } as const;
 
 /** Fallback when a page has no dedicated OG image in `public/og_image/`. */
@@ -216,6 +253,8 @@ type PageMetadataInput = {
   /** Open Graph site_name — defaults to Huntlo. */
   siteName?: string;
   path?: string;
+  /** Absolute canonical URL. Defaults to the self-referencing page URL. */
+  canonical?: string;
 };
 
 export function buildPageMetadata({
@@ -229,8 +268,10 @@ export function buildPageMetadata({
   ogImageAlt,
   siteName = "Huntlo",
   path = "",
+  canonical,
 }: PageMetadataInput): Metadata {
   const url = absoluteUrl(path);
+  const canonicalUrl = canonical || url;
   const imagePath = String(ogImage || "").trim() || DEFAULT_OG_IMAGE;
   const imageUrl = absoluteOgImage(imagePath);
   const resolvedOgTitle = ogTitle || title;
@@ -243,7 +284,7 @@ export function buildPageMetadata({
     title: { absolute: title },
     description,
     alternates: {
-      canonical: url,
+      canonical: canonicalUrl,
     },
     robots: {
       index: process.env.NEXT_PUBLIC_ALLOW_INDEXING !== "false",

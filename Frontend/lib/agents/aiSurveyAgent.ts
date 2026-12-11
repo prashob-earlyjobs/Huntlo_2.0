@@ -11,9 +11,9 @@ export const AI_SURVEY_AGENT_PATH = "/agents/ai-survey-agent";
 export const AI_SURVEY_AGENT_CAPABILITY_STATUS: CapabilityStatus = "planned";
 
 export const AI_SURVEY_AGENT_SEO = {
-  title: "AI Survey Agent | AI Voice Workflows | Huntlo",
+  title: "AI Survey Agent for Employee Feedback | Huntlo",
   description:
-    "Explore conversational employee surveys with Huntlo AI voice workflows. See practical use cases, human-reviewed outcomes and a clear path from conversation to action.",
+    "AI voice survey agent that asks conversational employee questions, records responses and summarises feedback for HR review.",
 } as const;
 
 export function aiSurveyAgentMetadata(): Metadata {
@@ -22,7 +22,8 @@ export function aiSurveyAgentMetadata(): Metadata {
     description: AI_SURVEY_AGENT_SEO.description,
     ogTitle: AI_SURVEY_AGENT_SEO.title,
     ogDescription: AI_SURVEY_AGENT_SEO.description,
-    ogImage: OG_IMAGES.platform,
+    ogImage: OG_IMAGES.agentsAiSurveyAgent,
+    ogImageAlt: "AI Survey Agent for Employee Feedback — Huntlo",
     path: AI_SURVEY_AGENT_PATH,
   });
 
@@ -51,7 +52,7 @@ export const AI_SURVEY_AGENT: ScreeningWorkflowConfig = {
     { name: "AI Survey Agent", href: AI_SURVEY_AGENT_PATH },
   ],
   hero: {
-    h1: "AI Survey Agent That Moves Work Forward",
+    h1: "AI Survey Agent for Employee Feedback",
     answerFirst:
       "Employees need a short, optional way to share concerns. Huntlo helps teams organise relevant voice conversations, capture structured answers and direct the result to the right person. Move beyond repeated calls toward clear, reviewable actions.",
     primaryCta: { label: "Explore the Workflow", href: "#workflow" },

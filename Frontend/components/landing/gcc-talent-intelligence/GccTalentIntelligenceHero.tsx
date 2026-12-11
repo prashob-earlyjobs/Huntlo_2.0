@@ -30,7 +30,7 @@ export function GccTalentIntelligenceHero({ reduceMotion }: GccTalentIntelligenc
             GCC Talent Intelligence
           </p>
           <h1 className="mt-5 max-w-xl text-[2.1rem] font-bold leading-[1.08] tracking-tight sm:text-[2.55rem] md:text-[3rem]">
-            Talent intelligence that helps recruiters make better hiring decisions
+            GCC Talent Intelligence Platform
           </h1>
           <p className="mt-6 max-w-lg text-base leading-relaxed text-white/65 md:text-lg">
             See talent availability, engagement, recruiter productivity, and pipeline health in one

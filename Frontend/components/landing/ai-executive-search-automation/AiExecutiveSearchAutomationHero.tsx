@@ -30,7 +30,7 @@ export function AiExecutiveSearchAutomationHero({
             US Market
           </p>
           <h1 className="mt-5 max-w-xl text-[2rem] font-bold leading-[1.1] tracking-tight text-[#141b2b] sm:text-[2.45rem] md:text-[3.1rem] lg:text-[3.3rem]">
-            AI automation for executive search firms
+            AI executive search automation for US firms
           </h1>
           <p className="mt-6 max-w-xl text-base leading-relaxed text-[#434654] md:text-lg">
             Support executive search with AI research coordination, candidate

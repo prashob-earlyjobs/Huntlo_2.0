@@ -11,9 +11,9 @@ export const AI_HIRING_AGENT_PATH = "/agents/ai-hiring-agent";
 export const AI_HIRING_AGENT_CAPABILITY_STATUS: CapabilityStatus = "planned";
 
 export const AI_HIRING_AGENT_SEO = {
-  title: "AI Hiring Agent | AI Voice Workflows | Huntlo",
+  title: "AI Hiring Agent for Recruitment Coordination | Huntlo",
   description:
-    "Explore recruitment coordination with Huntlo AI voice workflows. See practical use cases, human-reviewed outcomes and a clear path from conversation to action.",
+    "AI voice hiring agent that coordinates recruitment conversations, captures structured answers and routes a reviewable next step to recruiters.",
 } as const;
 
 export function aiHiringAgentMetadata(): Metadata {
@@ -22,7 +22,8 @@ export function aiHiringAgentMetadata(): Metadata {
     description: AI_HIRING_AGENT_SEO.description,
     ogTitle: AI_HIRING_AGENT_SEO.title,
     ogDescription: AI_HIRING_AGENT_SEO.description,
-    ogImage: OG_IMAGES.platform,
+    ogImage: OG_IMAGES.agentsAiHiringAgent,
+    ogImageAlt: "AI Hiring Agent for Recruitment Coordination — Huntlo",
     path: AI_HIRING_AGENT_PATH,
   });
 
@@ -51,7 +52,7 @@ export const AI_HIRING_AGENT: ScreeningWorkflowConfig = {
     { name: "AI Hiring Agent", href: AI_HIRING_AGENT_PATH },
   ],
   hero: {
-    h1: "AI Hiring Agent That Moves Work Forward",
+    h1: "AI Hiring Agent for Recruitment Coordination",
     answerFirst:
       "A qualified applicant waits for the next interview stage. Huntlo helps teams organise relevant voice conversations, capture structured answers and direct the result to the right person. Move beyond repeated calls toward clear, reviewable actions.",
     primaryCta: { label: "Explore the Workflow", href: "#workflow" },

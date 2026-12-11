@@ -30,7 +30,7 @@ export function AiRecruitingAutomationMultiLocationHero({
             United States
           </p>
           <h1 className="mt-5 max-w-xl text-[2rem] font-bold leading-[1.1] tracking-tight text-[#141b2b] sm:text-[2.45rem] md:text-[3.1rem] lg:text-[3.3rem]">
-            Hiring Across Locations Should Not Mean Managing Separate Operations.
+            AI Recruiting Automation for Multi-Location Hiring
           </h1>
           <p className="mt-6 max-w-xl text-base leading-relaxed text-[#434654] md:text-lg">
             A company is hiring across ten locations. Each location needs people.

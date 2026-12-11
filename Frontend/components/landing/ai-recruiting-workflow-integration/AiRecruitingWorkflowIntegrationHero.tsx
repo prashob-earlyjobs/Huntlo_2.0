@@ -32,8 +32,7 @@ export function AiRecruitingWorkflowIntegrationHero({
             United States · Workflow integration
           </p>
           <h1 className="mt-5 max-w-xl text-[2rem] font-bold leading-[1.12] tracking-tight text-[#141b2b] sm:text-[2.4rem] md:text-[3rem]">
-            Your Recruiting Tools Should Work Together. Your Recruiters Shouldn&apos;t
-            Have to Connect Everything Manually.
+            AI Recruiting Workflow Integration with Your ATS
           </h1>
           <p className="mt-6 max-w-xl text-base leading-relaxed text-[#5b6478] md:text-lg">
             A recruiting team uses several software platforms. An applicant

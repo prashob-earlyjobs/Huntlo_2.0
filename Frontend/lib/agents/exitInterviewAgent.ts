@@ -12,9 +12,9 @@ export const EXIT_INTERVIEW_AGENT_CAPABILITY_STATUS: CapabilityStatus =
   "planned";
 
 export const EXIT_INTERVIEW_AGENT_SEO = {
-  title: "Exit Interview Agent | AI Voice Workflows | Huntlo",
+  title: "Exit Interview Agent for Employee Feedback | Huntlo",
   description:
-    "Explore voluntary exit feedback with Huntlo AI voice workflows. See practical use cases, human-reviewed outcomes and a clear path from conversation to action.",
+    "AI voice exit interviews that collect voluntary employee feedback, capture transcripts and summarise themes for HR.",
 } as const;
 
 export function exitInterviewAgentMetadata(): Metadata {
@@ -23,7 +23,8 @@ export function exitInterviewAgentMetadata(): Metadata {
     description: EXIT_INTERVIEW_AGENT_SEO.description,
     ogTitle: EXIT_INTERVIEW_AGENT_SEO.title,
     ogDescription: EXIT_INTERVIEW_AGENT_SEO.description,
-    ogImage: OG_IMAGES.platform,
+    ogImage: OG_IMAGES.agentsExitInterviewAgent,
+    ogImageAlt: "Exit Interview Agent for Employee Feedback — Huntlo",
     path: EXIT_INTERVIEW_AGENT_PATH,
   });
 
@@ -54,7 +55,7 @@ export const EXIT_INTERVIEW_AGENT: ScreeningWorkflowConfig = {
     { name: "Exit Interview Agent", href: EXIT_INTERVIEW_AGENT_PATH },
   ],
   hero: {
-    h1: "Exit Interview Agent That Moves Work Forward",
+    h1: "Exit Interview Agent for Employee Feedback",
     answerFirst:
       "A departing employee wants a respectful way to explain their experience. Huntlo helps teams organise relevant voice conversations, capture structured answers and direct the result to the right person. Move beyond repeated calls toward clear, reviewable actions.",
     primaryCta: { label: "Explore the Workflow", href: "#workflow" },

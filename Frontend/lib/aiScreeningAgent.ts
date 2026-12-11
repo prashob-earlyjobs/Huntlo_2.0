@@ -132,6 +132,7 @@ export const FUTURE_EQUATION = [
 ] as const;
 
 export const ENTERPRISE_BUILT_FOR = [
+  { label: "AI Candidate Screening", href: "/screening" },
   { label: "Enterprise hiring", href: "/solutions/enterprise-hiring" },
   { label: "GCC hiring", href: "/solutions/global-capability-centers" },
   { label: "Technical hiring", href: "/solutions/startups" },

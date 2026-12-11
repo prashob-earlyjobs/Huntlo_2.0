@@ -5,9 +5,9 @@ import { V2_HOME_PATH } from "@/lib/v2Nav";
 export const STAFFING_RECRUITMENT_PATH = "/industries/staffing-recruitment";
 
 export const STAFFING_RECRUITMENT_SEO = {
-  title: "AI Staffing Agency Recruitment with Voice Agents | Huntlo",
+  title: "AI Voice Recruiting for the Staffing Industry | Huntlo",
   description:
-    "AI voice agents screen and follow up with candidates for every client requirement so staffing agencies fill more roles.",
+    "Turn staffing candidate databases into live hiring conversations: AI voice calls source, qualify and follow up for every client requirement.",
   primaryKeyword: "AI recruitment agency automation",
   secondaryKeywords: [
     "AI voice recruiting",
@@ -32,7 +32,7 @@ export const STAFFING_RECRUITMENT: IndustryLandingConfig = {
   ],
   hero: {
     eyebrow: "AI VOICE FOR STAFFING & RECRUITMENT AGENCIES",
-    h1: "AI Voice Agents Screen and Follow Up for Every Staffing Client Requirement.",
+    h1: "AI Voice Recruiting for the Staffing Industry",
     paragraphs: [
       "Staffing agencies juggle multiple client briefs, but recruiter time is lost re-calling candidates who never answered or left shift and availability details unclear.",
       "Huntlo's AI voice agents screen and follow up with candidates for each requirement—checking interest, role fit, shifts, location and compensation expectations—so recruiters work from qualified conversations.",

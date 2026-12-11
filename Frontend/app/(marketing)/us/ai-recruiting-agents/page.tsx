@@ -8,7 +8,7 @@ import {
   AI_RECRUITING_AGENTS_SEO,
   aiRecruitingAgentsMetadata,
 } from "@/lib/aiRecruitingAgents";
-import { faqPageJsonLd, voiceProductGraphJsonLd } from "@/lib/jsonLd";
+import { faqPageJsonLd, schemaDisplayName, voiceProductGraphJsonLd } from "@/lib/jsonLd";
 import { absoluteUrl } from "@/lib/siteMetadata";
 
 export const metadata: Metadata = aiRecruitingAgentsMetadata();
@@ -23,7 +23,7 @@ export default function AiRecruitingAgentsRoutePage() {
           voiceProductGraphJsonLd({
             pageId: `${pageUrl}#webpage`,
             url: pageUrl,
-            name: AI_RECRUITING_AGENTS_SEO.title,
+            name: schemaDisplayName(AI_RECRUITING_AGENTS_SEO.title),
             description: AI_RECRUITING_AGENTS_SEO.description,
             breadcrumbs: [
               { name: "Home", item: absoluteUrl("/") },

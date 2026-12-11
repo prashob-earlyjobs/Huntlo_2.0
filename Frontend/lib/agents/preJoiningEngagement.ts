@@ -208,6 +208,7 @@ export const PRE_JOINING_ENGAGEMENT: ScreeningWorkflowConfig = {
     subhead: "Book a Huntlo workflow discussion.",
   },
   relatedLinks: [
+    { label: "AI Voice Recruiter", href: "/ai-voice-recruiter" },
     { label: "AI Onboarding Agents", href: "/solutions/ai-onboarding-agents" },
     {
       label: "Joining Confirmation",

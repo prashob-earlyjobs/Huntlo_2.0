@@ -4,34 +4,28 @@ import { ScreeningWorkflowPage } from "@/components/landing/agents/screening-wor
 import { JsonLd } from "@/components/seo/JsonLd";
 import {
   ONBOARDING_DOCUMENT_READINESS,
-  ONBOARDING_DOCUMENT_READINESS_CAPABILITY_STATUS,
   ONBOARDING_DOCUMENT_READINESS_SEO,
   onboardingDocumentReadinessMetadata,
   onboardingDocumentReadinessPageUrl,
 } from "@/lib/agents/onboardingDocumentReadiness";
-import { isIndexableCapability } from "@/lib/agents/types";
-import { breadcrumbJsonLd, faqPageJsonLd, webPageJsonLd } from "@/lib/jsonLd";
+import { breadcrumbJsonLd, faqPageJsonLd, schemaDisplayName, webPageJsonLd } from "@/lib/jsonLd";
 import { OG_IMAGES } from "@/lib/siteMetadata";
 
 export const metadata: Metadata = onboardingDocumentReadinessMetadata();
 
 export default function OnboardingDocumentReadinessPage() {
   const pageUrl = onboardingDocumentReadinessPageUrl();
-  const indexable = isIndexableCapability(
-    ONBOARDING_DOCUMENT_READINESS_CAPABILITY_STATUS
-  );
   const config = ONBOARDING_DOCUMENT_READINESS;
 
   return (
     <>
-      {indexable ? (
-        <JsonLd
+      <JsonLd
           data={[
             webPageJsonLd({
-              name: ONBOARDING_DOCUMENT_READINESS_SEO.title,
+              name: schemaDisplayName(ONBOARDING_DOCUMENT_READINESS_SEO.title),
               description: ONBOARDING_DOCUMENT_READINESS_SEO.description,
               url: pageUrl,
-              primaryImageOfPage: OG_IMAGES.platform,
+              primaryImageOfPage: OG_IMAGES.agentsOnboardingDocumentReadiness,
               aboutName: "Onboarding Document Readiness",
               mainEntityName: "Huntlo Onboarding Document Readiness",
             }),
@@ -43,8 +37,7 @@ export default function OnboardingDocumentReadinessPage() {
             ),
             faqPageJsonLd([...config.faqs]),
           ]}
-        />
-      ) : null}
+      />
       <ScreeningWorkflowPage config={config} />
     </>
   );

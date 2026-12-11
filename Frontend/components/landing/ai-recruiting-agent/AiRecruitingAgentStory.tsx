@@ -13,16 +13,16 @@ export function AiRecruitingAgentStory({ reduceMotion }: AiRecruitingAgentStoryP
   return (
     <>
       <section
-        id="ai-hiring-intelligence-agents"
+        id="ai-recruiting-agent-workflow"
         className="scroll-mt-24 border-b border-[#c3c6d6]/30 bg-white px-4 py-20 md:px-8 md:py-28 lg:px-12"
       >
         <div className="mx-auto max-w-6xl">
           <div className="max-w-3xl">
             <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#0050cb]">
-              Meet the agents
+              What the agent does
             </p>
             <h2 className="mt-4 text-[1.75rem] font-bold leading-tight tracking-tight text-[#141b2b] md:text-[2.5rem]">
-              Meet AI Hiring Intelligence Agents™
+              Calls, screens, books and follows up
             </h2>
           </div>
 
@@ -62,14 +62,14 @@ export function AiRecruitingAgentStory({ reduceMotion }: AiRecruitingAgentStoryP
         <div className="mx-auto max-w-6xl">
           <div className="max-w-3xl">
             <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#8eb0ff]">
-              Human + AI Hiring
+              Recruiter handoff
             </p>
             <h2 className="mt-4 text-[1.75rem] font-bold leading-tight tracking-tight md:text-[2.5rem]">
-              Human + AI Hiring.
+              Qualified candidates reach your recruiters.
             </h2>
             <p className="mt-5 text-base leading-relaxed text-white/65 md:text-lg">
-              Future organizations won&apos;t choose humans or artificial intelligence. They&apos;ll
-              choose Human + AI Hiring™.
+              The AI recruiting agent runs the voice conversation. Recruiters review the outcome
+              and decide who moves forward.
             </p>
           </div>
 
@@ -103,7 +103,7 @@ export function AiRecruitingAgentStory({ reduceMotion }: AiRecruitingAgentStoryP
               viewport={{ once: true }}
               transition={{ delay: reduceMotion ? 0 : 0.35, duration: 0.4 }}
             >
-              Hiring Outcomes
+              Recruiter decision
             </motion.span>
           </div>
         </div>

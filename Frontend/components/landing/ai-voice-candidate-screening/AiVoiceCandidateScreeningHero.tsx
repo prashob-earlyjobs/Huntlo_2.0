@@ -32,11 +32,11 @@ export function AiVoiceCandidateScreeningHero({
             AI voice candidate screening · India
           </p>
           <h1 className="mt-5 max-w-xl text-[2rem] font-bold leading-[1.12] tracking-tight text-[#141b2b] sm:text-[2.35rem] md:text-[2.9rem]">
-            Voice candidate screening.
+            AI Voice Candidate Screening for India
           </h1>
           <p className="mt-6 max-w-xl text-base leading-relaxed text-[#5b6478] md:text-lg">
-            AI voice agents call every applicant in Hindi and English, check skills, availability
-            and pay, then shortlist with transcripts and scores — while recruiters stay in charge.
+            Screen thousands of applicants by AI phone call in Hindi, English and regional
+            languages: fit, availability and pay checks with transcripts and scores.
           </p>
           <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
             <Link href="/ai-voice-recruiter" className={primaryCtaClass}>

@@ -46,7 +46,7 @@ export function PlatformCategoryJsonLd({ page }: { page: PlatformCategoryPageCon
             breadcrumbs: schemaBreadcrumbs,
           })
         : webPageJsonLd({
-            name: page.seo.title,
+            name: schemaName,
             description: page.seo.description,
             url: pageUrl,
             primaryImageOfPage: ogImage,

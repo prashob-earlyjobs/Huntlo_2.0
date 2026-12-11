@@ -6,6 +6,7 @@ import { Button } from "@/components/huntlo/ui/button";
 import { Reveal, SectionHead } from "./primitives";
 import { Flow } from "./Flow";
 import { cn } from "@/lib/utils";
+import { HOMEPAGE_VISIBLE_FAQS } from "@/lib/homepageVisibleFaqs";
 import { V2_BOOK_DEMO_PATH } from "@/lib/v2Nav";
 
 const industries = [
@@ -65,7 +66,7 @@ export function Comparison() {
 const trust = [
   { i: ShieldCheck, t: "Consent-first calling", d: "Clear disclosure and opt-out on every call." },
   { i: Lock, t: "Encrypted data", d: "Recordings and transcripts encrypted at rest and in transit." },
-  { i: Languages, t: "Multilingual", d: "Calls in English and Indian languages." },
+  { i: Languages, t: "Multilingual", d: "Calls in Hindi, English and regional languages." },
   { i: Server, t: "Integrates with your ATS", d: "Push outcomes to the tools your team already uses." },
 ];
 
@@ -108,15 +109,7 @@ export function Results() {
   );
 }
 
-const faqs = [
-  ["What does Huntlo Voice AI do?", "Huntlo Voice AI runs the repetitive workforce conversations — screening, follow-ups and confirmations — and turns every response into structured data and a next step."],
-  ["Does Huntlo replace my recruiters?", "No. Huntlo handles repetitive calls and follow-ups so recruiters spend time on the conversations that need a person."],
-  ["Which languages does it speak?", "English and several Indian languages. Your team can confirm the right ones for your roles during setup."],
-  ["How long does setup take?", "Setup starts with your roles and screening questions, then a pilot before going live."],
-  ["Can candidates talk to a human?", "Yes. Any call can be handed to your team with the full transcript and summary."],
-  ["Are onboarding and retention agents available?", "Yes. Hiring, onboarding and retention agents are all live and running real conversations today — you can start with any of them, or run them together as one workforce flow."],
-  ["Does it work with our ATS?", "Huntlo can send outcomes to common ATS and HR tools, or export them for your team."],
-];
+const faqs = HOMEPAGE_VISIBLE_FAQS.map((item) => [item.question, item.answer] as const);
 
 export function Faq() {
   const [open, setOpen] = useState(0);

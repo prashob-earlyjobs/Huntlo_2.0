@@ -141,6 +141,7 @@ export const EXCEPTION_QUEUE = [
 ] as const;
 
 export const INTERNAL_LINKS = [
+  { label: "AI Interview Scheduling", href: "/interview-scheduling" },
   { label: "AI Voice Recruiter", href: "/ai-voice-recruiter" },
   { label: "Voice AI Infrastructure", href: "/platform/voice-ai" },
   {

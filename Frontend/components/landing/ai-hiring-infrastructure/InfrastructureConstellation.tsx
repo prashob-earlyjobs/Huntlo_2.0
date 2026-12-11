@@ -122,7 +122,7 @@ export function InfrastructureConstellation({ reduceMotion }: InfrastructureCons
           transition={{ delay: reduceMotion ? 0 : 0.7, duration: 0.45 }}
         >
           <p className="text-[0.55rem] font-semibold uppercase tracking-[0.2em] text-[#8eb0ff]">
-            AI Hiring Intelligence Infrastructure
+            AI Hiring Infrastructure
           </p>
           <p className="mt-1 text-base font-bold text-white sm:text-lg">{core}</p>
         </motion.div>

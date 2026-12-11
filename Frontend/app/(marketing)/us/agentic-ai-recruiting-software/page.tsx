@@ -8,7 +8,7 @@ import {
   AGENTIC_AI_RECRUITING_SOFTWARE_SEO,
   agenticAiRecruitingSoftwareMetadata,
 } from "@/lib/agenticAiRecruitingSoftware";
-import { faqPageJsonLd, voiceProductGraphJsonLd } from "@/lib/jsonLd";
+import { faqPageJsonLd, schemaDisplayName, voiceProductGraphJsonLd } from "@/lib/jsonLd";
 import { absoluteUrl } from "@/lib/siteMetadata";
 
 export const metadata: Metadata = agenticAiRecruitingSoftwareMetadata();
@@ -23,7 +23,7 @@ export default function AgenticAiRecruitingSoftwareRoutePage() {
           voiceProductGraphJsonLd({
             pageId: `${pageUrl}#webpage`,
             url: pageUrl,
-            name: AGENTIC_AI_RECRUITING_SOFTWARE_SEO.title,
+            name: schemaDisplayName(AGENTIC_AI_RECRUITING_SOFTWARE_SEO.title),
             description: AGENTIC_AI_RECRUITING_SOFTWARE_SEO.description,
             breadcrumbs: [
               { name: "Home", item: absoluteUrl("/") },

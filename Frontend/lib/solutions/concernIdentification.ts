@@ -139,6 +139,7 @@ export const CONCERN_IDENTIFICATION: PlatformModuleConfig = {
   finalCtaBody:
     "Connect employee conversations with structured concern review and HR follow-up workflows.",
   related: [
+    { label: "AI Voice Recruiter", href: "/ai-voice-recruiter" },
     { label: "AI Retention Agents", href: "/solutions/ai-retention-agents" },
     { label: "HR Follow-Up Automation", href: "/solutions/hr-follow-ups" },
     { label: "Huntlo Voice AI", href: "/platform/voice-ai" },

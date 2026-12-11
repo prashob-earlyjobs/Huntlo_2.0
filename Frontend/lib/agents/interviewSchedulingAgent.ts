@@ -208,6 +208,8 @@ export const INTERVIEW_SCHEDULING_AGENT: ScreeningWorkflowConfig = {
     subhead: "Book a Huntlo workflow discussion.",
   },
   relatedLinks: [
+    { label: "AI Interview Scheduling", href: "/interview-scheduling" },
+    { label: "AI Voice Recruiter", href: "/ai-voice-recruiter" },
     { label: "AI Hiring Agents", href: "/solutions/ai-hiring-agents" },
     { label: "AI Screening", href: "/solutions/ai-screening" },
     {

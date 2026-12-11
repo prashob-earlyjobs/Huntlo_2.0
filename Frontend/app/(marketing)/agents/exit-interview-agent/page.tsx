@@ -4,34 +4,28 @@ import { ScreeningWorkflowPage } from "@/components/landing/agents/screening-wor
 import { JsonLd } from "@/components/seo/JsonLd";
 import {
   EXIT_INTERVIEW_AGENT,
-  EXIT_INTERVIEW_AGENT_CAPABILITY_STATUS,
   EXIT_INTERVIEW_AGENT_SEO,
   exitInterviewAgentMetadata,
   exitInterviewAgentPageUrl,
 } from "@/lib/agents/exitInterviewAgent";
-import { isIndexableCapability } from "@/lib/agents/types";
-import { breadcrumbJsonLd, faqPageJsonLd, webPageJsonLd } from "@/lib/jsonLd";
+import { breadcrumbJsonLd, faqPageJsonLd, schemaDisplayName, webPageJsonLd } from "@/lib/jsonLd";
 import { OG_IMAGES } from "@/lib/siteMetadata";
 
 export const metadata: Metadata = exitInterviewAgentMetadata();
 
 export default function ExitInterviewAgentPage() {
   const pageUrl = exitInterviewAgentPageUrl();
-  const indexable = isIndexableCapability(
-    EXIT_INTERVIEW_AGENT_CAPABILITY_STATUS
-  );
   const config = EXIT_INTERVIEW_AGENT;
 
   return (
     <>
-      {indexable ? (
-        <JsonLd
+      <JsonLd
           data={[
             webPageJsonLd({
-              name: EXIT_INTERVIEW_AGENT_SEO.title,
+              name: schemaDisplayName(EXIT_INTERVIEW_AGENT_SEO.title),
               description: EXIT_INTERVIEW_AGENT_SEO.description,
               url: pageUrl,
-              primaryImageOfPage: OG_IMAGES.platform,
+              primaryImageOfPage: OG_IMAGES.agentsExitInterviewAgent,
               aboutName: "Exit Interview Agent",
               mainEntityName: "Huntlo Exit Interview Agent",
             }),
@@ -43,8 +37,7 @@ export default function ExitInterviewAgentPage() {
             ),
             faqPageJsonLd([...config.faqs]),
           ]}
-        />
-      ) : null}
+      />
       <ScreeningWorkflowPage config={config} />
     </>
   );

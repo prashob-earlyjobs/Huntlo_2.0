@@ -52,9 +52,9 @@ export function AgentSignalVisual({ reduceMotion }: AgentSignalVisualProps) {
             transition={{ duration: 3.6, repeat: Infinity, ease: "easeInOut" }}
           >
             <p className="text-[0.55rem] font-semibold uppercase tracking-[0.2em] text-[#8eb0ff]">
-              Human
+              Voice
             </p>
-            <p className="mt-0.5 text-xs font-bold text-white">Intelligence</p>
+            <p className="mt-0.5 text-xs font-bold text-white">Call</p>
           </motion.div>
           <motion.span
             className="text-lg font-light text-[#8eb0ff]"
@@ -69,9 +69,9 @@ export function AgentSignalVisual({ reduceMotion }: AgentSignalVisualProps) {
             transition={{ duration: 3.6, repeat: Infinity, ease: "easeInOut", delay: 0.3 }}
           >
             <p className="text-[0.55rem] font-semibold uppercase tracking-[0.2em] text-[#8eb0ff]">
-              AI
+              Screen
             </p>
-            <p className="mt-0.5 text-xs font-bold text-white">Intelligence</p>
+            <p className="mt-0.5 text-xs font-bold text-white">By voice</p>
           </motion.div>
         </div>
 
@@ -81,12 +81,12 @@ export function AgentSignalVisual({ reduceMotion }: AgentSignalVisualProps) {
           transition={{ duration: 4.2, repeat: Infinity, ease: "easeInOut" }}
         >
           <p className="text-[0.55rem] font-semibold uppercase tracking-[0.18em] text-[#8eb0ff]">
-            AI Hiring Intelligence Agents™
+            AI recruiting agent
           </p>
           <p className="mt-1 text-sm font-bold uppercase tracking-[0.14em] text-white sm:text-base">
             {core}
           </p>
-          <p className="mt-1 text-[0.65rem] text-white/55">Everything continuously moving.</p>
+          <p className="mt-1 text-[0.65rem] text-white/55">Qualified candidates handed to recruiters.</p>
         </motion.div>
 
         <ol className="relative space-y-1.5">
@@ -94,7 +94,7 @@ export function AgentSignalVisual({ reduceMotion }: AgentSignalVisualProps) {
             <motion.li
               key={step}
               className={`flex items-center gap-3 rounded-2xl border px-3.5 py-2 ${
-                step === "Hiring Intelligence"
+                step === "Voice call placed"
                   ? "border-[#0050cb]/55 bg-[#0050cb]/22"
                   : "border-white/10 bg-[#0b1528]/75"
               }`}

@@ -9,7 +9,7 @@ export const CAPABILITIES_SEO = {
 } as const;
 
 export const CAPABILITIES_HUB_HERO = {
-  title: "Lead with voice capabilities first.",
+  title: "AI Hiring Capabilities: Voice, Sourcing, Screening",
   body:
     "Thirteen connected Huntlo capabilities start with AI voice interviews and screening calls in Hindi, English and regional languages — with transcripts and recruiters in charge. From there, sourcing, matching, outreach, scheduling, CRM and analytics share one candidate record so every stage stays connected.",
 } as const;
@@ -42,7 +42,7 @@ export function capabilitiesMetadata() {
     title: CAPABILITIES_SEO.title,
     description: CAPABILITIES_SEO.description,
     ogImage: OG_IMAGES.capabilitiesHub,
-    ogImageAlt: "Lead with voice capabilities first — Huntlo",
+    ogImageAlt: "AI Hiring Capabilities: Voice, Sourcing, Screening — Huntlo",
     path: CAPABILITIES_PATH,
   });
 }

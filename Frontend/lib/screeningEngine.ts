@@ -156,6 +156,7 @@ export const HUMAN_AI_EQUATION = [
 ] as const;
 
 export const ENTERPRISE_BUILT_FOR = [
+  { label: "AI Candidate Screening", href: "/screening" },
   { label: "Enterprises", href: "/solutions/enterprise-hiring" },
   { label: "GCCs", href: "/solutions/global-capability-centers" },
   { label: "Recruitment agencies", href: "/solutions/recruitment-firms" },

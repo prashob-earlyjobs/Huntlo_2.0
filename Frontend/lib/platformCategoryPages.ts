@@ -427,10 +427,10 @@ export const AUTONOMOUS_RECRUITING: PlatformCategoryPageContent = {
   seo: {
     title: "Autonomous Recruiting with Recruiter Guardrails | Huntlo",
     description:
-      "Autonomous recruiting where AI agents handle multi-step tasks within the guardrails your recruiters set and review.",
+      "Autonomous recruiting where AI agents run follow-ups, preliminary voice screens and scheduling inside guardrails recruiters set and review.",
     ogTitle: "Autonomous Recruiting with Recruiter Guardrails",
     ogDescription:
-      "Autonomous recruiting where AI agents handle multi-step tasks within the guardrails your recruiters set and review.",
+      "Autonomous recruiting where AI agents run follow-ups, preliminary voice screens and scheduling inside guardrails recruiters set and review.",
     ogImage: OG_IMAGES.autonomousRecruiting,
     ogImageAlt: "Autonomous Recruiting with Recruiter Guardrails — Huntlo",
   },

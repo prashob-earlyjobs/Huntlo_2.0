@@ -5,7 +5,7 @@ export const AI_VOICE_CANDIDATE_SCREENING_PATH = "/in/ai-voice-candidate-screeni
 export const AI_VOICE_CANDIDATE_SCREENING_SEO = {
   title: "AI Voice Candidate Screening for India | Huntlo",
   description:
-    "AI voice agents call every applicant in Hindi and English, check skills, availability and pay, then shortlist with transcripts and scores.",
+    "Screen thousands of applicants by AI phone call in Hindi, English and regional languages: fit, availability and pay checks with transcripts and scores.",
 } as const;
 
 export function aiVoiceCandidateScreeningMetadata() {
@@ -158,12 +158,12 @@ export const AI_VOICE_CANDIDATE_SCREENING_FAQS = [
   {
     question: "Can AI voice screening be used for bulk hiring?",
     answer:
-      "It can be considered for high-volume recruitment processes, provided calling capacity, candidate permissions, workflow capabilities and operational controls are verified.",
+      "Yes. Huntlo AI voice screening can call large applicant pools, capture fit, availability and pay answers, and return transcripts and scores for recruiter review.",
   },
   {
     question: "Can AI screening calls support Indian languages?",
     answer:
-      "Language support varies by provider and configuration. Huntlo's supported languages must be confirmed before publishing language-specific claims.",
+      "Huntlo AI voice screening calls support Hindi, English and regional languages, so India hiring teams can screen applicants in the language candidates speak.",
   },
   {
     question: "Should AI decide whether a candidate is hired?",

@@ -135,7 +135,7 @@ export default async function SolutionPage({ params }: PageProps) {
       ]
     : [
         webPageJsonLd({
-          name: page.seo.title,
+          name: schemaName,
           description: page.seo.description,
           url: path,
           primaryImageOfPage: OG_IMAGES.solutions,

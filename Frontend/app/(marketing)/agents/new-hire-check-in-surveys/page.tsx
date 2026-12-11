@@ -4,34 +4,28 @@ import { ScreeningWorkflowPage } from "@/components/landing/agents/screening-wor
 import { JsonLd } from "@/components/seo/JsonLd";
 import {
   NEW_HIRE_CHECK_IN_SURVEYS,
-  NEW_HIRE_CHECK_IN_SURVEYS_CAPABILITY_STATUS,
   NEW_HIRE_CHECK_IN_SURVEYS_SEO,
   newHireCheckInSurveysMetadata,
   newHireCheckInSurveysPageUrl,
 } from "@/lib/agents/newHireCheckInSurveys";
-import { isIndexableCapability } from "@/lib/agents/types";
-import { breadcrumbJsonLd, faqPageJsonLd, webPageJsonLd } from "@/lib/jsonLd";
+import { breadcrumbJsonLd, faqPageJsonLd, schemaDisplayName, webPageJsonLd } from "@/lib/jsonLd";
 import { OG_IMAGES } from "@/lib/siteMetadata";
 
 export const metadata: Metadata = newHireCheckInSurveysMetadata();
 
 export default function NewHireCheckInSurveysPage() {
   const pageUrl = newHireCheckInSurveysPageUrl();
-  const indexable = isIndexableCapability(
-    NEW_HIRE_CHECK_IN_SURVEYS_CAPABILITY_STATUS
-  );
   const config = NEW_HIRE_CHECK_IN_SURVEYS;
 
   return (
     <>
-      {indexable ? (
-        <JsonLd
+      <JsonLd
           data={[
             webPageJsonLd({
-              name: NEW_HIRE_CHECK_IN_SURVEYS_SEO.title,
+              name: schemaDisplayName(NEW_HIRE_CHECK_IN_SURVEYS_SEO.title),
               description: NEW_HIRE_CHECK_IN_SURVEYS_SEO.description,
               url: pageUrl,
-              primaryImageOfPage: OG_IMAGES.platform,
+              primaryImageOfPage: OG_IMAGES.agentsNewHireCheckInSurveys,
               aboutName: "New-Hire Check-In Surveys",
               mainEntityName: "Huntlo New-Hire Check-In Surveys",
             }),
@@ -43,8 +37,7 @@ export default function NewHireCheckInSurveysPage() {
             ),
             faqPageJsonLd([...config.faqs]),
           ]}
-        />
-      ) : null}
+      />
       <ScreeningWorkflowPage config={config} />
     </>
   );

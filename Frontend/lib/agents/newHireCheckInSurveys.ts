@@ -209,6 +209,7 @@ export const NEW_HIRE_CHECK_IN_SURVEYS: ScreeningWorkflowConfig = {
     subhead: "Book a Huntlo workflow discussion.",
   },
   relatedLinks: [
+    { label: "AI Voice Recruiter", href: "/ai-voice-recruiter" },
     { label: "AI Retention Agents", href: "/solutions/ai-retention-agents" },
     {
       label: "Workforce Feedback",

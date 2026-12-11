@@ -6,39 +6,39 @@ import { LandingFooter } from "@/components/landing/LandingFooter";
 import { LandingNav } from "@/components/landing/LandingNav";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { COMPARISON_HUB_ENTRIES } from "@/lib/comparisons";
-import { breadcrumbJsonLd, collectionPageJsonLd } from "@/lib/jsonLd";
+import { collectionPageGraphJsonLd } from "@/lib/jsonLd";
 import { absoluteUrl, buildPageMetadata, OG_IMAGES } from "@/lib/siteMetadata";
 
 const PAGE_PATH = "/compare";
-const title = "Compare Huntlo Voice AI vs Recruiting Platforms";
+const title = "Huntlo vs Voice AI & AI Recruiting Platforms (2026)";
 const description =
-  "Compare Huntlo AI voice agents with recruiting platforms. See screening calls, transcripts, Hindi and English support, and recruiter-in-charge workflows.";
+  "Compare Huntlo with Hunar.ai, Bolna, Blue Machines, HeyMilo, Paradox, hireEZ and 25+ others on voice screening, languages, workflows and pricing.";
 
 export const metadata: Metadata = buildPageMetadata({
   title,
   description,
   ogImage: OG_IMAGES.compareHub,
-  ogImageAlt: "Compare Huntlo Voice AI vs recruiting platforms",
+  ogImageAlt: "Huntlo vs Voice AI & AI Recruiting Platforms (2026)",
   path: PAGE_PATH,
 });
 
 export default function CompareIndexPage() {
   const pageUrl = absoluteUrl(PAGE_PATH);
-  const breadcrumbItems = [
-    { name: "Home", href: "/" },
-    { name: "Compare", href: PAGE_PATH },
-  ];
 
   const jsonLdBlocks = [
-    breadcrumbJsonLd(breadcrumbItems),
-    collectionPageJsonLd({
+    collectionPageGraphJsonLd({
+      pageId: "https://www.huntlo.ai/compare#webpage",
+      url: pageUrl,
       name: title,
       description,
-      url: pageUrl,
       items: COMPARISON_HUB_ENTRIES.map((entry) => ({
-        name: `Huntlo AI vs ${entry.name}`,
-        href: entry.href,
+        name: `Huntlo vs ${entry.name}`,
+        url: absoluteUrl(entry.href),
       })),
+      breadcrumbs: [
+        { name: "Home", item: absoluteUrl("/") },
+        { name: title, item: pageUrl },
+      ],
     }),
   ];
 

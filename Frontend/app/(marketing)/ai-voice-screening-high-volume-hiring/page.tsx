@@ -8,7 +8,7 @@ import {
   AI_VOICE_SCREENING_HIGH_VOLUME_HIRING_SEO,
   aiVoiceScreeningHighVolumeHiringMetadata,
 } from "@/lib/aiVoiceScreeningHighVolumeHiring";
-import { breadcrumbJsonLd, faqPageJsonLd, featureSoftwareApplicationJsonLd, webPageJsonLd } from "@/lib/jsonLd";
+import { breadcrumbJsonLd, faqPageJsonLd, featureSoftwareApplicationJsonLd, schemaDisplayName, webPageJsonLd } from "@/lib/jsonLd";
 import { absoluteUrl, OG_IMAGES } from "@/lib/siteMetadata";
 
 export const metadata: Metadata = aiVoiceScreeningHighVolumeHiringMetadata();
@@ -21,10 +21,10 @@ export default function AiVoiceScreeningHighVolumeHiringRoutePage() {
       <JsonLd
         data={[
           webPageJsonLd({
-            name: AI_VOICE_SCREENING_HIGH_VOLUME_HIRING_SEO.title,
+            name: schemaDisplayName(AI_VOICE_SCREENING_HIGH_VOLUME_HIRING_SEO.title),
             description: AI_VOICE_SCREENING_HIGH_VOLUME_HIRING_SEO.description,
             url: pageUrl,
-            primaryImageOfPage: OG_IMAGES.platform,
+            primaryImageOfPage: OG_IMAGES.aiVoiceScreeningHighVolumeHiring,
             aboutName: "AI Voice Screening for High-Volume Hiring",
             mainEntityName: "Huntlo AI Voice Screening for High-Volume Hiring",
             aboutSoftware: true,

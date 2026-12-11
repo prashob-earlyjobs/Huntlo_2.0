@@ -13,9 +13,9 @@ export const WORKFORCE_AVAILABILITY_REFRESH_CAPABILITY_STATUS: CapabilityStatus 
   "planned";
 
 export const WORKFORCE_AVAILABILITY_REFRESH_SEO = {
-  title: "Workforce Availability Refresh | AI Voice Workflows | Huntlo",
+  title: "Workforce Availability Refresh by Voice | Huntlo",
   description:
-    "Explore availability and preference updates with Huntlo AI voice workflows. See practical use cases, human-reviewed outcomes and a clear path from conversation to action.",
+    "AI voice calls that refresh worker availability and preferences, then record updates for staffing and operations teams.",
 } as const;
 
 export function workforceAvailabilityRefreshMetadata(): Metadata {
@@ -24,7 +24,8 @@ export function workforceAvailabilityRefreshMetadata(): Metadata {
     description: WORKFORCE_AVAILABILITY_REFRESH_SEO.description,
     ogTitle: WORKFORCE_AVAILABILITY_REFRESH_SEO.title,
     ogDescription: WORKFORCE_AVAILABILITY_REFRESH_SEO.description,
-    ogImage: OG_IMAGES.platform,
+    ogImage: OG_IMAGES.agentsWorkforceAvailabilityRefresh,
+    ogImageAlt: "Workforce Availability Refresh by Voice — Huntlo",
     path: WORKFORCE_AVAILABILITY_REFRESH_PATH,
   });
 
@@ -58,7 +59,7 @@ export const WORKFORCE_AVAILABILITY_REFRESH: ScreeningWorkflowConfig = {
     },
   ],
   hero: {
-    h1: "Workforce Availability Refresh That Moves Work Forward",
+    h1: "Workforce Availability Refresh by Voice",
     answerFirst:
       "Older talent records no longer reflect people's circumstances. Huntlo helps teams organise relevant voice conversations, capture structured answers and direct the result to the right person. Move beyond repeated calls toward clear, reviewable actions.",
     primaryCta: { label: "Explore the Workflow", href: "#workflow" },

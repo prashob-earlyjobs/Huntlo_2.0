@@ -4,34 +4,28 @@ import { ScreeningWorkflowPage } from "@/components/landing/agents/screening-wor
 import { JsonLd } from "@/components/seo/JsonLd";
 import {
   JOINING_CONFIRMATION,
-  JOINING_CONFIRMATION_CAPABILITY_STATUS,
   JOINING_CONFIRMATION_SEO,
   joiningConfirmationMetadata,
   joiningConfirmationPageUrl,
 } from "@/lib/agents/joiningConfirmation";
-import { isIndexableCapability } from "@/lib/agents/types";
-import { breadcrumbJsonLd, faqPageJsonLd, webPageJsonLd } from "@/lib/jsonLd";
+import { breadcrumbJsonLd, faqPageJsonLd, schemaDisplayName, webPageJsonLd } from "@/lib/jsonLd";
 import { OG_IMAGES } from "@/lib/siteMetadata";
 
 export const metadata: Metadata = joiningConfirmationMetadata();
 
 export default function JoiningConfirmationPage() {
   const pageUrl = joiningConfirmationPageUrl();
-  const indexable = isIndexableCapability(
-    JOINING_CONFIRMATION_CAPABILITY_STATUS
-  );
   const config = JOINING_CONFIRMATION;
 
   return (
     <>
-      {indexable ? (
-        <JsonLd
+      <JsonLd
           data={[
             webPageJsonLd({
-              name: JOINING_CONFIRMATION_SEO.title,
+              name: schemaDisplayName(JOINING_CONFIRMATION_SEO.title),
               description: JOINING_CONFIRMATION_SEO.description,
               url: pageUrl,
-              primaryImageOfPage: OG_IMAGES.platform,
+              primaryImageOfPage: OG_IMAGES.agentsJoiningConfirmation,
               aboutName: "Joining Confirmation",
               mainEntityName: "Huntlo Joining Confirmation",
             }),
@@ -43,8 +37,7 @@ export default function JoiningConfirmationPage() {
             ),
             faqPageJsonLd([...config.faqs]),
           ]}
-        />
-      ) : null}
+      />
       <ScreeningWorkflowPage config={config} />
     </>
   );

@@ -37,6 +37,7 @@ export function homeOrganizationSoftwareGraphJsonLd() {
         sameAs: [
           "https://www.linkedin.com/company/huntlo-ai",
           "https://www.instagram.com/huntlo.ai/",
+          "https://www.youtube.com/@Huntlo-ai",
         ],
       },
       {
@@ -366,6 +367,76 @@ export function articleGraphJsonLd({
   };
 }
 
+export type PricingPlansGraphInput = {
+  pageId: string;
+  url: string;
+  name: string;
+  description: string;
+  breadcrumbs: { name: string; item: string }[];
+};
+
+/** WebPage + SoftwareApplication offers + BreadcrumbList graph for pricing. */
+export function pricingPlansGraphJsonLd({
+  pageId,
+  url,
+  name,
+  description,
+  breadcrumbs,
+}: PricingPlansGraphInput) {
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": pageId,
+        url,
+        name,
+        description,
+        isPartOf: { "@id": "https://www.huntlo.ai/#website" },
+        publisher: { "@id": "https://www.huntlo.ai/#organization" },
+      },
+      {
+        "@type": "SoftwareApplication",
+        name: "Huntlo",
+        applicationCategory: "BusinessApplication",
+        operatingSystem: "Web",
+        description,
+        url,
+        publisher: { "@id": "https://www.huntlo.ai/#organization" },
+        offers: [
+          {
+            "@type": "Offer",
+            name: "Free trial",
+            price: "0",
+            priceCurrency: "USD",
+          },
+          {
+            "@type": "Offer",
+            name: "Growth",
+            price: "99",
+            priceCurrency: "USD",
+            description: "Billed monthly",
+          },
+          {
+            "@type": "Offer",
+            name: "Enterprise",
+            description: "Custom pricing",
+          },
+        ],
+      },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: breadcrumbs.map((crumb, index) => ({
+          "@type": "ListItem",
+          position: index + 1,
+          name: crumb.name,
+          item: crumb.item,
+        })),
+      },
+    ],
+  };
+}
+
 export type VoiceOfferGraphInput = VoiceProductGraphInput;
 
 /** WebPage + Offer + BreadcrumbList graph for pricing. */
@@ -447,13 +518,34 @@ export function aboutPageGraphJsonLd({
         url: "https://www.huntlo.ai/",
         logo: "https://www.huntlo.ai/huntlologo.png",
         description,
+        legalName: "Victa EarlyJobs Technologies Private Limited",
         parentOrganization: {
           "@type": "Organization",
           name: "Victa EarlyJobs Technologies Pvt Ltd",
         },
+        founder: [
+          {
+            "@type": "Person",
+            name: "Saurav Kumar",
+            sameAs: "https://www.linkedin.com/in/mesauravkumar",
+          },
+          {
+            "@type": "Person",
+            name: "Ravi Prakash Kumar",
+            sameAs: "https://www.linkedin.com/in/raviprakashkumar",
+          },
+          {
+            "@type": "Person",
+            name: "Surbhi Rani",
+            sameAs: "https://www.linkedin.com/in/thesurbhirani",
+          },
+        ],
         address: {
           "@type": "PostalAddress",
+          streetAddress: "53, HustleHub, 5th Cross, 4th Block, Koramangala",
           addressLocality: "Bengaluru",
+          addressRegion: "Karnataka",
+          postalCode: "560034",
           addressCountry: "IN",
         },
         sameAs: [
@@ -588,7 +680,7 @@ export function faqPageJsonLd(items: FaqSchemaItem[]) {
   return {
     "@context": "https://schema.org",
     "@type": "FAQPage",
-    publisher: HUNTLO_ORG,
+    publisher: { "@id": "https://www.huntlo.ai/#organization" },
     mainEntity: items.map((item) => ({
       "@type": "Question",
       name: item.question,
