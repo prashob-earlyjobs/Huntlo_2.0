@@ -41,7 +41,7 @@ export default function DemoPage() {
         title={DEMO_H1}
         description={page.description}
         aiAskTopic="booking a Huntlo AI voice agent demo"
-        aiAskPrompt={`Explain how to book a Huntlo AI voice agent demo at ${SITE_URL}/demo: what candidates hear in Hindi and English screening calls, the 7-day free trial, and what recruiters control.`}
+        aiAskPrompt={`Explain how to book a Huntlo AI voice agent demo at ${SITE_URL}/demo: what candidates hear in Hindi, English and regional language screening calls, the 7-day free trial, and what recruiters control.`}
       >
         <DemoPageContent />
       </MarketingPageShell>

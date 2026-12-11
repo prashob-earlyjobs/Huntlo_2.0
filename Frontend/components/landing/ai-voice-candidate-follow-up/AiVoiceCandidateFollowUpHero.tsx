@@ -30,7 +30,7 @@ export function AiVoiceCandidateFollowUpHero({
             India Market
           </p>
           <h1 className="mt-5 max-w-xl text-[2rem] font-bold leading-[1.1] tracking-tight text-[#141b2b] sm:text-[2.45rem] md:text-[3.1rem] lg:text-[3.3rem]">
-            AI candidate follow-up calls in Hindi &amp; English
+            AI candidate follow-up calls in Hindi, English and regional languages
           </h1>
           <p className="mt-6 max-w-xl text-base leading-relaxed text-[#434654] md:text-lg">
             Re-engage candidates with AI voice follow-up calls in Hindi, English and

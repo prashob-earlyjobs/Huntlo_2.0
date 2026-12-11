@@ -26,7 +26,7 @@ export default function HrCoordinationPage() {
             serviceType: "AI HR Coordination with Voice Agents",
             breadcrumbs: [
               { name: "Home", item: "https://www.huntlo.ai/" },
-              { name: "Solutions", item: "https://www.huntlo.ai/solutions" },
+              { name: "Solutions", item: "https://www.huntlo.ai/solutions/ai-hiring-agents" },
               {
                 name: "HR Coordination",
                 item: "https://www.huntlo.ai/solutions/hr-coordination",

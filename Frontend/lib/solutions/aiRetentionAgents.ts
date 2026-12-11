@@ -102,11 +102,6 @@ export const AI_RETENTION_AGENTS: PlatformModuleConfig = {
         "AI Retention Agents support AI employee retention with structured employee check-in calls. Teams can hear concerns, capture feedback and route them to authorised HR reviewers, without pretending AI can predict resignations or guarantee attrition reduction.",
     },
     {
-      question: "Does the website include a live voice demo?",
-      answer:
-        "No. The website shows visual workflows and offers a way to request a product demonstration.",
-    },
-    {
       question: "Can this replace a human recruiter or HR team?",
       answer:
         "Huntlo is positioned to support routine workflows and information organisation; consequential decisions and sensitive follow-ups require appropriate human oversight.",

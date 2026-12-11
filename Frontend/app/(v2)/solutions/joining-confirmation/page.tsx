@@ -37,7 +37,7 @@ export default function SolutionsJoiningConfirmationPage() {
                 { name: "Home", item: absoluteUrl("/") },
                 { name: "Solutions", item: absoluteUrl("/solutions/ai-onboarding-agents") },
                 {
-                  name: "AI Joining Confirmation Calls for New Hires",
+                  name: "Joining Confirmation",
                   item: pageUrl,
                 },
               ],

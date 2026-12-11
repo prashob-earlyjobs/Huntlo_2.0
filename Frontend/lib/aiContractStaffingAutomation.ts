@@ -5,7 +5,7 @@ export const AI_CONTRACT_STAFFING_AUTOMATION_PATH = "/us/ai-contract-staffing-au
 export const AI_CONTRACT_STAFFING_AUTOMATION_SEO = {
   title: "AI Contract Staffing Automation with Voice Agents | Huntlo",
   description:
-    "US-focused AI contract staffing automation where voice agents handle screening and follow-ups while recruiters approve every step.",
+    "Support US contract staffing with Huntlo voice agents that screen contractors and follow up, while recruiters approve placement steps.",
 } as const;
 
 export function aiContractStaffingAutomationMetadata() {

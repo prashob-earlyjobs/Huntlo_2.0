@@ -5,7 +5,7 @@ export const AI_SCREENING_AGENT_PATH = "/ai-screening-agent";
 export const AI_SCREENING_AGENT_SEO = {
   title: "AI Screening Agent for Phone Screens | Huntlo",
   description:
-    "Huntlo's AI screening agent calls applicants, asks role-specific questions, checks availability and pay, then scores and shortlists with transcripts.",
+    "Deploy Huntlo's AI screening agent to run phone screens, score applicants against role criteria and hand recruiters a transcript-backed shortlist.",
 } as const;
 
 export function aiScreeningAgentMetadata() {

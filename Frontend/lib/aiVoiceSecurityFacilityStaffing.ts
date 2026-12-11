@@ -6,7 +6,7 @@ export const AI_VOICE_SECURITY_FACILITY_STAFFING_PATH =
 export const AI_VOICE_SECURITY_FACILITY_STAFFING_SEO = {
   title: "AI Voice Screening for Security & Facilities | Huntlo",
   description:
-    "Screen security and facilities candidates with AI voice calls in Hindi and English that check shifts, location and experience.",
+    "Screen security and facilities candidates with AI voice calls in Hindi, English and regional languages that check shifts, location and experience.",
 } as const;
 
 export function aiVoiceSecurityFacilityStaffingMetadata() {

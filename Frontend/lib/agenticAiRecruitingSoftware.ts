@@ -5,7 +5,7 @@ export const AGENTIC_AI_RECRUITING_SOFTWARE_PATH = "/us/agentic-ai-recruiting-so
 export const AGENTIC_AI_RECRUITING_SOFTWARE_SEO = {
   title: "Agentic AI Recruiting Software with Voice Agents | Huntlo",
   description:
-    "US-focused agentic AI recruiting software where voice agents handle screening and follow-ups while recruiters approve every step.",
+    "US teams can use Huntlo agentic AI recruiting software, where voice agents screen and follow up under recruiter approval.",
 } as const;
 
 export function agenticAiRecruitingSoftwareMetadata() {

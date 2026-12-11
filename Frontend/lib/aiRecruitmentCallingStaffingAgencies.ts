@@ -6,7 +6,7 @@ export const AI_RECRUITMENT_CALLING_STAFFING_AGENCIES_PATH =
 export const AI_RECRUITMENT_CALLING_STAFFING_AGENCIES_SEO = {
   title: "AI Recruitment Calling System for India | Huntlo",
   description:
-    "Run high-volume recruitment calls with AI voice agents in Hindi and English. Transcripts and recruiter review built in.",
+    "Run high-volume recruitment calls with AI voice agents in Hindi, English and regional languages. Transcripts and recruiter review built in.",
 } as const;
 
 export function aiRecruitmentCallingStaffingAgenciesMetadata() {

@@ -23,7 +23,7 @@ export default function AiVoiceBpoRecruitmentRoutePage() {
             description: AI_VOICE_BPO_RECRUITMENT_SEO.description,
             serviceType: "BPO recruitment",
             areaServed: "India",
-            availableLanguage: ["en", "hi"],
+            availableLanguage: ["en", "hi", "regional languages"],
             breadcrumbs: [
               { name: "Home", item: "https://www.huntlo.ai/" },
               { name: "India", item: "https://www.huntlo.ai/in/ai-recruiting-agent" },

@@ -29,7 +29,7 @@ export function AiHiringStory({ reduceMotion }: AiHiringStoryProps) {
               Hiring was never designed for modern work.
             </h2>
             <p className="mt-4 text-base leading-relaxed text-[#434654] md:text-lg">
-              Hiring became increasingly operational. It&apos;s becoming increasingly intelligent.
+              Hiring became increasingly operational. Voice agents now run the repeated candidate conversations.
             </p>
           </div>
 
@@ -66,8 +66,8 @@ export function AiHiringStory({ reduceMotion }: AiHiringStoryProps) {
               Introducing AI Hiring Infrastructure.
             </h2>
             <p className="mt-4 text-base leading-relaxed text-white/65 md:text-lg">
-              We believe hiring shouldn&apos;t feel like more software. Modern hiring should feel
-              intelligently connected.
+              Hiring should not feel like more software. Voice-agent infrastructure should keep
+              screening, scheduling and follow-ups on one candidate record.
             </p>
           </div>
 
@@ -107,7 +107,7 @@ export function AiHiringStory({ reduceMotion }: AiHiringStoryProps) {
               </div>
             </div>
           </div>
-          <p className="mt-8 text-lg font-semibold text-white">Everything intelligently connected.</p>
+          <p className="mt-8 text-lg font-semibold text-white">Voice conversations, transcripts and recruiter review stay connected.</p>
         </div>
       </section>
 

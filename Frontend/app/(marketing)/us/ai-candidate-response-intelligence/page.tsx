@@ -30,7 +30,7 @@ export default function AiCandidateResponseIntelligenceRoutePage() {
             areaServed: "United States",
             breadcrumbs: [
               { name: "Home", item: absoluteUrl("/") },
-              { name: "United States", item: absoluteUrl("/us") },
+              { name: "United States", item: absoluteUrl("/") },
               { name: schemaName, item: pageUrl },
             ],
           }),

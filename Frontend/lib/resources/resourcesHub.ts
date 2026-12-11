@@ -30,7 +30,7 @@ export const RESOURCES_HUB: PlatformModuleConfig = {
     "When playbooks, FAQs, capability notes and comparison pages sit in different places, hiring teams spend more time reconstructing where to start than moving evaluation forward. A clearer resources hub keeps the purpose of each guide, what it covers and the next responsible action visible — without inventing performance metrics.",
   answerH2: "What is Resources Hub?",
   answerBody:
-    "Resources Hub is presented here as a navigation hub for relevant Huntlo workflows. Exact operational capabilities must match the live product and be confirmed before publishing.",
+    "The resources hub collects Huntlo guides, FAQs and capability pages so hiring teams can find voice AI workflows, comparisons and product information in one place.",
   answerNote:
     "Featured links point to existing first-party pages. Case studies appear only when verified; this hub does not invent customer stories.",
   howStages: [

@@ -6,7 +6,7 @@ export const RECRUITMENT_AGENCY_AUTOMATION_PATH =
 export const RECRUITMENT_AGENCY_AUTOMATION_SEO = {
   title: "Recruitment Agency Automation with Voice Agents | Huntlo",
   description:
-    "US-focused recruitment agency automation where voice agents handle screening and follow-ups while recruiters approve every step.",
+    "Automate US recruitment agency desks with Huntlo voice agents for candidate screening and follow-up, while recruiters keep client handoffs.",
 } as const;
 
 export function RecruitmentAgencyAutomationMetadata() {

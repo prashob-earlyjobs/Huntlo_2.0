@@ -4,6 +4,7 @@ import type { ReactNode } from "react";
 
 import { CostPerHireCalculator } from "@/components/landing/tools/CostPerHireCalculator";
 import { RoiCalculator } from "@/components/landing/tools/RoiCalculator";
+import { VoiceScreeningCostCalculator } from "@/components/landing/tools/VoiceScreeningCostCalculator";
 import { ToolPage } from "@/components/landing/tools/ToolPage";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { faqPageJsonLd, schemaDisplayName, voiceProductGraphJsonLd } from "@/lib/jsonLd";
@@ -25,6 +26,7 @@ type PageProps = {
 const CALCULATORS: Record<ToolSlug, () => ReactNode> = {
   "cost-per-hire-calculator": () => <CostPerHireCalculator />,
   "recruitment-automation-roi-calculator": () => <RoiCalculator />,
+  "voice-screening-cost-calculator": () => <VoiceScreeningCostCalculator />,
 };
 
 export const dynamicParams = false;

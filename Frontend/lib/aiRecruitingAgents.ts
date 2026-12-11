@@ -5,7 +5,7 @@ export const AI_RECRUITING_AGENTS_PATH = "/us/ai-recruiting-agents";
 export const AI_RECRUITING_AGENTS_SEO = {
   title: "AI Recruiting Agents with Voice Agents | Huntlo",
   description:
-    "US-focused AI recruiting agents where voice agents handle screening and follow-ups while recruiters approve every step.",
+    "US hiring teams can deploy Huntlo AI recruiting agents that screen and follow up by voice, with recruiters approving every step.",
 } as const;
 
 export function aiRecruitingAgentsMetadata() {

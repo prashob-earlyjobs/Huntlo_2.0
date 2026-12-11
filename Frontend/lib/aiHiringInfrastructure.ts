@@ -55,14 +55,14 @@ export const AI_HIRING_GEO = {
 export const HERO_FLOW = [
   "People",
   "AI",
-  "Hiring Intelligence",
-  "Candidate Discovery",
-  "Candidate Context",
-  "Conversation Intelligence",
-  "Hiring Confidence",
-  "Workflow Intelligence",
-  "Hiring Momentum",
-  "Hiring Outcomes",
+  "Voice agents",
+  "Candidate screening",
+  "Candidate context",
+  "Conversation transcripts",
+  "Recruiter review",
+  "Scheduling",
+  "Follow-ups",
+  "Hiring outcomes",
   "Huntlo",
 ] as const;
 
@@ -87,30 +87,30 @@ export const FEELS_LIKE_SOFTWARE = [
 ] as const;
 
 export const FEELS_LIKE_INTELLIGENCE = [
-  "Candidate Discovery",
-  "Talent Intelligence",
+  "Voice screening",
+  "Candidate context",
   "Human + AI Hiring",
-  "Workflow Intelligence",
-  "Hiring Confidence",
-  "Hiring Outcomes",
+  "Shared workflows",
+  "Recruiter review",
+  "Hiring outcomes",
 ] as const;
 
 export const HUMAN_AI_EQUATION = [
-  "Human Intelligence",
-  "AI Intelligence",
-  "Hiring Intelligence",
-  "Business Alignment",
-  "Workflow Intelligence",
+  "Human judgment",
+  "Voice agents",
+  "Candidate context",
+  "Business alignment",
+  "Shared workflows",
 ] as const;
 
 export const AGENTIC_FLOW = [
-  "Candidates discovered",
-  "Hiring intent understood",
-  "Candidate conversations begin",
-  "Hiring momentum maintained",
-  "Workflows intelligently coordinated",
-  "Hiring confidence continuously improves",
-  "Better hiring outcomes",
+  "Candidates are called",
+  "Screening answers are captured",
+  "Transcripts reach recruiters",
+  "Interviews are scheduled",
+  "Follow-ups stay on the record",
+  "Recruiters review exceptions",
+  "Hiring decisions stay human",
 ] as const;
 
 export const AGENTIC_MANAGES = [
@@ -122,79 +122,79 @@ export const AGENTIC_MANAGES = [
 ] as const;
 
 export const AI_AGENTS = [
-  "AI Discovery Agents",
-  "AI Conversation Agents",
-  "AI Workflow Agents",
+  "AI Voice Recruiter",
+  "AI Screening calls",
+  "Interview scheduling calls",
   "AI Hiring Agents",
-  "AI Intelligence Agents",
-  "Hiring Outcomes",
+  "Onboarding and retention calls",
+  "Hiring outcomes",
 ] as const;
 
 export const DISCOVERY_IMPROVES = [
-  "Hiring velocity",
-  "Talent quality",
-  "Recruiter productivity",
-  "Hiring confidence",
-  "Business outcomes",
+  "Voice screening coverage",
+  "Transcript review",
+  "Recruiter handoff",
+  "Interview scheduling",
+  "Follow-up continuity",
 ] as const;
 
 export const LEARNING_LOOP = [
-  "Candidate Context",
-  "Business Priorities",
-  "Hiring Confidence",
-  "Workflow Intelligence",
-  "Candidate Experiences",
-  "Business Outcomes",
-  "Hiring Outcomes",
+  "Call outcomes",
+  "Business priorities",
+  "Recruiter review",
+  "Shared workflows",
+  "Candidate experience",
+  "Business outcomes",
+  "Hiring outcomes",
 ] as const;
 
 export const BENTO_CARDS = [
   {
-    title: "Candidate Discovery",
-    description: "Discover exceptional talent intelligently.",
-    href: "/candidate-sourcing",
+    title: "AI Voice Recruiter",
+    description: "Call and screen applicants, then hand transcripts to recruiters.",
+    href: "/ai-voice-recruiter",
     span: "md:col-span-2",
   },
   {
-    title: "Talent Intelligence",
-    description: "Understand talent continuously.",
-    href: "/talent-intelligence",
+    title: "Voice AI platform",
+    description: "Voice infrastructure for hiring and HR conversations.",
+    href: "/platform/voice-ai",
     span: "",
   },
   {
-    title: "Conversation Intelligence",
-    description: "Create meaningful candidate experiences.",
-    href: "/candidate-engagement",
+    title: "Candidate screening",
+    description: "Phone screens with role questions, scores and transcripts.",
+    href: "/screening",
     span: "",
   },
   {
-    title: "Workflow Intelligence",
-    description: "Move hiring intelligently.",
-    href: "/workflow-orchestration",
+    title: "Interview scheduling",
+    description: "Voice confirmation and reminder calls around booked interviews.",
+    href: "/interview-scheduling",
     span: "md:col-span-2",
   },
   {
-    title: "Hiring Confidence",
-    description: "Improve hiring decisions.",
-    href: "/screening-engine",
+    title: "Follow-up automation",
+    description: "Voice, WhatsApp and email follow-ups that keep candidates moving.",
+    href: "/follow-up-automation",
     span: "",
   },
   {
     title: "AI Recruiting Agents",
-    description: "Human + AI hiring.",
+    description: "Voice, sourcing and scheduling agents under recruiter rules.",
     href: "/recruiting-agents",
     span: "",
   },
   {
-    title: "Agentic Hiring",
-    description: "Intelligent hiring orchestration.",
-    href: "/agentic-hiring",
+    title: "AI Hiring Agents",
+    description: "Hiring conversations that qualify applicants and book interviews.",
+    href: "/solutions/ai-hiring-agents",
     span: "md:col-span-2",
   },
   {
-    title: "Hiring Outcomes",
-    description: "Built around business outcomes.",
-    href: "/huntlo360",
+    title: "Onboarding and retention",
+    description: "Joining confirmation and employee check-in calls with HR review.",
+    href: "/solutions/ai-onboarding-agents",
     span: "md:col-span-2",
   },
 ] as const;
@@ -231,7 +231,7 @@ export const FUTURE_NOT = [
 ] as const;
 
 export const FUTURE_YES = [
-  "Hiring Intelligence",
+  "Voice-agent hiring infrastructure",
   "Human + AI Hiring",
   "Agentic Hiring",
   "Better Hiring Outcomes",
@@ -246,7 +246,7 @@ export const AI_HIRING_FAQS = [
   {
     question: "How is it different from recruiting software?",
     answer:
-      "Most recruiting software solves one stage, so context is re-entered at every handoff. Hiring intelligence infrastructure keeps one shared record across sourcing, outreach, screening and scheduling, and lets AI agents act on it within recruiter-defined rules.",
+      "Most recruiting software solves one stage, so context is re-entered at every handoff. Voice-agent hiring infrastructure keeps one shared record across screening, scheduling and follow-ups, and lets AI agents act on it within recruiter-defined rules.",
   },
   {
     question: "Does Huntlo replace our ATS or CRM?",

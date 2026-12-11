@@ -110,7 +110,7 @@ export default async function SolutionPage({ params }: PageProps) {
 
   const breadcrumbTrail = [
     { name: "Home", href: "/" },
-    { name: "Solutions", href: "/solutions" },
+    { name: "Solutions", href: "/solutions/ai-hiring-agents" },
     { name: page.breadcrumb, href: path },
   ];
 
@@ -127,7 +127,7 @@ export default async function SolutionPage({ params }: PageProps) {
           serviceType,
           breadcrumbs: [
             { name: "Home", item: absoluteUrl("/") },
-            { name: "Solutions", item: absoluteUrl("/solutions") },
+            { name: "Solutions", item: absoluteUrl("/solutions/ai-hiring-agents") },
             { name: schemaName, item: pageUrl },
           ],
         }),

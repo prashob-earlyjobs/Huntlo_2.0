@@ -1,11 +1,11 @@
 const DELIVERS = [
-  "Agentic AI candidate sourcing across millions of profiles",
-  "Autonomous outreach via Email, WhatsApp, and LinkedIn workflows",
+  "AI voice agents that call, screen, schedule and follow up with candidates",
+  "Screening, scheduling and follow-up conversations with transcripts for recruiter review",
   "AI Voice Recruiter for candidate screening and qualification",
-  "Automated interview scheduling and follow-ups",
-  "Candidate enrichment and contact discovery",
+  "Interview scheduling, reminders and joining confirmation calls",
+  "Onboarding and employee check-in conversations with human handoff",
   "Collaborative hiring workflows for recruiters and hiring managers",
-  "Access to experienced recruiters across key hiring markets",
+  "Integrations that keep call outcomes available beside existing hiring tools",
   "Analytics, pipeline tracking, and hiring performance insights",
 ];
 
@@ -25,27 +25,23 @@ export function AboutPageContent() {
       <p>
         Huntlo builds AI voice agents that call, screen, schedule and follow up with candidates and
         employees, so recruiters stay in charge. After seeing firsthand how broken manual recruiting
-        processes were, we built Huntlo to give every hiring organization AI agents that source,
-        engage, screen, and schedule, with recruiters making the decisions.
+        processes were, we built Huntlo to give every hiring organization AI voice agents that handle
+        repetitive conversations, with recruiters making the decisions.
       </p>
       <p>
-        Instead of relying on job postings and manual sourcing, Huntlo proactively discovers,
-        engages, and qualifies talent through agentic AI workflows. Recruiters describe roles in
-        natural language, and Huntlo&apos;s AI searches 50+ platforms, runs autonomous outreach
-        across email and WhatsApp, conducts AI voice screenings, schedules interviews, and manages
-        hiring pipelines from one unified system. Huntlo also connects teams with experienced
-        recruiters when human expertise is needed, helping organizations scale hiring faster across
-        India, the US, the UK, the Middle East, and global markets.
+        Huntlo AI voice agents call candidates in Hindi, English and regional languages, capture
+        transcripts, and hand structured outcomes to recruiters. Teams can screen applicants,
+        schedule interviews, confirm joining details and follow up with employees, while recruiters
+        review the conversation record and approve every consequential hiring decision.
       </p>
 
       <section className="landing-legal-section">
         <h2>Why We Built Huntlo</h2>
         <p>
-          Recruiting teams were drowning in manual work — Boolean searches, copy-paste outreach,
-          missed follow-ups, and scheduling back-and-forth. Point-solution tools solved one step but
-          created tool sprawl. ATS platforms tracked applicants but didn&apos;t source passive
-          talent. We believed the answer was agentic AI: autonomous agents that run the full outbound
-          hiring workflow so recruiters can focus on relationships and hiring decisions.
+          Recruiting teams were spending too much time on repeated phone screens, missed follow-ups
+          and scheduling back-and-forth. Point-solution tools solved one step but left conversation
+          records scattered. We built Huntlo so voice agents can run those repetitive hiring
+          conversations, while recruiters stay responsible for relationships and hiring decisions.
         </p>
       </section>
 
@@ -106,13 +102,12 @@ export function AboutPageContent() {
       <section className="landing-legal-section">
         <h2>Our Mission</h2>
         <p>
-          To help organizations hire faster, reduce recruitment costs, and eliminate repetitive
-          recruiting tasks through autonomous AI agents—allowing recruiters and hiring managers to
-          focus on building relationships and making better hiring decisions.
+          To help organizations hire with clearer conversation records, reduce repetitive recruiting
+          work, and keep recruiters in charge of every hiring decision.
         </p>
         <p>
-          Huntlo is building the future of recruiting where sourcing, outreach, screening, and
-          scheduling happen automatically, while humans focus on hiring the right talent.
+          Huntlo is building voice AI infrastructure for hiring and HR, where screening, scheduling
+          and follow-up calls happen with transcripts, while humans focus on hiring the right talent.
         </p>
       </section>
     </div>

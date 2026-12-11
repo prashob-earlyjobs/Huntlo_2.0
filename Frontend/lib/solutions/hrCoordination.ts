@@ -16,7 +16,7 @@ export const HR_COORDINATION: PlatformModuleConfig = {
   seo: HR_COORDINATION_SEO,
   breadcrumbs: [
     { name: "Home", href: V2_HOME_PATH },
-    { name: "Solutions", href: "/solutions" },
+    { name: "Solutions", href: "/solutions/ai-hiring-agents" },
     { name: "HR Coordination", href: HR_COORDINATION_PATH },
   ],
   eyebrow: "Huntlo · AI HR Coordination",

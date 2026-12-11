@@ -32,7 +32,7 @@ export const CANDIDATE_SOURCING: PlatformModuleConfig = {
     "When role requirements, candidate discovery and outreach sit in different tools, talent teams spend more time reconstructing why a profile was shortlisted than moving the conversation forward. A clearer sourcing workflow keeps the search purpose, the evidence captured, and the next responsible action visible — without inventing performance metrics.",
   answerH2: "What is AI Sourcing?",
   answerBody:
-    "AI Sourcing is presented here as a candidate discovery and shortlisting capability. Exact operational capabilities must match the live product and be confirmed before publishing.",
+    "AI Sourcing helps teams move from role requirements to candidate discovery, focused shortlists and voice-first engagement, with recruiters reviewing relevance before outreach.",
   answerNote:
     "Verified first-party sourcing context remains available on the AI Sourcing capability page. This module page focuses on the workflow from role definition to engagement handoff.",
   howStages: [
@@ -129,7 +129,7 @@ export function candidateSourcingMetadata() {
     path: CANDIDATE_SOURCING_PATH,
     ogImage: OG_IMAGES.solutionsCandidateSourcing,
     ogImageAlt: "AI Candidate Sourcing with Voice Outreach — Huntlo",
-    canonical: "https://www.huntlo.ai/candidate-sourcing",
+    canonical: "https://www.huntlo.ai/platform/ai-sourcing",
   });
 }
 

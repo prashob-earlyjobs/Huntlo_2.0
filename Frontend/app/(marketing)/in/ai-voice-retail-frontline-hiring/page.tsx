@@ -29,7 +29,7 @@ export default function AiVoiceRetailFrontlineHiringRoutePage() {
             description: AI_VOICE_RETAIL_FRONTLINE_HIRING_SEO.description,
             serviceType: "AI voice screening for retail frontline",
             areaServed: "India",
-            availableLanguage: ["en", "hi"],
+            availableLanguage: ["en", "hi", "regional languages"],
             breadcrumbs: [
               { name: "Home", item: absoluteUrl("/") },
               { name: "India", item: absoluteUrl("/in/ai-recruiting-agent") },

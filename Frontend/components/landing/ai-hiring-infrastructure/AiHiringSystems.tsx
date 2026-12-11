@@ -23,11 +23,11 @@ export function AiHiringSystems({ reduceMotion }: AiHiringSystemsProps) {
         <div className="mx-auto max-w-6xl">
           <div className="max-w-3xl">
             <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#0050cb]">
-              Candidate Discovery Intelligence
+              Voice screening infrastructure
             </p>
             <h2 className="mt-4 text-[1.5rem] font-bold leading-tight tracking-tight text-[#141b2b] md:text-[2rem]">
-              Future teams won&apos;t optimize candidate searches. They&apos;ll optimize talent
-              discovery.
+              Future teams will run screening, scheduling and follow-ups through voice agents,
+              with recruiters reviewing every outcome.
             </h2>
           </div>
 
@@ -44,28 +44,28 @@ export function AiHiringSystems({ reduceMotion }: AiHiringSystemsProps) {
 
           <div className="mt-8 flex flex-wrap gap-3">
             <Link
-              href="/candidate-sourcing"
+              href="/ai-voice-recruiter"
               className="text-sm font-semibold text-[#0050cb] underline-offset-4 hover:underline"
             >
-              Candidate Discovery
+              AI Voice Recruiter
             </Link>
             <span className="text-[#c3c6d6]" aria-hidden>
               ·
             </span>
             <Link
-              href="/people-scout"
+              href="/platform/voice-ai"
               className="text-sm font-semibold text-[#0050cb] underline-offset-4 hover:underline"
             >
-              People Scout
+              Voice AI platform
             </Link>
             <span className="text-[#c3c6d6]" aria-hidden>
               ·
             </span>
             <Link
-              href="/vibe-sourcing"
+              href="/screening"
               className="text-sm font-semibold text-[#0050cb] underline-offset-4 hover:underline"
             >
-              Vibe Sourcing
+              Candidate screening
             </Link>
           </div>
         </div>
@@ -94,7 +94,7 @@ export function AiHiringSystems({ reduceMotion }: AiHiringSystemsProps) {
               >
                 <div
                   className={`flex w-full items-center gap-3 rounded-xl border px-4 py-3 ${
-                    item === "Hiring Outcomes"
+                    item === "Hiring outcomes"
                       ? "border-[#0050cb]/50 bg-[#0050cb]/25"
                       : "border-white/12 bg-white/[0.05]"
                   }`}
@@ -123,13 +123,13 @@ export function AiHiringSystems({ reduceMotion }: AiHiringSystemsProps) {
         <div className="mx-auto max-w-6xl">
           <div className="max-w-3xl">
             <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#0050cb]">
-              Continuous intelligence
+              Voice conversation record
             </p>
             <h2 className="mt-4 text-[1.5rem] font-bold leading-tight tracking-tight text-[#141b2b] md:text-[2rem]">
-              Hiring intelligence never stops learning.
+              Every voice conversation stays available for recruiter review.
             </h2>
             <p className="mt-4 text-base leading-relaxed text-[#434654] md:text-lg">
-              Everything intelligently connected.
+              Transcripts, scores and next steps stay on the same candidate record.
             </p>
           </div>
 
@@ -232,10 +232,10 @@ export function AiHiringSystems({ reduceMotion }: AiHiringSystemsProps) {
         <div className="mx-auto max-w-6xl">
           <div className="max-w-3xl">
             <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#0050cb]">
-              One intelligence layer
+              Voice-agent hiring layer
             </p>
             <h2 className="mt-4 text-[1.5rem] font-bold leading-tight tracking-tight text-[#141b2b] md:text-[2rem]">
-              Infinite hiring possibilities.
+              Screening, scheduling and follow-ups in one infrastructure.
             </h2>
           </div>
 

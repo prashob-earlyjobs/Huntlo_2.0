@@ -27,6 +27,8 @@ export const LEARN_PAGE_OG_IMAGES: Record<string, (typeof OG_IMAGES)[keyof typeo
   "what-are-ai-recruiting-agents": OG_IMAGES.learnAiRecruitingAgents,
   "conversation-intelligence-recruitment": OG_IMAGES.learnConversationIntelligence,
   "ai-hiring-vs-ats": OG_IMAGES.learnAiHiringVsAts,
+  "what-is-voice-ai-recruiting": OG_IMAGES.learnWhatIsVoiceAiRecruiting,
+  "voice-ai-hiring-india": OG_IMAGES.learnVoiceAiHiringIndia,
 };
 
 export function learnPageOgImage(slug: string) {
@@ -2059,6 +2061,378 @@ export const LEARN_PAGES: LearnPage[] = [
     sources: [SOURCES.nycAedt],
     published: PUBLISHED,
     lastUpdated: PUBLISHED,
+  },
+  {
+    slug: "what-is-voice-ai-recruiting",
+    name: "Voice AI Recruiting",
+    title: "What Is Voice AI Recruiting?",
+    category: "Foundations",
+    summary:
+      "How AI phone agents call, screen, schedule and follow up with candidates while recruiters review transcripts and make hiring decisions.",
+    seo: {
+      title: "What Is Voice AI Recruiting? Definition | Huntlo",
+      description:
+        "Voice AI recruiting uses AI phone agents to call, screen, schedule and follow up with candidates, with recruiters reviewing transcripts.",
+      ogTitle: "What Is Voice AI Recruiting? Definition",
+      ogDescription:
+        "Voice AI recruiting uses AI phone agents to call, screen, schedule and follow up with candidates, with recruiters reviewing transcripts.",
+    },
+    author: LEARN_EDITORIAL_AUTHOR,
+    definedTerm: true,
+    definition:
+      "Voice AI recruiting is the use of AI phone agents to hold spoken conversations with candidates and employees during hiring and HR workflows. A voice agent can place a screening call, ask role questions, capture availability and pay expectations, schedule interviews, send reminders and follow up, then leave a transcript and structured summary for a recruiter. It is an industry practice rather than a formal standard. It works best when the team defines the questions, reviews the conversation record and keeps consequential hiring decisions with people.",
+    oversight:
+      "AI voice agents run the repetitive calls. Recruiters review transcripts and remain responsible for every consequential hiring decision.",
+    flow: {
+      label: "Call, capture, review",
+      kind: "sequence",
+      steps: [
+        { label: "Call", detail: "A voice agent phones the candidate" },
+        { label: "Capture", detail: "Answers, transcript and summary are recorded" },
+        { label: "Review", detail: "A recruiter checks the conversation" },
+        { label: "Decision", detail: "A person approves the next hiring step" },
+      ],
+    },
+    termStatus: {
+      industry:
+        "An industry term for AI systems that conduct recruiting conversations by phone, distinct from chatbots and from a human recruiter dialling each candidate.",
+      huntlo:
+        "Huntlo uses AI voice agents for screening, scheduling, joining confirmation and follow-up calls, with recruiters in charge. This guide explains the general concept.",
+    },
+    keyFacts: [
+      { label: "Type", value: "Recruitment technology practice" },
+      { label: "Term status", value: "Industry term, not a formal standard" },
+      { label: "Works on", value: "Phone conversations, transcripts and recruiter review" },
+      { label: "Used by", value: "Recruiters, talent acquisition teams and staffing agencies" },
+      { label: "Huntlo product", value: "AI voice agents for hiring and HR" },
+    ],
+    whyItMatters: {
+      title: "Why does voice AI recruiting matter?",
+      intro:
+        "High-volume hiring still depends on phone conversations. When every screen, reminder and follow-up waits for a recruiter to dial, candidates wait and conversation notes stay incomplete.",
+      points: [
+        {
+          icon: "call",
+          title: "Phone screens do not scale by hand",
+          body: "Recruiters cannot personally call every applicant for availability, notice period, pay expectations and role fit.",
+        },
+        {
+          icon: "description",
+          title: "Conversation records are often incomplete",
+          body: "Without a transcript and summary, later reviewers cannot see what was asked or what the candidate said.",
+        },
+        {
+          icon: "how_to_reg",
+          title: "Decisions still need a person",
+          body: "A completed call is not a hiring decision. Recruiters need the conversation record before anyone advances.",
+        },
+      ],
+    },
+    howItWorks: {
+      title: "How does voice AI recruiting work?",
+      intro:
+        "Most implementations follow a call workflow that ends with recruiter review rather than an automatic hire.",
+      steps: [
+        {
+          icon: "tune",
+          title: "Set the role criteria",
+          body: "Recruiters define the questions, screening criteria and what should be handed back for review.",
+        },
+        {
+          icon: "call",
+          title: "Place the voice call",
+          body: "The agent calls the candidate, introduces the purpose of the conversation and asks the approved questions.",
+        },
+        {
+          icon: "description",
+          title: "Capture the conversation",
+          body: "Answers, a transcript and a structured summary are stored so a recruiter can inspect the screen.",
+        },
+        {
+          icon: "how_to_reg",
+          title: "Hand off to a recruiter",
+          body: "The recruiter reviews the transcript, scores and next-step recommendation, then decides who advances.",
+        },
+      ],
+      example: {
+        title: "A high-volume screening example",
+        scenario:
+          "A staffing team needs to screen warehouse applicants for shift availability and location. A voice agent calls each applicant, records the answers and transcript, and a recruiter reviews the shortlist before interviews are booked.",
+      },
+    },
+    benefits: [
+      "Repeated screening, reminder and follow-up calls can run without a recruiter dialling each candidate.",
+      "Transcripts give recruiters a reviewable record of what was asked and answered.",
+      "Scheduling and follow-up can continue after the first conversation, with people approving consequential steps.",
+    ],
+    limitations: [
+      "Voice AI can mishear or misread an answer, so transcripts and scores need recruiter review.",
+      "It does not replace interviews, judgment or hiring decisions.",
+      "Calling still depends on consent, contact permissions and applicable telecom rules.",
+    ],
+    misconceptions: [
+      {
+        myth: "Voice AI recruiting hires candidates automatically.",
+        reality: "It runs conversations and prepares a record. Recruiters decide who advances.",
+      },
+      {
+        myth: "A voice agent is the same as an ATS.",
+        reality: "An ATS stores applications. Voice AI conducts phone conversations and returns transcripts for review.",
+      },
+      {
+        myth: "Voice AI recruiting is only a scripted IVR menu.",
+        reality: "It is a spoken conversation against role questions, followed by a transcript and recruiter review.",
+      },
+    ],
+    comparison: {
+      title: "How does voice AI recruiting compare with nearby approaches?",
+      intro: "Voice AI recruiting sits alongside other hiring methods rather than replacing all of them.",
+      headers: ["Approach", "What it does", "Where it differs"],
+      rows: [
+        {
+          label: "Human phone screen",
+          cells: ["A recruiter calls and evaluates the candidate", "A person conducts every conversation."],
+        },
+        {
+          label: "Chat or email outreach",
+          cells: ["Written messages collect replies", "The interaction is not a live phone conversation."],
+        },
+        {
+          label: "Applicant tracking system",
+          href: "/learn/ai-hiring-vs-ats",
+          cells: ["Stores applications and hiring records", "It records the process rather than placing the call."],
+        },
+      ],
+    },
+    faqs: [
+      {
+        question: "What is voice AI recruiting?",
+        answer:
+          "Voice AI recruiting uses AI phone agents to call, screen, schedule and follow up with candidates. Recruiters review transcripts and stay responsible for hiring decisions.",
+      },
+      {
+        question: "Does voice AI recruiting replace recruiters?",
+        answer:
+          "No. Voice agents handle repetitive calls. Recruiters review transcripts, scores and shortlists, then approve consequential hiring decisions.",
+      },
+      {
+        question: "What does a candidate hear on a voice AI screening call?",
+        answer:
+          "A screening call typically confirms the conversation, asks role questions such as availability and fit, and explains next steps. The exact script depends on the role criteria the team sets.",
+      },
+      {
+        question: "Where does Huntlo fit?",
+        answer:
+          "Huntlo provides AI voice agents that call, screen, schedule and follow up with candidates and employees in Hindi, English and regional languages, with recruiters in charge. See [AI Voice Recruiter](/ai-voice-recruiter).",
+      },
+    ],
+    related: [
+      LINKS.learnAgents,
+      LINKS.learnAts,
+      {
+        name: "AI Voice Recruiter",
+        href: "/ai-voice-recruiter",
+        icon: "call",
+        description: "Voice screening calls with transcripts and recruiter review.",
+      },
+      {
+        name: "Voice AI Hiring in India",
+        href: "/learn/voice-ai-hiring-india",
+        icon: "school",
+        description: "Guide: language coverage, consent and telephony for India hiring.",
+      },
+    ],
+    sources: [SOURCES.nycAedt],
+    published: "2026-12-11",
+    lastUpdated: "2026-12-11",
+  },
+  {
+    slug: "voice-ai-hiring-india",
+    name: "Voice AI Hiring in India",
+    title: "Voice AI Hiring in India: Languages, Consent and Telephony",
+    category: "Foundations",
+    summary:
+      "What India hiring teams should review first: language coverage, consent and telephony for AI voice candidate conversations.",
+    seo: {
+      title: "Voice AI Hiring in India: Languages, Consent, Telephony | Huntlo",
+      description:
+        "India hiring teams compare voice AI on language coverage, DPDP consent and telephony before using AI calls for screening and follow-up.",
+      ogTitle: "Voice AI Hiring in India: Languages, Consent, Telephony",
+      ogDescription:
+        "India hiring teams compare voice AI on language coverage, DPDP consent and telephony before using AI calls for screening and follow-up.",
+    },
+    author: LEARN_EDITORIAL_AUTHOR,
+    definedTerm: true,
+    definition:
+      "Voice AI hiring in India uses AI phone agents to speak with candidates about screening, scheduling, reminders and follow-up. India buyers usually compare three things first: whether calls can run in Hindi, English and regional languages; how consent and personal data are handled, including obligations under India's Digital Personal Data Protection Act where it applies; and how telephony, transcripts and recruiter review fit the team's process. Language coverage should be confirmed for the roles being hired. Consent and recording notices remain the customer's responsibility under applicable law.",
+    oversight:
+      "Voice agents can place the calls. Hiring teams remain responsible for consent, notices, language fit and every consequential hiring decision.",
+    flow: {
+      label: "Language, consent, telephony",
+      kind: "sequence",
+      steps: [
+        { label: "Languages", detail: "Confirm Hindi, English and regional language coverage for the roles" },
+        { label: "Consent", detail: "Review notices, recording disclosure and candidate opt-out" },
+        { label: "Telephony", detail: "Confirm calling setup, transcripts and recruiter handoff" },
+        { label: "Review", detail: "Recruiters inspect conversations before candidates advance" },
+      ],
+    },
+    termStatus: {
+      industry:
+        "A practical buying topic for India hiring teams evaluating AI voice agents, not a formal product standard.",
+      huntlo:
+        "Huntlo AI voice agents support Hindi, English and regional languages, with consent handling on workforce calls and recruiters reviewing transcripts. Teams confirm the right languages for their roles during setup.",
+    },
+    keyFacts: [
+      { label: "Type", value: "India hiring evaluation topic" },
+      { label: "Term status", value: "Practical buying topic, not a formal standard" },
+      { label: "Works on", value: "Language coverage, consent, telephony and recruiter review" },
+      { label: "Used by", value: "India hiring teams, staffing agencies and high-volume recruiters" },
+      { label: "Huntlo coverage", value: "Hindi, English and regional languages" },
+    ],
+    whyItMatters: {
+      title: "Why do India hiring teams review languages, consent and telephony first?",
+      intro:
+        "Candidate conversations in India often cross language, consent and calling requirements. A voice workflow is only usable if those conditions match the roles being hired.",
+      points: [
+        {
+          icon: "translate",
+          title: "Candidates may not share one language",
+          body: "Hiring teams need calls that can run in Hindi, English and regional languages, and they should confirm the right ones for each role.",
+        },
+        {
+          icon: "verified_user",
+          title: "Consent and personal data need review",
+          body: "Customers remain responsible for notices and consents required by applicable law, including India's DPDP Act where it applies.",
+        },
+        {
+          icon: "phone_in_talk",
+          title: "Telephony has to produce a reviewable record",
+          body: "Recruiters need transcripts, outcomes and a way to take over when a candidate asks for a person.",
+        },
+      ],
+    },
+    howItWorks: {
+      title: "How should a team evaluate voice AI hiring in India?",
+      intro:
+        "A practical review starts with the roles, languages and consent process, then checks how calls, transcripts and handoff work.",
+      steps: [
+        {
+          icon: "translate",
+          title: "Confirm language coverage",
+          body: "Match Hindi, English and regional language support to the candidate groups for each role, and confirm coverage during setup.",
+        },
+        {
+          icon: "verified_user",
+          title: "Review consent and notices",
+          body: "Check how calls introduce themselves, how recording is disclosed where required, and how candidates can opt out or ask for a person.",
+        },
+        {
+          icon: "phone_in_talk",
+          title: "Check telephony and records",
+          body: "Confirm that calls, transcripts, outcomes and callbacks can be reviewed by recruiters after each conversation.",
+        },
+        {
+          icon: "how_to_reg",
+          title: "Keep hiring decisions with people",
+          body: "Use the conversation record as input. Recruiters approve who advances and handle sensitive follow-ups.",
+        },
+      ],
+      example: {
+        title: "A high-volume India screening example",
+        scenario:
+          "A staffing agency screens applicants across cities. The team confirms language coverage for those roles, reviews consent handling, then uses AI voice calls with transcripts so recruiters can check availability and fit before interviews.",
+      },
+    },
+    benefits: [
+      "Language coverage can help teams reach candidates in Hindi, English and regional languages.",
+      "Transcripts give recruiters a record they can review before advancing anyone.",
+      "Consent, opt-out and human handoff can be part of the calling process.",
+    ],
+    limitations: [
+      "Specific regional language coverage should be confirmed for the roles during setup.",
+      "Huntlo does not publish a DPDP certification claim. Customers remain responsible for required notices and consents.",
+      "Voice AI output can be incomplete, so recruiters should review transcripts before acting.",
+    ],
+    misconceptions: [
+      {
+        myth: "India voice hiring only needs Hindi and English.",
+        reality: "Approved Huntlo product information describes Hindi, English and regional languages, with teams confirming the right ones during setup.",
+      },
+      {
+        myth: "A vendor claim removes the customer's consent duties.",
+        reality: "Customers remain responsible for notices and consents required by applicable law, including DPDP where it applies.",
+      },
+      {
+        myth: "Telephony setup is only about placing the call.",
+        reality: "Recruiters also need transcripts, outcomes, opt-out handling and a path to human takeover.",
+      },
+    ],
+    comparison: {
+      title: "What should India buyers compare?",
+      intro: "Language coverage, consent and telephony are the first comparison points for India voice hiring.",
+      headers: ["Topic", "What to check", "Why it matters"],
+      rows: [
+        {
+          label: "Languages",
+          cells: ["Hindi, English and regional language coverage for the roles", "Candidates should be able to speak in a language the workflow supports."],
+        },
+        {
+          label: "Consent",
+          cells: ["Notices, recording disclosure, opt-out and DPDP responsibilities", "Calling and recording still depend on applicable law and customer process."],
+        },
+        {
+          label: "Telephony",
+          cells: ["Call setup, transcripts, callbacks and human handoff", "Recruiters need a reviewable record and a way to take over."],
+        },
+      ],
+    },
+    faqs: [
+      {
+        question: "Which languages does Huntlo support for India hiring?",
+        answer:
+          "Huntlo AI voice agents call and screen candidates in Hindi, English and regional languages. Teams can confirm the right ones for their roles during setup.",
+      },
+      {
+        question: "How does Huntlo handle personal data under India's DPDP Act?",
+        answer:
+          "Huntlo processes personal data as described in its Privacy Policy, including consent where processing is consent-based. Huntlo does not publish a DPDP certification claim. Customers remain responsible for notices and consents required by applicable law, including India's Digital Personal Data Protection Act where it applies.",
+      },
+      {
+        question: "How is recording consent handled for AI voice calls?",
+        answer:
+          "Huntlo includes consent handling on workforce calls and consent messages for calls. Customers are responsible for obtaining necessary consents, providing required notices, and ensuring candidate-data use complies with applicable law.",
+      },
+      {
+        question: "Can candidates ask to speak with a person?",
+        answer:
+          "Yes. Candidates can opt out or ask to speak to a human. Recruiters stay in control of high-priority conversations.",
+      },
+    ],
+    related: [
+      {
+        name: "What Is Voice AI Recruiting?",
+        href: "/learn/what-is-voice-ai-recruiting",
+        icon: "school",
+        description: "Guide: the definition of voice AI recruiting.",
+      },
+      {
+        name: "AI Voice Candidate Screening for India",
+        href: "/in/ai-voice-candidate-screening",
+        icon: "call",
+        description: "India screening calls with transcripts and recruiter review.",
+      },
+      {
+        name: "AI Voice Recruiter",
+        href: "/ai-voice-recruiter",
+        icon: "record_voice_over",
+        description: "Voice screening calls in Hindi, English and regional languages.",
+      },
+      LINKS.learnAts,
+    ],
+    sources: [],
+    published: "2026-12-11",
+    lastUpdated: "2026-12-11",
   },
 ];
 

@@ -220,7 +220,7 @@ const PAGES = [
   {
     file: "in-ai-voice-security-facility.jpg",
     headline: "AI Voice Screening for Security & Facilities",
-    sub: "Hindi & English calls for shifts, location & experience",
+    sub: "Hindi, English and regional language calls for shifts, location and experience",
   },
   {
     file: "in-ai-voice-interview-scheduling.jpg",
@@ -230,7 +230,7 @@ const PAGES = [
   {
     file: "in-ai-voice-recruitment-calling.jpg",
     headline: "AI Recruitment Calling System for India",
-    sub: "High-volume Hindi & English calls with transcripts",
+    sub: "High-volume Hindi, English and regional language calls with transcripts",
   },
   {
     file: "in-ai-voice-logistics-warehouse.jpg",
@@ -239,7 +239,7 @@ const PAGES = [
   },
   {
     file: "in-ai-voice-candidate-follow-up.jpg",
-    headline: "AI Candidate Follow-up Calls in Hindi & English",
+    headline: "AI Candidate Follow-up Calls in Hindi, English and Regional Languages",
     sub: "Re-engage candidates and move them forward",
   },
   {
@@ -404,7 +404,7 @@ const PAGES = [
   {
     file: "demo-voice.jpg",
     headline: "Book a Huntlo AI Voice Agent Demo",
-    sub: "See Hindi & English screening — start a free trial",
+    sub: "See Hindi, English and regional language screening — start a free trial",
   },
   {
     file: "signup-voice.jpg",

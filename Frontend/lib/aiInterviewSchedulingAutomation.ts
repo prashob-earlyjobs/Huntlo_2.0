@@ -6,7 +6,7 @@ export const AI_INTERVIEW_SCHEDULING_AUTOMATION_PATH =
 export const AI_INTERVIEW_SCHEDULING_AUTOMATION_SEO = {
   title: "AI Interview Scheduling with Voice Agents | Huntlo",
   description:
-    "US-focused AI interview scheduling where voice agents confirm times and send reminders while recruiters approve every step.",
+    "Schedule US interviews with Huntlo voice agents that confirm times and send reminders, while recruiters approve every booking.",
 } as const;
 
 export function aiInterviewSchedulingAutomationMetadata() {

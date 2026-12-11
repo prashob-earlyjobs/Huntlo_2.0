@@ -21,14 +21,14 @@ export default function CandidateSourcingPage() {
       <JsonLd
         data={[
           voiceServiceGraphJsonLd({
-            pageId: "https://www.huntlo.ai/solutions/candidate-sourcing#webpage",
-            url: "https://www.huntlo.ai/solutions/candidate-sourcing",
+            pageId: "https://www.huntlo.ai/platform/ai-sourcing#webpage",
+            url: "https://www.huntlo.ai/platform/ai-sourcing",
             name: schemaName,
             description: CANDIDATE_SOURCING_SEO.description,
             serviceType: "AI candidate sourcing with voice outreach",
             breadcrumbs: [
               { name: "Home", item: "https://www.huntlo.ai/" },
-              { name: "Solutions", item: "https://www.huntlo.ai/solutions" },
+              { name: "Solutions", item: "https://www.huntlo.ai/solutions/ai-hiring-agents" },
               {
                 name: "AI Hiring Agents",
                 item: "https://www.huntlo.ai/solutions/ai-hiring-agents",

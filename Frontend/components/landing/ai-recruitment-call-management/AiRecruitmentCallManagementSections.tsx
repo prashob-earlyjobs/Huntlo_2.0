@@ -177,8 +177,8 @@ export function AiRecruitmentCallManagementSections({
               From call purpose to an understandable record.
             </h2>
             <p className="mt-5 text-base leading-relaxed text-[#5b6478] md:text-lg">
-              This is a proposed workflow architecture. Product capabilities
-              must be confirmed before publication.
+              Huntlo tracks recruitment calls, outcomes, transcripts, callbacks
+              and next steps in one place so recruiters can review each conversation.
             </p>
           </div>
 

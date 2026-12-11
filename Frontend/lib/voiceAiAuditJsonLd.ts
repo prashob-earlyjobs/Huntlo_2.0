@@ -278,7 +278,7 @@ export const IN_AI_VOICE_CANDIDATE_SCREENING_JSON_LD = {
       provider: { "@id": "https://www.huntlo.ai/#organization" },
       url: "https://www.huntlo.ai/in/ai-voice-candidate-screening",
       areaServed: { "@type": "Country", name: "India" },
-      availableLanguage: ["en", "hi"],
+      availableLanguage: ["en", "hi", "regional languages"],
     },
     {
       "@type": "BreadcrumbList",
@@ -318,7 +318,7 @@ export const IN_AI_VOICE_DELIVERY_PARTNER_HIRING_JSON_LD = {
       provider: { "@id": "https://www.huntlo.ai/#organization" },
       url: "https://www.huntlo.ai/in/ai-voice-delivery-partner-hiring",
       areaServed: { "@type": "Country", name: "India" },
-      availableLanguage: ["en", "hi"],
+      availableLanguage: ["en", "hi", "regional languages"],
     },
     {
       "@type": "BreadcrumbList",
@@ -358,7 +358,7 @@ export const IN_AI_VOICE_CANDIDATE_DATABASE_REACTIVATION_JSON_LD = {
       provider: { "@id": "https://www.huntlo.ai/#organization" },
       url: "https://www.huntlo.ai/in/ai-voice-candidate-database-reactivation",
       areaServed: { "@type": "Country", name: "India" },
-      availableLanguage: ["en", "hi"],
+      availableLanguage: ["en", "hi", "regional languages"],
     },
     {
       "@type": "BreadcrumbList",

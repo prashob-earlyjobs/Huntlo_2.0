@@ -23,9 +23,9 @@ export function ComparisonHubPage() {
 
         <div className="landing-compare-hero-intro">
           <p>
-            See how Huntlo AI voice agents stack up for screening calls, transcripts, Hindi and
-            English support, and recruiter-in-charge workflows. Each guide covers features, hiring
-            workflows, and best-fit use cases for modern teams.
+            See how Huntlo AI voice agents stack up for screening calls, transcripts, Hindi, English
+            and regional language support, and recruiter-in-charge workflows. Each guide covers
+            features, hiring workflows, and best-fit use cases for modern teams.
           </p>
         </div>
       </div>

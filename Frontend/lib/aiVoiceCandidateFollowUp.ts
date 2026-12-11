@@ -4,9 +4,9 @@ export const AI_VOICE_CANDIDATE_FOLLOW_UP_PATH =
   "/in/ai-voice-candidate-follow-up";
 
 export const AI_VOICE_CANDIDATE_FOLLOW_UP_SEO = {
-  title: "AI Candidate Follow-up Calls in Hindi & English | Huntlo",
+  title: "AI Candidate Follow-up Calls in Hindi, English & Regional Languages | Huntlo",
   description:
-    "Re-engage candidates with AI voice follow-up calls in Hindi and English. Check interest and move them forward.",
+    "Re-engage candidates with AI voice follow-up calls in Hindi, English and regional languages. Check interest and move them forward.",
 } as const;
 
 export function aiVoiceCandidateFollowUpMetadata() {
@@ -15,7 +15,7 @@ export function aiVoiceCandidateFollowUpMetadata() {
     description: AI_VOICE_CANDIDATE_FOLLOW_UP_SEO.description,
     ogImage: OG_IMAGES.inAiVoiceCandidateFollowUp,
     ogImageAlt:
-      "AI Candidate Follow-up Calls in Hindi & English with voice waveform — Huntlo",
+      "AI Candidate Follow-up Calls in Hindi, English and regional languages with voice waveform — Huntlo",
     path: AI_VOICE_CANDIDATE_FOLLOW_UP_PATH,
   });
 }

@@ -29,7 +29,7 @@ export default function AiVoiceInsideSalesHiringRoutePage() {
             description: AI_VOICE_INSIDE_SALES_HIRING_SEO.description,
             serviceType: "AI voice inside sales hiring",
             areaServed: "India",
-            availableLanguage: ["en", "hi"],
+            availableLanguage: ["en", "hi", "regional languages"],
             breadcrumbs: [
               { name: "Home", item: absoluteUrl("/") },
               { name: "India", item: absoluteUrl("/in/ai-recruiting-agent") },

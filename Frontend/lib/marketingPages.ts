@@ -71,10 +71,10 @@ export const MARKETING_PAGES = {
   aiHiringInfrastructure: {
     path: "/ai-hiring-infrastructure",
     eyebrow: "Category",
-    title: "AI Hiring Intelligence Infrastructure — The Future of Hiring",
+    title: "AI Hiring Infrastructure Built on Voice Agents",
     description:
-      "Hiring isn't becoming more automated — it's becoming more intelligent. Huntlo is AI Hiring Intelligence Infrastructure for Human + AI Hiring, Agentic Hiring, and better hiring outcomes.",
-    ogImage: OG_IMAGES.platform,
+      "Huntlo is AI hiring infrastructure: voice agents, candidate intelligence and workflows that run screening, scheduling and follow-ups at any volume.",
+    ogImage: OG_IMAGES.aiHiringInfrastructure,
   },
   hiringOs: {
     path: "/hiring-os",
@@ -95,33 +95,33 @@ export const MARKETING_PAGES = {
   hiringWorkflows: {
     path: "/hiring-workflows",
     eyebrow: "Category",
-    title: "Intelligent Hiring Workflows™ — Workflow Intelligence",
+    title: "Intelligent Hiring Workflows",
     description:
-      "Hiring isn't slowed down by people — it's slowed down by workflows. Huntlo Intelligent Hiring Workflows™ continuously move hiring outcomes forward with Workflow Intelligence and Human + AI Hiring.",
+      "Hiring workflows that connect voice screening, scheduling and follow-ups, with recruiters approving every decision.",
     ogImage: OG_IMAGES.platform,
   },
   workflowOrchestration: {
     path: "/workflow-orchestration",
     eyebrow: "Category",
-    title: "Hiring Intelligence Orchestration™ — Workflow Intelligence",
+    title: "Hiring Workflow Orchestration",
     description:
-      "Hiring doesn't need better workflows — it needs better intelligence. Huntlo Hiring Intelligence Orchestration™ continuously connects people, context, conversations, workflows, and outcomes for Human + AI Hiring.",
+      "Connect people, conversations, workflows and outcomes so voice hiring stages stay coordinated, with recruiters in charge.",
     ogImage: OG_IMAGES.platform,
   },
   candidateOrchestration: {
     path: "/candidate-orchestration",
     eyebrow: "Category",
-    title: "Candidate Experience Intelligence™ — Candidate Orchestration™",
+    title: "Candidate Orchestration",
     description:
-      "Great hiring doesn't move candidates through pipelines — it creates exceptional experiences. Huntlo Candidate Experience Intelligence™ orchestrates conversations, momentum, and hiring outcomes for Human + AI Hiring.",
+      "Keep candidate conversations, follow-ups and hiring momentum connected, with recruiters reviewing every next step.",
     ogImage: OG_IMAGES.platform,
   },
   talentPipeline: {
     path: "/talent-pipeline",
     eyebrow: "Category",
-    title: "Talent Intelligence Networks™ — Talent Intelligence",
+    title: "Talent Pipeline",
     description:
-      "Great hiring doesn't build talent pipelines — it builds Talent Intelligence Networks™. Huntlo continuously understands talent relationships, candidate intent, hiring momentum, and business outcomes for Human + AI Hiring.",
+      "Keep talent relationships, candidate intent and hiring momentum visible for recruiters working across voice hiring stages.",
     ogImage: OG_IMAGES.platform,
   },
   talentOperations: {
@@ -143,57 +143,57 @@ export const MARKETING_PAGES = {
   candidateSourcing: {
     path: "/candidate-sourcing",
     eyebrow: "Category",
-    title: "AI Native Candidate Discovery™ — AI Candidate Sourcing",
+    title: "AI Candidate Sourcing with Instant Voice Outreach",
     description:
-      "Stop searching for candidates. Start discovering exceptional talent intelligently. Huntlo AI Native Candidate Discovery™ helps recruiting teams understand context, intent, and outcomes — not just keywords and filters.",
+      "Source candidates across platforms and immediately trigger AI voice or WhatsApp outreach so interest is confirmed before a recruiter steps in.",
     ogImage: OG_IMAGES.platform,
   },
   talentDiscovery: {
     path: "/talent-discovery",
     eyebrow: "Category",
-    title: "Talent Discovery Intelligence™ — Talent Discovery",
+    title: "Talent Discovery",
     description:
-      "Exceptional talent isn't found — it's intelligently discovered. Huntlo Talent Discovery Intelligence™ helps teams understand who matters, when conversations should begin, and what creates exceptional hiring outcomes.",
+      "Help recruiting teams understand who matters and when conversations should begin, before voice outreach starts.",
     ogImage: OG_IMAGES.platform,
   },
   talentIntelligence: {
     path: "/talent-intelligence",
     eyebrow: "Category",
-    title: "Talent Intelligence™ — Hiring Intelligence",
+    title: "Talent Intelligence",
     description:
-      "Great organizations don't hire more talent — they understand talent more intelligently. Huntlo Talent Intelligence™ continuously understands talent signals, candidate context, hiring priorities, and business outcomes for Human + AI Hiring.",
+      "Help organizations understand talent signals, candidate context and hiring priorities, with recruiters making the decisions.",
     ogImage: OG_IMAGES.platform,
   },
   candidateIntelligence: {
     path: "/candidate-intelligence",
     eyebrow: "Category",
-    title: "Candidate Intelligence™ — Understanding People",
+    title: "Candidate Intelligence",
     description:
-      "Great hiring doesn't understand resumes — it understands people. Huntlo Candidate Intelligence™ helps organizations continuously understand candidate context, hiring intent, momentum, and outcomes beyond profiles and databases.",
+      "Turn candidate context, including AI voice call signals, into structured information recruiters can review.",
     ogImage: OG_IMAGES.platform,
   },
   candidateEngagement: {
     path: "/candidate-engagement",
     eyebrow: "Category",
-    title: "Candidate Relationship Intelligence™ — Candidate Engagement",
+    title: "Candidate Engagement",
     description:
-      "Great hiring doesn't create engagement — it creates meaningful candidate relationships. Huntlo Candidate Relationship Intelligence™ optimizes relationships, hiring momentum, conversations, and outcomes.",
+      "Keep candidate conversations and follow-ups connected so recruiters can continue relationships after the first outreach.",
     ogImage: OG_IMAGES.platform,
   },
   outreachEngine: {
     path: "/outreach-engine",
     eyebrow: "Category",
-    title: "Conversation Intelligence™ — Outreach Engine",
+    title: "Outreach Engine",
     description:
-      "Great hiring doesn't begin with outreach — it begins with meaningful conversations. Huntlo Conversation Intelligence™ helps organizations optimize conversations, candidate experiences, hiring momentum, and outcomes.",
+      "Start candidate conversations with context, timing and response tracking, including voice follow-up where teams use it.",
     ogImage: OG_IMAGES.platform,
   },
   emailOutreach: {
     path: "/email-outreach",
     eyebrow: "Category",
-    title: "Intent Driven Outreach™ — Email Outreach",
+    title: "Email Outreach",
     description:
-      "Great hiring doesn't send more emails — it starts better conversations. Huntlo Intent Driven Outreach™ continuously understands candidate intent, conversation timing, momentum, and relationships.",
+      "Start candidate conversations from intent and timing, then keep recruiters in charge of who advances.",
     ogImage: OG_IMAGES.platform,
   },
   whatsappRecruiting: {
@@ -207,25 +207,25 @@ export const MARKETING_PAGES = {
   screeningEngine: {
     path: "/screening-engine",
     eyebrow: "Category",
-    title: "Hiring Confidence Intelligence™ — Screening Engine",
+    title: "Screening Engine",
     description:
-      "Great hiring doesn't screen better — it makes better hiring decisions. Huntlo Hiring Confidence Intelligence™ helps organizations understand candidate context, intent, momentum, and outcomes beyond resumes and rankings.",
+      "Support hiring decisions with candidate context from screening, including AI voice screens that recruiters review.",
     ogImage: OG_IMAGES.platform,
   },
   assessmentEngine: {
     path: "/assessment-engine",
     eyebrow: "Category",
-    title: "Capability Intelligence™ — Assessment Engine",
+    title: "Assessment Engine",
     description:
-      "Great hiring doesn't measure performance — it understands capability. Huntlo Capability Intelligence™ helps organizations understand candidate capabilities, learning potential, and hiring outcomes beyond scores and tests.",
+      "Help organizations review candidate capabilities alongside screening evidence, with recruiters making hiring decisions.",
     ogImage: OG_IMAGES.platform,
   },
   interviewOrchestration: {
     path: "/interview-orchestration",
     eyebrow: "Category",
-    title: "Interview Intelligence™ — Interview Orchestration",
+    title: "Interview Orchestration",
     description:
-      "Great hiring doesn't conduct better interviews — it creates better hiring decisions. Huntlo Interview Intelligence™ continuously understands candidate context, interviewer insights, confidence, and outcomes.",
+      "Coordinate interview context, interviewer insights and outcomes so recruiters can make hiring decisions with the full record.",
     ogImage: OG_IMAGES.platform,
   },
   interviewScheduling: {
@@ -247,25 +247,25 @@ export const MARKETING_PAGES = {
   aiRecruitingAgent: {
     path: "/ai-recruiting-agent",
     eyebrow: "Category",
-    title: "AI Hiring Intelligence Agents™ — Human + AI Hiring",
+    title: "AI Recruiting Agent That Calls and Screens",
     description:
-      "Hiring isn't becoming automated — it's becoming agentic. Huntlo AI Hiring Intelligence Agents™ power Human + AI Hiring™, Agentic Hiring™, and AI Hiring Infrastructure™.",
-    ogImage: OG_IMAGES.platform,
+      "Huntlo's AI recruiting agent calls applicants, screens them by voice, books interviews and follows up, then hands qualified candidates to your recruiters.",
+    ogImage: OG_IMAGES.aiRecruitingAgent,
   },
   aiSourcingAgent: {
     path: "/ai-sourcing-agent",
     eyebrow: "Category",
-    title: "AI Talent Discovery Agents™ — AI Sourcing Agent",
+    title: "AI Sourcing Agent",
     description:
-      "Exceptional talent isn't searched — it's intelligently discovered. Huntlo AI Talent Discovery Agents™ continuously understand talent signals, candidate context, priorities, and hiring outcomes.",
+      "Help recruiting teams discover candidates from talent signals and context, then move relevant profiles toward outreach.",
     ogImage: OG_IMAGES.platform,
   },
   aiOutreachAgent: {
     path: "/ai-outreach-agent",
     eyebrow: "Category",
-    title: "AI Outreach Agent & Candidate Conversation Intelligence",
+    title: "AI Outreach Agent",
     description:
-      "Huntlo Candidate Conversation Intelligence helps recruiting teams start better candidate conversations — combining context, timing, and response intelligence so engagement is conversation-driven, not outreach-driven.",
+      "Help recruiting teams start candidate conversations with context, timing and response tracking, while recruiters stay in control.",
     ogImage: OG_IMAGES.platform,
   },
   aiScreeningAgent: {
@@ -377,7 +377,7 @@ export const MARKETING_PAGES = {
     eyebrow: "AI voice agent demo",
     title: "Book a Huntlo AI Voice Agent Demo | Huntlo",
     description:
-      "See Huntlo's AI voice agents screen candidates in Hindi and English. Book a demo and start a 7-day free trial.",
+      "See Huntlo's AI voice agents screen candidates in Hindi, English and regional languages. Book a demo and start a 7-day free trial.",
     ogImage: OG_IMAGES.demoVoice,
   },
 } as const;

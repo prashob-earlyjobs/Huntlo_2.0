@@ -81,7 +81,7 @@ export function InfrastructureConstellation({ reduceMotion }: InfrastructureCons
             <motion.div
               key={step}
               className={`w-full rounded-2xl border px-3.5 py-2 text-center ${
-                step === "Hiring Intelligence"
+                step === "Voice agents"
                   ? "border-[#0050cb]/55 bg-[#0050cb]/25 shadow-[0_0_28px_rgba(0,80,203,0.35)]"
                   : "border-white/10 bg-[#0b1528]/80"
               }`}

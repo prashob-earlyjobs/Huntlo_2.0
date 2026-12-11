@@ -206,7 +206,7 @@ export const FAQ_SECTIONS: FaqSection[] = [
       {
         question: "How does Huntlo improve recruiter productivity?",
         answer:
-          "Huntlo automates the repetitive recruiting tasks that consume most recruiter time — candidate sourcing across 50+ platforms, profile enrichment, multi-channel outreach, follow-ups, AI voice screening, and interview scheduling. Based on aggregate data from 200+ Huntlo recruiting teams, customers report 72% response rates and significantly reduced time-to-shortlist compared to manual workflows.",
+          "Huntlo automates the repetitive recruiting tasks that consume most recruiter time — candidate sourcing, profile enrichment, multi-channel outreach, follow-ups, AI voice screening, and interview scheduling — so recruiters can spend more time reviewing transcripts and making hiring decisions.",
       },
       {
         question: "Can multiple recruiters collaborate?",
@@ -216,7 +216,7 @@ export const FAQ_SECTIONS: FaqSection[] = [
       {
         question: "Does Huntlo support recruitment agencies?",
         answer:
-          "Yes. Recruitment and staffing agencies use Huntlo to manage multiple client mandates simultaneously — each open req gets its own campaign workspace with dedicated sourcing sessions, outreach sequences, reply tracking, and client-ready pipeline visibility. Agencies report filling mandates 3x faster with the same team size.",
+          "Yes. Recruitment and staffing agencies use Huntlo to manage multiple client mandates simultaneously — each open req gets its own campaign workspace with dedicated sourcing sessions, outreach sequences, reply tracking, and client-ready pipeline visibility, with recruiters staying in charge of every placement decision.",
       },
     ],
   },

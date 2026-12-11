@@ -152,6 +152,8 @@ export const OG_IMAGES = {
   learnWhatIsAiHiringIntelligence: "/og_image/learn-what-is-ai-hiring-intelligence.jpg",
   learnWhatIsCandidateIntelligence: "/og_image/learn-what-is-candidate-intelligence.jpg",
   learnAiHiringOrchestration: "/og_image/learn-ai-hiring-orchestration.jpg",
+  learnWhatIsVoiceAiRecruiting: "/og_image/learn-what-is-voice-ai-recruiting.jpg",
+  learnVoiceAiHiringIndia: "/og_image/learn-voice-ai-hiring-india.jpg",
   researchHub: "/og_image/research-hub.jpg",
   assessments: "/og_image/assessments.jpg",
   interview: "/og_image/interview.jpg",
@@ -185,6 +187,7 @@ export const OG_IMAGES = {
   toolsHub: "/og_image/tools-hub.jpg",
   toolsCostPerHireCalculator: "/og_image/tools-cost-per-hire-calculator.jpg",
   toolsRecruitmentAutomationRoiCalculator: "/og_image/tools-recruitment-automation-roi-calculator.jpg",
+  toolsVoiceScreeningCostCalculator: "/og_image/tools-voice-screening-cost-calculator.jpg",
   usAiRecruitingAutomationMultiLocation: "/og_image/us-ai-recruiting-automation-multi-location.jpg",
   usAiRecruitingAutomationHealthcareStaffing:
     "/og_image/us-ai-recruiting-automation-healthcare-staffing.jpg",

@@ -15,28 +15,28 @@ function compareMetadata(title: string, description: string, path: string, ogIma
 
 export const COMPARE_BOLNA_PATH = "/compare/bolna";
 export const COMPARE_BOLNA_SEO = {
-  title: "Bolna vs Huntlo | Huntlo",
+  title: "Bolna vs Huntlo | Voice AI Comparison",
   description:
     "Bolna alternative: Bolna is a voice toolkit; Huntlo is a hiring system for sourcing, scoring, handoffs, onboarding and retention calls.",
 } as const;
 
 export const COMPARE_BLUE_MACHINES_PATH = "/compare/blue-machines";
 export const COMPARE_BLUE_MACHINES_SEO = {
-  title: "Blue Machines vs Huntlo | Huntlo",
+  title: "Blue Machines vs Huntlo | HR Voice AI Comparison",
   description:
     "Blue Machines alternative for HR: Huntlo voice AI for hiring, onboarding and retention, with recruiter UI, ATS sync and analytics.",
 } as const;
 
 export const COMPARE_JIVIKA_PATH = "/compare/jivika";
 export const COMPARE_JIVIKA_SEO = {
-  title: "Jivika vs Huntlo | Huntlo",
+  title: "Jivika vs Huntlo | Frontline Hiring Comparison",
   description:
     "Jivika alternative for frontline hiring AI India: live voice workflows across screening, scheduling, joining and check-ins.",
 } as const;
 
 export const COMPARE_VAHAN_PATH = "/compare/vahan";
 export const COMPARE_VAHAN_SEO = {
-  title: "Vahan vs Huntlo | Huntlo",
+  title: "Vahan vs Huntlo | Candidate Pipeline Comparison",
   description:
     "Vahan alternative: Vahan supplies candidates; Huntlo runs voice hiring on pipelines employers and agencies already own.",
 } as const;

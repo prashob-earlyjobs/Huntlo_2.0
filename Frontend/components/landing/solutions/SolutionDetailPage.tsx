@@ -114,7 +114,7 @@ export function SolutionDetailPage({ page }: { page: SolutionPage }) {
               <SolutionBreadcrumb
                 items={[
                   { label: "Home", href: "/" },
-                  { label: "Solutions", href: "/solutions" },
+                  { label: "Solutions", href: "/solutions/ai-hiring-agents" },
                   { label: page.breadcrumb },
                 ]}
               />
@@ -443,7 +443,7 @@ export function SolutionDetailPage({ page }: { page: SolutionPage }) {
           />
           <RelatedGrid
             hub={{
-              href: "/solutions",
+              href: "/solutions/ai-hiring-agents",
               icon: "apps",
               title: "AI Hiring Solutions",
               description: "Every Huntlo solution, compared by hiring model.",

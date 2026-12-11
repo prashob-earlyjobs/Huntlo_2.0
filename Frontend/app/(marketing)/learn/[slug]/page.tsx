@@ -69,6 +69,18 @@ const LEARN_SCHEMA_OVERRIDES: Record<
     definedTermDescription:
       "An ATS records applications; AI hiring platforms find, call, screen and engage candidates.",
   },
+  "what-is-voice-ai-recruiting": {
+    breadcrumbName: "What Is Voice AI Recruiting?",
+    definedTermName: "Voice AI Recruiting",
+    definedTermDescription:
+      "Voice AI recruiting uses AI phone agents to call, screen, schedule and follow up with candidates while recruiters review transcripts and decide.",
+  },
+  "voice-ai-hiring-india": {
+    breadcrumbName: "Voice AI Hiring in India",
+    definedTermName: "Voice AI Hiring in India",
+    definedTermDescription:
+      "Voice AI hiring in India uses phone agents for candidate conversations, with language coverage, consent and telephony reviewed by the hiring team.",
+  },
 };
 
 export const dynamicParams = false;

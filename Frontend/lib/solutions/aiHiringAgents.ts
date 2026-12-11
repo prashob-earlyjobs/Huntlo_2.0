@@ -108,11 +108,6 @@ export const AI_HIRING_AGENTS: PlatformModuleConfig = {
         "Connect outreach, screening and interview coordination into one hiring journey, with recruiters accountable for important decisions.",
     },
     {
-      question: "Does the website include a live voice demo?",
-      answer:
-        "No. The website shows visual workflows and offers a way to request a product demonstration.",
-    },
-    {
       question: "Can this replace a human recruiter or HR team?",
       answer:
         "Huntlo is positioned to support routine workflows and information organisation; consequential decisions and sensitive follow-ups require appropriate human oversight.",

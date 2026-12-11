@@ -153,7 +153,7 @@ export function LegacySolutionPage({ slug }: { slug: string }) {
         serviceType: voiceGraph.serviceType,
         breadcrumbs: [
           { name: "Home", item: "https://www.huntlo.ai/" },
-          { name: "Solutions", item: "https://www.huntlo.ai/solutions" },
+          { name: "Solutions", item: "https://www.huntlo.ai/solutions/ai-hiring-agents" },
           {
             name: voiceGraph.name,
             item: pageUrl,

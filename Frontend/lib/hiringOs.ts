@@ -94,7 +94,7 @@ export const OS_FLOW = [
 export const BENTO_CARDS = [
   {
     title: "AI Voice Recruiter",
-    description: "Hindi and English phone screens with recruiters in charge.",
+    description: "Hindi, English and regional language phone screens with recruiters in charge.",
     href: "/ai-voice-recruiter",
     span: "md:col-span-2",
   },

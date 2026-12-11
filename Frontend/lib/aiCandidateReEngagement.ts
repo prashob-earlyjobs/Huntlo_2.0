@@ -5,7 +5,7 @@ export const AI_CANDIDATE_RE_ENGAGEMENT_PATH = "/us/ai-candidate-re-engagement";
 export const AI_CANDIDATE_RE_ENGAGEMENT_SEO = {
   title: "AI Candidate Re-Engagement with Voice Agents | Huntlo",
   description:
-    "US-focused AI candidate re-engagement where voice agents revive dormant talent and follow up while recruiters approve every step.",
+    "Re-engage dormant US candidates with Huntlo voice agents that revive past talent and follow up, with recruiters approving next steps.",
 } as const;
 
 export function aiCandidateReEngagementMetadata() {

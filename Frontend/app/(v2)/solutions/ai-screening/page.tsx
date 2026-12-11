@@ -27,7 +27,7 @@ export default function SolutionsAiScreeningPage() {
             serviceType: "AI screening solutions with voice calls",
             breadcrumbs: [
               { name: "Home", item: "https://www.huntlo.ai/" },
-              { name: "Solutions", item: "https://www.huntlo.ai/solutions" },
+              { name: "Solutions", item: "https://www.huntlo.ai/solutions/ai-hiring-agents" },
               {
                 name: "AI Hiring Agents",
                 item: "https://www.huntlo.ai/solutions/ai-hiring-agents",
