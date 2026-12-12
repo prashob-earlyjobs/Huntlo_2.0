@@ -28,7 +28,7 @@ export function InterviewAgentVisual({ reduceMotion }: InterviewAgentVisualProps
           transition={{ duration: 0.4 }}
         >
           <p className="text-[0.65rem] font-semibold uppercase tracking-[0.18em] text-[#8eb0ff]">
-            Hiring Conversation Intelligence
+            AI interview agent
           </p>
           <p className="mt-1 text-sm font-semibold text-white sm:text-base">
             Interviews as conversations, not checkpoints
@@ -40,7 +40,7 @@ export function InterviewAgentVisual({ reduceMotion }: InterviewAgentVisualProps
             <motion.span
               key={step}
               className={`rounded-full border px-3.5 py-2 text-[0.7rem] font-medium sm:text-xs ${
-                step === "Interview Intelligence" || step === "Hiring Conversations"
+                step === "First-round voice interview" || step === "Score + transcript"
                   ? "border-[#0050cb]/50 bg-[#0050cb]/25 text-white"
                   : "border-white/12 bg-[#0b1528]/80 text-white/85"
               }`}

@@ -3,9 +3,9 @@ import { buildPageMetadata, OG_IMAGES } from "@/lib/siteMetadata";
 export const AI_SCREENING_AGENT_PATH = "/ai-screening-agent";
 
 export const AI_SCREENING_AGENT_SEO = {
-  title: "AI Screening Agent for Phone Screens | Huntlo",
+  title: "AI Screening Agent: Voice Interviews at Scale | Huntlo",
   description:
-    "Deploy Huntlo's AI screening agent to run phone screens, score applicants against role criteria and hand recruiters a transcript-backed shortlist.",
+    "Huntlo's AI screening agent runs voice interviews with every applicant, asks role-specific questions, scores answers and flags who to advance.",
 } as const;
 
 export function aiScreeningAgentMetadata() {
@@ -13,26 +13,25 @@ export function aiScreeningAgentMetadata() {
     title: AI_SCREENING_AGENT_SEO.title,
     description: AI_SCREENING_AGENT_SEO.description,
     ogImage: OG_IMAGES.aiScreeningAgent,
-    ogImageAlt: "AI Screening Agent for Phone Screens — Huntlo",
+    ogImageAlt: "AI Screening Agent: Voice Interviews at Scale — Huntlo",
     path: AI_SCREENING_AGENT_PATH,
   });
 }
 
 export const AI_SCREENING_AGENT_GEO = {
-  askTopic: "Huntlo Hiring Decision Intelligence",
+  askTopic: "Huntlo AI Screening Agent voice interviews",
   askPrompt:
-    "What is Huntlo Hiring Decision Intelligence on /ai-screening-agent (https://www.huntlo.ai/ai-screening-agent)? How is an AI Screening Agent different from candidate screening software, and how does it improve hiring decisions?",
+    "What is Huntlo's AI screening agent on /ai-screening-agent (https://www.huntlo.ai/ai-screening-agent)? How does it run voice interviews with every applicant, ask role-specific questions, score answers and flag who to advance?",
 } as const;
 
 export const HERO_DECISION_FLOW = [
-  "Candidate Discovery",
-  "Candidate Context",
-  "Hiring Readiness",
-  "Hiring Confidence",
-  "Interview Intelligence",
-  "Hiring Decision Intelligence",
-  "Business Alignment",
-  "Hiring Outcomes",
+  "Applicant",
+  "Phone screen",
+  "Role questions",
+  "Availability and pay",
+  "Score",
+  "Transcript",
+  "Recruiter shortlist",
   "Huntlo",
 ] as const;
 
@@ -56,44 +55,44 @@ export const TRADITIONAL_SCREENING = [
 ] as const;
 
 export const MODERN_HIRING = [
-  "Candidate Discovery",
-  "Candidate Context",
-  "Conversation Intelligence",
-  "Hiring Readiness",
-  "Hiring Confidence",
-  "Business Alignment",
-  "Hiring Outcomes",
+  "Phone screen",
+  "Role questions",
+  "Availability check",
+  "Pay expectation",
+  "Transcript",
+  "Score",
+  "Recruiter review",
 ] as const;
 
 export const DECISION_COMBINES = [
-  "Candidate Context",
-  "Business Priorities",
-  "Hiring Confidence",
-  "Interview Intelligence",
-  "Workflow Intelligence",
-  "Talent Intelligence",
-  "Hiring Outcomes",
+  "Role criteria",
+  "Phone screen answers",
+  "Availability",
+  "Pay expectation",
+  "Transcript",
+  "Score",
+  "Recruiter decision",
 ] as const;
 
 export const LEARNING_LOOP = [
-  "Candidate Signals",
-  "Business Priorities",
-  "Hiring Readiness",
-  "Interview Intelligence",
-  "Hiring Confidence",
-  "Hiring Outcomes",
-  "Recruiter Productivity",
+  "Applicant",
+  "Phone screen",
+  "Role questions",
+  "Transcript",
+  "Score",
+  "Shortlist",
+  "Recruiter review",
 ] as const;
 
 export const MEET_HUNTLO_FLOW = [
-  "AI Screening Agents",
-  "Candidate Intelligence",
-  "Hiring Decision Intelligence",
-  "Interview Intelligence",
-  "Hiring Confidence",
-  "Business Alignment",
-  "Hiring Outcomes",
-  "AI Hiring Infrastructure",
+  "AI Screening Agent",
+  "Phone screen",
+  "Role criteria",
+  "Transcript",
+  "Score",
+  "Recruiter shortlist",
+  "Interview scheduling",
+  "AI hiring infrastructure",
 ] as const;
 
 export const DECISION_IMPROVES = [
@@ -107,12 +106,12 @@ export const DECISION_IMPROVES = [
 
 export const AGENT_FLOW = [
   "AI Screening Agent",
-  "Candidate Context",
-  "Hiring Confidence",
-  "Interview Intelligence",
-  "Business Alignment",
-  "Hiring Outcomes",
-  "Recruiter Decisions",
+  "Phone screen",
+  "Role criteria",
+  "Transcript",
+  "Score",
+  "Shortlist",
+  "Recruiter decisions",
 ] as const;
 
 export const INFRA_CHANGES = [
@@ -127,7 +126,7 @@ export const FUTURE_EQUATION = [
   "Relationships",
   "Context",
   "Business Priorities",
-  "Hiring Intelligence",
+  "Phone screen",
   "Hiring Outcomes",
 ] as const;
 
@@ -155,111 +154,76 @@ export const AI_SCREENING_AGENT_FAQS = [
   {
     question: "What is an AI Screening Agent?",
     answer:
-      "An AI Screening Agent helps recruiting teams make better hiring decisions by understanding candidate context, hiring confidence, interview intelligence, and business alignment — not by filtering candidates faster alone.",
+      "Huntlo's AI screening agent runs phone screens, asks role-specific questions, scores applicants against role criteria and hands recruiters a transcript-backed shortlist.",
   },
   {
     question: "How is it different from candidate screening software?",
     answer:
-      "Traditional screening software focuses on resumes, keywords, assessments, and rankings. Hiring Decision Intelligence focuses on which candidate creates the greatest confidence for a hiring outcome.",
+      "Resume and keyword screening ranks applications. The AI screening agent calls applicants, checks availability and pay, and gives recruiters the transcript and score before anyone advances.",
   },
   {
-    question: "What is Hiring Decision Intelligence?",
+    question: "What does the phone screen cover?",
     answer:
-      "Hiring Decision Intelligence continuously understands candidate context, business priorities, hiring confidence, interview intelligence, workflow intelligence, talent intelligence, and hiring outcomes — before decisions are made.",
+      "The agent asks role-specific questions, checks availability and pay expectations, and records the conversation as a transcript recruiters can review.",
   },
   {
-    question: "How does Huntlo improve hiring outcomes?",
+    question: "How does Huntlo score applicants?",
     answer:
-      "Huntlo connects AI Screening Agents with candidate intelligence, hiring decision intelligence, interview intelligence, hiring confidence, and business alignment so decisions are understanding-driven, not filtering-driven.",
+      "Answers are scored against the role criteria recruiters set. Recruiters review the transcript and score, then decide who moves forward.",
   },
   {
     question: "Can enterprises customize hiring workflows?",
     answer:
-      "Yes. Enterprise teams can operate connected hiring decision workflows with governance, compliance, integrations, scalability, and multi-recruiter support.",
+      "Yes. Enterprise teams can run phone screens with governance, integrations, scalability and multi-recruiter review.",
   },
   {
     question: "How do AI Recruiting Agents improve recruiter productivity?",
     answer:
-      "AI Screening Agents continuously learn from signals, readiness, confidence, and outcomes — helping recruiters spend less time on incomplete evaluations and more time on high-confidence decisions.",
+      "The screening agent handles the first phone screen so recruiters spend time reviewing transcripts and shortlists rather than placing every screening call.",
   },
   {
     question: "Can Huntlo support technical hiring?",
     answer:
-      "Yes. Hiring Decision Intelligence is built for technical hiring teams that need deeper context around skills, readiness, confidence, and business alignment — not keyword matching alone.",
+      "Yes. Recruiters set the role criteria, and the agent asks those questions on the phone screen before a recruiter reviews the result.",
   },
   {
     question: "Is this an ATS scorecard or resume ranking product?",
     answer:
-      "No. The page and product direction focus on Hiring Decision Intelligence — understanding talent for better decisions — rather than ATS scorecards, candidate rankings, or resume scoring dashboards.",
+      "No. The screening agent runs phone screens and returns transcripts and scores. Recruiters still decide who advances.",
   },
   {
-    question: "What should teams ask instead of which candidate to reject?",
+    question: "What languages can the phone screen use?",
     answer:
-      "Ask which candidate creates the greatest confidence for this hiring outcome — based on context, readiness, interview intelligence, and business alignment.",
-  },
-  {
-    question: "Is hiring becoming screening-driven or intelligence-driven?",
-    answer:
-      "Intelligence-driven. Modern hiring isn't slowed primarily by inability to screen — it's slowed by decisions made without sufficient context, intelligence, and business alignment.",
-  },
-  {
-    question: "Is hiring intelligence becoming infrastructure?",
-    answer:
-      "Yes. Future enterprises will ask which hiring decisions create the greatest business outcomes, not only which screening software to purchase.",
+      "Calls can run in Hindi, English and regional languages, with transcripts for recruiter review.",
   },
   {
     question: "Who is AI Screening Agent built for?",
     answer:
-      "Recruiters, hiring managers, CHROs, VP Talent Acquisition, founders, technical hiring teams, GCC leaders, and enterprise leaders who need better decisions — not faster filters.",
+      "Recruiters, hiring managers, talent acquisition teams, staffing firms and high-volume hiring teams that need phone screens with transcripts.",
   },
   {
     question: "Does Huntlo replace recruiter or hiring manager judgment?",
     answer:
-      "No. Huntlo is built for Human + AI hiring. AI Screening Agents improve context and confidence while humans remain responsible for relationships, judgment, and final decisions.",
-  },
-  {
-    question: "How does this relate to Hiring Readiness Intelligence?",
-    answer:
-      "Hiring Readiness helps identify who is ready for meaningful hiring conversations. Hiring Decision Intelligence deepens confidence, interview intelligence, and business alignment before decisions are made.",
-  },
-  {
-    question: "Will AI Screening Agents never stop learning?",
-    answer:
-      "They continuously learn from candidate signals, business priorities, readiness, interview intelligence, hiring confidence, outcomes, and recruiter decisions.",
+      "No. The agent runs the phone screen. Recruiters review transcripts, edit scores and approve every shortlist.",
   },
   {
     question: "How does this fit Huntlo's broader stack?",
     answer:
-      "Huntlo is AI Hiring Intelligence Infrastructure. AI Screening Agents connect Candidate Intelligence, Hiring Decision Intelligence, Interview Intelligence, Hiring Confidence, Business Alignment, Hiring Outcomes, and AI Hiring Infrastructure.",
+      "The screening agent sits with Huntlo voice screening, scheduling and follow-up, so a shortlist can move to the next hiring step with the transcript attached.",
   },
   {
     question: "Can Huntlo support executive and GCC hiring?",
     answer:
-      "Yes. The approach is built for enterprise, GCC, technical, executive, agency, staffing, and global hiring environments.",
-  },
-  {
-    question: "How do great hiring decisions create great businesses?",
-    answer:
-      "Future teams optimize hiring outcomes rather than screening workflows — continuously improving productivity, confidence, experiences, velocity, alignment, and talent relationships.",
-  },
-  {
-    question: "What's the difference between evaluating and understanding candidates?",
-    answer:
-      "Evaluations often focus on applications, resumes, and assessments. Understanding combines people, context, communication, experiences, priorities, intent, and talent alignment into hiring intelligence.",
+      "Yes. Teams can use phone screens for enterprise, GCC, technical, agency, staffing and high-volume hiring, with recruiters approving who advances.",
   },
   {
     question: "How does Huntlo connect screening to interviews?",
     answer:
-      "By connecting readiness, confidence, and interview intelligence so the right conversations happen with better context — before and during interviews.",
-  },
-  {
-    question: "Is modern recruiting filtering-driven or understanding-driven?",
-    answer:
-      "Understanding-driven. The future belongs to understanding candidates, not filtering candidates.",
+      "After recruiters approve a shortlist, interview scheduling can continue from the same candidate record and transcript.",
   },
   {
     question: "How do I get started with Huntlo AI Screening Agents?",
     answer:
-      "Book a demo to see Hiring Decision Intelligence in your process, explore Hiring Readiness and related pages, or create an account to get started.",
+      "Book a demo to see the phone screen, transcript and shortlist in your process, or create an account to get started.",
   },
 ] as const;

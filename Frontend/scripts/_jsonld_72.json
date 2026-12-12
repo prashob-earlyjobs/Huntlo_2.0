@@ -1,0 +1,57 @@
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebPage",
+   "@id": "https://www.huntlo.ai/tools/cost-per-hire-calculator#webpage",
+   "url": "https://www.huntlo.ai/tools/cost-per-hire-calculator",
+   "name": "Cost Per Hire Calculator: Free Formula",
+   "description": "Calculate cost per hire from internal and external recruiting costs using the ANSI/SHRM formula, with a full breakdown you can share.",
+   "isPartOf": {
+    "@id": "https://www.huntlo.ai/#website"
+   },
+   "publisher": {
+    "@id": "https://www.huntlo.ai/#organization"
+   }
+  },
+  {
+   "@type": "WebApplication",
+   "name": "Cost Per Hire Calculator: Free Formula",
+   "applicationCategory": "BusinessApplication",
+   "operatingSystem": "Web",
+   "url": "https://www.huntlo.ai/tools/cost-per-hire-calculator",
+   "description": "Calculate cost per hire from internal and external recruiting costs using the ANSI/SHRM formula, with a full breakdown you can share.",
+   "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+   },
+   "publisher": {
+    "@id": "https://www.huntlo.ai/#organization"
+   }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://www.huntlo.ai/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Tools",
+     "item": "https://www.huntlo.ai/tools"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "Cost Per Hire Calculator: Free Formula",
+     "item": "https://www.huntlo.ai/tools/cost-per-hire-calculator"
+    }
+   ]
+  }
+ ]
+}

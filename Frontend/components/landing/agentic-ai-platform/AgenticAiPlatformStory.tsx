@@ -25,7 +25,7 @@ export function AgenticAiPlatformStory({ reduceMotion }: AgenticAiPlatformStoryP
               Hiring has become increasingly complex.
             </h2>
             <p className="mt-5 text-base leading-relaxed text-[#434654] md:text-lg">
-              Hiring became workflow heavy. It&apos;s becoming intelligence native with agents.
+              Voice agents screen and follow up, sourcing agents find talent, and recruiters approve every step.
             </p>
           </div>
 

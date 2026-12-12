@@ -26,9 +26,7 @@ export function HeroSection() {
             transition={{ duration: 0.5, delay: 0.1 }}
             className="text-4xl sm:text-5xl md:text-[56px] lg:text-[72px] leading-[1.1] font-black text-slate-900 tracking-tight"
           >
-            Candidate Pool Management
-            <br />
-            <span className="text-blue-600">with AI Voice</span>
+            Candidate Pool &amp; Talent Pipelines
           </motion.h1>
 
           <motion.p
@@ -37,9 +35,9 @@ export function HeroSection() {
             transition={{ duration: 0.5, delay: 0.2 }}
             className="text-lg md:text-xl text-slate-500 leading-relaxed max-w-xl"
           >
-            Build and manage a living candidate pool in Huntlo. Save talent from sourcing and
-            screening, organize pipelines by role and tag, and keep people warm with AI voice and
-            WhatsApp outreach so qualified candidates are ready the moment a requisition opens.
+            Save candidates from sourcing, organise them into pipelines and re-engage the whole pool
+            with AI voice calls, WhatsApp or email in one click — so qualified talent is ready the
+            moment a requisition opens.
           </motion.p>
 
           <motion.div

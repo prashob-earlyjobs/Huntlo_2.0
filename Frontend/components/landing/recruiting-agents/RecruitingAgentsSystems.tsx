@@ -184,7 +184,7 @@ export function RecruitingAgentsSystems({ reduceMotion }: RecruitingAgentsSystem
               Infrastructure shift
             </p>
             <h2 className="mt-4 text-[1.75rem] font-bold leading-tight tracking-tight text-[#141b2b] md:text-[2.5rem]">
-              Hiring intelligence is becoming infrastructure.
+              Recruiting agents stay connected across sourcing, screening and scheduling.
             </h2>
             <p className="mt-5 text-base leading-relaxed text-[#434654] md:text-lg">
               Future enterprises won&apos;t ask which recruiting software to purchase. They&apos;ll

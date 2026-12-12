@@ -29,7 +29,7 @@ export function SchedulingSignalVisual({ reduceMotion }: SchedulingSignalVisualP
           transition={{ duration: 0.4 }}
         >
           <p className="text-[0.65rem] font-semibold uppercase tracking-[0.18em] text-[#8eb0ff]">
-            Scheduling Intelligence
+            Interview scheduling
           </p>
           <p className="mt-1 text-sm font-semibold text-white sm:text-base">
             Experiences that keep hiring moving
@@ -41,7 +41,7 @@ export function SchedulingSignalVisual({ reduceMotion }: SchedulingSignalVisualP
             <motion.span
               key={step}
               className={`rounded-full border px-3.5 py-2 text-[0.7rem] font-medium sm:text-xs ${
-                step === "Scheduling Intelligence"
+                step === "Voice confirmation"
                   ? "border-[#0050cb]/50 bg-[#0050cb]/25 text-white"
                   : "border-white/12 bg-[#0b1528]/80 text-white/85"
               }`}

@@ -35,7 +35,7 @@ export function RecruitmentAgencyAutomationHero({
             Recruitment agency automation with voice agents
           </h1>
           <p className="mt-6 max-w-xl text-base leading-relaxed text-[#5b6478] md:text-lg">
-            US-focused recruitment agency automation where voice agents handle candidate
+            Recruitment agency desks in the US can use voice agents for candidate
             screening and follow-up calls while recruiters approve every step. Huntlo
             coordinates mandates, submissions, and client updates with call transcripts
             on one timeline instead of scattered inbox threads.

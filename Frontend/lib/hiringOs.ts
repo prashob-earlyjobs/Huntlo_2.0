@@ -45,20 +45,20 @@ export function hiringOsMetadata() {
 export const HIRING_OS_GEO = {
   askTopic: "Huntlo AI Native Hiring Operating System",
   askPrompt:
-    "What is Huntlo Hiring OS on /hiring-os (https://www.huntlo.ai/hiring-os)? How is an AI Native Hiring Operating System different from a recruitment platform or ATS, and how does it connect AI Hiring Intelligence Infrastructure, Agentic Hiring, and hiring outcomes?",
+    "What is Huntlo Hiring OS on /hiring-os (https://www.huntlo.ai/hiring-os)? How does it connect AI voice agents, sourcing, screening and workflows with recruiters approving every decision?",
 } as const;
 
 export const HERO_FLOW = [
   "People",
   "AI",
   "Hiring OS",
-  "Intelligence",
-  "Candidate Discovery",
-  "Talent Intelligence",
-  "Conversation Intelligence",
-  "Workflow Intelligence",
-  "Hiring Confidence",
-  "Hiring Outcomes",
+  "Voice agents",
+  "Sourcing",
+  "Screening",
+  "Outreach",
+  "Scheduling",
+  "Recruiter approval",
+  "Hiring outcomes",
   "Huntlo",
 ] as const;
 
@@ -82,13 +82,13 @@ export const TOOL_RESULTS = [
 ] as const;
 
 export const OS_FLOW = [
-  "Candidate Discovery",
-  "Talent Understanding",
-  "Hiring Conversations",
-  "Workflow Intelligence",
-  "Hiring Confidence",
-  "Business Alignment",
-  "Hiring Outcomes",
+  "Sourcing",
+  "Screening",
+  "Voice conversations",
+  "Scheduling",
+  "Recruiter approval",
+  "Shared record",
+  "Hiring outcomes",
 ] as const;
 
 export const BENTO_CARDS = [
@@ -135,6 +135,12 @@ export const BENTO_CARDS = [
     span: "md:col-span-2",
   },
   {
+    title: "Talent Operations",
+    description: "Screening, scheduling and follow-up calls for HR teams.",
+    href: "/talent-operations",
+    span: "md:col-span-2",
+  },
+  {
     title: "Hiring Outcomes",
     description: "Built around business outcomes.",
     href: "/huntlo360",
@@ -145,19 +151,19 @@ export const BENTO_CARDS = [
 export const HUMAN_AI_EQUATION = [
   "Recruiters",
   "AI Recruiting Agents",
-  "Workflow Intelligence",
-  "Hiring Intelligence",
-  "Business Alignment",
+  "Voice agents",
+  "Shared record",
+  "Recruiter approval",
 ] as const;
 
 export const LEARNING_LOOP = [
-  "Candidate Context",
-  "Hiring Intent",
-  "Conversation Intelligence",
-  "Workflow Intelligence",
-  "Hiring Confidence",
-  "Hiring Outcomes",
-  "Business Priorities",
+  "Candidate record",
+  "Role requirements",
+  "Voice conversations",
+  "Screening",
+  "Recruiter approval",
+  "Hiring outcomes",
+  "Next requisition",
 ] as const;
 
 export const INFRA_CHANGES = [
@@ -169,11 +175,11 @@ export const INFRA_CHANGES = [
 
 export const AGENTIC_FLOW = [
   "AI Recruiting Agents",
-  "Candidate Discovery",
-  "Conversation Intelligence",
-  "Workflow Intelligence",
-  "Hiring Confidence",
-  "Hiring Outcomes",
+  "Sourcing",
+  "Voice conversations",
+  "Screening",
+  "Recruiter approval",
+  "Hiring outcomes",
   "Human + AI Hiring",
 ] as const;
 
@@ -197,9 +203,9 @@ export const STACK_TODAY = [
 
 export const STACK_TOMORROW = [
   "One operating system",
-  "AI Hiring Intelligence",
+  "AI voice agents",
+  "Sourcing and screening",
   "Human + AI Hiring",
-  "Hiring Outcomes",
   "Huntlo",
 ] as const;
 
@@ -207,7 +213,7 @@ export const FUTURE_EQUATION = [
   "People",
   "Relationships",
   "Context",
-  "Intelligence",
+  "Shared record",
   "Business Outcomes",
 ] as const;
 
@@ -218,7 +224,7 @@ export const FUTURE_NOT = [
 ] as const;
 
 export const FUTURE_YES = [
-  "Hiring Intelligence",
+  "AI voice agents",
   "Human + AI Hiring",
   "Agentic Hiring",
   "Better Hiring Outcomes",

@@ -32,13 +32,12 @@ export function AiInterviewSchedulingAutomationHero({
             AI interview scheduling · US
           </p>
           <h1 className="mt-5 max-w-xl text-[2rem] font-bold leading-[1.12] tracking-tight text-[#141b2b] sm:text-[2.4rem] md:text-[3rem]">
-            AI interview scheduling with voice agents
+            AI Interview Scheduling Automation for US Teams
           </h1>
           <p className="mt-6 max-w-xl text-base leading-relaxed text-[#5b6478] md:text-lg">
-            US-focused AI interview scheduling where voice agents confirm times and send
-            reminders by phone while recruiters approve every step. Huntlo keeps panel
-            coordination, reschedules, and candidate questions on one workflow with full
-            transcripts.
+            Automate interview scheduling with AI calls and texts: self-booking, panel
+            coordination, reminders and rescheduling, with recruiter oversight. Huntlo keeps
+            candidate questions and transcripts on one workflow.
           </p>
           <p className="mt-4 max-w-xl text-base leading-relaxed text-[#5b6478] md:text-lg">
             See{" "}

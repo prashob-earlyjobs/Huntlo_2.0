@@ -30,14 +30,13 @@ export function TalentDiscoveryHero({ reduceMotion }: TalentDiscoveryHeroProps) 
             AI Talent Discovery
           </p>
           <h1 className="mt-5 max-w-xl text-[2rem] font-bold leading-[1.1] tracking-tight sm:text-[2.45rem] md:text-[3.1rem] lg:text-[3.3rem]">
-            AI Talent Discovery for
-            <span className="mt-2 block text-white/75">Passive Candidates</span>
+            AI Talent Discovery
+            <span className="mt-2 block text-white/75">for Recruiters</span>
           </h1>
           <p className="mt-6 max-w-xl text-base leading-relaxed text-white/70 md:text-lg">
-            When exceptional talent is not actively applying, discovery still has to start
-            somewhere. Huntlo surfaces passive candidates from signals across your pools and
-            channels, ranks who matches the role, and queues the best fits for AI voice outreach so
-            interest is confirmed before your team reaches out manually.
+            Discover candidates by skills, intent and career signals, not just keywords, then queue
+            them for AI voice screening in one step. Huntlo surfaces matches from signals across
+            your pools and channels so interest is confirmed before your team reaches out manually.
           </p>
           <p className="mt-4 max-w-xl text-base leading-relaxed text-white/70 md:text-lg">
             Recruiters review transcripts from Hindi, English and regional-language calls, prioritize

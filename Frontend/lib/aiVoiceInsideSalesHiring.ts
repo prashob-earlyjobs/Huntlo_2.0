@@ -5,7 +5,7 @@ export const AI_VOICE_INSIDE_SALES_HIRING_PATH = "/in/ai-voice-inside-sales-hiri
 export const AI_VOICE_INSIDE_SALES_HIRING_SEO = {
   title: "AI Voice Hiring for Inside Sales & Telecallers | Huntlo",
   description:
-    "Screen inside sales and telecaller candidates with AI voice calls that check communication, language and shift availability.",
+    "Hear candidates before you meet them: AI voice calls assess communication, language and pitch basics for inside sales and telecaller roles.",
 } as const;
 
 export function aiVoiceInsideSalesHiringMetadata() {

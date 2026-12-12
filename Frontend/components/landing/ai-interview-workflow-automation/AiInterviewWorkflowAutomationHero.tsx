@@ -42,14 +42,14 @@ export function AiInterviewWorkflowAutomationHero({
             US Market
           </p>
           <h1 className="mt-5 max-w-xl text-[2rem] font-bold leading-[1.12] tracking-tight text-[#0b1220] sm:text-[2.4rem] md:text-[3rem]">
-            AI interview workflow automation
+            AI interview workflow automation software
           </h1>
           <p className="mt-6 max-w-xl text-base leading-relaxed text-[#5b6478] md:text-lg">
-            Automate interview workflows with AI voice confirmations, reminders,
-            panel coordination and structured feedback collection. Huntlo
-            coordinates prep, attendance checks, interviewer follow-ups and
-            candidate updates across your interview stages—while recruiters keep
-            evaluation authority and hiring decisions.
+            Automate the work around interviews: AI confirmation calls, reminders,
+            feedback routing and candidate updates, so interviews happen and
+            decisions move. Huntlo coordinates prep, attendance checks,
+            interviewer follow-ups and candidate updates across your interview
+            stages—while recruiters keep evaluation authority and hiring decisions.
           </p>
           <p className="mt-4 max-w-xl text-base leading-relaxed text-[#5b6478] md:text-lg">
             Run confirmations and reminders through{" "}

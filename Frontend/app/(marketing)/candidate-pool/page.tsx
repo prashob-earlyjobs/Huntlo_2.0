@@ -6,15 +6,15 @@ import { schemaDisplayName, voiceProductGraphJsonLd } from "@/lib/jsonLd";
 import { absoluteUrl, buildPageMetadata, OG_IMAGES } from "@/lib/siteMetadata";
 
 const PATH = "/candidate-pool";
-const title = "Candidate Pool Management with AI Voice | Huntlo";
+const title = "Candidate Pool & Talent Pipelines | Huntlo";
 const description =
-  "Build and manage a living candidate pool. AI voice and WhatsApp outreach keeps talent warm and ready when roles open.";
+  "Save candidates from sourcing, organise them into pipelines and re-engage the whole pool with AI voice calls, WhatsApp or email in one click.";
 
 export const metadata: Metadata = buildPageMetadata({
   title,
   description,
   ogImage: OG_IMAGES.candidatePool,
-  ogImageAlt: "Candidate Pool Management with AI Voice — Huntlo",
+  ogImageAlt: "Candidate Pool & Talent Pipelines — Huntlo",
   path: PATH,
 });
 

@@ -1,0 +1,482 @@
+{
+  "inspectedCount": 24,
+  "pass": 24,
+  "fail": 0,
+  "inspections": [
+    {
+      "priority": "P0",
+      "path": "/",
+      "section": "Home",
+      "status": "PASS",
+      "issues": [],
+      "expectedTitle": "Huntlo: Voice AI Infrastructure for Hiring & HR",
+      "expectedH1": null,
+      "checks": {
+        "titleInCode": true,
+        "metaInCode": true,
+        "h1InCode": true,
+        "primaryKw": true,
+        "schemaUrlInAuditOrCode": true,
+        "hasJsonLdEmit": true,
+        "wwwCanonicalDomain": true
+      }
+    },
+    {
+      "priority": "P0",
+      "path": "/ai-voice-recruiter",
+      "section": "Top-level",
+      "status": "PASS",
+      "issues": [],
+      "expectedTitle": "AI Voice Recruiter: Hindi & English Phone Screens | Huntlo",
+      "expectedH1": null,
+      "checks": {
+        "titleInCode": true,
+        "metaInCode": true,
+        "h1InCode": true,
+        "primaryKw": true,
+        "schemaUrlInAuditOrCode": true,
+        "hasJsonLdEmit": true,
+        "wwwCanonicalDomain": true
+      }
+    },
+    {
+      "priority": "P0",
+      "path": "/platform/voice-ai",
+      "section": "platform",
+      "status": "PASS",
+      "issues": [],
+      "expectedTitle": "Voice AI Infrastructure for Hiring & HR Teams | Huntlo",
+      "expectedH1": null,
+      "checks": {
+        "titleInCode": true,
+        "metaInCode": true,
+        "h1InCode": true,
+        "primaryKw": true,
+        "schemaUrlInAuditOrCode": true,
+        "hasJsonLdEmit": true,
+        "wwwCanonicalDomain": true
+      }
+    },
+    {
+      "priority": "P0",
+      "path": "/in/ai-voice-bpo-recruitment",
+      "section": "in",
+      "status": "PASS",
+      "issues": [],
+      "expectedTitle": "AI Voice Recruitment for BPO & Call Centre Hiring | Huntlo",
+      "expectedH1": null,
+      "checks": {
+        "titleInCode": true,
+        "metaInCode": true,
+        "h1InCode": true,
+        "primaryKw": true,
+        "schemaUrlInAuditOrCode": true,
+        "hasJsonLdEmit": true,
+        "wwwCanonicalDomain": true
+      }
+    },
+    {
+      "priority": "P0",
+      "path": "/solutions/joining-confirmation",
+      "section": "solutions",
+      "status": "PASS",
+      "issues": [],
+      "expectedTitle": "AI Joining Confirmation Calls for New Hires | Huntlo",
+      "expectedH1": null,
+      "checks": {
+        "titleInCode": true,
+        "metaInCode": true,
+        "h1InCode": true,
+        "primaryKw": true,
+        "schemaUrlInAuditOrCode": false,
+        "hasJsonLdEmit": true,
+        "wwwCanonicalDomain": true
+      }
+    },
+    {
+      "priority": "P0",
+      "path": "/compare",
+      "section": "Top-level",
+      "status": "PASS",
+      "issues": [],
+      "expectedTitle": "Huntlo vs Voice AI & AI Recruiting Platforms (2026)",
+      "expectedH1": null,
+      "checks": {
+        "titleInCode": true,
+        "metaInCode": true,
+        "h1InCode": true,
+        "primaryKw": false,
+        "schemaUrlInAuditOrCode": true,
+        "hasJsonLdEmit": true,
+        "wwwCanonicalDomain": true
+      }
+    },
+    {
+      "priority": "P0",
+      "path": "/capabilities/ai-voice-interviews",
+      "section": "capabilities",
+      "status": "PASS",
+      "issues": [],
+      "expectedTitle": "AI Voice Interviews for Candidate Screening | Huntlo",
+      "expectedH1": null,
+      "checks": {
+        "titleInCode": true,
+        "metaInCode": true,
+        "h1InCode": true,
+        "primaryKw": true,
+        "schemaUrlInAuditOrCode": false,
+        "hasJsonLdEmit": true,
+        "wwwCanonicalDomain": true
+      }
+    },
+    {
+      "priority": "P1",
+      "path": "/screening",
+      "section": "Top-level",
+      "status": "PASS",
+      "issues": [],
+      "expectedTitle": "AI Candidate Screening by Phone Call | Huntlo",
+      "expectedH1": "AI Candidate Screening by Phone Call",
+      "checks": {
+        "titleInCode": true,
+        "metaInCode": true,
+        "h1InCode": true,
+        "primaryKw": true,
+        "schemaUrlInAuditOrCode": true,
+        "hasJsonLdEmit": true,
+        "wwwCanonicalDomain": true
+      }
+    },
+    {
+      "priority": "P1",
+      "path": "/platform",
+      "section": "Top-level",
+      "status": "PASS",
+      "issues": [],
+      "expectedTitle": "Huntlo Platform: Voice AI Agents for Hiring & HR",
+      "expectedH1": "Huntlo Platform: Voice AI Agents for Hiring & HR",
+      "checks": {
+        "titleInCode": true,
+        "metaInCode": true,
+        "h1InCode": true,
+        "primaryKw": false,
+        "schemaUrlInAuditOrCode": true,
+        "hasJsonLdEmit": true,
+        "wwwCanonicalDomain": true
+      }
+    },
+    {
+      "priority": "P1",
+      "path": "/pricing",
+      "section": "Top-level",
+      "status": "PASS",
+      "issues": [],
+      "expectedTitle": "Huntlo Pricing: AI Voice Agent Plans",
+      "expectedH1": "Huntlo Pricing for AI Voice Agents",
+      "checks": {
+        "titleInCode": true,
+        "metaInCode": true,
+        "h1InCode": true,
+        "primaryKw": true,
+        "schemaUrlInAuditOrCode": true,
+        "hasJsonLdEmit": true,
+        "wwwCanonicalDomain": true
+      }
+    },
+    {
+      "priority": "P1",
+      "path": "/solutions/ai-hiring-agents",
+      "section": "solutions",
+      "status": "PASS",
+      "issues": [],
+      "expectedTitle": "AI Voice Hiring Agents for Recruiting Teams | Huntlo",
+      "expectedH1": "AI Hiring Agents for End-to-End Recruiting",
+      "checks": {
+        "titleInCode": true,
+        "metaInCode": true,
+        "h1InCode": true,
+        "primaryKw": true,
+        "schemaUrlInAuditOrCode": true,
+        "hasJsonLdEmit": true,
+        "wwwCanonicalDomain": true
+      }
+    },
+    {
+      "priority": "P1",
+      "path": "/about",
+      "section": "Top-level",
+      "status": "PASS",
+      "issues": [],
+      "expectedTitle": "About Huntlo: Voice AI for Hiring, Built in India",
+      "expectedH1": null,
+      "checks": {
+        "titleInCode": true,
+        "metaInCode": true,
+        "h1InCode": true,
+        "primaryKw": true,
+        "schemaUrlInAuditOrCode": true,
+        "hasJsonLdEmit": true,
+        "wwwCanonicalDomain": true
+      }
+    },
+    {
+      "priority": "P2",
+      "path": "/capabilities",
+      "section": "Top-level",
+      "status": "PASS",
+      "issues": [],
+      "expectedTitle": "AI Hiring Capabilities: Voice, Sourcing, Screening | Huntlo",
+      "expectedH1": "AI Hiring Capabilities: Voice, Sourcing, Screening",
+      "checks": {
+        "titleInCode": true,
+        "metaInCode": true,
+        "h1InCode": true,
+        "primaryKw": true,
+        "schemaUrlInAuditOrCode": true,
+        "hasJsonLdEmit": true,
+        "wwwCanonicalDomain": true
+      }
+    },
+    {
+      "priority": "P2",
+      "path": "/us/agentic-ai-recruiting-software",
+      "section": "us",
+      "status": "PASS",
+      "issues": [],
+      "expectedTitle": "Agentic AI Recruiting Software for US Teams | Huntlo",
+      "expectedH1": null,
+      "checks": {
+        "titleInCode": true,
+        "metaInCode": true,
+        "h1InCode": true,
+        "primaryKw": true,
+        "schemaUrlInAuditOrCode": true,
+        "hasJsonLdEmit": true,
+        "wwwCanonicalDomain": true
+      }
+    },
+    {
+      "priority": "P2",
+      "path": "/in/ai-voice-interview-scheduling",
+      "section": "in",
+      "status": "PASS",
+      "issues": [],
+      "expectedTitle": "AI Interview Scheduling with Voice Confirmations | Huntlo",
+      "expectedH1": null,
+      "checks": {
+        "titleInCode": true,
+        "metaInCode": true,
+        "h1InCode": true,
+        "primaryKw": true,
+        "schemaUrlInAuditOrCode": true,
+        "hasJsonLdEmit": true,
+        "wwwCanonicalDomain": true
+      }
+    },
+    {
+      "priority": "P2",
+      "path": "/integrations",
+      "section": "Top-level",
+      "status": "PASS",
+      "issues": [],
+      "expectedTitle": "Integrations: ATS, WhatsApp, Calendars & Telephony | Huntlo",
+      "expectedH1": null,
+      "checks": {
+        "titleInCode": true,
+        "metaInCode": true,
+        "h1InCode": true,
+        "primaryKw": false,
+        "schemaUrlInAuditOrCode": false,
+        "hasJsonLdEmit": true,
+        "wwwCanonicalDomain": true
+      }
+    },
+    {
+      "priority": "P2",
+      "path": "/industries/logistics-warehousing",
+      "section": "industries",
+      "status": "PASS",
+      "issues": [],
+      "expectedTitle": "AI Voice Hiring for Logistics & Warehousing | Huntlo",
+      "expectedH1": null,
+      "checks": {
+        "titleInCode": true,
+        "metaInCode": true,
+        "h1InCode": true,
+        "primaryKw": true,
+        "schemaUrlInAuditOrCode": false,
+        "hasJsonLdEmit": true,
+        "wwwCanonicalDomain": true
+      }
+    },
+    {
+      "priority": "P2",
+      "path": "/learn/what-is-agentic-hiring",
+      "section": "learn",
+      "status": "PASS",
+      "issues": [],
+      "expectedTitle": "What Is Agentic Hiring? AI Agents in Recruiting | Huntlo",
+      "expectedH1": null,
+      "checks": {
+        "titleInCode": true,
+        "metaInCode": true,
+        "h1InCode": true,
+        "primaryKw": true,
+        "schemaUrlInAuditOrCode": false,
+        "hasJsonLdEmit": true,
+        "wwwCanonicalDomain": true
+      }
+    },
+    {
+      "priority": "P3",
+      "path": "/us/ai-executive-search-automation",
+      "section": "us",
+      "status": "PASS",
+      "issues": [],
+      "expectedTitle": "AI Executive Search Automation for US Firms | Huntlo",
+      "expectedH1": "AI executive search automation for US firms",
+      "checks": {
+        "titleInCode": true,
+        "metaInCode": true,
+        "h1InCode": true,
+        "primaryKw": true,
+        "schemaUrlInAuditOrCode": true,
+        "hasJsonLdEmit": true,
+        "wwwCanonicalDomain": true
+      }
+    },
+    {
+      "priority": "P3",
+      "path": "/solutions/executive-search",
+      "section": "solutions",
+      "status": "PASS",
+      "issues": [],
+      "expectedTitle": "AI Platform for Executive Search Firms | Huntlo",
+      "expectedH1": null,
+      "checks": {
+        "titleInCode": true,
+        "metaInCode": true,
+        "h1InCode": true,
+        "primaryKw": true,
+        "schemaUrlInAuditOrCode": true,
+        "hasJsonLdEmit": true,
+        "wwwCanonicalDomain": true
+      }
+    },
+    {
+      "priority": "P3",
+      "path": "/tools/cost-per-hire-calculator",
+      "section": "tools",
+      "status": "PASS",
+      "issues": [],
+      "expectedTitle": "Cost Per Hire Calculator: Free Formula | Huntlo",
+      "expectedH1": null,
+      "checks": {
+        "titleInCode": true,
+        "metaInCode": true,
+        "h1InCode": true,
+        "primaryKw": true,
+        "schemaUrlInAuditOrCode": true,
+        "hasJsonLdEmit": true,
+        "wwwCanonicalDomain": true
+      }
+    },
+    {
+      "priority": "P3",
+      "path": "/human-ai-hiring",
+      "section": "Top-level",
+      "status": "PASS",
+      "issues": [],
+      "expectedTitle": "Human + AI Hiring: AI Calls, Recruiters Decide | Huntlo",
+      "expectedH1": null,
+      "checks": {
+        "titleInCode": true,
+        "metaInCode": true,
+        "h1InCode": true,
+        "primaryKw": false,
+        "schemaUrlInAuditOrCode": true,
+        "hasJsonLdEmit": true,
+        "wwwCanonicalDomain": true
+      }
+    },
+    {
+      "priority": "P3",
+      "path": "/capabilities/recruitment-workflow-automation",
+      "section": "capabilities",
+      "status": "PASS",
+      "issues": [],
+      "expectedTitle": "Recruitment Workflow Automation: Features | Huntlo",
+      "expectedH1": "Recruitment Workflow Automation: How It Works",
+      "checks": {
+        "titleInCode": true,
+        "metaInCode": true,
+        "h1InCode": true,
+        "primaryKw": true,
+        "schemaUrlInAuditOrCode": true,
+        "hasJsonLdEmit": true,
+        "wwwCanonicalDomain": true
+      }
+    },
+    {
+      "priority": "P2",
+      "path": "/industries/staffing-recruitment",
+      "section": "industries",
+      "status": "PASS",
+      "issues": [],
+      "expectedTitle": "AI Voice Recruiting for the Staffing Industry | Huntlo",
+      "expectedH1": "AI Voice Recruiting for the Staffing Industry",
+      "checks": {
+        "titleInCode": true,
+        "metaInCode": true,
+        "h1InCode": true,
+        "primaryKw": true,
+        "schemaUrlInAuditOrCode": true,
+        "hasJsonLdEmit": true,
+        "wwwCanonicalDomain": true
+      }
+    }
+  ],
+  "tech": {
+    "siteUrl": "https://www.huntlo.ai",
+    "robotsAllowsWhenIndexingEnabled": true,
+    "robotsBlocksWhenIndexingDisabled": true,
+    "robotsGatesOnEnv": true,
+    "robotsDisallowsAppRoutes": true,
+    "sitemapGatesOnEnv": true,
+    "sitemapEmptyWhenNoIndex": true,
+    "docsNoindex": true,
+    "loginNoindex": true,
+    "signupNoindex": true,
+    "compareChildren": [
+      {
+        "slug": "bolna",
+        "routeExists": true,
+        "ogExists": true
+      },
+      {
+        "slug": "blue-machines",
+        "routeExists": true,
+        "ogExists": true
+      },
+      {
+        "slug": "jivika",
+        "routeExists": true,
+        "ogExists": true
+      },
+      {
+        "slug": "vahan",
+        "routeExists": true,
+        "ogExists": true
+      }
+    ],
+    "sampleOgFilesExist": {
+      "home.jpg": true,
+      "ai-voice-recruiter.jpg": true,
+      "platform-voice-ai.jpg": true,
+      "capabilities-ai-voice-interviews.jpg": true,
+      "pricing-voice.jpg": true,
+      "solutions-campus-recruitment.jpg": true,
+      "learn-what-is-agentic-hiring.jpg": true
+    }
+  }
+}

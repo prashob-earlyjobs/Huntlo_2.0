@@ -5,9 +5,9 @@ import { V2_HOME_PATH } from "@/lib/v2Nav";
 export const RESOURCES_HUB_PATH = "/resources";
 
 export const RESOURCES_HUB_SEO = {
-  title: "AI Hiring Resources & Guides | Huntlo",
+  title: "Resources: Voice AI Hiring Guides & Tools | Huntlo",
   description:
-    "Guides, research and resources on AI voice agents, agentic hiring and building modern recruitment operations.",
+    "Guides, research, calculators and comparisons on voice AI in hiring, recruiting automation and HR workflows, for TA and HR leaders.",
 } as const;
 
 export const RESOURCES_HUB: PlatformModuleConfig = {
@@ -98,11 +98,6 @@ export const RESOURCES_HUB: PlatformModuleConfig = {
       question: "What is Resources Hub?",
       answer:
         "Explore guides on sourcing, outreach, screening, onboarding and workforce intelligence.",
-    },
-    {
-      question: "Does the website include a live voice demo?",
-      answer:
-        "No. The website shows visual workflows and offers a way to request a product demonstration.",
     },
     {
       question: "Can this replace a human recruiter or HR team?",

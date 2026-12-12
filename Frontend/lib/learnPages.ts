@@ -19,6 +19,22 @@ const LEARN_EDITORIAL_AUTHOR = {
   jobTitle: "Founding team, Huntlo",
 } as const;
 
+const LEARN_EDITORIAL_REVIEWER = {
+  name: "Ravi Prakash Kumar",
+  jobTitle: "Founding team, Huntlo",
+} as const;
+
+/** Verified short byline for P3 learn guides 68–70 only — no invented personal biography. */
+const LEARN_EDITORIAL_AUTHOR_WITH_BIO = {
+  ...LEARN_EDITORIAL_AUTHOR,
+  bio: "Founding team at Huntlo, building voice AI infrastructure for hiring and HR.",
+} as const;
+
+const LEARN_EDITORIAL_REVIEWER_WITH_BIO = {
+  ...LEARN_EDITORIAL_REVIEWER,
+  bio: "Founding team at Huntlo, building voice AI infrastructure for hiring and HR.",
+} as const;
+
 export const LEARN_PAGE_OG_IMAGES: Record<string, (typeof OG_IMAGES)[keyof typeof OG_IMAGES]> = {
   "what-is-ai-hiring-intelligence": OG_IMAGES.learnWhatIsAiHiringIntelligence,
   "what-is-candidate-intelligence": OG_IMAGES.learnWhatIsCandidateIntelligence,
@@ -29,6 +45,7 @@ export const LEARN_PAGE_OG_IMAGES: Record<string, (typeof OG_IMAGES)[keyof typeo
   "ai-hiring-vs-ats": OG_IMAGES.learnAiHiringVsAts,
   "what-is-voice-ai-recruiting": OG_IMAGES.learnWhatIsVoiceAiRecruiting,
   "voice-ai-hiring-india": OG_IMAGES.learnVoiceAiHiringIndia,
+  "ai-phone-screening-guide": OG_IMAGES.learnAiPhoneScreeningGuide,
 };
 
 export function learnPageOgImage(slug: string) {
@@ -156,7 +173,9 @@ export type LearnPage = {
   published: string;
   /** ISO date (YYYY-MM-DD). */
   lastUpdated: string;
-  author?: { name: string; jobTitle?: string };
+  author?: { name: string; jobTitle?: string; bio?: string };
+  /** Optional Person reviewer for Article JSON-LD / E-E-A-T. */
+  reviewer?: { name: string; jobTitle?: string; bio?: string };
   /** When true, the guide also emits DefinedTerm JSON-LD for the concept name. */
   definedTerm?: boolean;
 };
@@ -420,12 +439,13 @@ export const LEARN_PAGES: LearnPage[] = [
     seo: {
       title: "What Is AI Hiring Intelligence? Definition | Huntlo",
       description:
-        "AI hiring intelligence combines candidate, call and pipeline data so recruiters make better decisions faster.",
+        "AI hiring intelligence combines candidate, call and pipeline data so recruiters make better decisions. Definition, examples and how it works.",
       ogTitle: "What Is AI Hiring Intelligence? Definition",
       ogDescription:
-        "AI hiring intelligence combines candidate, call and pipeline data so recruiters make better decisions faster.",
+        "AI hiring intelligence combines candidate, call and pipeline data so recruiters make better decisions. Definition, examples and how it works.",
     },
-    author: LEARN_EDITORIAL_AUTHOR,
+    author: LEARN_EDITORIAL_AUTHOR_WITH_BIO,
+    reviewer: LEARN_EDITORIAL_REVIEWER_WITH_BIO,
     definedTerm: true,
     definition:
       "AI hiring intelligence combines candidate profiles, call transcripts, outreach threads and pipeline activity into one interpretable picture of each hire. Instead of jumping between an ATS, inbox and spreadsheets, recruiters see how sourcing, screening and scheduling evidence fits the role criteria they set. The goal is faster, better-informed decisions: spotting gaps early, advancing candidates with solid support and keeping people accountable for every consequential choice. It is an emerging industry term for the connected layer above task-specific tools, not a formal standard, and it works best when signals are accurate, lawfully processed and reviewed before they shape who moves forward.",
@@ -1132,14 +1152,15 @@ export const LEARN_PAGES: LearnPage[] = [
     summary:
       "Structured signals from profiles, messages and AI voice calls about skills, availability and intent for each candidate.",
     seo: {
-      title: "What Is Candidate Intelligence? Definition | Huntlo",
+      title: "What Is Candidate Intelligence in Recruitment? | Huntlo",
       description:
-        "Candidate intelligence turns every interaction — especially AI voice calls — into structured signals about skills, availability and intent.",
-      ogTitle: "What Is Candidate Intelligence? Definition",
+        "Candidate intelligence is an evidence-based view of a candidate's skills, interest, availability and history with your team. How it works.",
+      ogTitle: "What Is Candidate Intelligence in Recruitment?",
       ogDescription:
-        "Candidate intelligence turns every interaction — especially AI voice calls — into structured signals about skills, availability and intent.",
+        "Candidate intelligence is an evidence-based view of a candidate's skills, interest, availability and history with your team. How it works.",
     },
-    author: LEARN_EDITORIAL_AUTHOR,
+    author: LEARN_EDITORIAL_AUTHOR_WITH_BIO,
+    reviewer: LEARN_EDITORIAL_REVIEWER_WITH_BIO,
     definedTerm: true,
     definition:
       "Candidate intelligence turns every interaction — especially [AI voice calls](/ai-voice-recruiter) — into structured signals about skills, availability and intent. It builds an evidence-based view of one person over time: what their experience supports, what they said in outreach or on a screen, and what still needs verifying. That is richer than a resume snapshot or a single match score, because recruiters can inspect the sources behind each inference. Used responsibly, it improves personalised outreach, fairer shortlists and smoother hand-offs when roles or owners change. Voice screens and call transcripts from a [voice AI platform](/platform/voice-ai) are often among the strongest signals when notice period, location and salary expectations are stated out loud.",
@@ -1610,12 +1631,13 @@ export const LEARN_PAGES: LearnPage[] = [
     seo: {
       title: "What Is AI Hiring Orchestration? | Huntlo",
       description:
-        "AI hiring orchestration connects sourcing, screening, scheduling and follow-ups so each stage triggers the next automatically.",
+        "AI hiring orchestration coordinates AI agents, recruiters and systems so candidates move between stages without manual chasing.",
       ogTitle: "What Is AI Hiring Orchestration?",
       ogDescription:
-        "AI hiring orchestration connects sourcing, screening, scheduling and follow-ups so each stage triggers the next automatically.",
+        "AI hiring orchestration coordinates AI agents, recruiters and systems so candidates move between stages without manual chasing.",
     },
-    author: LEARN_EDITORIAL_AUTHOR,
+    author: LEARN_EDITORIAL_AUTHOR_WITH_BIO,
+    reviewer: LEARN_EDITORIAL_REVIEWER_WITH_BIO,
     definedTerm: true,
     definition:
       "AI hiring orchestration connects sourcing, screening, scheduling and follow-ups so each stage triggers the next automatically when the criteria you set are met. It is the coordination layer that decides whether an [AI voice recruiter](/ai-voice-recruiter), another agent, a recruiter or a connected system should act after an event — a reply, a completed voice screen, interview feedback — and passes context forward so candidates do not stall between steps. Unlike a single if-this-then-that rule, orchestration tracks where each person is in the workflow, routes exceptions to people and keeps an audit trail. Teams still design approval points and can pause or override any step.",
@@ -2241,6 +2263,12 @@ export const LEARN_PAGES: LearnPage[] = [
         icon: "school",
         description: "Guide: language coverage, consent and telephony for India hiring.",
       },
+      {
+        name: "AI Phone Screening Guide",
+        href: "/learn/ai-phone-screening-guide",
+        icon: "phone_in_talk",
+        description: "How AI phone screens work, what to ask and how recruiters review.",
+      },
     ],
     sources: [SOURCES.nycAedt],
     published: "2026-12-11",
@@ -2417,6 +2445,12 @@ export const LEARN_PAGES: LearnPage[] = [
         description: "Guide: the definition of voice AI recruiting.",
       },
       {
+        name: "AI Phone Screening Guide",
+        href: "/learn/ai-phone-screening-guide",
+        icon: "phone_in_talk",
+        description: "How AI phone screens work, what to ask and how recruiters review.",
+      },
+      {
         name: "AI Voice Candidate Screening for India",
         href: "/in/ai-voice-candidate-screening",
         icon: "call",
@@ -2433,6 +2467,194 @@ export const LEARN_PAGES: LearnPage[] = [
     sources: [],
     published: "2026-12-11",
     lastUpdated: "2026-12-11",
+  },
+  {
+    slug: "ai-phone-screening-guide",
+    name: "AI Phone Screening Guide",
+    title: "AI Phone Screening Guide: Questions, Rubrics and Review",
+    category: "Foundations",
+    summary:
+      "How AI phone screening works: set knockout questions, run the call, capture a transcript and keep recruiters in charge of who advances.",
+    seo: {
+      title: "AI Phone Screening Guide: Questions, Rubrics & Review | Huntlo",
+      description:
+        "A practical guide to AI phone screening: knockout questions, rubrics, transcripts and how recruiters review every conversation before advancing candidates.",
+      ogTitle: "AI Phone Screening Guide: Questions, Rubrics & Review",
+      ogDescription:
+        "A practical guide to AI phone screening: knockout questions, rubrics, transcripts and how recruiters review every conversation before advancing candidates.",
+    },
+    author: LEARN_EDITORIAL_AUTHOR,
+    definedTerm: true,
+    definition:
+      "AI phone screening is a recruiting workflow where an AI voice agent calls candidates, asks role-specific knockout and fit questions, records answers and a transcript, then hands a structured summary to a recruiter. It is not an automated hire. Recruiters define the questions and rubrics, review the conversation and decide who advances. Teams use it to cover every applicant consistently when human first-round dialling cannot keep up.",
+    oversight:
+      "The AI voice agent places the screen. Recruiters own the rubric, review transcripts and remain responsible for every consequential hiring decision.",
+    flow: {
+      label: "Ask, capture, review",
+      kind: "sequence",
+      steps: [
+        { label: "Define", detail: "Recruiters set knockout questions and scoring rubrics" },
+        { label: "Call", detail: "An AI voice agent phones each candidate" },
+        { label: "Capture", detail: "Answers, transcript and summary are stored" },
+        { label: "Review", detail: "A recruiter decides who advances" },
+      ],
+    },
+    termStatus: {
+      industry:
+        "An industry practice for first-round phone screens run by AI voice agents under recruiter rules, not a formal hiring standard.",
+      huntlo:
+        "Huntlo AI voice agents run phone screens with approved questions, transcripts and recruiter review before anyone moves to interview.",
+    },
+    keyFacts: [
+      { label: "Type", value: "Recruiting workflow practice" },
+      { label: "Term status", value: "Industry practice, not a formal standard" },
+      { label: "Works on", value: "Phone calls, knockout questions, transcripts and rubrics" },
+      { label: "Used by", value: "TA teams, staffing agencies and high-volume hiring ops" },
+      { label: "Huntlo product", value: "AI voice screening calls with recruiter oversight" },
+    ],
+    whyItMatters: {
+      title: "Why does AI phone screening matter?",
+      intro:
+        "First-round screens still happen by phone. When recruiters cannot dial every applicant, strong candidates wait and weak fits clog the interview calendar.",
+      points: [
+        {
+          icon: "call",
+          title: "Every applicant can get a consistent first call",
+          body: "The same knockout questions and rubrics run for inbound and sourced candidates.",
+        },
+        {
+          icon: "description",
+          title: "Transcripts replace incomplete notes",
+          body: "Later reviewers can see what was asked and what the candidate said.",
+        },
+        {
+          icon: "how_to_reg",
+          title: "People still decide who advances",
+          body: "A completed screen is evidence for a recruiter, not an automatic hire.",
+        },
+      ],
+    },
+    howItWorks: {
+      title: "How does AI phone screening work?",
+      intro:
+        "Most teams follow a define-call-review loop so screens stay consistent and decisions stay with people.",
+      steps: [
+        {
+          icon: "tune",
+          title: "Set knockout questions and rubrics",
+          body: "Recruiters define must-ask questions, pass/fail criteria and what should be handed back for review.",
+        },
+        {
+          icon: "call",
+          title: "Place the screening call",
+          body: "The AI voice agent introduces the purpose of the call, asks the approved questions and handles simple clarifications.",
+        },
+        {
+          icon: "description",
+          title: "Capture the conversation",
+          body: "Answers, a transcript and a structured summary are stored on the candidate record.",
+        },
+        {
+          icon: "how_to_reg",
+          title: "Review before advancing",
+          body: "Recruiters inspect the transcript and scores, then decide who moves to interview or follow-up.",
+        },
+      ],
+      example: {
+        title: "A high-volume screening example",
+        scenario:
+          "A staffing team opens a warehouse mandate. AI voice agents call applicants about location, shift and notice period. Recruiters review transcripts and pass only ready candidates to the client interview.",
+      },
+    },
+    benefits: [
+      "Every applicant can receive the same first-round questions.",
+      "Transcripts and rubrics give recruiters a reviewable record.",
+      "Interview calendars stay focused on candidates who meet the knockout criteria.",
+    ],
+    limitations: [
+      "Voice AI can miss nuance; recruiters should review transcripts before acting.",
+      "Knockout questions still need human design for each role.",
+      "Candidates may ask for a person; teams need a clear human handoff path.",
+    ],
+    misconceptions: [
+      {
+        myth: "AI phone screening means the AI decides who gets hired.",
+        reality: "The agent collects answers. Recruiters review the record and decide who advances.",
+      },
+      {
+        myth: "One generic script works for every role.",
+        reality: "Knockout questions and rubrics should match the role, location and shift requirements.",
+      },
+      {
+        myth: "Transcripts remove the need for recruiter judgment.",
+        reality: "Transcripts are evidence. Judgment, exceptions and offers stay with people.",
+      },
+    ],
+    comparison: {
+      title: "AI phone screen vs manual first-round dial",
+      intro: "Both collect fit signals by phone. The difference is coverage, consistency and the conversation record.",
+      headers: ["Topic", "Manual dial", "AI phone screening"],
+      rows: [
+        {
+          label: "Coverage",
+          cells: ["Limited by recruiter hours", "Every applicant can get a first call"],
+        },
+        {
+          label: "Consistency",
+          cells: ["Questions vary by recruiter", "Approved knockout questions and rubrics"],
+        },
+        {
+          label: "Record",
+          cells: ["Often incomplete notes", "Transcript plus structured summary"],
+        },
+      ],
+    },
+    faqs: [
+      {
+        question: "What questions should an AI phone screen ask?",
+        answer:
+          "Start with role knockouts: location, shift, notice period, pay expectations and must-have experience. Keep the list short enough for a phone conversation and leave judgment calls to recruiters.",
+      },
+      {
+        question: "Do recruiters still review AI phone screens?",
+        answer:
+          "Yes. Huntlo stores transcripts and structured outcomes so recruiters can inspect the conversation and decide who advances.",
+      },
+      {
+        question: "Can candidates ask to speak with a person?",
+        answer:
+          "Yes. Candidates can opt out or ask for a human. Recruiters stay in control of high-priority conversations.",
+      },
+      {
+        question: "How is AI phone screening different from a chatbot?",
+        answer:
+          "AI phone screening is a spoken call with a transcript. Chatbots text on a messaging channel. Many teams use both, but phone screens still matter for high-volume and frontline hiring.",
+      },
+    ],
+    related: [
+      {
+        name: "What Is Voice AI Recruiting?",
+        href: "/learn/what-is-voice-ai-recruiting",
+        icon: "school",
+        description: "Guide: the definition of voice AI recruiting.",
+      },
+      {
+        name: "Voice AI Hiring in India",
+        href: "/learn/voice-ai-hiring-india",
+        icon: "school",
+        description: "Guide: languages, consent and telephony for India hiring.",
+      },
+      {
+        name: "AI Candidate Screening Software with Voice",
+        href: "/capabilities/ai-candidate-screening",
+        icon: "fact_check",
+        description: "Capability: rubrics plus AI voice interviews.",
+      },
+      LINKS.learnAts,
+    ],
+    sources: [SOURCES.nycAedt],
+    published: "2026-12-12",
+    lastUpdated: "2026-12-12",
   },
 ];
 

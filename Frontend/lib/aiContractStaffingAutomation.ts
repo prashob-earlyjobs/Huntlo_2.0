@@ -3,9 +3,9 @@ import { buildPageMetadata, OG_IMAGES } from "@/lib/siteMetadata";
 export const AI_CONTRACT_STAFFING_AUTOMATION_PATH = "/us/ai-contract-staffing-automation";
 
 export const AI_CONTRACT_STAFFING_AUTOMATION_SEO = {
-  title: "AI Contract Staffing Automation with Voice Agents | Huntlo",
+  title: "AI Recruiting Automation for Contract Staffing | Huntlo",
   description:
-    "Support US contract staffing with Huntlo voice agents that screen contractors and follow up, while recruiters approve placement steps.",
+    "Fill contract roles faster: AI voice agents check availability, rates and start dates, follow up instantly and keep client submissions moving.",
 } as const;
 
 export function aiContractStaffingAutomationMetadata() {
@@ -13,7 +13,7 @@ export function aiContractStaffingAutomationMetadata() {
     title: AI_CONTRACT_STAFFING_AUTOMATION_SEO.title,
     description: AI_CONTRACT_STAFFING_AUTOMATION_SEO.description,
     ogImage: OG_IMAGES.usAiContractStaffing,
-    ogImageAlt: "AI Contract Staffing Automation with Voice Agents — Huntlo",
+    ogImageAlt: "AI Recruiting Automation for Contract Staffing — Huntlo",
     path: AI_CONTRACT_STAFFING_AUTOMATION_PATH,
   });
 }
@@ -177,9 +177,10 @@ export const OVERSIGHT_CHECKPOINTS = [
 export const INTERNAL_LINKS = [
   { label: "AI Voice Recruiter", href: "/ai-voice-recruiter" },
   { label: "Voice AI Infrastructure", href: "/platform/voice-ai" },
-  { label: "AI Recruiting Automation for Recruitment Agencies", href: "/recruitment-agency-automation" },
+  { label: "US Recruitment Agency Automation", href: "/us/recruitment-agency-automation" },
   { label: "AI Candidate Re-Engagement Automation", href: "/us/ai-candidate-re-engagement" },
   { label: "AI Recruiting Workflow Orchestration", href: "/us/ai-recruiting-workflow-orchestration" },
+  { label: "US AI Recruiting Agents", href: "/us/ai-recruiting-agents" },
 ] as const;
 
 export const AI_CONTRACT_STAFFING_AUTOMATION_FAQS = [

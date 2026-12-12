@@ -1,0 +1,285 @@
+﻿=== P2 ROWS 21-40 (of 64) ===
+
+Priority col: Priority
+Changes col: Recommended Action
+
+--- #21 ---
+Page Name: AI Candidate Re Engagement
+URL: https://www.huntlo.ai/us/ai-candidate-re-engagement
+Changes Required / Action: Add voice reactivation
+Best Title: AI Candidate Re-Engagement: Reactivate Your ATS | Huntlo
+Best Meta: Reactivate past applicants in your ATS with AI voice calls and texts that confirm interest and availability, then route warm candidates to recruiters.
+Current Title: AI Candidate Re-Engagement Automation | Huntlo
+Current Meta: Explore AI-assisted candidate re-engagement workflows that help recruiting teams reconnect with previous applicants and manage follow-ups.
+Current H1: Your Next Great Candidate Might Already Be in Your Database.
+Audit Comments: OG title differs from title (slogan); Generic shared OG image (Platform.jpg); No JSON-LD detected; No voice AI mention in title/desc/H1
+Positioning Notes: Database reactivation by voice is one of the best ROI stories; add numbers (contacts reached/day).
+Schema Rec: WebPage + Service (areaServed US) + BreadcrumbList + FAQPage if Q&As on page
+Best OG: Page-specific 1200×630 image, e.g. /og_image/us-ai-candidate-re-engagement.jpg, with page headline + voice waveform; add og:image:alt and twitter:image
+
+--- #22 ---
+Page Name: AI Contract Staffing Automation
+URL: https://www.huntlo.ai/us/ai-contract-staffing-automation
+Changes Required / Action: Fix OG title (holds a sentence)
+Best Title: AI Recruiting Automation for Contract Staffing | Huntlo
+Best Meta: Fill contract roles faster: AI voice agents check availability, rates and start dates, follow up instantly and keep client submissions moving.
+Current Title: AI Recruiting Automation for Contract Staffing | Huntlo
+Current Meta: Explore AI recruiting workflows for contract staffing agencies managing candidate availability, outreach, interviews, and assignment coordination.
+Current H1: Contract Staffing Runs on Timing. Your Recruiting Workflow Needs to Respond.
+Audit Comments: OG title differs from title (slogan); Generic shared OG image (Platform.jpg); No JSON-LD detected; No voice AI mention in title/desc/H1
+Positioning Notes: OG title contains a description sentence; social shares look broken.
+Schema Rec: WebPage + Service (areaServed US) + BreadcrumbList + FAQPage if Q&As on page
+Best OG: Page-specific 1200×630 image, e.g. /og_image/us-ai-contract-staffing-automation.jpg, with page headline + voice waveform; add og:image:alt and twitter:image
+
+--- #23 ---
+Page Name: AI Recruiting Agents
+URL: https://www.huntlo.ai/us/ai-recruiting-agents
+Changes Required / Action: Add description; fix title case
+Best Title: AI Recruiting Agents for US Talent Teams | Huntlo
+Best Meta: AI recruiting agents that screen by phone, schedule, follow up and update your ATS, so US talent teams hire faster with recruiters approving each step.
+Current Title: AI recruiting agents Software | Huntlo
+Current Meta: not detected
+Current H1: AI Recruiting Agents for Talent Acquisition Teams
+Audit Comments: Meta description missing; OG title differs from title (slogan); Generic shared OG image (Platform.jpg); No JSON-LD detected; No voice AI mention in title/desc/H1
+Positioning Notes: No description detected; title reads 'AI recruiting agents Software'. Competes with /recruiting-agents — add hreflang/areaServed or differentiate as US-specific.
+Schema Rec: WebPage + Service (areaServed US) + BreadcrumbList + FAQPage if Q&As on page
+Best OG: Page-specific 1200×630 image, e.g. /og_image/us-ai-recruiting-agents.jpg, with page headline + voice waveform; add og:image:alt and twitter:image
+
+--- #24 ---
+Page Name: Recruitment Agency Automation
+URL: https://www.huntlo.ai/us/recruitment-agency-automation
+Changes Required / Action: Verify canonical; add voice
+Best Title: Recruitment Agency Automation Software | Huntlo
+Best Meta: Automate agency recruiting: AI voice agents screen candidates for every client mandate, schedule interviews and keep submissions and clients updated.
+Current Title: Recruitment Agency Automation Software | Huntlo
+Current Meta: Explore recruitment agency automation for coordinating client mandates, candidate engagement, submissions, and agency recruitment operations.
+Current H1: Every Mandate, Candidate, and Client Update Shouldn't Need Its Own Manual System.
+Audit Comments: Canonical not confirmed – verify; OG title differs from title (slogan); Generic shared OG image (Platform.jpg); No JSON-LD detected; No voice AI mention in title/desc/H1
+Positioning Notes: Canonical not confirmed — verify.
+Schema Rec: WebPage + Service (areaServed US) + BreadcrumbList + FAQPage if Q&As on page
+Best OG: Page-specific 1200×630 image, e.g. /og_image/us-recruitment-agency-automation.jpg, with page headline + voice waveform; add og:image:alt and twitter:image
+
+--- #25 ---
+Page Name: AI Voice Interview Reminder Calls
+URL: https://www.huntlo.ai/in/ai-voice-interview-reminder-calls
+Changes Required / Action: Strong page; add Hindi/regional
+Best Title: AI Interview Reminder Calls in Hindi & English | Huntlo
+Best Meta: Cut interview no-shows with AI reminder calls that confirm attendance, answer questions in Hindi, English or regional languages and flag drop-offs.
+Current Title: AI Voice Interview Reminder Call Software | Huntlo
+Current Meta: Cut no-shows with AI voice interview reminder calls: confirm attendance, answer scheduling questions, and escalate exceptions… (truncated)
+Current H1: An Interview Is Scheduled. The Coordination Work Isn't Finished.
+Audit Comments: Description over 160 chars (truncates); OG title differs from title (slogan); Generic shared OG image (Platform.jpg); No JSON-LD detected
+Positioning Notes: Language support is the #1 buying criterion in India voice AI (Hunar claims 20+ languages). State supported languages explicitly on every /in/ page.
+Schema Rec: WebPage + Service (areaServed India, availableLanguage) + BreadcrumbList + FAQPage if Q&As on page
+Best OG: Page-specific 1200×630 image, e.g. /og_image/in-ai-voice-interview-reminder-calls.jpg, with page headline + voice waveform; add og:image:alt and twitter:image
+
+--- #26 ---
+Page Name: AI Voice Security Facility Staffing
+URL: https://www.huntlo.ai/in/ai-voice-security-facility-staffing
+Changes Required / Action: Add description; add 'security' to title
+Best Title: AI Voice Hiring for Security & Facility Staff | Huntlo
+Best Meta: AI voice agents call security guards and facility staff candidates, check site, shift and availability in their language, and schedule joining.
+Current Title: AI Voice Recruitment for Facility Staffing | Huntlo
+Current Meta: not detected
+Current H1: Facility Staffing Needs People at the Right Site, on the Right Shift, at the Right Time.
+Audit Comments: Meta description missing; OG title differs from title (slogan); Generic shared OG image (Platform.jpg); No JSON-LD detected
+Positioning Notes: No description detected; title omits 'security' though URL has it.
+Schema Rec: WebPage + Service (areaServed India, availableLanguage) + BreadcrumbList + FAQPage if Q&As on page
+Best OG: Page-specific 1200×630 image, e.g. /og_image/in-ai-voice-security-facility-staffing.jpg, with page headline + voice waveform; add og:image:alt and twitter:image
+
+--- #27 ---
+Page Name: AI Voice Interview Scheduling
+URL: https://www.huntlo.ai/in/ai-voice-interview-scheduling
+Changes Required / Action: Verify canonical
+Best Title: AI Voice Interview Scheduling for Recruiters | Huntlo
+Best Meta: AI voice calls confirm candidate interest, pick an interview slot, send reminders and reschedule automatically, in Hindi, English and more.
+Current Title: AI Voice Interview Scheduling for Recruitment | Huntlo
+Current Meta: Explore AI voice workflows for candidate interview coordination, availability confirmation, reminders… (truncated)
+Current H1: The Candidate Is Interested. The Interview Still Hasn't Been Confirmed.
+Audit Comments: Description over 160 chars (truncates); Canonical not confirmed – verify; OG title differs from title (slogan); Generic shared OG image (Platform.jpg); No JSON-LD detected
+Positioning Notes: Canonical not confirmed — verify.
+Schema Rec: WebPage + Service (areaServed India, availableLanguage) + BreadcrumbList + FAQPage if Q&As on page
+Best OG: Page-specific 1200×630 image, e.g. /og_image/in-ai-voice-interview-scheduling.jpg, with page headline + voice waveform; add og:image:alt and twitter:image
+
+--- #28 ---
+Page Name: AI Recruitment Calling Staffing Agencies
+URL: https://www.huntlo.ai/in/ai-recruitment-calling-staffing-agencies
+Changes Required / Action: Good; add proof
+Best Title: AI Recruitment Calling for Staffing Agencies | Huntlo
+Best Meta: Let AI make the first call: screen candidates for every client requirement, confirm interest and availability, and pass ready profiles to recruiters.
+Current Title: AI Recruitment Calling for Staffing Agencies | Huntlo
+Current Meta: Explore AI recruitment calling workflows for Indian staffing agencies managing candidate outreach, screening and high-volume… (truncated)
+Current H1: Your Recruiters Should Be Closing Hiring Requirements, Not Repeating the Same First Call.
+Audit Comments: Description over 160 chars (truncates); OG title differs from title (slogan); Generic shared OG image (Platform.jpg); No JSON-LD detected; No voice AI mention in title/desc/H1
+Positioning Notes: Bolna's Awign case study targets exactly this buyer. Add a case study with calls/day and time saved.
+Schema Rec: WebPage + Service (areaServed India, availableLanguage) + BreadcrumbList + FAQPage if Q&As on page
+Best OG: Page-specific 1200×630 image, e.g. /og_image/in-ai-recruitment-calling-staffing-agencies.jpg, with page headline + voice waveform; add og:image:alt and twitter:image
+
+--- #29 ---
+Page Name: AI Voice Logistics Warehouse Hiring
+URL: https://www.huntlo.ai/in/ai-voice-logistics-warehouse-hiring
+Changes Required / Action: Trim description
+Best Title: AI Voice Hiring for Warehouse & Logistics Staff | Huntlo
+Best Meta: AI voice calls ask warehouse and logistics candidates about location, shift and availability, screen them and book joining dates at volume.
+Current Title: AI Voice Recruitment for Logistics Hiring | Huntlo
+Current Meta: AI voice call workflows for logistics and warehouse recruiting: outreach, availability checks, first-round screening (over 125 chars)
+Current H1: Warehouse Hiring Starts With One Practical Question: Who Is Available to Work?
+Audit Comments: Description over 160 chars (truncates); OG title differs from title (slogan); Generic shared OG image (Platform.jpg); No JSON-LD detected
+Positioning Notes: Overlaps /industries/logistics-warehousing. This = use case, industries = vertical hub.
+Schema Rec: WebPage + Service (areaServed India, availableLanguage) + BreadcrumbList + FAQPage if Q&As on page
+Best OG: Page-specific 1200×630 image, e.g. /og_image/in-ai-voice-logistics-warehouse-hiring.jpg, with page headline + voice waveform; add og:image:alt and twitter:image
+
+--- #30 ---
+Page Name: AI Voice Candidate Follow Up
+URL: https://www.huntlo.ai/in/ai-voice-candidate-follow-up
+Changes Required / Action: OK
+Best Title: AI Voice Follow-Up Calls for Candidates | Huntlo
+Best Meta: Automate candidate callbacks and follow-ups with AI voice calls that confirm interviews, chase documents and re-engage silent applicants.
+Current Title: AI Voice Candidate Follow-Up Automation | Huntlo
+Current Meta: Explore AI voice follow-up workflows for Indian recruitment teams managing candidate callbacks, interview confirmations… (truncated)
+Current H1: The First Candidate Conversation Is Only the Beginning.
+Audit Comments: Description over 160 chars (truncates); OG title differs from title (slogan); Generic shared OG image (Platform.jpg); No JSON-LD detected
+Positioning Notes: 
+Schema Rec: WebPage + Service (areaServed India, availableLanguage) + BreadcrumbList + FAQPage if Q&As on page
+Best OG: Page-specific 1200×630 image, e.g. /og_image/in-ai-voice-candidate-follow-up.jpg, with page headline + voice waveform; add og:image:alt and twitter:image
+
+--- #31 ---
+Page Name: AI Recruitment Call Management
+URL: https://www.huntlo.ai/in/ai-recruitment-call-management
+Changes Required / Action: Add description
+Best Title: AI Recruitment Call Management Software | Huntlo
+Best Meta: Track every recruitment call in one place: AI and recruiter calls, outcomes, transcripts, callbacks and next steps, with no spreadsheet tracking.
+Current Title: AI recruitment call management software | Huntlo
+Current Meta: not detected
+Current H1: Recruitment Calling Is More Than Dialing Numbers. It Is Managing What Happens After Every Conversation.
+Audit Comments: Meta description missing; OG title differs from title (slogan); Generic shared OG image (Platform.jpg); No JSON-LD detected; No voice AI mention in title/desc/H1
+Positioning Notes: No description detected; lowercase title.
+Schema Rec: WebPage + Service (areaServed India, availableLanguage) + BreadcrumbList + FAQPage if Q&As on page
+Best OG: Page-specific 1200×630 image, e.g. /og_image/in-ai-recruitment-call-management.jpg, with page headline + voice waveform; add og:image:alt and twitter:image
+
+--- #32 ---
+Page Name: AI Voice Campus Fresher Hiring
+URL: https://www.huntlo.ai/in/ai-voice-campus-fresher-hiring
+Changes Required / Action: Add description
+Best Title: AI Voice Hiring for Campus & Fresher Drives | Huntlo
+Best Meta: Call thousands of students and freshers with AI: confirm interest, eligibility and drive attendance, run quick screens and schedule interviews.
+Current Title: AI Voice Recruitment for Campus Hiring | Huntlo
+Current Meta: Explore AI voice recruitment workflows for campus and fresher hiring, including student outreach, initial screening… (truncated)
+Current H1: Campus Hiring Creates Opportunity. Coordinating Thousands of Students Creates Work.
+Audit Comments: Description over 160 chars (truncates); OG title differs from title (slogan); Generic shared OG image (Platform.jpg); No JSON-LD detected
+Positioning Notes: Overlaps /solutions/campus-recruitment. Natural synergy with EarlyJobs' fresher base.
+Schema Rec: WebPage + Service (areaServed India, availableLanguage) + BreadcrumbList + FAQPage if Q&As on page
+Best OG: Page-specific 1200×630 image, e.g. /og_image/in-ai-voice-campus-fresher-hiring.jpg, with page headline + voice waveform; add og:image:alt and twitter:image
+
+--- #33 ---
+Page Name: AI Voice Retail Frontline Hiring
+URL: https://www.huntlo.ai/in/ai-voice-retail-frontline-hiring
+Changes Required / Action: Trim description
+Best Title: AI Voice Hiring for Retail Frontline Staff | Huntlo
+Best Meta: AI voice calls screen retail store candidates for shift, store location and availability, then book interviews with store managers in their language.
+Current Title: AI Voice Recruitment for Retail Hiring | Huntlo
+Current Meta: AI voice calling for retail frontline hiring: outreach, shift and location checks, interview coordination (over 125 chars)
+Current H1: Retail Stores Need Staff. Recruiters Need to Know Who Is Ready to Join the Conversation.
+Audit Comments: Description over 160 chars (truncates); OG title differs from title (slogan); Generic shared OG image (Platform.jpg); No JSON-LD detected
+Positioning Notes: Overlaps /industries/retail-qsr.
+Schema Rec: WebPage + Service (areaServed India, availableLanguage) + BreadcrumbList + FAQPage if Q&As on page
+Best OG: Page-specific 1200×630 image, e.g. /og_image/in-ai-voice-retail-frontline-hiring.jpg, with page headline + voice waveform; add og:image:alt and twitter:image
+
+--- #34 ---
+Page Name: AI Recruiting Staffing Agencies
+URL: https://www.huntlo.ai/ai-recruiting-staffing-agencies
+Changes Required / Action: Consolidate staffing cluster
+Best Title: AI Recruiting Software for Staffing Agencies | Huntlo
+Best Meta: AI voice screening, sourcing and follow-ups for staffing agencies, running beside your ATS with clean client handoffs and recruiter review.
+Current Title: AI Recruiting Software for Staffing Agencies | Huntlo
+Current Meta: AI recruiting software for staffing agencies: connected sourcing, engagement, and recruiter review with clearer client handoffs beside your existing ATS.
+Current H1: More open requisitions should not mean more disconnected work.
+Audit Comments: OG title differs from title (slogan); Generic shared OG image (Platform.jpg); No JSON-LD detected; No voice AI mention in title/desc/H1
+Positioning Notes: 4 staffing URLs (+ /solutions/staffing-agencies, /industries/staffing-recruitment, /in/ai-recruitment-calling-staffing-agencies). Pick /solutions/staffing-agencies as pillar.
+Schema Rec: WebPage + Service + BreadcrumbList + FAQPage if Q&As on page
+Best OG: Page-specific 1200×630 image, e.g. /og_image/ai-recruiting-staffing-agencies.jpg, with page headline + voice waveform; add og:image:alt and twitter:image
+
+--- #35 ---
+Page Name: Huntlo360
+URL: https://www.huntlo.ai/huntlo360
+Changes Required / Action: Own 'hiring OS' product
+Best Title: Huntlo360: Voice-First Hiring Operating System
+Best Meta: Huntlo360 brings voice agents, sourcing, screening, workflows and candidate intelligence into one hiring operating system for agencies and enterprises.
+Current Title: Huntlo360 Hiring Operating System | Huntlo
+Current Meta: Huntlo360 connects candidate discovery, conversations, screening, workflow intelligence and recruiting agents in one hiring… (truncated)
+Current H1: Huntlo360: the operating systemfor Human + AI hiring.
+Audit Comments: Brand repeated in title; Description over 160 chars (truncates); OG title differs from title (slogan); Generic shared OG image (Platform.jpg); No JSON-LD detected; No voice AI mention in title/desc/H1
+Positioning Notes: Brand product page; overlaps /hiring-os. SoftwareApplication schema with name 'Huntlo360'.
+Schema Rec: WebPage + SoftwareApplication + BreadcrumbList + FAQPage if Q&As on page
+Best OG: Page-specific 1200×630 image, e.g. /og_image/huntlo360.jpg, with page headline + voice waveform; add og:image:alt and twitter:image
+
+--- #36 ---
+Page Name: GCC Recruitment Software
+URL: https://www.huntlo.ai/gcc-recruitment-software
+Changes Required / Action: Shorten title; consolidate GCC cluster
+Best Title: GCC Recruitment Software with AI Voice Screening | Huntlo
+Best Meta: Recruitment software for Global Capability Centers: AI sourcing, voice screening and interview coordination to build engineering teams in India fast.
+Current Title: GCC Recruitment Software | AI Recruiting Platform for Global Capability Centers | Huntlo
+Current Meta: Modern AI recruitment software built for Global Capability Centers. Source candidates, automate screening,… (truncated)
+Current H1: Recruiting software built for how GCCs actually hire
+Audit Comments: Title ~88 chars (truncates >60); Description over 160 chars (truncates); OG title differs from title (slogan); Generic shared OG image (Platform.jpg); No JSON-LD detected; No voice AI mention in title/desc/H1
+Positioning Notes: Title ~85 chars. 6 GCC URLs compete; make /solutions/global-capability-centers the pillar.
+Schema Rec: WebPage + Service + BreadcrumbList + FAQPage if Q&As on page
+Best OG: Page-specific 1200×630 image, e.g. /og_image/gcc-recruitment-software.jpg, with page headline + voice waveform; add og:image:alt and twitter:image
+
+--- #37 ---
+Page Name: Candidate Qualification
+URL: https://www.huntlo.ai/solutions/candidate-qualification
+Changes Required / Action: OK
+Best Title: AI Candidate Qualification by Voice | Huntlo
+Best Meta: Qualify candidates through AI voice conversations: capture job fit, availability, pay expectations and readiness with structured outcomes.
+Current Title: AI Candidate Qualification Software | Huntlo
+Current Meta: Qualify candidates through AI voice conversations and structured workflows. Capture job fit, availability and hiring readiness with Huntlo.
+Current H1: Qualify Candidates Through AI Voice Conversations
+Audit Comments: Generic shared OG image (Solutions.jpg); No JSON-LD detected
+Positioning Notes: Good meta. Overlaps screening pages; frame as 'qualification questions' (knockouts).
+Schema Rec: WebPage + Service + BreadcrumbList + FAQPage if Q&As on page
+Best OG: Page-specific 1200×630 image, e.g. /og_image/solutions-candidate-qualification.jpg, with page headline + voice waveform; add og:image:alt and twitter:image
+
+--- #38 ---
+Page Name: HR Coordination
+URL: https://www.huntlo.ai/solutions/hr-coordination
+Changes Required / Action: Add description
+Best Title: AI HR Coordination Calls & Workflows | Huntlo
+Best Meta: Let AI voice agents handle routine HR coordination: confirmations, reminders, document chases and updates, with outcomes logged for HR.
+Current Title: AI HR Coordination & Onboarding Workflows | Huntlo
+Current Meta: not detected
+Current H1: Keep HR Coordination Moving Through AI-Powered Workflows
+Audit Comments: Meta description missing; Generic shared OG image (Solutions.jpg); No JSON-LD detected; No voice AI mention in title/desc/H1
+Positioning Notes: No description detected.
+Schema Rec: WebPage + Service + BreadcrumbList + FAQPage if Q&As on page
+Best OG: Page-specific 1200×630 image, e.g. /og_image/solutions-hr-coordination.jpg, with page headline + voice waveform; add og:image:alt and twitter:image
+
+--- #39 ---
+Page Name: Candidate Sourcing
+URL: https://www.huntlo.ai/solutions/candidate-sourcing
+Changes Required / Action: Canonical to /platform/ai-sourcing
+Best Title: AI Candidate Sourcing Platform | Huntlo
+Best Meta: (Keep current text; set rel=canonical to https://www.huntlo.ai/platform/ai-sourcing)
+Current Title: AI Candidate Sourcing Platform | Huntlo
+Current Meta: Discover relevant profiles, build shortlists and connect candidate sourcing to engagement with Huntlo.
+Current H1: Find relevant candidates. Keep the hiring conversation moving.
+Audit Comments: Description short (~102 chars); Generic shared OG image (Solutions.jpg); No JSON-LD detected; No voice AI mention in title/desc/H1
+Positioning Notes: Exact duplicate of /platform/ai-sourcing (title, description, H1). Keep live but canonicalise, or rewrite with a distinct angle.
+Schema Rec: WebPage + Service + BreadcrumbList + FAQPage if Q&As on page
+Best OG: Page-specific 1200×630 image, e.g. /og_image/solutions-candidate-sourcing.jpg, with page headline + voice waveform; add og:image:alt and twitter:image
+
+--- #40 ---
+Page Name: AI Screening
+URL: https://www.huntlo.ai/solutions/ai-screening
+Changes Required / Action: Replace boilerplate meta
+Best Title: AI Voice Screening Agent for Candidates | Huntlo
+Best Meta: Screen every candidate with an AI voice agent that asks your knockout questions, scores answers and passes qualified people to recruiters with transcripts.
+Current Title: AI Screening Agent | AI Voice Workflows | Huntlo
+Current Meta: Explore general candidate qualification with Huntlo AI voice workflows. (template boilerplate)
+Current H1: AI Screening Agent That Moves Work Forward
+Audit Comments: Template boilerplate description; Generic shared OG image (Platform.jpg); No JSON-LD detected; Templated H1
+Positioning Notes: Description is template boilerplate ('Explore … with Huntlo AI voice workflows'). Same template on 8 /solutions pages.
+Schema Rec: WebPage + Service + BreadcrumbList + FAQPage if Q&As on page
+Best OG: Page-specific 1200×630 image, e.g. /og_image/solutions-ai-screening.jpg, with page headline + voice waveform; add og:image:alt and twitter:image
+

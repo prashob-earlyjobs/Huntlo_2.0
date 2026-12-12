@@ -21,8 +21,8 @@ export default function CandidateSourcingPage() {
       <JsonLd
         data={[
           voiceServiceGraphJsonLd({
-            pageId: "https://www.huntlo.ai/platform/ai-sourcing#webpage",
-            url: "https://www.huntlo.ai/platform/ai-sourcing",
+            pageId: "https://www.huntlo.ai/candidate-sourcing#webpage",
+            url: "https://www.huntlo.ai/candidate-sourcing",
             name: schemaName,
             description: CANDIDATE_SOURCING_SEO.description,
             serviceType: "AI candidate sourcing with voice outreach",
@@ -35,7 +35,7 @@ export default function CandidateSourcingPage() {
               },
               {
                 name: schemaName,
-                item: "https://www.huntlo.ai/solutions/candidate-sourcing",
+                item: "https://www.huntlo.ai/candidate-sourcing",
               },
             ],
           }),

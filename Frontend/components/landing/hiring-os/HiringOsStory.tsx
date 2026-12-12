@@ -21,7 +21,7 @@ export function HiringOsStory({ reduceMotion }: HiringOsStoryProps) {
               Hiring was never designed for modern work.
             </h2>
             <p className="mt-4 text-base leading-relaxed text-[#434654] md:text-lg">
-              Hiring became software heavy. It&apos;s becoming intelligence native.
+              Hiring OS connects voice agents, sourcing, screening and workflows in one system.
             </p>
           </div>
 

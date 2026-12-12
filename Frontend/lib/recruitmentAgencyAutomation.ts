@@ -4,9 +4,9 @@ export const RECRUITMENT_AGENCY_AUTOMATION_PATH =
   "/us/recruitment-agency-automation";
 
 export const RECRUITMENT_AGENCY_AUTOMATION_SEO = {
-  title: "Recruitment Agency Automation with Voice Agents | Huntlo",
+  title: "Recruitment Agency Automation Software | Huntlo",
   description:
-    "Automate US recruitment agency desks with Huntlo voice agents for candidate screening and follow-up, while recruiters keep client handoffs.",
+    "Automate agency recruiting: AI voice agents screen candidates for every client mandate, schedule interviews and keep submissions and clients updated.",
 } as const;
 
 export function RecruitmentAgencyAutomationMetadata() {
@@ -14,7 +14,7 @@ export function RecruitmentAgencyAutomationMetadata() {
     title: RECRUITMENT_AGENCY_AUTOMATION_SEO.title,
     description: RECRUITMENT_AGENCY_AUTOMATION_SEO.description,
     ogImage: OG_IMAGES.usRecruitmentAgencyAutomation,
-    ogImageAlt: "Recruitment Agency Automation with Voice Agents — Huntlo",
+    ogImageAlt: "Recruitment Agency Automation Software — Huntlo",
     path: RECRUITMENT_AGENCY_AUTOMATION_PATH,
   });
 }
@@ -148,6 +148,10 @@ export const AGENCY_INTERNAL_LINKS = [
   {
     label: "AI Recruiting Operations Automation",
     href: "/us/ai-recruiting-operations-automation",
+  },
+  {
+    label: "AI Contract Staffing Automation",
+    href: "/us/ai-contract-staffing-automation",
   },
 ] as const;
 

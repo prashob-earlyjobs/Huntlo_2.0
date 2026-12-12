@@ -1,0 +1,51 @@
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebPage",
+   "@id": "https://www.huntlo.ai/solutions/campus-recruitment#webpage",
+   "url": "https://www.huntlo.ai/solutions/campus-recruitment",
+   "name": "AI Campus Recruitment Software",
+   "description": "Run campus drives at scale: AI voice calls to students, assessments, screening and interview scheduling for graduate hiring.",
+   "isPartOf": {
+    "@id": "https://www.huntlo.ai/#website"
+   },
+   "publisher": {
+    "@id": "https://www.huntlo.ai/#organization"
+   }
+  },
+  {
+   "@type": "Service",
+   "name": "AI Campus Recruitment Software",
+   "serviceType": "campus recruitment software",
+   "description": "Run campus drives at scale: AI voice calls to students, assessments, screening and interview scheduling for graduate hiring.",
+   "provider": {
+    "@id": "https://www.huntlo.ai/#organization"
+   },
+   "url": "https://www.huntlo.ai/solutions/campus-recruitment"
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://www.huntlo.ai/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Solutions",
+     "item": "https://www.huntlo.ai/solutions"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "AI Campus Recruitment Software",
+     "item": "https://www.huntlo.ai/solutions/campus-recruitment"
+    }
+   ]
+  }
+ ]
+}

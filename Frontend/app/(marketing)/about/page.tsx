@@ -9,16 +9,16 @@ import { MARKETING_PAGES } from "@/lib/marketingPages";
 import { buildPageMetadata, OG_IMAGES } from "@/lib/siteMetadata";
 
 const page = MARKETING_PAGES.about;
-const title = "About Huntlo | Voice AI for Hiring & HR";
+const title = "About Huntlo: Voice AI for Hiring, Built in India";
 const description =
-  "Huntlo builds AI voice agents that call, screen, schedule and follow up with candidates and employees, so recruiters stay in charge.";
+  "Huntlo builds AI voice agents for hiring, onboarding and retention. Built in Bangalore by the team behind EarlyJobs, for agencies, enterprises and GCCs.";
 const schemaName = schemaDisplayName(title);
 
 export const metadata: Metadata = buildPageMetadata({
   title,
   description,
   ogImage: OG_IMAGES.aboutVoice,
-  ogImageAlt: "About Huntlo — Voice AI for Hiring & HR",
+  ogImageAlt: "About Huntlo: Voice AI for Hiring, Built in India",
   path: page.path,
 });
 

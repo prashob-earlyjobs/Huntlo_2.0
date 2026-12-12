@@ -4,7 +4,7 @@ export const AI_RECRUITMENT_CALL_MANAGEMENT_PATH =
   "/in/ai-recruitment-call-management";
 
 export const AI_RECRUITMENT_CALL_MANAGEMENT_SEO = {
-  title: "AI Recruitment Call Management System | Huntlo",
+  title: "AI Recruitment Call Management Software | Huntlo",
   description:
     "Track every recruitment call in one place: AI and recruiter calls, outcomes, transcripts, callbacks and next steps, with no spreadsheet tracking.",
 } as const;
@@ -15,7 +15,7 @@ export function aiRecruitmentCallManagementMetadata() {
     description: AI_RECRUITMENT_CALL_MANAGEMENT_SEO.description,
     ogImage: OG_IMAGES.inAiVoiceCallManagement,
     ogImageAlt:
-      "AI Recruitment Call Management System with voice waveform — Huntlo",
+      "AI Recruitment Call Management Software with voice waveform — Huntlo",
     path: AI_RECRUITMENT_CALL_MANAGEMENT_PATH,
   });
 }

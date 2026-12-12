@@ -147,6 +147,8 @@ export const INTERNAL_LINKS = [
     label: "AI Recruitment Calling for Staffing Agencies",
     href: "/in/ai-recruitment-calling-staffing-agencies",
   },
+  { label: "AI Voice Campus Fresher Hiring", href: "/in/ai-voice-campus-fresher-hiring" },
+  { label: "AI Voice Screening for Security & Facilities", href: "/in/ai-voice-security-facility-staffing" },
 ] as const;
 
 export const AI_VOICE_CANDIDATE_SCREENING_FAQS = [

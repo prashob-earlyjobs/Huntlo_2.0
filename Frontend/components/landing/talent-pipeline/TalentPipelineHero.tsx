@@ -31,12 +31,12 @@ export function TalentPipelineHero({ reduceMotion }: TalentPipelineHeroProps) {
           </p>
           <h1 className="mt-5 max-w-xl text-[2rem] font-bold leading-[1.1] tracking-tight sm:text-[2.45rem] md:text-[3.1rem] lg:text-[3.3rem]">
             Talent pipeline management
-            <span className="mt-2 block text-white/75">with AI voice outreach</span>
+            <span className="mt-2 block text-white/75">&amp; re-engagement</span>
           </h1>
           <p className="mt-6 max-w-xl text-base leading-relaxed text-white/70 md:text-lg">
-            Build and maintain a talent pipeline for roles you hire often or might open later. Tag
-            passive candidates by skills and interest, then let AI voice outreach keep them engaged
-            until the right job appears—without manual check-in spreadsheets.
+            Build talent pipelines that stay warm: organise past applicants and re-engage them with
+            AI voice calls and WhatsApp when the next role opens—without manual check-in
+            spreadsheets.
           </p>
           <p className="mt-4 max-w-xl text-base leading-relaxed text-white/70 md:text-lg">
             Voice follow-ups run through your{" "}

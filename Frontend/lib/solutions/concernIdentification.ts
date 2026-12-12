@@ -7,9 +7,9 @@ import { V2_HOME_PATH } from "@/lib/v2Nav";
 export const CONCERN_IDENTIFICATION_PATH = "/solutions/concern-identification";
 
 export const CONCERN_IDENTIFICATION_SEO = {
-  title: "AI Concern Identification in Hiring Calls | Huntlo",
+  title: "AI Employee Concern Identification | Huntlo",
   description:
-    "Identify candidate concerns early with AI voice calls that surface questions, risks and red flags before the recruiter joins.",
+    "Surface employee concerns early through AI voice conversations, organise them by theme and route each one to HR for timely human review.",
 } as const;
 
 export const CONCERN_IDENTIFICATION: PlatformModuleConfig = {
@@ -22,9 +22,9 @@ export const CONCERN_IDENTIFICATION: PlatformModuleConfig = {
     { name: "Concern Identification", href: CONCERN_IDENTIFICATION_PATH },
   ],
   eyebrow: "Huntlo · AI Concern Identification",
-  h1: "Identify Candidate Concerns in Hiring Calls Before Recruiters Join",
+  h1: "Identify Employee Concerns Before They Go Unaddressed",
   heroBody:
-    "Questions about pay, shift fit or start dates often surface on hiring calls long before a recruiter can review them. Huntlo uses AI voice conversations and structured workflows to capture candidate responses, flag matters that may need attention and organise context so recruiters can join with clarity—not after concerns have gone unaddressed.",
+    "Questions about schedules, workplace conditions or day-to-day experiences often surface in check-ins long before HR can review them. Huntlo uses AI voice conversations and structured workflows to capture employee responses, flag matters that may need attention and organise context so humans review every flagged concern—not after issues have gone unaddressed.",
   heroPills: [
     { icon: "users", label: "Employee check-in" },
     { icon: "clipboard", label: "Concern context" },
@@ -36,7 +36,7 @@ export const CONCERN_IDENTIFICATION: PlatformModuleConfig = {
   answerBody:
     "AI employee concern identification uses conversational systems and structured workflows to help collect employee feedback, organise potential workplace issues and support HR review. It helps HR teams recognise issues requiring attention; HR Follow-Ups helps coordinate what happens next.",
   answerNote:
-    "Automated flags are treated as signals for review, not verified conclusions. Formal grievance processes, confidential reporting options and access to human HR representatives remain necessary.",
+    "Responsible AI: humans review every flagged concern before any action is taken. Automated flags are signals for HR review, not verified conclusions. Formal grievance processes, confidential reporting options and access to human HR representatives remain necessary.",
   howStages: [
     {
       title: "Start an employee conversation",
@@ -145,7 +145,7 @@ export const CONCERN_IDENTIFICATION: PlatformModuleConfig = {
     { label: "Huntlo Voice AI", href: "/platform/voice-ai" },
     { label: "Conversation Intelligence", href: "/platform/conversation-intelligence" },
   ],
-  aboutName: "Huntlo AI Concern Identification in Hiring Calls",
+  aboutName: "Huntlo AI Employee Concern Identification",
 };
 
 export function concernIdentificationMetadata() {
@@ -154,6 +154,7 @@ export function concernIdentificationMetadata() {
     description: CONCERN_IDENTIFICATION_SEO.description,
     path: CONCERN_IDENTIFICATION_PATH,
     ogImage: OG_IMAGES.solutionsConcernIdentification,
+    ogImageAlt: "AI Employee Concern Identification — Huntlo",
   });
 }
 

@@ -101,7 +101,7 @@ export function AiScreeningAgentFuture() {
             Modern recruiting isn&apos;t becoming screening driven.
           </h2>
           <p className="mt-5 text-lg font-semibold text-[#141b2b] md:text-xl">
-            It&apos;s becoming intelligence driven.
+            It&apos;s becoming transcript-backed phone screening.
           </p>
         </div>
 
@@ -181,8 +181,8 @@ export function AiScreeningAgentFinalCta() {
           Great hiring begins with better decisions.
         </h2>
         <p className="mx-auto mt-6 max-w-2xl text-base leading-relaxed text-white/65 md:text-lg">
-          Discover how Huntlo is building Hiring Decision Intelligence for the future of Human + AI
-          Hiring.
+          See how Huntlo runs phone screens, scores applicants and hands recruiters a transcript-backed
+          shortlist.
         </p>
         <div className="mt-9 flex flex-col items-stretch justify-center gap-3 sm:flex-row sm:items-center">
           <BookDemoLink className={primaryCtaClass}>Book Demo</BookDemoLink>

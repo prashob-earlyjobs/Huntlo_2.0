@@ -3,9 +3,9 @@ import { buildPageMetadata, OG_IMAGES } from "@/lib/siteMetadata";
 export const RECRUITING_WORKFLOW_AUTOMATION_PATH = "/recruiting-workflow-automation";
 
 export const RECRUITING_WORKFLOW_AUTOMATION_SEO = {
-  title: "Recruiting Workflow Automation with AI Voice | Huntlo",
+  title: "Recruiting Workflow Automation Software | Huntlo",
   description:
-    "Automate recruiting workflows so AI voice agents handle screening, scheduling and follow-ups while recruiters stay in control of decisions.",
+    "Automate recruiting workflows from first call to offer: AI voice screening, scheduling and follow-ups triggered by candidate actions.",
 } as const;
 
 export function recruitingWorkflowAutomationMetadata() {
@@ -13,7 +13,7 @@ export function recruitingWorkflowAutomationMetadata() {
     title: RECRUITING_WORKFLOW_AUTOMATION_SEO.title,
     description: RECRUITING_WORKFLOW_AUTOMATION_SEO.description,
     ogImage: OG_IMAGES.recruitingWorkflowAutomation,
-    ogImageAlt: "Recruiting Workflow Automation with AI Voice — Huntlo",
+    ogImageAlt: "Recruiting Workflow Automation Software — Huntlo",
     path: RECRUITING_WORKFLOW_AUTOMATION_PATH,
   });
 }

@@ -71,6 +71,10 @@ export const EXECUTIVE_SEARCH_WORKFLOW_STAGES = [
 ] as const;
 
 export const EXECUTIVE_SEARCH_INTERNAL_LINKS = [
+  {
+    label: "Executive Search Solutions",
+    href: "/solutions/executive-search",
+  },
   { label: "AI Voice Recruiter", href: "/ai-voice-recruiter" },
   { label: "Voice AI Infrastructure", href: "/platform/voice-ai" },
   { label: "AI Recruiting Agents", href: "/us/ai-recruiting-agents" },
@@ -78,7 +82,10 @@ export const EXECUTIVE_SEARCH_INTERNAL_LINKS = [
     label: "AI Candidate Re-Engagement",
     href: "/us/ai-candidate-re-engagement",
   },
-  { label: "AI Recruiting Workflow Orchestration", href: "/us/ai-recruiting-workflow-orchestration" },
+  {
+    label: "AI Recruiting Workflow Orchestration",
+    href: "/us/ai-recruiting-workflow-orchestration",
+  },
 ] as const;
 
 export const AI_EXECUTIVE_SEARCH_AUTOMATION_FAQS = [

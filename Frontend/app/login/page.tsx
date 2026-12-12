@@ -86,7 +86,7 @@ function LoginForm() {
     <div className="mx-auto flex min-h-svh w-full max-w-md flex-col justify-center px-4 py-10">
       <div className="mb-8 space-y-2">
         <BrandLogo />
-        <h1 className="text-2xl font-semibold tracking-tight">Sign in</h1>
+        <h1 className="text-2xl font-semibold tracking-tight">Log in to Huntlo</h1>
         <p className="text-sm text-muted-foreground">
           Access your recruiting workspace, campaigns, and candidate pipeline.
         </p>

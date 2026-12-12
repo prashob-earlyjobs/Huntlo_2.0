@@ -1,0 +1,40 @@
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "CollectionPage",
+   "@id": "https://www.huntlo.ai/tools#webpage",
+   "url": "https://www.huntlo.ai/tools",
+   "name": "Free Recruitment Calculators",
+   "description": "Free recruitment calculators for cost per hire and automation ROI, with every formula and assumption shown so you can check the maths.",
+   "isPartOf": {
+    "@id": "https://www.huntlo.ai/#website"
+   },
+   "publisher": {
+    "@id": "https://www.huntlo.ai/#organization"
+   }
+  },
+  {
+   "@type": "ItemList",
+   "name": "Free Recruitment Calculators",
+   "itemListElement": "REPLACE_WITH_ListItem_PER_CHILD_URL"
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://www.huntlo.ai/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Free Recruitment Calculators",
+     "item": "https://www.huntlo.ai/tools"
+    }
+   ]
+  }
+ ]
+}

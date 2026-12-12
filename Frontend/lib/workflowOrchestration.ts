@@ -3,9 +3,9 @@ import { buildPageMetadata, OG_IMAGES } from "@/lib/siteMetadata";
 export const WORKFLOW_ORCHESTRATION_PATH = "/workflow-orchestration";
 
 export const WORKFLOW_ORCHESTRATION_SEO = {
-  title: "Workflow Orchestration for AI Hiring | Huntlo",
+  title: "Recruiting Workflow Orchestration | Huntlo",
   description:
-    "Orchestrate multi-step hiring workflows with AI voice agents, so screening, scheduling and follow-ups run automatically under recruiter rules.",
+    "Orchestrate recruiting steps so each one triggers the next: AI calls, reminders, approvals and handoffs run on rules, with recruiters in control.",
 } as const;
 
 export function workflowOrchestrationMetadata() {
@@ -13,7 +13,7 @@ export function workflowOrchestrationMetadata() {
     title: WORKFLOW_ORCHESTRATION_SEO.title,
     description: WORKFLOW_ORCHESTRATION_SEO.description,
     ogImage: OG_IMAGES.workflowOrchestration,
-    ogImageAlt: "Workflow Orchestration for AI Hiring — Huntlo",
+    ogImageAlt: "Recruiting Workflow Orchestration — Huntlo",
     path: WORKFLOW_ORCHESTRATION_PATH,
   });
 }

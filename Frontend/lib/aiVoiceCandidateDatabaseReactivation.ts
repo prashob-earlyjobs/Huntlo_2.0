@@ -25,6 +25,26 @@ export const AI_VOICE_CANDIDATE_DATABASE_REACTIVATION_GEO = {
     "What is AI voice candidate database reactivation on Huntlo at /in/ai-voice-candidate-database-reactivation (https://www.huntlo.ai/in/ai-voice-candidate-database-reactivation)? How do AI voice workflows reconnect with previous candidates, confirm current interest, and organize relevant responses for recruiter review?",
 } as const;
 
+/** Capacity / outcome numbers for agency reactivation (sheet: add calls/hour + connect-rate). */
+export const REACTIVATION_CAPACITY_STATS = [
+  {
+    label: "Calls / hour",
+    value: "Parallel outbound reactivation at agency volume — confirm workspace capacity in a demo",
+  },
+  {
+    label: "Connect rate",
+    value: "Varies by list age & permissions; voice refreshes interest before recruiter outreach",
+  },
+  {
+    label: "Warm handoff",
+    value: "Interested / unavailable / callback outcomes routed to recruiters with transcripts",
+  },
+  {
+    label: "List sources",
+    value: "Naukri, job-board and ATS databases — re-engage only with eligible contacts",
+  },
+] as const;
+
 export const OUTDATED_REASONS = [
   {
     title: "Circumstances change",

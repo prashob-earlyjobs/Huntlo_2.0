@@ -30,13 +30,12 @@ export function OutreachEngineHero({ reduceMotion }: OutreachEngineHeroProps) {
             AI Outreach Engine
           </p>
           <h1 className="mt-5 max-w-xl text-[2rem] font-bold leading-[1.1] tracking-tight sm:text-[2.45rem] md:text-[3.1rem] lg:text-[3.3rem]">
-            AI Outreach Engine:
-            <span className="mt-2 block text-white/75">Voice, WhatsApp &amp; Email</span>
+            Recruiting outreach engine:
+            <span className="mt-2 block text-white/75">Voice, WhatsApp, Email</span>
           </h1>
           <p className="mt-6 max-w-xl text-base leading-relaxed text-white/70 md:text-lg">
-            Run outreach at the volume hiring demands without losing reply quality. Huntlo&apos;s
-            outreach engine coordinates AI voice calls, WhatsApp and email sequences with timed
-            follow-ups, reply detection and recruiter handoff on every channel — one timeline per
+            Start more candidate conversations with personalised AI voice calls, WhatsApp and email
+            sequences that adapt to replies and stop when a recruiter takes over — one timeline per
             candidate, not three disconnected tools.
           </p>
           <p className="mt-4 max-w-xl text-base leading-relaxed text-white/70 md:text-lg">

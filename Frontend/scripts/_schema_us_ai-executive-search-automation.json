@@ -1,0 +1,55 @@
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebPage",
+   "@id": "https://www.huntlo.ai/us/ai-executive-search-automation#webpage",
+   "url": "https://www.huntlo.ai/us/ai-executive-search-automation",
+   "name": "AI Automation for Executive Search Firms",
+   "description": "Support executive search with AI research coordination, candidate engagement and follow-ups, so partners spend time on relationships, not admin.",
+   "isPartOf": {
+    "@id": "https://www.huntlo.ai/#website"
+   },
+   "publisher": {
+    "@id": "https://www.huntlo.ai/#organization"
+   }
+  },
+  {
+   "@type": "Service",
+   "name": "AI Automation for Executive Search Firms",
+   "serviceType": "executive search automation",
+   "description": "Support executive search with AI research coordination, candidate engagement and follow-ups, so partners spend time on relationships, not admin.",
+   "provider": {
+    "@id": "https://www.huntlo.ai/#organization"
+   },
+   "url": "https://www.huntlo.ai/us/ai-executive-search-automation",
+   "areaServed": {
+    "@type": "Country",
+    "name": "United States"
+   }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://www.huntlo.ai/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "United States",
+     "item": "https://www.huntlo.ai/us"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "AI Automation for Executive Search Firms",
+     "item": "https://www.huntlo.ai/us/ai-executive-search-automation"
+    }
+   ]
+  }
+ ]
+}

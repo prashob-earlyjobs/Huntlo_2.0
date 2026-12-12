@@ -4,7 +4,7 @@ export const AI_VOICE_LOGISTICS_WAREHOUSE_HIRING_PATH =
   "/in/ai-voice-logistics-warehouse-hiring";
 
 export const AI_VOICE_LOGISTICS_WAREHOUSE_HIRING_SEO = {
-  title: "AI Voice Screening for Logistics & Warehouse | Huntlo",
+  title: "AI Voice Hiring for Warehouse & Logistics Staff | Huntlo",
   description:
     "AI voice calls ask warehouse and logistics candidates about location, shift and availability, screen them and book joining dates at volume.",
 } as const;
@@ -15,7 +15,7 @@ export function aiVoiceLogisticsWarehouseHiringMetadata() {
     description: AI_VOICE_LOGISTICS_WAREHOUSE_HIRING_SEO.description,
     ogImage: OG_IMAGES.inAiVoiceLogisticsWarehouse,
     ogImageAlt:
-      "AI Voice Screening for Logistics & Warehouse with voice waveform — Huntlo",
+      "AI Voice Hiring for Warehouse & Logistics Staff with voice waveform — Huntlo",
     path: AI_VOICE_LOGISTICS_WAREHOUSE_HIRING_PATH,
   });
 }
@@ -77,6 +77,7 @@ export const LOGISTICS_WAREHOUSE_VOICE_INTERNAL_LINKS = [
   { label: "AI Voice Candidate Screening", href: "/in/ai-voice-candidate-screening" },
   { label: "AI Recruitment Calling for Staffing Agencies", href: "/in/ai-recruitment-calling-staffing-agencies" },
   { label: "AI Voice Recruitment for BPO Hiring", href: "/in/ai-voice-bpo-recruitment" },
+  { label: "AI Voice Screening for Security & Facilities", href: "/in/ai-voice-security-facility-staffing" },
 ] as const;
 
 export const AI_VOICE_LOGISTICS_WAREHOUSE_HIRING_FAQS = [

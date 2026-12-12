@@ -71,7 +71,7 @@ export function FollowUpAutomationSystems({ reduceMotion }: FollowUpAutomationSy
               >
                 <div
                   className={`flex max-w-md items-center gap-4 rounded-full border px-5 py-3.5 ${
-                    item === "Hiring Momentum"
+                    item === "Voice follow-up"
                       ? "border-[#0050cb]/50 bg-[#0050cb]/20"
                       : "border-white/12 bg-white/[0.05]"
                   }`}
@@ -122,10 +122,10 @@ export function FollowUpAutomationSystems({ reduceMotion }: FollowUpAutomationSy
               Positioning
             </p>
             <h2 className="mt-4 text-[1.75rem] font-bold leading-tight tracking-tight text-[#141b2b] md:text-[2.35rem]">
-              From AI recruiting platform to AI Hiring Intelligence Infrastructure.
+              From missed follow-ups to voice, WhatsApp and email follow-up.
             </h2>
             <p className="mt-5 text-base leading-relaxed text-[#434654] md:text-lg">
-              Hiring Momentum Intelligence is the layer that keeps every hiring stage connected —
+              Follow-up automation keeps candidates moving between hiring stages —
               discovery through outcomes — without losing motion.
             </p>
           </div>
@@ -136,8 +136,8 @@ export function FollowUpAutomationSystems({ reduceMotion }: FollowUpAutomationSy
                 <li key={item} className="flex items-center">
                   <div
                     className={`min-w-[9.5rem] rounded-2xl border px-4 py-4 text-center ${
-                      item === "Hiring Momentum Intelligence" ||
-                      item === "AI Hiring Intelligence Infrastructure"
+                      item === "Voice follow-up" ||
+                      item === "AI hiring infrastructure"
                         ? "border-[#0050cb] bg-[#0050cb] text-white"
                         : "border-[#c3c6d6]/40 bg-[#f7f8fc] text-[#141b2b]"
                     }`}
@@ -159,7 +159,7 @@ export function FollowUpAutomationSystems({ reduceMotion }: FollowUpAutomationSy
               href="/outreach-engine"
               className="text-sm font-semibold text-[#0050cb] underline-offset-4 hover:underline"
             >
-              Response Intelligence
+              Candidate outreach
             </Link>
             <span className="text-[#c3c6d6]" aria-hidden>
               ·
@@ -168,7 +168,7 @@ export function FollowUpAutomationSystems({ reduceMotion }: FollowUpAutomationSy
               href="/interview-orchestration"
               className="text-sm font-semibold text-[#0050cb] underline-offset-4 hover:underline"
             >
-              Interview Intelligence
+              Interview orchestration
             </Link>
             <span className="text-[#c3c6d6]" aria-hidden>
               ·

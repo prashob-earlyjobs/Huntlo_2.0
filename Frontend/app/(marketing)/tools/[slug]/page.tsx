@@ -7,17 +7,32 @@ import { RoiCalculator } from "@/components/landing/tools/RoiCalculator";
 import { VoiceScreeningCostCalculator } from "@/components/landing/tools/VoiceScreeningCostCalculator";
 import { ToolPage } from "@/components/landing/tools/ToolPage";
 import { JsonLd } from "@/components/seo/JsonLd";
-import { faqPageJsonLd, schemaDisplayName, voiceProductGraphJsonLd } from "@/lib/jsonLd";
+import {
+  breadcrumbJsonLd,
+  faqPageJsonLd,
+  schemaDisplayName,
+  webApplicationJsonLd,
+} from "@/lib/jsonLd";
 import { plainText } from "@/lib/learnPages";
-import { absoluteUrl } from "@/lib/siteMetadata";
 import {
   getToolPage,
   TOOL_PAGES,
-  TOOLS_PATH,
+  toolBreadcrumbs,
   toolMetadata,
   toolPath,
   type ToolSlug,
 } from "@/lib/toolsPages";
+import {
+  TOOLS_COST_PER_HIRE_CALCULATOR_JSON_LD,
+  TOOLS_RECRUITMENT_AUTOMATION_ROI_CALCULATOR_JSON_LD,
+} from "@/lib/voiceAiAuditJsonLd";
+
+const AUDIT_JSON_LD_BY_SLUG: Partial<Record<ToolSlug, Record<string, unknown>>> = {
+  "cost-per-hire-calculator":
+    TOOLS_COST_PER_HIRE_CALCULATOR_JSON_LD as unknown as Record<string, unknown>,
+  "recruitment-automation-roi-calculator":
+    TOOLS_RECRUITMENT_AUTOMATION_ROI_CALCULATOR_JSON_LD as unknown as Record<string, unknown>,
+};
 
 type PageProps = {
   params: Promise<{ slug: string }>;
@@ -51,26 +66,29 @@ export default async function ToolDetailPage({ params }: PageProps) {
     notFound();
   }
 
-  const pageUrl = absoluteUrl(toolPath(tool.slug));
+  const pagePath = toolPath(tool.slug);
   const schemaName = schemaDisplayName(tool.seo.title);
+  const auditJsonLd = AUDIT_JSON_LD_BY_SLUG[tool.slug];
+  const faqLd = faqPageJsonLd(
+    tool.faqs.map((faq) => ({ question: faq.question, answer: plainText(faq.answer) })),
+  );
 
   return (
     <>
       <JsonLd
-        data={[
-          voiceProductGraphJsonLd({
-            pageId: `${pageUrl}#webpage`,
-            url: pageUrl,
-            name: schemaName,
-            description: tool.seo.description,
-            breadcrumbs: [
-              { name: "Home", item: absoluteUrl("/") },
-              { name: "Tools", item: absoluteUrl(TOOLS_PATH) },
-              { name: schemaName, item: pageUrl },
-            ],
-          }),
-          faqPageJsonLd(tool.faqs.map((faq) => ({ question: faq.question, answer: plainText(faq.answer) }))),
-        ]}
+        data={
+          auditJsonLd
+            ? [auditJsonLd, faqLd]
+            : [
+                webApplicationJsonLd({
+                  name: schemaName,
+                  url: pagePath,
+                  description: tool.seo.description,
+                }),
+                breadcrumbJsonLd(toolBreadcrumbs(tool)),
+                faqLd,
+              ]
+        }
       />
       <ToolPage tool={tool} calculator={CALCULATORS[tool.slug]()} />
     </>

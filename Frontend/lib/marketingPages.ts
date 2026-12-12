@@ -4,9 +4,9 @@ export const MARKETING_PAGES = {
   about: {
     path: "/about",
     eyebrow: "Company",
-    title: "About Huntlo – Voice AI infrastructure.",
+    title: "About Huntlo: Voice AI for Hiring, Built in India",
     description:
-      "Huntlo builds AI voice agents that call, screen, schedule and follow up with candidates and employees, so recruiters stay in charge.",
+      "Huntlo builds AI voice agents for hiring, onboarding and retention. Built in Bangalore by the team behind EarlyJobs, for agencies, enterprises and GCCs.",
     ogImage: OG_IMAGES.aboutVoice,
   },
   careers: {
@@ -20,9 +20,9 @@ export const MARKETING_PAGES = {
   contact: {
     path: "/contact",
     eyebrow: "Company",
-    title: "Contact Huntlo | AI Voice Agents for Hiring",
+    title: "Contact Huntlo: Sales, Support & Partnerships",
     description:
-      "Contact Huntlo to see AI voice agents for screening, scheduling and follow-ups. Book a demo or start a free trial.",
+      "Talk to Huntlo about AI voice agents for hiring and HR, demos, partnerships or support. Our team in Bangalore usually replies within one business day.",
     ogImage: OG_IMAGES.contactVoice,
     useTitleAsIs: true,
   },
@@ -37,7 +37,7 @@ export const MARKETING_PAGES = {
   documentation: {
     path: "/docs",
     eyebrow: "Resources",
-    title: "Huntlo Documentation | AI Voice Agents",
+    title: "Huntlo Docs: Voice Agents, Integrations & API",
     description:
       "Product documentation for Huntlo: set up AI voice agents, call flows, telephony, ATS integrations, sourcing, outreach and workspace admin.",
     ogImage: OG_IMAGES.documentation,
@@ -47,9 +47,9 @@ export const MARKETING_PAGES = {
   resources: {
     path: "/resources",
     eyebrow: "Huntlo · Resources",
-    title: "AI Hiring Resources & Guides | Huntlo",
+    title: "Resources: Voice AI Hiring Guides & Tools | Huntlo",
     description:
-      "Guides, research and resources on AI voice agents, agentic hiring and building modern recruitment operations.",
+      "Guides, research, calculators and comparisons on voice AI in hiring, recruiting automation and HR workflows, for TA and HR leaders.",
     ogImage: OG_IMAGES.resourcesAiHiring,
   },
   solutions: {
@@ -199,9 +199,9 @@ export const MARKETING_PAGES = {
   whatsappRecruiting: {
     path: "/whatsapp-recruiting",
     eyebrow: "Category",
-    title: "WhatsApp Recruiting with AI Voice Follow-ups",
+    title: "WhatsApp Recruiting Automation for India",
     description:
-      "Engage candidates on WhatsApp with AI voice call handoffs, timed follow-ups and reply tracking so no candidate drops off.",
+      "Screen, schedule and follow up with candidates on WhatsApp, and switch to an AI voice call when they don't reply. Built for high-volume hiring in India.",
     ogImage: OG_IMAGES.whatsappRecruiting,
   },
   screeningEngine: {
@@ -231,17 +231,17 @@ export const MARKETING_PAGES = {
   interviewScheduling: {
     path: "/interview-scheduling",
     eyebrow: "Category",
-    title: "AI Interview Scheduling with Voice Reminders",
+    title: "AI Interview Scheduling by Voice Call",
     description:
-      "Self-scheduling plus AI voice confirmation and reminder calls so interviews get booked and attended without back-and-forth.",
+      "Huntlo's AI calls candidates to confirm slots, books interviews in your calendar, sends reminders and reschedules no-shows automatically.",
     ogImage: OG_IMAGES.interviewScheduling,
   },
   followUpAutomation: {
     path: "/follow-up-automation",
     eyebrow: "Category",
-    title: "AI Follow-Up Automation with Voice Calls",
+    title: "Candidate Follow-Up Automation with AI Calls",
     description:
-      "Automated AI voice calls, WhatsApp and email follow-ups that keep candidates moving and reduce drop-offs between stages.",
+      "Automate candidate follow-ups with AI voice calls, WhatsApp and email so no applicant goes quiet between screening, interview and joining.",
     ogImage: OG_IMAGES.followUpAutomation,
   },
   aiRecruitingAgent: {
@@ -271,17 +271,17 @@ export const MARKETING_PAGES = {
   aiScreeningAgent: {
     path: "/ai-screening-agent",
     eyebrow: "Category",
-    title: "AI Screening Agent for Phone Screens",
+    title: "AI Screening Agent: Voice Interviews at Scale",
     description:
-      "Huntlo's AI screening agent calls applicants, asks role-specific questions, checks availability and pay, then scores and shortlists with transcripts.",
+      "Huntlo's AI screening agent runs voice interviews with every applicant, asks role-specific questions, scores answers and flags who to advance.",
     ogImage: OG_IMAGES.aiScreeningAgent,
   },
   aiInterviewAgent: {
     path: "/ai-interview-agent",
     eyebrow: "Category",
-    title: "AI Interview Agent for Scheduling & Reminders",
+    title: "AI Interview Agent for First-Round Voice Interviews",
     description:
-      "AI agents that schedule interviews, send voice reminders and collect feedback so recruiters stop chasing candidates.",
+      "Run first-round interviews with an AI voice agent that asks structured questions, follows up naturally and delivers scores and transcripts to recruiters.",
     ogImage: OG_IMAGES.aiInterviewAgent,
   },
   aiSchedulingAgent: {
@@ -295,15 +295,15 @@ export const MARKETING_PAGES = {
   recruitingAgents: {
     path: "/recruiting-agents",
     eyebrow: "Category",
-    title: "AI Recruiting Agents for Full Hiring Workflow",
+    title: "AI Recruiting Agents: Voice, Sourcing, Scheduling",
     description:
-      "Deploy AI agents that source, call, screen, schedule and follow up while recruiters stay in control of every decision.",
+      "Meet Huntlo's AI recruiting agents for sourcing, voice screening, interviews, scheduling and follow-ups, each working under recruiter-set rules.",
     ogImage: OG_IMAGES.recruitingAgents,
   },
   huntlo360: {
     path: "/huntlo360",
     eyebrow: "Product",
-    title: "Huntlo360: AI Native Hiring Operating System",
+    title: "Huntlo360: Voice-First Hiring Operating System",
     description:
       "Huntlo360 is the AI native hiring OS that connects voice agents, sourcing, screening and workflows with recruiters approving every decision.",
     ogImage: OG_IMAGES.huntlo360,
@@ -319,25 +319,25 @@ export const MARKETING_PAGES = {
   gccHiringPlatform: {
     path: "/gcc-hiring-platform",
     eyebrow: "Solutions",
-    title: "GCC Hiring Platform — AI Hiring Platform for Enterprise GCCs",
+    title: "GCC Hiring Platform for Enterprise Teams",
     description:
-      "Discover Huntlo's AI-powered GCC hiring platform. Unify sourcing, candidate engagement, interviews, recruiter workflows, and talent intelligence in one enterprise platform.",
+      "One hiring platform for every GCC workflow: sourcing, voice screening, interviews and recruiter operations with enterprise governance.",
     ogImage: OG_IMAGES.platform,
   },
   aiRecruitingForGccs: {
     path: "/ai-recruiting-for-gccs",
     eyebrow: "Solutions",
-    title: "AI Recruiting Software for GCCs — Enterprise AI Hiring Platform",
+    title: "AI Recruiting for GCCs: More Hires per Recruiter",
     description:
-      "Transform enterprise hiring with AI recruiting software built for GCCs. Automate sourcing, screening, candidate engagement, interviews, and recruiter workflows with Huntlo.",
+      "AI recruiting built for GCCs: voice screening, sourcing and scheduling agents that raise recruiter output without replacing recruiters.",
     ogImage: OG_IMAGES.platform,
   },
   gccTalentIntelligence: {
     path: "/gcc-talent-intelligence",
     eyebrow: "Solutions",
-    title: "GCC Talent Intelligence Platform — AI Talent Intelligence for Enterprise Hiring",
+    title: "GCC Talent Intelligence Platform",
     description:
-      "Transform hiring decisions with AI-powered talent intelligence. Discover skills, candidate intent, pipeline health, recruiter productivity, and workforce insights with Huntlo.",
+      "Talent intelligence for GCC hiring: skills supply, candidate intent, pipeline health and recruiter productivity in one view.",
     ogImage: OG_IMAGES.platform,
   },
   gccSourcingAutomation: {
@@ -367,17 +367,17 @@ export const MARKETING_PAGES = {
   pricing: {
     path: "/pricing",
     eyebrow: "Pricing",
-    title: "Huntlo Pricing for AI Voice Agents",
+    title: "Huntlo Pricing: AI Voice Agent Plans",
     description:
-      "Simple pricing for Huntlo AI voice agents. Start with a 7-day free trial. Call, screen and follow up at scale in Hindi, English and regional languages.",
+      "Start free for 7 days, then Growth from $99 a month or custom Enterprise plans for high-volume AI voice screening, scheduling and follow-up calls.",
     ogImage: OG_IMAGES.pricingVoice,
   },
   demo: {
     path: "/demo",
     eyebrow: "AI voice agent demo",
-    title: "Book a Huntlo AI Voice Agent Demo | Huntlo",
+    title: "Watch the Huntlo Demo: AI Voice Agents in Action",
     description:
-      "See Huntlo's AI voice agents screen candidates in Hindi, English and regional languages. Book a demo and start a 7-day free trial.",
+      "Hear a Huntlo AI voice agent screen a candidate, book an interview and log the outcome, then see sourcing and workflows in the same demo.",
     ogImage: OG_IMAGES.demoVoice,
   },
 } as const;
@@ -387,14 +387,16 @@ export type MarketingPageKey = keyof typeof MARKETING_PAGES;
 export function marketingPageMetadata(key: MarketingPageKey) {
   const page = MARKETING_PAGES[key];
   const rawTitle = page.title.trim();
-  // Keep exact audit titles that already include a pipe (e.g. "Huntlo Documentation | AI Voice Agents").
-  const title = /\|/.test(rawTitle)
-    ? rawTitle
-    : `${rawTitle} | Huntlo`;
+  // Keep exact audit titles when useTitleAsIs is set, or when the title already includes a pipe.
+  const title =
+    ("useTitleAsIs" in page && page.useTitleAsIs) || /\|/.test(rawTitle)
+      ? rawTitle
+      : `${rawTitle} | Huntlo`;
   const base = buildPageMetadata({
     title,
     description: page.description,
     ogImage: page.ogImage,
+    ogImageAlt: `${rawTitle} — Huntlo`,
     path: page.path,
   });
   if ("robots" in page && page.robots) {

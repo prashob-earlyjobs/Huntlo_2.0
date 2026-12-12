@@ -1,44 +1,21 @@
 import type { Metadata } from "next";
 
-import { JsonLd } from "@/components/seo/JsonLd";
-import { webPageGraphJsonLd } from "@/lib/jsonLd";
-import { absoluteUrl, buildPageMetadata, OG_IMAGES } from "@/lib/siteMetadata";
-
-const LOGIN_SCHEMA_NAME = "Huntlo Login";
-const LOGIN_DESCRIPTION =
-  "Log in to Huntlo to manage AI voice agents, screening calls, transcripts and hiring workflows.";
-const pageUrl = absoluteUrl("/login");
+import { buildPageMetadata, OG_IMAGES } from "@/lib/siteMetadata";
 
 export const metadata: Metadata = {
   ...buildPageMetadata({
-    title: "Huntlo Login | AI Voice Agents for Hiring",
-    description: LOGIN_DESCRIPTION,
+    title: "Log In to Huntlo",
+    description: "Log in to your Huntlo workspace.",
     ogImage: OG_IMAGES.loginVoice,
-    ogImageAlt: "Huntlo Login | AI Voice Agents for Hiring",
+    ogImageAlt: "Log In to Huntlo",
     path: "/login",
   }),
   robots: {
     index: false,
-    follow: false,
+    follow: true,
   },
 };
 
 export default function LoginLayout({ children }: { children: React.ReactNode }) {
-  return (
-    <>
-      <JsonLd
-        data={webPageGraphJsonLd({
-          pageId: `${pageUrl}#webpage`,
-          url: pageUrl,
-          name: LOGIN_SCHEMA_NAME,
-          description: LOGIN_DESCRIPTION,
-          breadcrumbs: [
-            { name: "Home", item: absoluteUrl("/") },
-            { name: LOGIN_SCHEMA_NAME, item: pageUrl },
-          ],
-        })}
-      />
-      {children}
-    </>
-  );
+  return children;
 }

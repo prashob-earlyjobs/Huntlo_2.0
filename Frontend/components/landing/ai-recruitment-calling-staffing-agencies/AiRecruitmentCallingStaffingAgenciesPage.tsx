@@ -12,6 +12,7 @@ import {
   AiRecruitmentCallingStaffingAgenciesInvite,
 } from "./AiRecruitmentCallingStaffingAgenciesClosing";
 import { AiRecruitmentCallingStaffingAgenciesHero } from "./AiRecruitmentCallingStaffingAgenciesHero";
+import { AiRecruitmentCallingStaffingAgenciesProof } from "./AiRecruitmentCallingStaffingAgenciesProof";
 import { AiRecruitmentCallingStaffingAgenciesStory } from "./AiRecruitmentCallingStaffingAgenciesStory";
 import { AiRecruitmentCallingStaffingAgenciesSystems } from "./AiRecruitmentCallingStaffingAgenciesSystems";
 
@@ -23,6 +24,7 @@ export function AiRecruitmentCallingStaffingAgenciesPage() {
       <LandingNav />
       <main>
         <AiRecruitmentCallingStaffingAgenciesHero reduceMotion={reduceMotion} />
+        <AiRecruitmentCallingStaffingAgenciesProof reduceMotion={reduceMotion} />
         <AiRecruitmentCallingStaffingAgenciesStory reduceMotion={reduceMotion} />
         <AiRecruitmentCallingStaffingAgenciesSystems reduceMotion={reduceMotion} />
         <AiRecruitmentCallingStaffingAgenciesInvite />

@@ -3,9 +3,9 @@ import { buildPageMetadata, OG_IMAGES } from "@/lib/siteMetadata";
 export const AI_CANDIDATE_RE_ENGAGEMENT_PATH = "/us/ai-candidate-re-engagement";
 
 export const AI_CANDIDATE_RE_ENGAGEMENT_SEO = {
-  title: "AI Candidate Re-Engagement with Voice Agents | Huntlo",
+  title: "AI Candidate Re-Engagement: Reactivate Your ATS | Huntlo",
   description:
-    "Re-engage dormant US candidates with Huntlo voice agents that revive past talent and follow up, with recruiters approving next steps.",
+    "Reactivate past applicants in your ATS with AI voice calls and texts that confirm interest and availability, then route warm candidates to recruiters.",
 } as const;
 
 export function aiCandidateReEngagementMetadata() {
@@ -13,7 +13,7 @@ export function aiCandidateReEngagementMetadata() {
     title: AI_CANDIDATE_RE_ENGAGEMENT_SEO.title,
     description: AI_CANDIDATE_RE_ENGAGEMENT_SEO.description,
     ogImage: OG_IMAGES.usAiCandidateReEngagement,
-    ogImageAlt: "AI Candidate Re-Engagement with Voice Agents — Huntlo",
+    ogImageAlt: "AI Candidate Re-Engagement: Reactivate Your ATS — Huntlo",
     path: AI_CANDIDATE_RE_ENGAGEMENT_PATH,
   });
 }

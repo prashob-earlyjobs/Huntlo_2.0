@@ -31,15 +31,15 @@ export function AiInterviewAgentHero({ reduceMotion }: AiInterviewAgentHeroProps
           </p>
           <h1 className="mt-5 max-w-xl text-[2rem] font-bold leading-[1.12] tracking-tight sm:text-[2.35rem] md:text-[3rem] lg:text-[3.25rem]">
             AI Interview Agent for
-            <span className="mt-2 block text-white/75">Scheduling &amp; Reminders</span>
+            <span className="mt-2 block text-white/75">First-Round Voice Interviews</span>
           </h1>
           <p className="mt-6 max-w-xl text-base leading-relaxed text-white/70 md:text-lg">
-            AI agents that schedule interviews, send voice reminders and collect feedback so
-            recruiters stop chasing candidates.
+            Run first-round interviews with an AI voice agent that asks structured questions,
+            follows up naturally and delivers scores and transcripts to recruiters.
           </p>
           <p className="mt-4 max-w-xl text-base leading-relaxed text-white/70 md:text-lg">
-            Reminder calls in Hindi, English and regional languages include transcripts for TA teams;
-            recruiters approve escalations and keep panels aligned.
+            Interviews run in Hindi, English and regional languages — recruiters review transcripts,
+            edit scores, and approve who advances to human rounds.
           </p>
 
           <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:flex-wrap">

@@ -6,7 +6,7 @@ import { MARKETING_PAGES, marketingPageMetadata } from "@/lib/marketingPages";
 import { absoluteUrl, OG_IMAGES, SITE_URL } from "@/lib/siteMetadata";
 
 const page = MARKETING_PAGES.demo;
-const DEMO_H1 = "Book a Huntlo AI Voice Agent Demo";
+const DEMO_H1 = "Watch the Huntlo Demo: AI Voice Agents in Action";
 const DEMO_VIDEO_ID = "wUob2ZudG_0";
 const pageUrl = absoluteUrl(page.path);
 

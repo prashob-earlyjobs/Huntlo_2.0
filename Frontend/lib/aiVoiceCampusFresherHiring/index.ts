@@ -4,7 +4,7 @@ export const AI_VOICE_CAMPUS_FRESHER_HIRING_PATH =
   "/in/ai-voice-campus-fresher-hiring";
 
 export const AI_VOICE_CAMPUS_FRESHER_HIRING_SEO = {
-  title: "AI Voice Screening for Campus Freshers | Huntlo",
+  title: "AI Voice Hiring for Campus & Fresher Drives | Huntlo",
   description:
     "Call thousands of students and freshers with AI: confirm interest, eligibility and drive attendance, run quick screens and schedule interviews.",
 } as const;
@@ -15,7 +15,7 @@ export function aiVoiceCampusFresherHiringMetadata() {
     description: AI_VOICE_CAMPUS_FRESHER_HIRING_SEO.description,
     ogImage: OG_IMAGES.inAiVoiceCampusFresher,
     ogImageAlt:
-      "AI Voice Screening for Campus Freshers with voice waveform — Huntlo",
+      "AI Voice Hiring for Campus & Fresher Drives with voice waveform — Huntlo",
     path: AI_VOICE_CAMPUS_FRESHER_HIRING_PATH,
   });
 }

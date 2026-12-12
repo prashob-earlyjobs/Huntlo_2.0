@@ -21,14 +21,14 @@ export function agenticAiPlatformMetadata() {
 export const AGENTIC_AI_PLATFORM_GEO = {
   askTopic: "Huntlo Agentic AI Recruiting Platform",
   askPrompt:
-    "What is the Huntlo Agentic AI Recruiting Platform on /agentic-ai-platform (https://www.huntlo.ai/agentic-ai-platform)? How does Agentic AI orchestrate hiring intelligence across discovery, engagement, and workflows?",
+    "What is the Huntlo Agentic AI Recruiting Platform on /agentic-ai-platform (https://www.huntlo.ai/agentic-ai-platform)? How do voice agents screen and follow up while recruiters approve every step?",
 } as const;
 
 export const AGENTIC_HERO_FLOW = [
   "Candidate Discovery",
   "Candidate Context",
-  "Conversation Intelligence",
-  "Workflow Intelligence",
+  "Voice follow-up",
+  "Scheduling",
   "Hiring Momentum",
   "Hiring Confidence",
   "Business Alignment",
@@ -61,7 +61,7 @@ export const AGENTIC_ORCHESTRATION_FLOW = [
   "Candidate Context",
   "Hiring Intent",
   "Candidate Conversations",
-  "Workflow Intelligence",
+  "Scheduling",
   "Hiring Momentum",
   "Hiring Confidence",
   "Business Outcomes",
@@ -94,7 +94,7 @@ export const AGENTIC_BENTO_CARDS = [
     span: "md:col-span-2",
   },
   {
-    title: "Conversation Intelligence",
+    title: "Voice follow-up",
     description: "Create meaningful hiring experiences at scale.",
     href: "/candidate-outreach",
     span: "",
@@ -122,18 +122,18 @@ export const AGENTIC_BENTO_CARDS = [
 export const AGENTIC_LEARNING_LOOP = [
   "Candidate Signals",
   "Business Priorities",
-  "Conversation Intelligence",
-  "Workflow Intelligence",
+  "Voice follow-up",
+  "Scheduling",
   "Hiring Momentum",
   "Hiring Confidence",
   "Hiring Outcomes",
 ] as const;
 
 export const AGENTIC_HUMAN_AI_EQUATION = [
-  "Human Intelligence",
-  "AI Intelligence",
-  "Agent Intelligence",
-  "Workflow Intelligence",
+  "Recruiter judgment",
+  "AI agents",
+  "Voice agents",
+  "Scheduling",
   "Business Alignment",
 ] as const;
 
@@ -173,19 +173,19 @@ export const AGENTIC_STACK_TODAY = [
 ] as const;
 
 export const AGENTIC_STACK_TOMORROW = [
-  "Hiring Intelligence Orchestration™",
-  "Human + AI Hiring™",
-  "Agentic Hiring™",
-  "Workflow Intelligence™",
-  "Hiring Outcomes™",
-  "AI Hiring Infrastructure™",
+  "Voice agents",
+  "Sourcing agents",
+  "Scheduling and follow-up",
+  "Human + AI Hiring",
+  "Recruiter approval",
+  "AI hiring infrastructure",
 ] as const;
 
 export const AGENTIC_FUTURE_YES = [
-  "Hiring Intelligence Orchestration™",
-  "Human + AI Hiring™",
-  "Agentic Hiring™",
-  "Better Hiring Outcomes™",
+  "Voice agents",
+  "Sourcing agents",
+  "Human + AI Hiring",
+  "Recruiter approval",
 ] as const;
 
 export const AGENTIC_ENTERPRISE_BUILT_FOR = [
@@ -203,7 +203,7 @@ export const AGENTIC_ENTERPRISE_SUPPORTS = [
   "Compliance",
   "AI native hiring",
   "Agent orchestration",
-  "Workflow intelligence",
+  "Recruiter approval",
   "Scalability",
   "Integrations",
 ] as const;
@@ -212,27 +212,27 @@ export const AGENTIC_AI_PLATFORM_FAQS = [
   {
     question: "What is the Huntlo Agentic AI Recruiting Platform?",
     answer:
-      "It is an AI platform that continuously orchestrates candidate discovery, intelligence, engagement, and hiring workflows — so hiring teams amplify intelligence, not just automate tasks.",
+      "It is an agentic AI recruiting platform where voice agents screen and follow up, sourcing agents find talent and recruiters approve every step.",
   },
   {
     question: "How is Agentic Hiring different from standard AI recruiting?",
     answer:
-      "Standard AI recruiting often assists a single step (search, scoring, or chat). Agentic Hiring coordinates connected actions across discovery, outreach, screening, and scheduling—within recruiter-approved boundaries—so work progresses between tools, not only inside them.",
+      "Standard AI recruiting often assists a single step such as search, scoring or chat. Agentic hiring coordinates connected actions across discovery, outreach, screening and scheduling within recruiter-approved boundaries.",
   },
   {
     question: "How is this different from traditional recruiting automation?",
     answer:
-      "Traditional automation executes processes. The Agentic AI Platform continuously improves outcomes through context, conversations, momentum, confidence, and alignment — with AI agents that reason and act.",
+      "Traditional automation executes a fixed process. Huntlo voice agents screen and follow up, sourcing agents find talent, and recruiters approve every step before a candidate advances.",
   },
   {
-    question: "What does Agentic Hiring™ mean?",
+    question: "What does agentic hiring mean?",
     answer:
-      "Agentic Hiring™ is the philosophy of continuously moving hiring forward with AI agents that understand context, make decisions, and take actions — not just follow predefined rules.",
+      "Agentic hiring lets AI agents call, screen and schedule candidates while recruiters make the decisions.",
   },
   {
     question: "How do AI agents fit into hiring workflows?",
     answer:
-      "AI agents continuously understand candidate signals, business priorities, and conversation intelligence so hiring moves forward intelligently — without managing disconnected systems.",
+      "Sourcing agents find candidates, voice agents screen and follow up, and scheduling agents book interviews. Recruiters review transcripts and approve who moves forward.",
   },
   {
     question: "Does Huntlo replace our ATS?",
@@ -258,11 +258,10 @@ export function agenticAiPlatformSoftwareJsonLd() {
     featureList: [
       "AI Voice Agents",
       "Agentic Candidate Discovery",
-      "Candidate Intelligence",
-      "Conversation Intelligence",
-      "Workflow Intelligence",
-      "Hiring Momentum",
-      "Agent Orchestration",
+      "Voice screening",
+      "Follow-up calls",
+      "Interview scheduling",
+      "Recruiter approval",
       "Human + AI Hiring",
     ],
   };

@@ -3,9 +3,9 @@ import { buildPageMetadata, OG_IMAGES } from "@/lib/siteMetadata";
 export const CANDIDATE_ORCHESTRATION_PATH = "/candidate-orchestration";
 
 export const CANDIDATE_ORCHESTRATION_SEO = {
-  title: "Candidate Orchestration Across the Hiring Journey | Huntlo",
+  title: "Candidate Experience Automation via Voice | Huntlo",
   description:
-    "Move candidates through every stage with AI voice calls, WhatsApp and email, with clear handoffs to recruiters.",
+    "Give every candidate a fast reply and a clear next step: AI voice calls, updates and reminders keep candidates informed from application to joining.",
 } as const;
 
 export function candidateOrchestrationMetadata() {
@@ -13,7 +13,7 @@ export function candidateOrchestrationMetadata() {
     title: CANDIDATE_ORCHESTRATION_SEO.title,
     description: CANDIDATE_ORCHESTRATION_SEO.description,
     ogImage: OG_IMAGES.candidateOrchestration,
-    ogImageAlt: "Candidate Orchestration Across the Hiring Journey — Huntlo",
+    ogImageAlt: "Candidate Experience Automation via Voice — Huntlo",
     path: CANDIDATE_ORCHESTRATION_PATH,
   });
 }

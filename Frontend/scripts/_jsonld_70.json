@@ -1,0 +1,64 @@
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebPage",
+   "@id": "https://www.huntlo.ai/learn/ai-hiring-orchestration#webpage",
+   "url": "https://www.huntlo.ai/learn/ai-hiring-orchestration",
+   "name": "What Is AI Hiring Orchestration?",
+   "description": "AI hiring orchestration coordinates AI agents, recruiters and systems so candidates move between stages without manual chasing.",
+   "isPartOf": {
+    "@id": "https://www.huntlo.ai/#website"
+   },
+   "publisher": {
+    "@id": "https://www.huntlo.ai/#organization"
+   }
+  },
+  {
+   "@type": "Article",
+   "headline": "What Is AI Hiring Orchestration?",
+   "description": "AI hiring orchestration coordinates AI agents, recruiters and systems so candidates move between stages without manual chasing.",
+   "author": {
+    "@type": "Person",
+    "name": "REPLACE_WITH_AUTHOR"
+   },
+   "publisher": {
+    "@id": "https://www.huntlo.ai/#organization"
+   },
+   "datePublished": "2026-11-13",
+   "dateModified": "2026-11-13",
+   "mainEntityOfPage": {
+    "@id": "https://www.huntlo.ai/learn/ai-hiring-orchestration#webpage"
+   }
+  },
+  {
+   "@type": "DefinedTerm",
+   "name": "AI hiring orchestration",
+   "description": "AI hiring orchestration coordinates AI agents, recruiters and systems so candidates move between stages without manual chasing.",
+   "inDefinedTermSet": "https://www.huntlo.ai/learn"
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://www.huntlo.ai/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Learn",
+     "item": "https://www.huntlo.ai/learn"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "What Is AI Hiring Orchestration?",
+     "item": "https://www.huntlo.ai/learn/ai-hiring-orchestration"
+    }
+   ]
+  }
+ ]
+}

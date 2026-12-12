@@ -89,6 +89,8 @@ export const VOICE_INTERVIEW_INTERNAL_LINKS = [
   { label: "AI Voice Candidate Screening", href: "/in/ai-voice-candidate-screening" },
   { label: "Bulk AI Calling for Recruitment", href: "/in/ai-recruitment-calling-staffing-agencies" },
   { label: "AI Voice Screening for High-Volume Hiring", href: "/in/ai-recruitment-calling-staffing-agencies" },
+  { label: "AI Interview Reminder Calls", href: "/in/ai-voice-interview-reminder-calls" },
+  { label: "AI Voice Campus Fresher Hiring", href: "/in/ai-voice-campus-fresher-hiring" },
 ] as const;
 
 export const AI_VOICE_INTERVIEW_SCHEDULING_FAQS = [

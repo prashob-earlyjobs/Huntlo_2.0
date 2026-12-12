@@ -61,7 +61,7 @@ export function AgenticHiringSystems({ reduceMotion }: AgenticHiringSystemsProps
               Meet AI Recruiting Agents
             </p>
             <h2 className="mt-4 text-[1.5rem] font-bold leading-tight tracking-tight text-[#141b2b] md:text-[2rem]">
-              Intelligence that continuously moves hiring forward.
+              Agents call, screen and schedule while recruiters decide.
             </h2>
           </div>
 
@@ -104,7 +104,7 @@ export function AgenticHiringSystems({ reduceMotion }: AgenticHiringSystemsProps
               Infrastructure shift
             </p>
             <h2 className="mt-4 text-[1.5rem] font-bold leading-tight tracking-tight md:text-[2rem]">
-              Hiring intelligence is becoming infrastructure.
+              Agents call, screen and schedule while recruiters decide.
             </h2>
             <p className="mt-4 text-base leading-relaxed text-white/65 md:text-lg">
               Future enterprises won&apos;t ask which recruiting software to buy. They&apos;ll ask
@@ -128,7 +128,7 @@ export function AgenticHiringSystems({ reduceMotion }: AgenticHiringSystemsProps
               href="/ai-hiring-infrastructure"
               className="text-sm font-semibold text-[#8eb0ff] underline-offset-4 hover:underline"
             >
-              Explore AI Hiring Intelligence Infrastructure
+              Explore AI hiring infrastructure
             </Link>
           </div>
         </div>
@@ -141,7 +141,7 @@ export function AgenticHiringSystems({ reduceMotion }: AgenticHiringSystemsProps
               Why Agentic Hiring matters
             </p>
             <h2 className="mt-4 text-[1.5rem] font-bold leading-tight tracking-tight text-[#141b2b] md:text-[2rem]">
-              Everything begins with Hiring Intelligence.
+              Agents call, screen and schedule. Recruiters decide.
             </h2>
             <p className="mt-4 text-base leading-relaxed text-[#434654] md:text-lg">
               Organizations that define the next decade won&apos;t win because they hire more people,
@@ -184,7 +184,7 @@ export function AgenticHiringSystems({ reduceMotion }: AgenticHiringSystemsProps
               Future hiring stack
             </p>
             <h2 className="mt-4 text-[1.5rem] font-bold leading-tight tracking-tight md:text-[2rem]">
-              From recruiting software to Agentic Hiring™.
+              From recruiting software to agentic hiring.
             </h2>
           </div>
 

@@ -30,13 +30,14 @@ export function EmailOutreachHero({ reduceMotion }: EmailOutreachHeroProps) {
             Email outreach
           </p>
           <h1 className="mt-5 max-w-xl text-[2rem] font-bold leading-[1.1] tracking-tight sm:text-[2.45rem] md:text-[3.1rem] lg:text-[3.3rem]">
-            Email Outreach That Escalates to Voice
+            Recruiting email outreach
+            <span className="mt-2 block text-white/75">automation</span>
           </h1>
           <p className="mt-6 max-w-xl text-base leading-relaxed text-white/70 md:text-lg">
-            Send structured email sequences to candidates, and when someone doesn&apos;t reply within
-            your rules, Huntlo automatically escalates to an AI voice call so interest and timing are
-            confirmed before the requisition goes quiet. Recruiters stay in control of messaging,
-            escalation thresholds, and handoff — with every touch logged on the candidate profile.
+            Send personalised recruiting email sequences that follow up on their own, track replies
+            and escalate interested candidates to an AI voice call or recruiter. Recruiters stay in
+            control of messaging, escalation thresholds, and handoff — with every touch logged on
+            the candidate profile.
           </p>
           <p className="mt-4 max-w-xl text-base leading-relaxed text-white/70 md:text-lg">
             Voice escalation runs on the same stack as our{" "}

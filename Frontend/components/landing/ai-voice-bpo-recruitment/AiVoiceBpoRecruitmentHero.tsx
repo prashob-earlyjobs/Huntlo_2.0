@@ -33,9 +33,9 @@ export function AiVoiceBpoRecruitmentHero({
             AI Voice Screening for High-Volume BPO Hiring
           </h1>
           <p className="mt-6 max-w-xl text-base leading-relaxed text-[#434654] md:text-lg">
-            Screen BPO candidates by AI voice call: check communication, shifts
-            and location, run fluency checks and book interviews for hundreds of
-            seats a day.
+            Screen BPO candidates by AI voice call in Hindi, English and regional
+            languages: check communication, shifts and location, run fluency
+            checks and book interviews for hundreds of seats a day.
           </p>
           <p className="mt-4 max-w-xl text-base leading-relaxed text-[#434654] md:text-lg">
             This is the India-focused commercial page for BPO voice screening.

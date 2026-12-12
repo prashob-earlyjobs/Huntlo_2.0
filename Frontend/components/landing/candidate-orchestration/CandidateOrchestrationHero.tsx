@@ -30,14 +30,14 @@ export function CandidateOrchestrationHero({ reduceMotion }: CandidateOrchestrat
             Candidate Orchestration
           </p>
           <h1 className="mt-5 max-w-xl text-[2rem] font-bold leading-[1.1] tracking-tight sm:text-[2.45rem] md:text-[3.1rem] lg:text-[3.3rem]">
-            Candidate orchestration
-            <span className="mt-2 block text-white/75">across the hiring journey</span>
+            Candidate experience automation
+            <span className="mt-2 block text-white/75">via voice</span>
           </h1>
           <p className="mt-6 max-w-xl text-base leading-relaxed text-white/70 md:text-lg">
-            Move candidates through every stage with AI voice calls, WhatsApp and email, with clear
-            handoffs to recruiters. Each touchpoint—screen, schedule, reminder, or status
-            update—carries context forward so candidates are not asked the same questions in every
-            channel.
+            Give every candidate a fast reply and a clear next step: AI voice calls, updates and
+            reminders keep candidates informed from application to joining. Each touchpoint—screen,
+            schedule, reminder, or status update—carries context forward so candidates are not asked
+            the same questions in every channel.
           </p>
           <p className="mt-4 max-w-xl text-base leading-relaxed text-white/70 md:text-lg">
             AI voice handles routine calls and follow-ups; recruiters step in when judgment is

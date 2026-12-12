@@ -71,7 +71,7 @@ export function TalentOperationsSystems({ reduceMotion }: TalentOperationsSystem
               Better operations
             </p>
             <h2 className="mt-4 text-[1.75rem] font-bold leading-tight tracking-tight text-[#141b2b] md:text-[2.5rem]">
-              Hiring intelligence creates better operations.
+              Voice agents handle screening, scheduling and follow-up calls.
             </h2>
             <p className="mt-5 text-base leading-relaxed text-[#434654] md:text-lg">
               Everything continuously improving. Modern enterprises won&apos;t optimize recruitment
@@ -183,7 +183,7 @@ export function TalentOperationsSystems({ reduceMotion }: TalentOperationsSystem
               Future enterprise hiring stack
             </p>
             <h2 className="mt-4 text-[1.75rem] font-bold leading-tight tracking-tight md:text-[2.5rem]">
-              From recruitment operations to Hiring Operations Intelligence™.
+              From manual talent operations to AI voice screening, scheduling and follow-up.
             </h2>
           </div>
 
@@ -254,7 +254,7 @@ export function TalentOperationsSystems({ reduceMotion }: TalentOperationsSystem
               Enterprise outcomes
             </p>
             <h2 className="mt-4 text-[1.75rem] font-bold leading-tight tracking-tight text-[#141b2b] md:text-[2.5rem]">
-              Hiring intelligence creates enterprise outcomes.
+              TA ops keeps visibility while recruiters approve next steps.
             </h2>
             <p className="mt-5 text-base leading-relaxed text-[#434654] md:text-lg">
               Organizations that define the next decade won&apos;t optimize recruiting processes,
@@ -292,7 +292,7 @@ export function TalentOperationsSystems({ reduceMotion }: TalentOperationsSystem
             </div>
           </div>
           <p className="mt-8 text-base font-semibold text-[#141b2b] md:text-lg">
-            Everything begins with Hiring Intelligence.
+            Screening, scheduling and follow-up calls stay visible to TA ops.
           </p>
         </div>
       </section>

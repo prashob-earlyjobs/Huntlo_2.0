@@ -110,7 +110,7 @@ export function AgenticOrbitVisual({ reduceMotion }: AgenticOrbitVisualProps) {
           transition={{ delay: reduceMotion ? 0 : 0.55, duration: 0.45 }}
         >
           <p className="text-[0.55rem] font-semibold uppercase tracking-[0.18em] text-[#8eb0ff]">
-            Intelligence infrastructure
+            AI recruiting agents
           </p>
           <p className="mt-1 text-sm font-bold text-white sm:text-base">{core}</p>
         </motion.div>

@@ -30,13 +30,13 @@ export function CandidateEngagementHero({ reduceMotion }: CandidateEngagementHer
             AI Candidate Engagement
           </p>
           <h1 className="mt-5 max-w-xl text-[2rem] font-bold leading-[1.1] tracking-tight sm:text-[2.45rem] md:text-[3.1rem] lg:text-[3.3rem]">
-            AI Candidate Engagement with
-            <span className="mt-2 block text-white/75">Voice &amp; WhatsApp</span>
+            Candidate engagement software
+            <span className="mt-2 block text-white/75">with AI calls</span>
           </h1>
           <p className="mt-6 max-w-xl text-base leading-relaxed text-white/70 md:text-lg">
-            Keep candidates moving with outreach that answers back. Huntlo runs AI voice calls,
-            WhatsApp messages and email sequences that follow up, handle replies and hand warm
-            conversations to recruiters with full context — so no one sits in a silent nurture queue.
+            Engage candidates with timely AI voice calls, WhatsApp nudges and updates that reduce
+            drop-offs between application, interview and joining — so no one sits in a silent
+            nurture queue.
           </p>
           <p className="mt-4 max-w-xl text-base leading-relaxed text-white/70 md:text-lg">
             Timed touchpoints adapt when a candidate responds on another channel, and transcripts stay

@@ -18,7 +18,7 @@ export function ComparisonHubPage() {
         </nav>
 
         <h1 className="landing-compare-hero-title">
-          Compare Huntlo Voice AI with recruiting platforms
+          Huntlo vs Voice AI & AI Recruiting Platforms (2026)
         </h1>
 
         <div className="landing-compare-hero-intro">

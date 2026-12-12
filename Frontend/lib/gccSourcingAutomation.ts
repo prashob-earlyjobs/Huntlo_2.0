@@ -5,7 +5,7 @@ export const GCC_SOURCING_AUTOMATION_PATH = "/gcc-sourcing-automation";
 export const GCC_SOURCING_AUTOMATION_SEO = {
   title: "GCC Sourcing Automation with AI | Huntlo",
   description:
-    "Automate GCC sourcing with AI that finds and ranks engineering and operations talent, then hands them to voice outreach.",
+    "Automate candidate sourcing for Global Capability Centers: discover engineers and specialists faster and engage them by voice, WhatsApp or email.",
 } as const;
 
 export function gccSourcingAutomationMetadata() {

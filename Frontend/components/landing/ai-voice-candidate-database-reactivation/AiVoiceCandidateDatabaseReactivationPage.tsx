@@ -13,6 +13,7 @@ import { AiVoiceCandidateDatabaseReactivationFaq } from "./AiVoiceCandidateDatab
 import { AiVoiceCandidateDatabaseReactivationFinalCta } from "./AiVoiceCandidateDatabaseReactivationFinalCta";
 import { AiVoiceCandidateDatabaseReactivationHero } from "./AiVoiceCandidateDatabaseReactivationHero";
 import { AiVoiceCandidateDatabaseReactivationOutdated } from "./AiVoiceCandidateDatabaseReactivationOutdated";
+import { AiVoiceCandidateDatabaseReactivationStats } from "./AiVoiceCandidateDatabaseReactivationStats";
 import { AiVoiceCandidateDatabaseReactivationTrust } from "./AiVoiceCandidateDatabaseReactivationTrust";
 import { AiVoiceCandidateDatabaseReactivationWorkflow } from "./AiVoiceCandidateDatabaseReactivationWorkflow";
 
@@ -24,6 +25,7 @@ export function AiVoiceCandidateDatabaseReactivationPage() {
       <LandingNav />
       <main>
         <AiVoiceCandidateDatabaseReactivationHero reduceMotion={reduceMotion} />
+        <AiVoiceCandidateDatabaseReactivationStats reduceMotion={reduceMotion} />
         <AiVoiceCandidateDatabaseReactivationOutdated reduceMotion={reduceMotion} />
         <AiVoiceCandidateDatabaseReactivationDefinition reduceMotion={reduceMotion} />
         <AiVoiceCandidateDatabaseReactivationBeyond reduceMotion={reduceMotion} />

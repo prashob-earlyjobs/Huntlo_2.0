@@ -1,0 +1,51 @@
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebPage",
+   "@id": "https://www.huntlo.ai/solutions/recruitment-firms#webpage",
+   "url": "https://www.huntlo.ai/solutions/recruitment-firms",
+   "name": "AI Hiring Infrastructure for Recruitment Firms",
+   "description": "Automate sourcing, AI voice screening and follow-ups for recruitment firms, so consultants spend time on clients and closes.",
+   "isPartOf": {
+    "@id": "https://www.huntlo.ai/#website"
+   },
+   "publisher": {
+    "@id": "https://www.huntlo.ai/#organization"
+   }
+  },
+  {
+   "@type": "Service",
+   "name": "AI Hiring Infrastructure for Recruitment Firms",
+   "serviceType": "recruitment firm software",
+   "description": "Automate sourcing, AI voice screening and follow-ups for recruitment firms, so consultants spend time on clients and closes.",
+   "provider": {
+    "@id": "https://www.huntlo.ai/#organization"
+   },
+   "url": "https://www.huntlo.ai/solutions/recruitment-firms"
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://www.huntlo.ai/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Solutions",
+     "item": "https://www.huntlo.ai/solutions"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "AI Hiring Infrastructure for Recruitment Firms",
+     "item": "https://www.huntlo.ai/solutions/recruitment-firms"
+    }
+   ]
+  }
+ ]
+}

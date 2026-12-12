@@ -3,9 +3,9 @@ import { buildPageMetadata, OG_IMAGES } from "@/lib/siteMetadata";
 export const CANDIDATE_INTELLIGENCE_PATH = "/candidate-intelligence";
 
 export const CANDIDATE_INTELLIGENCE_SEO = {
-  title: "Candidate Intelligence from Every Voice Call | Huntlo",
+  title: "Candidate Intelligence Beyond the Resume | Huntlo",
   description:
-    "Every AI voice call and interaction becomes structured candidate intelligence: skills, availability, intent and red flags.",
+    "See each candidate's skills, availability, intent and conversation history in one profile, built from AI voice calls, replies and screening answers.",
 } as const;
 
 export function candidateIntelligenceMetadata() {
@@ -13,7 +13,7 @@ export function candidateIntelligenceMetadata() {
     title: CANDIDATE_INTELLIGENCE_SEO.title,
     description: CANDIDATE_INTELLIGENCE_SEO.description,
     ogImage: OG_IMAGES.candidateIntelligence,
-    ogImageAlt: "Candidate Intelligence from Every Voice Call — Huntlo",
+    ogImageAlt: "Candidate Intelligence Beyond the Resume — Huntlo",
     path: CANDIDATE_INTELLIGENCE_PATH,
   });
 }

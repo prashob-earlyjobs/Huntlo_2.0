@@ -43,19 +43,19 @@ export function WhatsappRecruitingEnterprise() {
             href="/email-outreach"
             className="text-sm font-semibold text-[#8eb0ff] underline-offset-4 hover:underline"
           >
-            Intent Driven Outreach™
+            Email outreach
           </Link>
           <Link
             href="/outreach-engine"
             className="text-sm font-semibold text-[#8eb0ff] underline-offset-4 hover:underline"
           >
-            Conversation Intelligence™
+            Candidate outreach
           </Link>
           <Link
             href="/follow-up-automation"
             className="text-sm font-semibold text-[#8eb0ff] underline-offset-4 hover:underline"
           >
-            Hiring Momentum™
+            Follow-up automation
           </Link>
         </div>
       </div>
@@ -125,11 +125,11 @@ export function WhatsappRecruitingFaq() {
       <div className="mx-auto max-w-3xl">
         <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#0050cb]">FAQ</p>
         <h2 className="mt-4 text-[1.75rem] font-bold leading-tight tracking-tight text-[#141b2b] md:text-[2.5rem]">
-          Questions about Real-Time Hiring Intelligence™
+          Questions about WhatsApp recruiting
         </h2>
         <p className="mt-4 text-base leading-relaxed text-[#434654] md:text-lg">
-          Clear answers for teams evaluating Real-Time Hiring Intelligence™ — not another WhatsApp
-          automation or bulk messaging tool.
+          Clear answers for teams evaluating WhatsApp recruiting with AI voice follow-ups and reply
+          tracking.
         </p>
 
         <div className="mt-10 space-y-3">
@@ -168,16 +168,15 @@ export function WhatsappRecruitingFinalCta() {
           Great Hiring Happens In Real Time.
         </h2>
         <p className="mx-auto mt-6 max-w-2xl text-base leading-relaxed text-white/65 md:text-lg">
-          Discover how Huntlo is building Real-Time Hiring Intelligence™ for the future of Human +
-          AI Hiring.
+          See how Huntlo engages candidates on WhatsApp, then follows up by AI voice call.
         </p>
         <div className="mt-9 flex flex-col items-stretch justify-center gap-3 sm:flex-row sm:items-center">
           <BookDemoLink className={primaryCtaClass}>Book Enterprise Demo</BookDemoLink>
           <Link href="#real-time-hiring" className={secondaryCtaClass}>
-            Explore Real Time Hiring™
+            Explore WhatsApp recruiting
           </Link>
           <Link href="/agentic-hiring" className={ghostCtaClass}>
-            Meet Agentic Hiring™
+            Meet Agentic Hiring
           </Link>
         </div>
       </div>

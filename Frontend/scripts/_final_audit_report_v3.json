@@ -1,0 +1,4286 @@
+{
+  "summary": {
+    "total": 168,
+    "pass": 138,
+    "fail": 30,
+    "byPriority": {
+      "P0": {
+        "total": 7,
+        "pass": 6,
+        "fail": 1
+      },
+      "P1": {
+        "total": 15,
+        "pass": 14,
+        "fail": 1
+      },
+      "P2": {
+        "total": 64,
+        "pass": 51,
+        "fail": 13
+      },
+      "P3": {
+        "total": 82,
+        "pass": 67,
+        "fail": 15
+      }
+    },
+    "tech": {
+      "robotsGate": true,
+      "robotsDisallowPrivate": true,
+      "siteUrlWww": true,
+      "indexingDefaultTrue": true,
+      "docsNoindex": true,
+      "loginNoindex": true,
+      "signupNoindex": true
+    }
+  },
+  "failures": [
+    {
+      "priority": "P0",
+      "name": "Home",
+      "path": "/",
+      "status": "FAIL",
+      "issues": [
+        "OG_PAGE_SPECIFIC_MISSING"
+      ],
+      "expectedTitle": "Huntlo: Voice AI Infrastructure for Hiring & HR",
+      "expectedMeta": "Huntlo's AI voice agents call, screen, schedule and follow up with candidates and employees in Hindi",
+      "expectedH1": null,
+      "ogDetail": {
+        "path": "/og_image/agentic-ai-platform.jpg",
+        "file": "agentic-ai-platform.jpg",
+        "exists": true
+      },
+      "titleOk": true,
+      "metaOk": true,
+      "h1Ok": true,
+      "ogOk": false,
+      "schemaOk": true,
+      "inSitemap": true
+    },
+    {
+      "priority": "P3",
+      "name": "People Scout",
+      "path": "/people-scout",
+      "status": "FAIL",
+      "issues": [
+        "OG_PAGE_SPECIFIC_MISSING"
+      ],
+      "expectedTitle": "People Scout: AI Passive Talent Discovery | Huntlo",
+      "expectedMeta": "People Scout finds passive candidates before they apply, reads talent signals across sources and que",
+      "expectedH1": null,
+      "ogDetail": {
+        "path": "/og_image/Platform.jpg",
+        "file": "Platform.jpg",
+        "exists": true
+      },
+      "titleOk": true,
+      "metaOk": true,
+      "h1Ok": true,
+      "ogOk": false,
+      "schemaOk": true,
+      "inSitemap": true
+    },
+    {
+      "priority": "P3",
+      "name": "Vibe Sourcing",
+      "path": "/vibe-sourcing",
+      "status": "FAIL",
+      "issues": [
+        "OG_PAGE_SPECIFIC_MISSING"
+      ],
+      "expectedTitle": "Vibe Sourcing: Intent-Driven Candidate Search | Huntlo",
+      "expectedMeta": "Describe who would succeed in the role in plain words. Vibe Sourcing turns hiring intent into ranked",
+      "expectedH1": null,
+      "ogDetail": {
+        "path": "/og_image/Platform.jpg",
+        "file": "Platform.jpg",
+        "exists": true
+      },
+      "titleOk": true,
+      "metaOk": true,
+      "h1Ok": true,
+      "ogOk": false,
+      "schemaOk": true,
+      "inSitemap": true
+    },
+    {
+      "priority": "P2",
+      "name": "Hiring Os",
+      "path": "/hiring-os",
+      "status": "FAIL",
+      "issues": [
+        "OG_PAGE_SPECIFIC_MISSING"
+      ],
+      "expectedTitle": "Hiring OS: One System for Human + AI Hiring | Huntlo",
+      "expectedMeta": "Huntlo's hiring OS connects AI voice agents, sourcing, screening and workflows with recruiters appro",
+      "expectedH1": null,
+      "ogDetail": {
+        "path": "/og_image/Platform.jpg",
+        "file": "Platform.jpg",
+        "exists": true
+      },
+      "titleOk": true,
+      "metaOk": true,
+      "h1Ok": true,
+      "ogOk": false,
+      "schemaOk": true,
+      "inSitemap": true
+    },
+    {
+      "priority": "P2",
+      "name": "Agentic AI Platform",
+      "path": "/agentic-ai-platform",
+      "status": "FAIL",
+      "issues": [
+        "OG_PAGE_SPECIFIC_MISSING"
+      ],
+      "expectedTitle": "Agentic AI Recruiting Platform with Voice Agents | Huntlo",
+      "expectedMeta": "An agentic AI recruiting platform where voice agents screen and follow up, sourcing agents find tale",
+      "expectedH1": null,
+      "ogDetail": {
+        "path": "/og_image/agentic-ai-platform.jpg",
+        "file": "agentic-ai-platform.jpg",
+        "exists": true
+      },
+      "titleOk": true,
+      "metaOk": true,
+      "h1Ok": true,
+      "ogOk": false,
+      "schemaOk": true,
+      "inSitemap": true
+    },
+    {
+      "priority": "P3",
+      "name": "Talent Pipeline",
+      "path": "/talent-pipeline",
+      "status": "FAIL",
+      "issues": [
+        "OG_PAGE_SPECIFIC_MISSING"
+      ],
+      "expectedTitle": "Talent Pipeline Management & Re-Engagement | Huntlo",
+      "expectedMeta": "Build talent pipelines that stay warm: organise past applicants and re-engage them with AI voice cal",
+      "expectedH1": null,
+      "ogDetail": {
+        "path": "/og_image/Platform.jpg",
+        "file": "Platform.jpg",
+        "exists": true
+      },
+      "titleOk": true,
+      "metaOk": true,
+      "h1Ok": true,
+      "ogOk": false,
+      "schemaOk": true,
+      "inSitemap": true
+    },
+    {
+      "priority": "P2",
+      "name": "Talent Operations",
+      "path": "/talent-operations",
+      "status": "FAIL",
+      "issues": [
+        "OG_PAGE_SPECIFIC_MISSING"
+      ],
+      "expectedTitle": "Talent Operations Automation for HR Teams | Huntlo",
+      "expectedMeta": "Scale talent operations without adding headcount: AI voice agents handle screening, scheduling and f",
+      "expectedH1": null,
+      "ogDetail": {
+        "path": "/og_image/Platform.jpg",
+        "file": "Platform.jpg",
+        "exists": true
+      },
+      "titleOk": true,
+      "metaOk": true,
+      "h1Ok": true,
+      "ogOk": false,
+      "schemaOk": true,
+      "inSitemap": true
+    },
+    {
+      "priority": "P2",
+      "name": "Recruitment Operations",
+      "path": "/recruitment-operations",
+      "status": "FAIL",
+      "issues": [
+        "OG_PAGE_SPECIFIC_MISSING"
+      ],
+      "expectedTitle": "Recruitment Operations Automation | Huntlo",
+      "expectedMeta": "Run recruitment operations on autopilot: AI voice calls, scheduling, reminders and status updates ac",
+      "expectedH1": null,
+      "ogDetail": {
+        "path": "/og_image/Platform.jpg",
+        "file": "Platform.jpg",
+        "exists": true
+      },
+      "titleOk": true,
+      "metaOk": true,
+      "h1Ok": true,
+      "ogOk": false,
+      "schemaOk": true,
+      "inSitemap": true
+    },
+    {
+      "priority": "P3",
+      "name": "Talent Intelligence",
+      "path": "/talent-intelligence",
+      "status": "FAIL",
+      "issues": [
+        "OG_PAGE_SPECIFIC_MISSING"
+      ],
+      "expectedTitle": "Talent Intelligence Platform for Hiring | Huntlo",
+      "expectedMeta": "Turn candidate data, call transcripts and pipeline signals into talent intelligence your recruiters ",
+      "expectedH1": null,
+      "ogDetail": {
+        "path": "/og_image/Platform.jpg",
+        "file": "Platform.jpg",
+        "exists": true
+      },
+      "titleOk": true,
+      "metaOk": true,
+      "h1Ok": true,
+      "ogOk": false,
+      "schemaOk": true,
+      "inSitemap": true
+    },
+    {
+      "priority": "P3",
+      "name": "Outreach Engine",
+      "path": "/outreach-engine",
+      "status": "FAIL",
+      "issues": [
+        "OG_PAGE_SPECIFIC_MISSING"
+      ],
+      "expectedTitle": "Recruiting Outreach Engine: Voice, WhatsApp, Email | Huntlo",
+      "expectedMeta": "Start more candidate conversations with personalised AI voice calls, WhatsApp and email sequences th",
+      "expectedH1": null,
+      "ogDetail": {
+        "path": "/og_image/Platform.jpg",
+        "file": "Platform.jpg",
+        "exists": true
+      },
+      "titleOk": true,
+      "metaOk": true,
+      "h1Ok": true,
+      "ogOk": false,
+      "schemaOk": true,
+      "inSitemap": true
+    },
+    {
+      "priority": "P2",
+      "name": "Whatsapp Recruiting",
+      "path": "/whatsapp-recruiting",
+      "status": "FAIL",
+      "issues": [
+        "OG_PAGE_SPECIFIC_MISSING"
+      ],
+      "expectedTitle": "WhatsApp Recruiting Automation for India | Huntlo",
+      "expectedMeta": "Screen, schedule and follow up with candidates on WhatsApp, and switch to an AI voice call when they",
+      "expectedH1": null,
+      "ogDetail": {
+        "path": "/og_image/Platform.jpg",
+        "file": "Platform.jpg",
+        "exists": true
+      },
+      "titleOk": true,
+      "metaOk": true,
+      "h1Ok": true,
+      "ogOk": false,
+      "schemaOk": true,
+      "inSitemap": true
+    },
+    {
+      "priority": "P3",
+      "name": "Screening Engine",
+      "path": "/screening-engine",
+      "status": "FAIL",
+      "issues": [
+        "OG_PAGE_SPECIFIC_MISSING"
+      ],
+      "expectedTitle": "AI Screening Engine: Voice + Rubric Scoring | Huntlo",
+      "expectedMeta": "Screen every applicant with AI voice calls and rubric-based scoring, so recruiters review a ranked s",
+      "expectedH1": null,
+      "ogDetail": {
+        "path": "/og_image/Platform.jpg",
+        "file": "Platform.jpg",
+        "exists": true
+      },
+      "titleOk": true,
+      "metaOk": true,
+      "h1Ok": true,
+      "ogOk": false,
+      "schemaOk": true,
+      "inSitemap": true
+    },
+    {
+      "priority": "P1",
+      "name": "Pricing",
+      "path": "/pricing",
+      "status": "FAIL",
+      "issues": [
+        "OG_PAGE_SPECIFIC_MISSING"
+      ],
+      "expectedTitle": "Huntlo Pricing: AI Voice Agent Plans",
+      "expectedMeta": "Start free for 7 days, then Growth from $99 a month or custom Enterprise plans for high-volume AI vo",
+      "expectedH1": "Huntlo Pricing for AI Voice Agents",
+      "ogDetail": {
+        "path": "/og_image/Platform.jpg",
+        "file": "Platform.jpg",
+        "exists": true
+      },
+      "titleOk": true,
+      "metaOk": true,
+      "h1Ok": true,
+      "ogOk": false,
+      "schemaOk": true,
+      "inSitemap": true
+    },
+    {
+      "priority": "P3",
+      "name": "Industries",
+      "path": "/industries",
+      "status": "FAIL",
+      "issues": [
+        "OG_PAGE_SPECIFIC_MISSING"
+      ],
+      "expectedTitle": "Industries: Voice AI Hiring by Sector | Huntlo",
+      "expectedMeta": "AI voice hiring for logistics, quick commerce, retail and QSR, BPO, manufacturing and staffing, with",
+      "expectedH1": null,
+      "ogDetail": {
+        "path": "/og_image/agentic-ai-platform.jpg",
+        "file": "agentic-ai-platform.jpg",
+        "exists": true
+      },
+      "titleOk": true,
+      "metaOk": true,
+      "h1Ok": true,
+      "ogOk": false,
+      "schemaOk": true,
+      "inSitemap": true
+    },
+    {
+      "priority": "P2",
+      "name": "Demo",
+      "path": "/demo",
+      "status": "FAIL",
+      "issues": [
+        "OG_PAGE_SPECIFIC_MISSING"
+      ],
+      "expectedTitle": "Watch the Huntlo Demo: AI Voice Agents in Action",
+      "expectedMeta": "Hear a Huntlo AI voice agent screen a candidate, book an interview and log the outcome, then see sou",
+      "expectedH1": null,
+      "ogDetail": {
+        "path": "/og_image/Platform.jpg",
+        "file": "Platform.jpg",
+        "exists": true
+      },
+      "titleOk": true,
+      "metaOk": true,
+      "h1Ok": true,
+      "ogOk": false,
+      "schemaOk": true,
+      "inSitemap": true
+    },
+    {
+      "priority": "P2",
+      "name": "Learn",
+      "path": "/learn",
+      "status": "FAIL",
+      "issues": [
+        "SITEMAP_MISSING"
+      ],
+      "expectedTitle": "AI Hiring Knowledge Centre: Voice AI & Agents | Huntlo",
+      "expectedMeta": "Plain-English guides to voice AI in hiring, AI recruiting agents, agentic hiring, candidate intellig",
+      "expectedH1": null,
+      "ogDetail": {
+        "path": "/og_image/resources.jpg",
+        "file": "resources.jpg",
+        "exists": true
+      },
+      "titleOk": true,
+      "metaOk": true,
+      "h1Ok": true,
+      "ogOk": true,
+      "schemaOk": true,
+      "inSitemap": false
+    },
+    {
+      "priority": "P3",
+      "name": "What is AI Hiring Intelligence",
+      "path": "/learn/what-is-ai-hiring-intelligence",
+      "status": "FAIL",
+      "issues": [
+        "OG_PAGE_SPECIFIC_MISSING"
+      ],
+      "expectedTitle": "What Is AI Hiring Intelligence? Definition | Huntlo",
+      "expectedMeta": "AI hiring intelligence combines candidate, call and pipeline data so recruiters make better decision",
+      "expectedH1": null,
+      "ogDetail": {
+        "path": null
+      },
+      "titleOk": true,
+      "metaOk": true,
+      "h1Ok": true,
+      "ogOk": false,
+      "schemaOk": true,
+      "inSitemap": true
+    },
+    {
+      "priority": "P2",
+      "name": "What is Agentic Hiring",
+      "path": "/learn/what-is-agentic-hiring",
+      "status": "FAIL",
+      "issues": [
+        "OG_PAGE_SPECIFIC_MISSING"
+      ],
+      "expectedTitle": "What Is Agentic Hiring? AI Agents in Recruiting | Huntlo",
+      "expectedMeta": "Agentic hiring means AI agents plan and complete multi-step hiring tasks, like screening calls and s",
+      "expectedH1": null,
+      "ogDetail": {
+        "path": null
+      },
+      "titleOk": true,
+      "metaOk": true,
+      "h1Ok": true,
+      "ogOk": false,
+      "schemaOk": true,
+      "inSitemap": true
+    },
+    {
+      "priority": "P2",
+      "name": "What Are AI Recruiting Agents",
+      "path": "/learn/what-are-ai-recruiting-agents",
+      "status": "FAIL",
+      "issues": [
+        "OG_PAGE_SPECIFIC_MISSING"
+      ],
+      "expectedTitle": "What Are AI Recruiting Agents? Types & Limits | Huntlo",
+      "expectedMeta": "AI recruiting agents handle sourcing, voice screening, outreach and scheduling within limits recruit",
+      "expectedH1": null,
+      "ogDetail": {
+        "path": null
+      },
+      "titleOk": true,
+      "metaOk": true,
+      "h1Ok": true,
+      "ogOk": false,
+      "schemaOk": true,
+      "inSitemap": true
+    },
+    {
+      "priority": "P3",
+      "name": "What is Candidate Intelligence",
+      "path": "/learn/what-is-candidate-intelligence",
+      "status": "FAIL",
+      "issues": [
+        "OG_PAGE_SPECIFIC_MISSING"
+      ],
+      "expectedTitle": "What Is Candidate Intelligence in Recruitment? | Huntlo",
+      "expectedMeta": "Candidate intelligence is an evidence-based view of a candidate's skills, interest, availability and",
+      "expectedH1": null,
+      "ogDetail": {
+        "path": null
+      },
+      "titleOk": true,
+      "metaOk": true,
+      "h1Ok": true,
+      "ogOk": false,
+      "schemaOk": true,
+      "inSitemap": true
+    },
+    {
+      "priority": "P2",
+      "name": "Conversation Intelligence Recruitment",
+      "path": "/learn/conversation-intelligence-recruitment",
+      "status": "FAIL",
+      "issues": [
+        "OG_PAGE_SPECIFIC_MISSING"
+      ],
+      "expectedTitle": "Conversation Intelligence in Recruitment Explained | Huntlo",
+      "expectedMeta": "Conversation intelligence analyses recruiter and AI voice calls, emails and messages to surface inte",
+      "expectedH1": null,
+      "ogDetail": {
+        "path": null
+      },
+      "titleOk": true,
+      "metaOk": true,
+      "h1Ok": true,
+      "ogOk": false,
+      "schemaOk": true,
+      "inSitemap": true
+    },
+    {
+      "priority": "P3",
+      "name": "AI Hiring Orchestration",
+      "path": "/learn/ai-hiring-orchestration",
+      "status": "FAIL",
+      "issues": [
+        "OG_PAGE_SPECIFIC_MISSING"
+      ],
+      "expectedTitle": "What Is AI Hiring Orchestration? | Huntlo",
+      "expectedMeta": "AI hiring orchestration coordinates AI agents, recruiters and systems so candidates move between sta",
+      "expectedH1": null,
+      "ogDetail": {
+        "path": null
+      },
+      "titleOk": true,
+      "metaOk": true,
+      "h1Ok": true,
+      "ogOk": false,
+      "schemaOk": true,
+      "inSitemap": true
+    },
+    {
+      "priority": "P2",
+      "name": "AI Hiring vs ATS",
+      "path": "/learn/ai-hiring-vs-ats",
+      "status": "FAIL",
+      "issues": [
+        "OG_PAGE_SPECIFIC_MISSING"
+      ],
+      "expectedTitle": "AI Hiring Platform vs ATS: Key Differences | Huntlo",
+      "expectedMeta": "An ATS records applications; AI hiring platforms find, call, screen and engage candidates. See the d",
+      "expectedH1": null,
+      "ogDetail": {
+        "path": null
+      },
+      "titleOk": true,
+      "metaOk": true,
+      "h1Ok": true,
+      "ogOk": false,
+      "schemaOk": true,
+      "inSitemap": true
+    },
+    {
+      "priority": "P2",
+      "name": "Research",
+      "path": "/research",
+      "status": "FAIL",
+      "issues": [
+        "SITEMAP_MISSING"
+      ],
+      "expectedTitle": "AI Hiring Research & Recruitment Benchmarks | Huntlo",
+      "expectedMeta": "Original research on AI voice screening, candidate response rates and recruitment benchmarks for Ind",
+      "expectedH1": null,
+      "ogDetail": {
+        "path": "/og_image/research-hub.jpg",
+        "via": "alias"
+      },
+      "titleOk": true,
+      "metaOk": true,
+      "h1Ok": true,
+      "ogOk": true,
+      "schemaOk": true,
+      "inSitemap": false
+    },
+    {
+      "priority": "P3",
+      "name": "Tools",
+      "path": "/tools",
+      "status": "FAIL",
+      "issues": [
+        "SITEMAP_MISSING"
+      ],
+      "expectedTitle": "Free Recruitment Calculators | Huntlo",
+      "expectedMeta": "Free recruitment calculators for cost per hire and automation ROI, with every formula and assumption",
+      "expectedH1": null,
+      "ogDetail": {
+        "path": "/og_image/tools-cost-per-hire-calculator.jpg",
+        "file": "tools-cost-per-hire-calculator.jpg",
+        "exists": true
+      },
+      "titleOk": true,
+      "metaOk": true,
+      "h1Ok": true,
+      "ogOk": true,
+      "schemaOk": true,
+      "inSitemap": false
+    },
+    {
+      "priority": "P3",
+      "name": "Executive Search",
+      "path": "/solutions/executive-search",
+      "status": "FAIL",
+      "issues": [
+        "OG_PAGE_SPECIFIC_MISSING"
+      ],
+      "expectedTitle": "AI Platform for Executive Search Firms | Huntlo",
+      "expectedMeta": "Map senior talent, prioritise candidates and coordinate outreach for every search, with research and",
+      "expectedH1": null,
+      "ogDetail": {
+        "path": "/og_image/agentic-ai-platform.jpg",
+        "file": "agentic-ai-platform.jpg",
+        "exists": true
+      },
+      "titleOk": true,
+      "metaOk": true,
+      "h1Ok": true,
+      "ogOk": false,
+      "schemaOk": true,
+      "inSitemap": true
+    },
+    {
+      "priority": "P2",
+      "name": "Global Capability Centers",
+      "path": "/solutions/global-capability-centers",
+      "status": "FAIL",
+      "issues": [
+        "OG_PAGE_SPECIFIC_MISSING"
+      ],
+      "expectedTitle": "AI Hiring for Global Capability Centers | Huntlo",
+      "expectedMeta": "Build engineering, data and operations teams for your GCC with AI sourcing, voice screening and gove",
+      "expectedH1": null,
+      "ogDetail": {
+        "path": "/og_image/agentic-ai-platform.jpg",
+        "file": "agentic-ai-platform.jpg",
+        "exists": true
+      },
+      "titleOk": true,
+      "metaOk": true,
+      "h1Ok": true,
+      "ogOk": false,
+      "schemaOk": true,
+      "inSitemap": true
+    },
+    {
+      "priority": "P3",
+      "name": "Campus Recruitment",
+      "path": "/solutions/campus-recruitment",
+      "status": "FAIL",
+      "issues": [
+        "OG_PAGE_SPECIFIC_MISSING"
+      ],
+      "expectedTitle": "AI Campus Recruitment Software | Huntlo",
+      "expectedMeta": "Run campus drives at scale: AI voice calls to students, assessments, screening and interview schedul",
+      "expectedH1": null,
+      "ogDetail": {
+        "path": null
+      },
+      "titleOk": true,
+      "metaOk": true,
+      "h1Ok": true,
+      "ogOk": false,
+      "schemaOk": true,
+      "inSitemap": true
+    },
+    {
+      "priority": "P3",
+      "name": "Recruitment Firms",
+      "path": "/solutions/recruitment-firms",
+      "status": "FAIL",
+      "issues": [
+        "OG_PAGE_SPECIFIC_MISSING"
+      ],
+      "expectedTitle": "AI Hiring Infrastructure for Recruitment Firms | Huntlo",
+      "expectedMeta": "Automate sourcing, AI voice screening and follow-ups for recruitment firms, so consultants spend tim",
+      "expectedH1": null,
+      "ogDetail": {
+        "path": "/og_image/agentic-ai-platform.jpg",
+        "file": "agentic-ai-platform.jpg",
+        "exists": true
+      },
+      "titleOk": true,
+      "metaOk": true,
+      "h1Ok": true,
+      "ogOk": false,
+      "schemaOk": true,
+      "inSitemap": true
+    },
+    {
+      "priority": "P3",
+      "name": "Startups",
+      "path": "/solutions/startups",
+      "status": "FAIL",
+      "issues": [
+        "OG_PAGE_SPECIFIC_MISSING"
+      ],
+      "expectedTitle": "AI Hiring for Startups Without a Recruiting Team | Huntlo",
+      "expectedMeta": "Hire fast without a recruiting team: Huntlo sources, screens by AI voice call and schedules intervie",
+      "expectedH1": null,
+      "ogDetail": {
+        "path": "/og_image/agentic-ai-platform.jpg",
+        "file": "agentic-ai-platform.jpg",
+        "exists": true
+      },
+      "titleOk": true,
+      "metaOk": true,
+      "h1Ok": true,
+      "ogOk": false,
+      "schemaOk": true,
+      "inSitemap": true
+    }
+  ],
+  "all": [
+    {
+      "priority": "P0",
+      "name": "Home",
+      "path": "/",
+      "status": "FAIL",
+      "issues": [
+        "OG_PAGE_SPECIFIC_MISSING"
+      ],
+      "expectedTitle": "Huntlo: Voice AI Infrastructure for Hiring & HR",
+      "expectedMeta": "Huntlo's AI voice agents call, screen, schedule and follow up with candidates and employees in Hindi",
+      "expectedH1": null,
+      "ogDetail": {
+        "path": "/og_image/agentic-ai-platform.jpg",
+        "file": "agentic-ai-platform.jpg",
+        "exists": true
+      },
+      "titleOk": true,
+      "metaOk": true,
+      "h1Ok": true,
+      "ogOk": false,
+      "schemaOk": true,
+      "inSitemap": true
+    },
+    {
+      "priority": "P2",
+      "name": "Capabilities",
+      "path": "/capabilities",
+      "status": "PASS",
+      "issues": [],
+      "expectedTitle": "AI Hiring Capabilities: Voice, Sourcing, Screening | Huntlo",
+      "expectedMeta": "13 connected hiring capabilities led by AI voice screening and calling, plus sourcing, matching, out",
+      "expectedH1": "AI Hiring Capabilities: Voice, Sourcing, Screening",
+      "ogDetail": {
+        "path": "/og_image/capabilities-hub.jpg",
+        "file": "capabilities-hub.jpg",
+        "exists": true
+      },
+      "titleOk": true,
+      "metaOk": true,
+      "h1Ok": true,
+      "ogOk": true,
+      "schemaOk": true,
+      "inSitemap": true
+    },
+    {
+      "priority": "P2",
+      "name": "Sourcing",
+      "path": "/sourcing",
+      "status": "PASS",
+      "issues": [],
+      "expectedTitle": "AI Candidate Sourcing in Plain Language | Huntlo",
+      "expectedMeta": "Describe the role in plain language and Huntlo searches 50+ platforms, ranks matches and hands them ",
+      "expectedH1": null,
+      "ogDetail": {
+        "path": "/og_image/ai-sourcing-agent.jpg",
+        "file": "ai-sourcing-agent.jpg",
+        "exists": true
+      },
+      "titleOk": true,
+      "metaOk": true,
+      "h1Ok": true,
+      "ogOk": true,
+      "schemaOk": true,
+      "inSitemap": true
+    },
+    {
+      "priority": "P2",
+      "name": "Candidate Outreach",
+      "path": "/candidate-outreach",
+      "status": "PASS",
+      "issues": [],
+      "expectedTitle": "AI Candidate Outreach: Voice, WhatsApp & Email | Huntlo",
+      "expectedMeta": "Reach candidates on the channel they answer: AI voice calls, WhatsApp and email sequences with timed",
+      "expectedH1": null,
+      "ogDetail": {
+        "path": "/og_image/candidate-outreach.jpg",
+        "file": "candidate-outreach.jpg",
+        "exists": true
+      },
+      "titleOk": true,
+      "metaOk": true,
+      "h1Ok": true,
+      "ogOk": true,
+      "schemaOk": true,
+      "inSitemap": true
+    },
+    {
+      "priority": "P1",
+      "name": "Screening",
+      "path": "/screening",
+      "status": "PASS",
+      "issues": [],
+      "expectedTitle": "AI Candidate Screening by Phone Call | Huntlo",
+      "expectedMeta": "Huntlo's AI voice agent calls every applicant, asks role-specific questions, checks availability and",
+      "expectedH1": "AI Candidate Screening by Phone Call",
+      "ogDetail": {
+        "path": "/og_image/screening.jpg",
+        "file": "screening.jpg",
+        "exists": true
+      },
+      "titleOk": true,
+      "metaOk": true,
+      "h1Ok": true,
+      "ogOk": true,
+      "schemaOk": true,
+      "inSitemap": true
+    },
+    {
+      "priority": "P3",
+      "name": "Assessments",
+      "path": "/assessments",
+      "status": "PASS",
+      "issues": [],
+      "expectedTitle": "AI Candidate Assessments & Skill Scoring | Huntlo",
+      "expectedMeta": "Run role-based assessments after an AI voice screen, score candidates on the same rubric and move qu",
+      "expectedH1": null,
+      "ogDetail": {
+        "path": "/og_image/capabilities-ai-recruitment-crm.jpg",
+        "file": "capabilities-ai-recruitment-crm.jpg",
+        "exists": true
+      },
+      "titleOk": true,
+      "metaOk": true,
+      "h1Ok": true,
+      "ogOk": true,
+      "schemaOk": true,
+      "inSitemap": true
+    },
+    {
+      "priority": "P3",
+      "name": "Interview",
+      "path": "/interview",
+      "status": "PASS",
+      "issues": [],
+      "expectedTitle": "AI Interview Coordination & Feedback | Huntlo",
+      "expectedMeta": "Coordinate interviews, remind candidates by AI voice call, collect structured panel feedback and mov",
+      "expectedH1": null,
+      "ogDetail": {
+        "path": "/og_image/interview.jpg",
+        "file": "interview.jpg",
+        "exists": true
+      },
+      "titleOk": true,
+      "metaOk": true,
+      "h1Ok": true,
+      "ogOk": true,
+      "schemaOk": true,
+      "inSitemap": true
+    },
+    {
+      "priority": "P3",
+      "name": "People Scout",
+      "path": "/people-scout",
+      "status": "FAIL",
+      "issues": [
+        "OG_PAGE_SPECIFIC_MISSING"
+      ],
+      "expectedTitle": "People Scout: AI Passive Talent Discovery | Huntlo",
+      "expectedMeta": "People Scout finds passive candidates before they apply, reads talent signals across sources and que",
+      "expectedH1": null,
+      "ogDetail": {
+        "path": "/og_image/Platform.jpg",
+        "file": "Platform.jpg",
+        "exists": true
+      },
+      "titleOk": true,
+      "metaOk": true,
+      "h1Ok": true,
+      "ogOk": false,
+      "schemaOk": true,
+      "inSitemap": true
+    },
+    {
+      "priority": "P0",
+      "name": "AI Voice Recruiter",
+      "path": "/ai-voice-recruiter",
+      "status": "PASS",
+      "issues": [],
+      "expectedTitle": "AI Voice Recruiter: Hindi & English Phone Screens | Huntlo",
+      "expectedMeta": "Huntlo's AI voice recruiter calls every applicant 24/7 in Hindi, English and regional languages, the",
+      "expectedH1": null,
+      "ogDetail": {
+        "path": "/og_image/ai-outreach-agent.jpg",
+        "file": "ai-outreach-agent.jpg",
+        "exists": true
+      },
+      "titleOk": true,
+      "metaOk": true,
+      "h1Ok": true,
+      "ogOk": true,
+      "schemaOk": true,
+      "inSitemap": true
+    },
+    {
+      "priority": "P3",
+      "name": "Vibe Sourcing",
+      "path": "/vibe-sourcing",
+      "status": "FAIL",
+      "issues": [
+        "OG_PAGE_SPECIFIC_MISSING"
+      ],
+      "expectedTitle": "Vibe Sourcing: Intent-Driven Candidate Search | Huntlo",
+      "expectedMeta": "Describe who would succeed in the role in plain words. Vibe Sourcing turns hiring intent into ranked",
+      "expectedH1": null,
+      "ogDetail": {
+        "path": "/og_image/Platform.jpg",
+        "file": "Platform.jpg",
+        "exists": true
+      },
+      "titleOk": true,
+      "metaOk": true,
+      "h1Ok": true,
+      "ogOk": false,
+      "schemaOk": true,
+      "inSitemap": true
+    },
+    {
+      "priority": "P3",
+      "name": "Candidate Pool",
+      "path": "/candidate-pool",
+      "status": "PASS",
+      "issues": [],
+      "expectedTitle": "Candidate Pool & Talent Pipelines | Huntlo",
+      "expectedMeta": "Save candidates from sourcing, organise them into pipelines and re-engage the whole pool with AI voi",
+      "expectedH1": null,
+      "ogDetail": {
+        "path": "/og_image/capabilities-ai-recruitment-analytics.jpg",
+        "file": "capabilities-ai-recruitment-analytics.jpg",
+        "exists": true
+      },
+      "titleOk": true,
+      "metaOk": true,
+      "h1Ok": true,
+      "ogOk": true,
+      "schemaOk": true,
+      "inSitemap": true
+    },
+    {
+      "priority": "P2",
+      "name": "Integrations",
+      "path": "/integrations",
+      "status": "PASS",
+      "issues": [],
+      "expectedTitle": "Integrations: ATS, WhatsApp, Calendars & Telephony | Huntlo",
+      "expectedMeta": "Connect Huntlo's AI voice agents to your ATS, WhatsApp, Gmail, Calendly and phone numbers so calls, ",
+      "expectedH1": null,
+      "ogDetail": {
+        "path": "/og_image/capabilities-ai-talent-pool-management.jpg",
+        "file": "capabilities-ai-talent-pool-management.jpg",
+        "exists": true
+      },
+      "titleOk": true,
+      "metaOk": true,
+      "h1Ok": true,
+      "ogOk": true,
+      "schemaOk": true,
+      "inSitemap": true
+    },
+    {
+      "priority": "P1",
+      "name": "Platform",
+      "path": "/platform",
+      "status": "PASS",
+      "issues": [],
+      "expectedTitle": "Huntlo Platform: Voice AI Agents for Hiring & HR",
+      "expectedMeta": "One platform for AI voice agents across the workforce journey: sourcing, screening calls, interview ",
+      "expectedH1": "Huntlo Platform: Voice AI Agents for Hiring & HR",
+      "ogDetail": {
+        "path": "/og_image/Solutions.jpg",
+        "file": "Solutions.jpg",
+        "exists": true
+      },
+      "titleOk": true,
+      "metaOk": true,
+      "h1Ok": true,
+      "ogOk": true,
+      "schemaOk": true,
+      "inSitemap": true
+    },
+    {
+      "priority": "P0",
+      "name": "Voice AI",
+      "path": "/platform/voice-ai",
+      "status": "PASS",
+      "issues": [],
+      "expectedTitle": "Voice AI Infrastructure for Hiring & HR Teams | Huntlo",
+      "expectedMeta": "Deploy AI voice agents that screen candidates, schedule interviews, confirm joining and check in on ",
+      "expectedH1": null,
+      "ogDetail": {
+        "path": "/og_image/ai-outreach-agent.jpg",
+        "file": "ai-outreach-agent.jpg",
+        "exists": true
+      },
+      "titleOk": true,
+      "metaOk": true,
+      "h1Ok": true,
+      "ogOk": true,
+      "schemaOk": true,
+      "inSitemap": true
+    },
+    {
+      "priority": "P2",
+      "name": "AI Sourcing",
+      "path": "/platform/ai-sourcing",
+      "status": "PASS",
+      "issues": [],
+      "expectedTitle": "AI Sourcing That Starts the Conversation | Huntlo",
+      "expectedMeta": "Find relevant profiles, build shortlists and trigger AI voice or WhatsApp outreach in the same flow,",
+      "expectedH1": null,
+      "ogDetail": {
+        "path": "/og_image/solutions-candidate-sourcing.jpg",
+        "file": "solutions-candidate-sourcing.jpg",
+        "exists": true
+      },
+      "titleOk": true,
+      "metaOk": true,
+      "h1Ok": true,
+      "ogOk": true,
+      "schemaOk": true,
+      "inSitemap": true
+    },
+    {
+      "priority": "P2",
+      "name": "AI Engagement",
+      "path": "/platform/ai-engagement",
+      "status": "PASS",
+      "issues": [],
+      "expectedTitle": "AI Candidate Engagement & Follow-Up Calls | Huntlo",
+      "expectedMeta": "Keep every candidate moving with AI voice calls, WhatsApp and email follow-ups, reply handling and c",
+      "expectedH1": null,
+      "ogDetail": {
+        "path": "/og_image/automated-candidate-follow-up.jpg",
+        "file": "automated-candidate-follow-up.jpg",
+        "exists": true
+      },
+      "titleOk": true,
+      "metaOk": true,
+      "h1Ok": true,
+      "ogOk": true,
+      "schemaOk": true,
+      "inSitemap": true
+    },
+    {
+      "priority": "P1",
+      "name": "Conversation Intelligence",
+      "path": "/platform/conversation-intelligence",
+      "status": "PASS",
+      "issues": [],
+      "expectedTitle": "Conversation Intelligence for Recruiting Calls | Huntlo",
+      "expectedMeta": "Every AI and recruiter call becomes structured data: transcripts, summaries, intent, availability an",
+      "expectedH1": null,
+      "ogDetail": {
+        "path": "/og_image/industries-bpo-customer.jpg",
+        "file": "industries-bpo-customer.jpg",
+        "exists": true
+      },
+      "titleOk": true,
+      "metaOk": true,
+      "h1Ok": true,
+      "ogOk": true,
+      "schemaOk": true,
+      "inSitemap": true
+    },
+    {
+      "priority": "P1",
+      "name": "AI Hiring Infrastructure",
+      "path": "/ai-hiring-infrastructure",
+      "status": "PASS",
+      "issues": [],
+      "expectedTitle": "AI Hiring Infrastructure Built on Voice Agents | Huntlo",
+      "expectedMeta": "Huntlo is AI hiring infrastructure: voice agents, candidate intelligence and workflows that run scre",
+      "expectedH1": "AI Hiring Infrastructure Built on Voice Agents",
+      "ogDetail": {
+        "path": "/og_image/Solutions.jpg",
+        "file": "Solutions.jpg",
+        "exists": true
+      },
+      "titleOk": true,
+      "metaOk": true,
+      "h1Ok": true,
+      "ogOk": true,
+      "schemaOk": true,
+      "inSitemap": true
+    },
+    {
+      "priority": "P2",
+      "name": "Hiring Os",
+      "path": "/hiring-os",
+      "status": "FAIL",
+      "issues": [
+        "OG_PAGE_SPECIFIC_MISSING"
+      ],
+      "expectedTitle": "Hiring OS: One System for Human + AI Hiring | Huntlo",
+      "expectedMeta": "Huntlo's hiring OS connects AI voice agents, sourcing, screening and workflows with recruiters appro",
+      "expectedH1": null,
+      "ogDetail": {
+        "path": "/og_image/Platform.jpg",
+        "file": "Platform.jpg",
+        "exists": true
+      },
+      "titleOk": true,
+      "metaOk": true,
+      "h1Ok": true,
+      "ogOk": false,
+      "schemaOk": true,
+      "inSitemap": true
+    },
+    {
+      "priority": "P2",
+      "name": "Agentic Hiring",
+      "path": "/agentic-hiring",
+      "status": "PASS",
+      "issues": [],
+      "expectedTitle": "Agentic Hiring: AI Agents + Recruiters Together | Huntlo",
+      "expectedMeta": "Agentic hiring lets AI agents call, screen and schedule candidates while recruiters make the decisio",
+      "expectedH1": null,
+      "ogDetail": {
+        "path": "/og_image/ai-hiring-infrastructure.jpg",
+        "file": "ai-hiring-infrastructure.jpg",
+        "exists": true
+      },
+      "titleOk": true,
+      "metaOk": true,
+      "h1Ok": true,
+      "ogOk": true,
+      "schemaOk": true,
+      "inSitemap": true
+    },
+    {
+      "priority": "P2",
+      "name": "Agentic AI Platform",
+      "path": "/agentic-ai-platform",
+      "status": "FAIL",
+      "issues": [
+        "OG_PAGE_SPECIFIC_MISSING"
+      ],
+      "expectedTitle": "Agentic AI Recruiting Platform with Voice Agents | Huntlo",
+      "expectedMeta": "An agentic AI recruiting platform where voice agents screen and follow up, sourcing agents find tale",
+      "expectedH1": null,
+      "ogDetail": {
+        "path": "/og_image/agentic-ai-platform.jpg",
+        "file": "agentic-ai-platform.jpg",
+        "exists": true
+      },
+      "titleOk": true,
+      "metaOk": true,
+      "h1Ok": true,
+      "ogOk": false,
+      "schemaOk": true,
+      "inSitemap": true
+    },
+    {
+      "priority": "P3",
+      "name": "Hiring Workflows",
+      "path": "/hiring-workflows",
+      "status": "PASS",
+      "issues": [],
+      "expectedTitle": "Hiring Workflow Automation with Voice Agents | Huntlo",
+      "expectedMeta": "Automate hiring workflows end to end: AI voice screening, scheduling, reminders and follow-ups trigg",
+      "expectedH1": null,
+      "ogDetail": {
+        "path": "/og_image/hiring-workflows.jpg",
+        "file": "hiring-workflows.jpg",
+        "exists": true
+      },
+      "titleOk": true,
+      "metaOk": true,
+      "h1Ok": true,
+      "ogOk": true,
+      "schemaOk": true,
+      "inSitemap": true
+    },
+    {
+      "priority": "P3",
+      "name": "Workflow Orchestration",
+      "path": "/workflow-orchestration",
+      "status": "PASS",
+      "issues": [],
+      "expectedTitle": "Recruiting Workflow Orchestration | Huntlo",
+      "expectedMeta": "Orchestrate recruiting steps so each one triggers the next: AI calls, reminders, approvals and hando",
+      "expectedH1": null,
+      "ogDetail": {
+        "path": "/og_image/agentic-hiring.jpg",
+        "file": "agentic-hiring.jpg",
+        "exists": true
+      },
+      "titleOk": true,
+      "metaOk": true,
+      "h1Ok": true,
+      "ogOk": true,
+      "schemaOk": true,
+      "inSitemap": true
+    },
+    {
+      "priority": "P3",
+      "name": "Candidate Orchestration",
+      "path": "/candidate-orchestration",
+      "status": "PASS",
+      "issues": [],
+      "expectedTitle": "Candidate Experience Automation via Voice | Huntlo",
+      "expectedMeta": "Give every candidate a fast reply and a clear next step: AI voice calls, updates and reminders keep ",
+      "expectedH1": null,
+      "ogDetail": {
+        "path": "/og_image/candidate-orchestration.jpg",
+        "file": "candidate-orchestration.jpg",
+        "exists": true
+      },
+      "titleOk": true,
+      "metaOk": true,
+      "h1Ok": true,
+      "ogOk": true,
+      "schemaOk": true,
+      "inSitemap": true
+    },
+    {
+      "priority": "P3",
+      "name": "Talent Pipeline",
+      "path": "/talent-pipeline",
+      "status": "FAIL",
+      "issues": [
+        "OG_PAGE_SPECIFIC_MISSING"
+      ],
+      "expectedTitle": "Talent Pipeline Management & Re-Engagement | Huntlo",
+      "expectedMeta": "Build talent pipelines that stay warm: organise past applicants and re-engage them with AI voice cal",
+      "expectedH1": null,
+      "ogDetail": {
+        "path": "/og_image/Platform.jpg",
+        "file": "Platform.jpg",
+        "exists": true
+      },
+      "titleOk": true,
+      "metaOk": true,
+      "h1Ok": true,
+      "ogOk": false,
+      "schemaOk": true,
+      "inSitemap": true
+    },
+    {
+      "priority": "P2",
+      "name": "Talent Operations",
+      "path": "/talent-operations",
+      "status": "FAIL",
+      "issues": [
+        "OG_PAGE_SPECIFIC_MISSING"
+      ],
+      "expectedTitle": "Talent Operations Automation for HR Teams | Huntlo",
+      "expectedMeta": "Scale talent operations without adding headcount: AI voice agents handle screening, scheduling and f",
+      "expectedH1": null,
+      "ogDetail": {
+        "path": "/og_image/Platform.jpg",
+        "file": "Platform.jpg",
+        "exists": true
+      },
+      "titleOk": true,
+      "metaOk": true,
+      "h1Ok": true,
+      "ogOk": false,
+      "schemaOk": true,
+      "inSitemap": true
+    },
+    {
+      "priority": "P2",
+      "name": "Recruitment Operations",
+      "path": "/recruitment-operations",
+      "status": "FAIL",
+      "issues": [
+        "OG_PAGE_SPECIFIC_MISSING"
+      ],
+      "expectedTitle": "Recruitment Operations Automation | Huntlo",
+      "expectedMeta": "Run recruitment operations on autopilot: AI voice calls, scheduling, reminders and status updates ac",
+      "expectedH1": null,
+      "ogDetail": {
+        "path": "/og_image/Platform.jpg",
+        "file": "Platform.jpg",
+        "exists": true
+      },
+      "titleOk": true,
+      "metaOk": true,
+      "h1Ok": true,
+      "ogOk": false,
+      "schemaOk": true,
+      "inSitemap": true
+    },
+    {
+      "priority": "P3",
+      "name": "Candidate Sourcing",
+      "path": "/candidate-sourcing",
+      "status": "PASS",
+      "issues": [],
+      "expectedTitle": "Candidate Sourcing Software with AI Outreach | Huntlo",
+      "expectedMeta": "Source candidates across job boards, databases and the web, then let AI voice and WhatsApp outreach ",
+      "expectedH1": null,
+      "ogDetail": {
+        "path": "/og_image/candidate-sourcing.jpg",
+        "file": "candidate-sourcing.jpg",
+        "exists": true
+      },
+      "titleOk": true,
+      "metaOk": true,
+      "h1Ok": true,
+      "ogOk": true,
+      "schemaOk": true,
+      "inSitemap": true
+    },
+    {
+      "priority": "P3",
+      "name": "Talent Discovery",
+      "path": "/talent-discovery",
+      "status": "PASS",
+      "issues": [],
+      "expectedTitle": "AI Talent Discovery for Recruiters | Huntlo",
+      "expectedMeta": "Discover candidates by skills, intent and career signals, not just keywords, then queue them for AI ",
+      "expectedH1": null,
+      "ogDetail": {
+        "path": "/og_image/recruitment-operations.jpg",
+        "file": "recruitment-operations.jpg",
+        "exists": true
+      },
+      "titleOk": true,
+      "metaOk": true,
+      "h1Ok": true,
+      "ogOk": true,
+      "schemaOk": true,
+      "inSitemap": true
+    },
+    {
+      "priority": "P3",
+      "name": "Talent Intelligence",
+      "path": "/talent-intelligence",
+      "status": "FAIL",
+      "issues": [
+        "OG_PAGE_SPECIFIC_MISSING"
+      ],
+      "expectedTitle": "Talent Intelligence Platform for Hiring | Huntlo",
+      "expectedMeta": "Turn candidate data, call transcripts and pipeline signals into talent intelligence your recruiters ",
+      "expectedH1": null,
+      "ogDetail": {
+        "path": "/og_image/Platform.jpg",
+        "file": "Platform.jpg",
+        "exists": true
+      },
+      "titleOk": true,
+      "metaOk": true,
+      "h1Ok": true,
+      "ogOk": false,
+      "schemaOk": true,
+      "inSitemap": true
+    },
+    {
+      "priority": "P3",
+      "name": "Candidate Intelligence",
+      "path": "/candidate-intelligence",
+      "status": "PASS",
+      "issues": [],
+      "expectedTitle": "Candidate Intelligence Beyond the Resume | Huntlo",
+      "expectedMeta": "See each candidate's skills, availability, intent and conversation history in one profile, built fro",
+      "expectedH1": null,
+      "ogDetail": {
+        "path": "/og_image/candidate-intelligence.jpg",
+        "file": "candidate-intelligence.jpg",
+        "exists": true
+      },
+      "titleOk": true,
+      "metaOk": true,
+      "h1Ok": true,
+      "ogOk": true,
+      "schemaOk": true,
+      "inSitemap": true
+    },
+    {
+      "priority": "P3",
+      "name": "Candidate Engagement",
+      "path": "/candidate-engagement",
+      "status": "PASS",
+      "issues": [],
+      "expectedTitle": "Candidate Engagement Software with AI Calls | Huntlo",
+      "expectedMeta": "Engage candidates with timely AI voice calls, WhatsApp nudges and updates that reduce drop-offs betw",
+      "expectedH1": null,
+      "ogDetail": {
+        "path": "/og_image/candidate-engagement.jpg",
+        "file": "candidate-engagement.jpg",
+        "exists": true
+      },
+      "titleOk": true,
+      "metaOk": true,
+      "h1Ok": true,
+      "ogOk": true,
+      "schemaOk": true,
+      "inSitemap": true
+    },
+    {
+      "priority": "P3",
+      "name": "Outreach Engine",
+      "path": "/outreach-engine",
+      "status": "FAIL",
+      "issues": [
+        "OG_PAGE_SPECIFIC_MISSING"
+      ],
+      "expectedTitle": "Recruiting Outreach Engine: Voice, WhatsApp, Email | Huntlo",
+      "expectedMeta": "Start more candidate conversations with personalised AI voice calls, WhatsApp and email sequences th",
+      "expectedH1": null,
+      "ogDetail": {
+        "path": "/og_image/Platform.jpg",
+        "file": "Platform.jpg",
+        "exists": true
+      },
+      "titleOk": true,
+      "metaOk": true,
+      "h1Ok": true,
+      "ogOk": false,
+      "schemaOk": true,
+      "inSitemap": true
+    },
+    {
+      "priority": "P3",
+      "name": "Email Outreach",
+      "path": "/email-outreach",
+      "status": "PASS",
+      "issues": [],
+      "expectedTitle": "Recruiting Email Outreach Automation | Huntlo",
+      "expectedMeta": "Send personalised recruiting email sequences that follow up on their own, track replies and escalate",
+      "expectedH1": null,
+      "ogDetail": {
+        "path": "/og_image/email-outreach.jpg",
+        "file": "email-outreach.jpg",
+        "exists": true
+      },
+      "titleOk": true,
+      "metaOk": true,
+      "h1Ok": true,
+      "ogOk": true,
+      "schemaOk": true,
+      "inSitemap": true
+    },
+    {
+      "priority": "P2",
+      "name": "Whatsapp Recruiting",
+      "path": "/whatsapp-recruiting",
+      "status": "FAIL",
+      "issues": [
+        "OG_PAGE_SPECIFIC_MISSING"
+      ],
+      "expectedTitle": "WhatsApp Recruiting Automation for India | Huntlo",
+      "expectedMeta": "Screen, schedule and follow up with candidates on WhatsApp, and switch to an AI voice call when they",
+      "expectedH1": null,
+      "ogDetail": {
+        "path": "/og_image/Platform.jpg",
+        "file": "Platform.jpg",
+        "exists": true
+      },
+      "titleOk": true,
+      "metaOk": true,
+      "h1Ok": true,
+      "ogOk": false,
+      "schemaOk": true,
+      "inSitemap": true
+    },
+    {
+      "priority": "P3",
+      "name": "Screening Engine",
+      "path": "/screening-engine",
+      "status": "FAIL",
+      "issues": [
+        "OG_PAGE_SPECIFIC_MISSING"
+      ],
+      "expectedTitle": "AI Screening Engine: Voice + Rubric Scoring | Huntlo",
+      "expectedMeta": "Screen every applicant with AI voice calls and rubric-based scoring, so recruiters review a ranked s",
+      "expectedH1": null,
+      "ogDetail": {
+        "path": "/og_image/Platform.jpg",
+        "file": "Platform.jpg",
+        "exists": true
+      },
+      "titleOk": true,
+      "metaOk": true,
+      "h1Ok": true,
+      "ogOk": false,
+      "schemaOk": true,
+      "inSitemap": true
+    },
+    {
+      "priority": "P3",
+      "name": "Assessment Engine",
+      "path": "/assessment-engine",
+      "status": "PASS",
+      "issues": [],
+      "expectedTitle": "AI Assessment Engine for Hiring | Huntlo",
+      "expectedMeta": "Measure job capability with role-based tests and voice-based communication checks, scored automatica",
+      "expectedH1": null,
+      "ogDetail": {
+        "path": "/og_image/assessment-engine.jpg",
+        "file": "assessment-engine.jpg",
+        "exists": true
+      },
+      "titleOk": true,
+      "metaOk": true,
+      "h1Ok": true,
+      "ogOk": true,
+      "schemaOk": true,
+      "inSitemap": true
+    },
+    {
+      "priority": "P3",
+      "name": "Interview Orchestration",
+      "path": "/interview-orchestration",
+      "status": "PASS",
+      "issues": [],
+      "expectedTitle": "Interview Orchestration Software | Huntlo",
+      "expectedMeta": "Orchestrate every interview step: AI voice confirmations, reminders, panel coordination and structur",
+      "expectedH1": null,
+      "ogDetail": {
+        "path": "/og_image/interview-orchestration.jpg",
+        "file": "interview-orchestration.jpg",
+        "exists": true
+      },
+      "titleOk": true,
+      "metaOk": true,
+      "h1Ok": true,
+      "ogOk": true,
+      "schemaOk": true,
+      "inSitemap": true
+    },
+    {
+      "priority": "P2",
+      "name": "Interview Scheduling",
+      "path": "/interview-scheduling",
+      "status": "PASS",
+      "issues": [],
+      "expectedTitle": "AI Interview Scheduling by Voice Call | Huntlo",
+      "expectedMeta": "Huntlo's AI calls candidates to confirm slots, books interviews in your calendar, sends reminders an",
+      "expectedH1": null,
+      "ogDetail": {
+        "path": "/og_image/capabilities-ai-voice-interviews.jpg",
+        "file": "capabilities-ai-voice-interviews.jpg",
+        "exists": true
+      },
+      "titleOk": true,
+      "metaOk": true,
+      "h1Ok": true,
+      "ogOk": true,
+      "schemaOk": true,
+      "inSitemap": true
+    },
+    {
+      "priority": "P2",
+      "name": "Follow Up Automation",
+      "path": "/follow-up-automation",
+      "status": "PASS",
+      "issues": [],
+      "expectedTitle": "Candidate Follow-Up Automation with AI Calls | Huntlo",
+      "expectedMeta": "Automate candidate follow-ups with AI voice calls, WhatsApp and email so no applicant goes quiet bet",
+      "expectedH1": null,
+      "ogDetail": {
+        "path": "/og_image/follow-up-automation.jpg",
+        "file": "follow-up-automation.jpg",
+        "exists": true
+      },
+      "titleOk": true,
+      "metaOk": true,
+      "h1Ok": true,
+      "ogOk": true,
+      "schemaOk": true,
+      "inSitemap": true
+    },
+    {
+      "priority": "P1",
+      "name": "AI Recruiting Agent",
+      "path": "/ai-recruiting-agent",
+      "status": "PASS",
+      "issues": [],
+      "expectedTitle": "AI Recruiting Agent That Calls and Screens | Huntlo",
+      "expectedMeta": "Huntlo's AI recruiting agent calls applicants, screens them by voice, books interviews and follows u",
+      "expectedH1": "AI Recruiting Agent That Calls and Screens",
+      "ogDetail": {
+        "path": "/og_image/ai-recruiting-agent.jpg",
+        "file": "ai-recruiting-agent.jpg",
+        "exists": true
+      },
+      "titleOk": true,
+      "metaOk": true,
+      "h1Ok": true,
+      "ogOk": true,
+      "schemaOk": true,
+      "inSitemap": true
+    },
+    {
+      "priority": "P3",
+      "name": "AI Sourcing Agent",
+      "path": "/ai-sourcing-agent",
+      "status": "PASS",
+      "issues": [],
+      "expectedTitle": "AI Sourcing Agent for Recruiters | Huntlo",
+      "expectedMeta": "An AI sourcing agent that searches continuously, ranks candidates against your role and passes the b",
+      "expectedH1": null,
+      "ogDetail": {
+        "path": "/og_image/ai-outreach-agent.jpg",
+        "file": "ai-outreach-agent.jpg",
+        "exists": true
+      },
+      "titleOk": true,
+      "metaOk": true,
+      "h1Ok": true,
+      "ogOk": true,
+      "schemaOk": true,
+      "inSitemap": true
+    },
+    {
+      "priority": "P3",
+      "name": "AI Outreach Agent",
+      "path": "/ai-outreach-agent",
+      "status": "PASS",
+      "issues": [],
+      "expectedTitle": "AI Outreach Agent for Candidate Calls & Messages | Huntlo",
+      "expectedMeta": "An AI outreach agent that calls, messages and follows up with candidates in context, adapts to repli",
+      "expectedH1": null,
+      "ogDetail": {
+        "path": "/og_image/ai-outreach-agent.jpg",
+        "file": "ai-outreach-agent.jpg",
+        "exists": true
+      },
+      "titleOk": true,
+      "metaOk": true,
+      "h1Ok": true,
+      "ogOk": true,
+      "schemaOk": true,
+      "inSitemap": true
+    },
+    {
+      "priority": "P2",
+      "name": "AI Screening Agent",
+      "path": "/ai-screening-agent",
+      "status": "PASS",
+      "issues": [],
+      "expectedTitle": "AI Screening Agent: Voice Interviews at Scale | Huntlo",
+      "expectedMeta": "Huntlo's AI screening agent runs voice interviews with every applicant, asks role-specific questions",
+      "expectedH1": null,
+      "ogDetail": {
+        "path": "/og_image/ai-outreach-agent.jpg",
+        "file": "ai-outreach-agent.jpg",
+        "exists": true
+      },
+      "titleOk": true,
+      "metaOk": true,
+      "h1Ok": true,
+      "ogOk": true,
+      "schemaOk": true,
+      "inSitemap": true
+    },
+    {
+      "priority": "P2",
+      "name": "AI Interview Agent",
+      "path": "/ai-interview-agent",
+      "status": "PASS",
+      "issues": [],
+      "expectedTitle": "AI Interview Agent for First-Round Voice Interviews | Huntlo",
+      "expectedMeta": "Run first-round interviews with an AI voice agent that asks structured questions, follows up natural",
+      "expectedH1": null,
+      "ogDetail": {
+        "path": "/og_image/ai-interview-agent.jpg",
+        "file": "ai-interview-agent.jpg",
+        "exists": true
+      },
+      "titleOk": true,
+      "metaOk": true,
+      "h1Ok": true,
+      "ogOk": true,
+      "schemaOk": true,
+      "inSitemap": true
+    },
+    {
+      "priority": "P2",
+      "name": "AI Scheduling Agent",
+      "path": "/ai-scheduling-agent",
+      "status": "PASS",
+      "issues": [],
+      "expectedTitle": "AI Scheduling Agent for Interviews | Huntlo",
+      "expectedMeta": "An AI scheduling agent that calls or messages candidates, confirms availability, books interviews, s",
+      "expectedH1": null,
+      "ogDetail": {
+        "path": "/og_image/ai-scheduling-agent.jpg",
+        "file": "ai-scheduling-agent.jpg",
+        "exists": true
+      },
+      "titleOk": true,
+      "metaOk": true,
+      "h1Ok": true,
+      "ogOk": true,
+      "schemaOk": true,
+      "inSitemap": true
+    },
+    {
+      "priority": "P2",
+      "name": "Recruiting Agents",
+      "path": "/recruiting-agents",
+      "status": "PASS",
+      "issues": [],
+      "expectedTitle": "AI Recruiting Agents: Voice, Sourcing, Scheduling | Huntlo",
+      "expectedMeta": "Meet Huntlo's AI recruiting agents for sourcing, voice screening, interviews, scheduling and follow-",
+      "expectedH1": null,
+      "ogDetail": {
+        "path": "/og_image/ai-interview-agent.jpg",
+        "file": "ai-interview-agent.jpg",
+        "exists": true
+      },
+      "titleOk": true,
+      "metaOk": true,
+      "h1Ok": true,
+      "ogOk": true,
+      "schemaOk": true,
+      "inSitemap": true
+    },
+    {
+      "priority": "P2",
+      "name": "Agentic AI Recruiting Software",
+      "path": "/us/agentic-ai-recruiting-software",
+      "status": "PASS",
+      "issues": [],
+      "expectedTitle": "Agentic AI Recruiting Software for US Teams | Huntlo",
+      "expectedMeta": "Agentic AI recruiting software for US talent teams: AI voice screening, outreach and follow-ups run ",
+      "expectedH1": null,
+      "ogDetail": {
+        "path": "/og_image/us-agentic-ai-recruiting-software.jpg",
+        "file": "us-agentic-ai-recruiting-software.jpg",
+        "exists": true
+      },
+      "titleOk": true,
+      "metaOk": true,
+      "h1Ok": true,
+      "ogOk": true,
+      "schemaOk": true,
+      "inSitemap": true
+    },
+    {
+      "priority": "P3",
+      "name": "AI Recruiting Workflow Orchestration",
+      "path": "/us/ai-recruiting-workflow-orchestration",
+      "status": "PASS",
+      "issues": [],
+      "expectedTitle": "AI Recruiting Workflow Orchestration Software | Huntlo",
+      "expectedMeta": "Orchestrate recruiting workflows so each stage triggers the next: AI calls, candidate replies, appro",
+      "expectedH1": null,
+      "ogDetail": {
+        "path": "/og_image/us-ai-recruiting-workflow-orchestration.jpg",
+        "file": "us-ai-recruiting-workflow-orchestration.jpg",
+        "exists": true
+      },
+      "titleOk": true,
+      "metaOk": true,
+      "h1Ok": true,
+      "ogOk": true,
+      "schemaOk": true,
+      "inSitemap": true
+    },
+    {
+      "priority": "P2",
+      "name": "AI Interview Scheduling Automation",
+      "path": "/us/ai-interview-scheduling-automation",
+      "status": "PASS",
+      "issues": [],
+      "expectedTitle": "AI Interview Scheduling Automation for US Teams | Huntlo",
+      "expectedMeta": "Automate interview scheduling with AI calls and texts: self-booking, panel coordination, reminders a",
+      "expectedH1": null,
+      "ogDetail": {
+        "path": "/og_image/us-ai-interview-scheduling.jpg",
+        "file": "us-ai-interview-scheduling.jpg",
+        "exists": true
+      },
+      "titleOk": true,
+      "metaOk": true,
+      "h1Ok": true,
+      "ogOk": true,
+      "schemaOk": true,
+      "inSitemap": true
+    },
+    {
+      "priority": "P2",
+      "name": "AI Candidate Re Engagement",
+      "path": "/us/ai-candidate-re-engagement",
+      "status": "PASS",
+      "issues": [],
+      "expectedTitle": "AI Candidate Re-Engagement: Reactivate Your ATS | Huntlo",
+      "expectedMeta": "Reactivate past applicants in your ATS with AI voice calls and texts that confirm interest and avail",
+      "expectedH1": null,
+      "ogDetail": {
+        "path": "/og_image/us-ai-candidate-re-engagement.jpg",
+        "file": "us-ai-candidate-re-engagement.jpg",
+        "exists": true
+      },
+      "titleOk": true,
+      "metaOk": true,
+      "h1Ok": true,
+      "ogOk": true,
+      "schemaOk": true,
+      "inSitemap": true
+    },
+    {
+      "priority": "P3",
+      "name": "AI Recruitment Automation RPO",
+      "path": "/us/ai-recruitment-automation-rpo",
+      "status": "PASS",
+      "issues": [],
+      "expectedTitle": "AI Recruitment Automation for RPO Providers | Huntlo",
+      "expectedMeta": "Run consistent screening calls, follow-ups and scheduling across every RPO client program with AI vo",
+      "expectedH1": null,
+      "ogDetail": {
+        "path": "/og_image/us-ai-recruitment-automation-rpo.jpg",
+        "file": "us-ai-recruitment-automation-rpo.jpg",
+        "exists": true
+      },
+      "titleOk": true,
+      "metaOk": true,
+      "h1Ok": true,
+      "ogOk": true,
+      "schemaOk": true,
+      "inSitemap": true
+    },
+    {
+      "priority": "P3",
+      "name": "AI Recruiting Automation Multi Location",
+      "path": "/us/ai-recruiting-automation-multi-location",
+      "status": "PASS",
+      "issues": [],
+      "expectedTitle": "AI Recruiting Automation for Multi-Location Hiring | Huntlo",
+      "expectedMeta": "Hire across stores, sites and branches from one system: AI voice screening, location matching and sc",
+      "expectedH1": "AI Recruiting Automation for Multi-Location Hiring",
+      "ogDetail": {
+        "path": "/og_image/us-ai-recruiting-automation-multi-location.jpg",
+        "file": "us-ai-recruiting-automation-multi-location.jpg",
+        "exists": true
+      },
+      "titleOk": true,
+      "metaOk": true,
+      "h1Ok": true,
+      "ogOk": true,
+      "schemaOk": true,
+      "inSitemap": true
+    },
+    {
+      "priority": "P3",
+      "name": "AI Recruiting Automation Healthcare Staffing",
+      "path": "/us/ai-recruiting-automation-healthcare-staffing",
+      "status": "PASS",
+      "issues": [],
+      "expectedTitle": "AI Recruiting Automation for Healthcare Staffing | Huntlo",
+      "expectedMeta": "AI voice agents call nurses and allied health candidates, check licences, shifts and availability, t",
+      "expectedH1": "AI Recruiting Automation for Healthcare Staffing",
+      "ogDetail": {
+        "path": "/og_image/us-ai-recruiting-automation-healthcare-staffing.jpg",
+        "file": "us-ai-recruiting-automation-healthcare-staffing.jpg",
+        "exists": true
+      },
+      "titleOk": true,
+      "metaOk": true,
+      "h1Ok": true,
+      "ogOk": true,
+      "schemaOk": true,
+      "inSitemap": true
+    },
+    {
+      "priority": "P3",
+      "name": "AI Recruiting Automation Retail",
+      "path": "/us/ai-recruiting-automation-retail",
+      "status": "PASS",
+      "issues": [],
+      "expectedTitle": "AI Recruiting Automation for Retail Hiring | Huntlo",
+      "expectedMeta": "Screen and schedule retail applicants fast with AI voice calls and texts that check shifts, store lo",
+      "expectedH1": null,
+      "ogDetail": {
+        "path": "/og_image/us-ai-recruiting-automation-retail.jpg",
+        "file": "us-ai-recruiting-automation-retail.jpg",
+        "exists": true
+      },
+      "titleOk": true,
+      "metaOk": true,
+      "h1Ok": true,
+      "ogOk": true,
+      "schemaOk": true,
+      "inSitemap": true
+    },
+    {
+      "priority": "P3",
+      "name": "AI Candidate Response Intelligence",
+      "path": "/us/ai-candidate-response-intelligence",
+      "status": "PASS",
+      "issues": [],
+      "expectedTitle": "AI Candidate Response Intelligence | Huntlo",
+      "expectedMeta": "Turn candidate replies and call answers into next steps: AI reads intent, flags urgency and routes f",
+      "expectedH1": null,
+      "ogDetail": {
+        "path": "/og_image/us-ai-candidate-response-intelligence.jpg",
+        "file": "us-ai-candidate-response-intelligence.jpg",
+        "exists": true
+      },
+      "titleOk": true,
+      "metaOk": true,
+      "h1Ok": true,
+      "ogOk": true,
+      "schemaOk": true,
+      "inSitemap": true
+    },
+    {
+      "priority": "P3",
+      "name": "AI Interview Workflow Automation",
+      "path": "/us/ai-interview-workflow-automation",
+      "status": "PASS",
+      "issues": [],
+      "expectedTitle": "AI Interview Workflow Automation Software | Huntlo",
+      "expectedMeta": "Automate the work around interviews: AI confirmation calls, reminders, feedback routing and candidat",
+      "expectedH1": null,
+      "ogDetail": {
+        "path": "/og_image/us-ai-interview-workflow-automation.jpg",
+        "file": "us-ai-interview-workflow-automation.jpg",
+        "exists": true
+      },
+      "titleOk": true,
+      "metaOk": true,
+      "h1Ok": true,
+      "ogOk": true,
+      "schemaOk": true,
+      "inSitemap": true
+    },
+    {
+      "priority": "P3",
+      "name": "AI Recruiting Workflow Integration",
+      "path": "/us/ai-recruiting-workflow-integration",
+      "status": "PASS",
+      "issues": [],
+      "expectedTitle": "AI Recruiting Workflow Integration with Your ATS | Huntlo",
+      "expectedMeta": "Connect your ATS, calendars and messaging with Huntlo so AI voice call outcomes, transcripts and nex",
+      "expectedH1": "AI Recruiting Workflow Integration with Your ATS",
+      "ogDetail": {
+        "path": "/og_image/us-ai-recruiting-workflow-integration.jpg",
+        "file": "us-ai-recruiting-workflow-integration.jpg",
+        "exists": true
+      },
+      "titleOk": true,
+      "metaOk": true,
+      "h1Ok": true,
+      "ogOk": true,
+      "schemaOk": true,
+      "inSitemap": true
+    },
+    {
+      "priority": "P3",
+      "name": "AI Recruiter Handoff Automation",
+      "path": "/us/ai-recruiter-handoff-automation",
+      "status": "PASS",
+      "issues": [],
+      "expectedTitle": "AI Recruiter Handoff Automation | Huntlo",
+      "expectedMeta": "Hand candidates between AI agents and recruiters without losing context: call history, answers and n",
+      "expectedH1": null,
+      "ogDetail": {
+        "path": "/og_image/us-ai-recruiter-handoff-automation.jpg",
+        "file": "us-ai-recruiter-handoff-automation.jpg",
+        "exists": true
+      },
+      "titleOk": true,
+      "metaOk": true,
+      "h1Ok": true,
+      "ogOk": true,
+      "schemaOk": true,
+      "inSitemap": true
+    },
+    {
+      "priority": "P3",
+      "name": "AI Talent Pool Engagement",
+      "path": "/us/ai-talent-pool-engagement",
+      "status": "PASS",
+      "issues": [],
+      "expectedTitle": "AI Talent Pool Engagement Automation | Huntlo",
+      "expectedMeta": "Keep talent pools warm with AI voice check-ins, texts and emails that update availability and intere",
+      "expectedH1": null,
+      "ogDetail": {
+        "path": "/og_image/us-ai-talent-pool-engagement.jpg",
+        "file": "us-ai-talent-pool-engagement.jpg",
+        "exists": true
+      },
+      "titleOk": true,
+      "metaOk": true,
+      "h1Ok": true,
+      "ogOk": true,
+      "schemaOk": true,
+      "inSitemap": true
+    },
+    {
+      "priority": "P3",
+      "name": "AI Candidate Pipeline Automation",
+      "path": "/us/ai-candidate-pipeline-automation",
+      "status": "PASS",
+      "issues": [],
+      "expectedTitle": "AI Candidate Pipeline Automation Software | Huntlo",
+      "expectedMeta": "Keep candidates moving through your pipeline with stage triggers, AI follow-up calls, reminders and ",
+      "expectedH1": null,
+      "ogDetail": {
+        "path": "/og_image/us-ai-candidate-pipeline-automation.jpg",
+        "file": "us-ai-candidate-pipeline-automation.jpg",
+        "exists": true
+      },
+      "titleOk": true,
+      "metaOk": true,
+      "h1Ok": true,
+      "ogOk": true,
+      "schemaOk": true,
+      "inSitemap": true
+    },
+    {
+      "priority": "P3",
+      "name": "AI Candidate Relationship Management",
+      "path": "/us/ai-candidate-relationship-management",
+      "status": "PASS",
+      "issues": [],
+      "expectedTitle": "AI Candidate Relationship Management (CRM) | Huntlo",
+      "expectedMeta": "Keep candidate relationships alive after a role closes: AI organises history, calls and messages so ",
+      "expectedH1": null,
+      "ogDetail": {
+        "path": "/og_image/us-ai-candidate-relationship-management.jpg",
+        "file": "us-ai-candidate-relationship-management.jpg",
+        "exists": true
+      },
+      "titleOk": true,
+      "metaOk": true,
+      "h1Ok": true,
+      "ogOk": true,
+      "schemaOk": true,
+      "inSitemap": true
+    },
+    {
+      "priority": "P2",
+      "name": "AI Contract Staffing Automation",
+      "path": "/us/ai-contract-staffing-automation",
+      "status": "PASS",
+      "issues": [],
+      "expectedTitle": "AI Recruiting Automation for Contract Staffing | Huntlo",
+      "expectedMeta": "Fill contract roles faster: AI voice agents check availability, rates and start dates, follow up ins",
+      "expectedH1": null,
+      "ogDetail": {
+        "path": "/og_image/us-ai-contract-staffing.jpg",
+        "file": "us-ai-contract-staffing.jpg",
+        "exists": true
+      },
+      "titleOk": true,
+      "metaOk": true,
+      "h1Ok": true,
+      "ogOk": true,
+      "schemaOk": true,
+      "inSitemap": true
+    },
+    {
+      "priority": "P3",
+      "name": "AI Executive Search Automation",
+      "path": "/us/ai-executive-search-automation",
+      "status": "PASS",
+      "issues": [],
+      "expectedTitle": "AI Executive Search Automation for US Firms | Huntlo",
+      "expectedMeta": "US executive search teams use Huntlo to coordinate research, candidate outreach and follow-ups, so p",
+      "expectedH1": "AI executive search automation for US firms",
+      "ogDetail": {
+        "path": "/og_image/us-ai-executive-search-automation.jpg",
+        "file": "us-ai-executive-search-automation.jpg",
+        "exists": true
+      },
+      "titleOk": true,
+      "metaOk": true,
+      "h1Ok": true,
+      "ogOk": true,
+      "schemaOk": true,
+      "inSitemap": true
+    },
+    {
+      "priority": "P3",
+      "name": "AI Passive Candidate Engagement",
+      "path": "/us/ai-passive-candidate-engagement",
+      "status": "PASS",
+      "issues": [],
+      "expectedTitle": "AI Passive Candidate Engagement Software | Huntlo",
+      "expectedMeta": "Engage passive talent with personalised AI outreach, reply handling and recruiter-led follow-up, so ",
+      "expectedH1": null,
+      "ogDetail": {
+        "path": "/og_image/us-ai-passive-candidate-engagement.jpg",
+        "file": "us-ai-passive-candidate-engagement.jpg",
+        "exists": true
+      },
+      "titleOk": true,
+      "metaOk": true,
+      "h1Ok": true,
+      "ogOk": true,
+      "schemaOk": true,
+      "inSitemap": true
+    },
+    {
+      "priority": "P3",
+      "name": "AI Recruiter Productivity Software",
+      "path": "/us/ai-recruiter-productivity-software",
+      "status": "PASS",
+      "issues": [],
+      "expectedTitle": "AI Recruiter Productivity Software | Huntlo",
+      "expectedMeta": "Give recruiters hours back: AI voice agents handle screening calls, scheduling and follow-ups while ",
+      "expectedH1": null,
+      "ogDetail": {
+        "path": "/og_image/us-ai-recruiter-productivity-software.jpg",
+        "file": "us-ai-recruiter-productivity-software.jpg",
+        "exists": true
+      },
+      "titleOk": true,
+      "metaOk": true,
+      "h1Ok": true,
+      "ogOk": true,
+      "schemaOk": true,
+      "inSitemap": true
+    },
+    {
+      "priority": "P2",
+      "name": "AI Recruiting Agents",
+      "path": "/us/ai-recruiting-agents",
+      "status": "PASS",
+      "issues": [],
+      "expectedTitle": "AI Recruiting Agents for US Talent Teams | Huntlo",
+      "expectedMeta": "AI recruiting agents that screen by phone, schedule, follow up and update your ATS, so US talent tea",
+      "expectedH1": null,
+      "ogDetail": {
+        "path": "/og_image/us-ai-recruiting-agents.jpg",
+        "file": "us-ai-recruiting-agents.jpg",
+        "exists": true
+      },
+      "titleOk": true,
+      "metaOk": true,
+      "h1Ok": true,
+      "ogOk": true,
+      "schemaOk": true,
+      "inSitemap": true
+    },
+    {
+      "priority": "P3",
+      "name": "AI Recruiting Automation Manufacturing",
+      "path": "/us/ai-recruiting-automation-manufacturing",
+      "status": "PASS",
+      "issues": [],
+      "expectedTitle": "AI Recruiting Automation for Manufacturing | Huntlo",
+      "expectedMeta": "Hire plant and production workers faster: AI voice calls check shift, location and availability, the",
+      "expectedH1": null,
+      "ogDetail": {
+        "path": "/og_image/us-ai-recruiting-automation-manufacturing.jpg",
+        "file": "us-ai-recruiting-automation-manufacturing.jpg",
+        "exists": true
+      },
+      "titleOk": true,
+      "metaOk": true,
+      "h1Ok": true,
+      "ogOk": true,
+      "schemaOk": true,
+      "inSitemap": true
+    },
+    {
+      "priority": "P3",
+      "name": "AI Recruiting Operations Automation",
+      "path": "/us/ai-recruiting-operations-automation",
+      "status": "PASS",
+      "issues": [],
+      "expectedTitle": "AI Recruiting Operations Automation | Huntlo",
+      "expectedMeta": "Automate recruiting operations: AI calls, handoffs, follow-ups and status visibility across every re",
+      "expectedH1": null,
+      "ogDetail": {
+        "path": "/og_image/us-ai-recruiting-operations-automation.jpg",
+        "file": "us-ai-recruiting-operations-automation.jpg",
+        "exists": true
+      },
+      "titleOk": true,
+      "metaOk": true,
+      "h1Ok": true,
+      "ogOk": true,
+      "schemaOk": true,
+      "inSitemap": true
+    },
+    {
+      "priority": "P3",
+      "name": "AI Recruitment Workflow Intelligence",
+      "path": "/us/ai-recruitment-workflow-intelligence",
+      "status": "PASS",
+      "issues": [],
+      "expectedTitle": "AI Recruitment Workflow Intelligence Software | Huntlo",
+      "expectedMeta": "See where hiring stalls: workflow intelligence surfaces delays, drop-offs and bottlenecks across cal",
+      "expectedH1": null,
+      "ogDetail": {
+        "path": "/og_image/us-ai-recruitment-workflow-intelligence.jpg",
+        "file": "us-ai-recruitment-workflow-intelligence.jpg",
+        "exists": true
+      },
+      "titleOk": true,
+      "metaOk": true,
+      "h1Ok": true,
+      "ogOk": true,
+      "schemaOk": true,
+      "inSitemap": true
+    },
+    {
+      "priority": "P2",
+      "name": "Recruitment Agency Automation",
+      "path": "/us/recruitment-agency-automation",
+      "status": "PASS",
+      "issues": [],
+      "expectedTitle": "Recruitment Agency Automation Software | Huntlo",
+      "expectedMeta": "Automate agency recruiting: AI voice agents screen candidates for every client mandate, schedule int",
+      "expectedH1": null,
+      "ogDetail": {
+        "path": "/og_image/us-recruitment-agency-automation.jpg",
+        "file": "us-recruitment-agency-automation.jpg",
+        "exists": true
+      },
+      "titleOk": true,
+      "metaOk": true,
+      "h1Ok": true,
+      "ogOk": true,
+      "schemaOk": true,
+      "inSitemap": true
+    },
+    {
+      "priority": "P2",
+      "name": "AI Voice Interview Reminder Calls",
+      "path": "/in/ai-voice-interview-reminder-calls",
+      "status": "PASS",
+      "issues": [],
+      "expectedTitle": "AI Interview Reminder Calls in Hindi & English | Huntlo",
+      "expectedMeta": "Cut interview no-shows with AI reminder calls that confirm attendance, answer questions in Hindi, En",
+      "expectedH1": null,
+      "ogDetail": {
+        "path": "/og_image/in-ai-voice-interview-reminders.jpg",
+        "file": "in-ai-voice-interview-reminders.jpg",
+        "exists": true
+      },
+      "titleOk": true,
+      "metaOk": true,
+      "h1Ok": true,
+      "ogOk": true,
+      "schemaOk": true,
+      "inSitemap": true
+    },
+    {
+      "priority": "P2",
+      "name": "AI Voice Security Facility Staffing",
+      "path": "/in/ai-voice-security-facility-staffing",
+      "status": "PASS",
+      "issues": [],
+      "expectedTitle": "AI Voice Hiring for Security & Facility Staff | Huntlo",
+      "expectedMeta": "AI voice agents call security guards and facility staff candidates, check site, shift and availabili",
+      "expectedH1": null,
+      "ogDetail": {
+        "path": "/og_image/in-ai-voice-security-facility.jpg",
+        "file": "in-ai-voice-security-facility.jpg",
+        "exists": true
+      },
+      "titleOk": true,
+      "metaOk": true,
+      "h1Ok": true,
+      "ogOk": true,
+      "schemaOk": true,
+      "inSitemap": true
+    },
+    {
+      "priority": "P2",
+      "name": "AI Voice Interview Scheduling",
+      "path": "/in/ai-voice-interview-scheduling",
+      "status": "PASS",
+      "issues": [],
+      "expectedTitle": "AI Interview Scheduling with Voice Confirmations | Huntlo",
+      "expectedMeta": "AI voice calls confirm candidate interest, pick an interview slot, send reminders and reschedule aut",
+      "expectedH1": null,
+      "ogDetail": {
+        "path": "/og_image/in-ai-voice-interview-scheduling.jpg",
+        "file": "in-ai-voice-interview-scheduling.jpg",
+        "exists": true
+      },
+      "titleOk": true,
+      "metaOk": true,
+      "h1Ok": true,
+      "ogOk": true,
+      "schemaOk": true,
+      "inSitemap": true
+    },
+    {
+      "priority": "P0",
+      "name": "AI Voice BPO Recruitment",
+      "path": "/in/ai-voice-bpo-recruitment",
+      "status": "PASS",
+      "issues": [],
+      "expectedTitle": "AI Voice Recruitment for BPO & Call Centre Hiring | Huntlo",
+      "expectedMeta": "Screen BPO candidates by AI voice call: check communication, shifts and location, run fluency checks",
+      "expectedH1": null,
+      "ogDetail": {
+        "path": "/og_image/ai-voice-bpo-recruitment.jpg",
+        "file": "ai-voice-bpo-recruitment.jpg",
+        "exists": true
+      },
+      "titleOk": true,
+      "metaOk": true,
+      "h1Ok": true,
+      "ogOk": true,
+      "schemaOk": true,
+      "inSitemap": true
+    },
+    {
+      "priority": "P1",
+      "name": "AI Voice Candidate Screening",
+      "path": "/in/ai-voice-candidate-screening",
+      "status": "PASS",
+      "issues": [],
+      "expectedTitle": "AI Voice Candidate Screening for India | Huntlo",
+      "expectedMeta": "Screen thousands of applicants by AI phone call in Hindi, English and regional languages: fit, avail",
+      "expectedH1": "AI Voice Candidate Screening for India",
+      "ogDetail": {
+        "path": "/og_image/in-ai-voice-candidate-screening.jpg",
+        "file": "in-ai-voice-candidate-screening.jpg",
+        "exists": true
+      },
+      "titleOk": true,
+      "metaOk": true,
+      "h1Ok": true,
+      "ogOk": true,
+      "schemaOk": true,
+      "inSitemap": true
+    },
+    {
+      "priority": "P2",
+      "name": "AI Recruitment Calling Staffing Agencies",
+      "path": "/in/ai-recruitment-calling-staffing-agencies",
+      "status": "PASS",
+      "issues": [],
+      "expectedTitle": "AI Recruitment Calling for Staffing Agencies | Huntlo",
+      "expectedMeta": "Let AI make the first call: screen candidates for every client requirement, confirm interest and ava",
+      "expectedH1": null,
+      "ogDetail": {
+        "path": "/og_image/in-ai-voice-recruitment-calling.jpg",
+        "file": "in-ai-voice-recruitment-calling.jpg",
+        "exists": true
+      },
+      "titleOk": true,
+      "metaOk": true,
+      "h1Ok": true,
+      "ogOk": true,
+      "schemaOk": true,
+      "inSitemap": true
+    },
+    {
+      "priority": "P2",
+      "name": "AI Voice Logistics Warehouse Hiring",
+      "path": "/in/ai-voice-logistics-warehouse-hiring",
+      "status": "PASS",
+      "issues": [],
+      "expectedTitle": "AI Voice Hiring for Warehouse & Logistics Staff | Huntlo",
+      "expectedMeta": "AI voice calls ask warehouse and logistics candidates about location, shift and availability, screen",
+      "expectedH1": null,
+      "ogDetail": {
+        "path": "/og_image/in-ai-voice-logistics-warehouse.jpg",
+        "file": "in-ai-voice-logistics-warehouse.jpg",
+        "exists": true
+      },
+      "titleOk": true,
+      "metaOk": true,
+      "h1Ok": true,
+      "ogOk": true,
+      "schemaOk": true,
+      "inSitemap": true
+    },
+    {
+      "priority": "P1",
+      "name": "AI Voice Delivery Partner Hiring",
+      "path": "/in/ai-voice-delivery-partner-hiring",
+      "status": "PASS",
+      "issues": [],
+      "expectedTitle": "AI Voice Hiring for Delivery Partners | Huntlo",
+      "expectedMeta": "Onboard delivery partners at local-demand speed: AI calls check interest, location, vehicle and docu",
+      "expectedH1": "AI Voice Hiring for Delivery Partners",
+      "ogDetail": {
+        "path": "/og_image/in-ai-voice-delivery-partner-hiring.jpg",
+        "file": "in-ai-voice-delivery-partner-hiring.jpg",
+        "exists": true
+      },
+      "titleOk": true,
+      "metaOk": true,
+      "h1Ok": true,
+      "ogOk": true,
+      "schemaOk": true,
+      "inSitemap": true
+    },
+    {
+      "priority": "P2",
+      "name": "AI Voice Candidate Follow Up",
+      "path": "/in/ai-voice-candidate-follow-up",
+      "status": "PASS",
+      "issues": [],
+      "expectedTitle": "AI Voice Follow-Up Calls for Candidates | Huntlo",
+      "expectedMeta": "Automate candidate callbacks and follow-ups with AI voice calls that confirm interviews, chase docum",
+      "expectedH1": null,
+      "ogDetail": {
+        "path": "/og_image/in-ai-voice-candidate-follow-up.jpg",
+        "file": "in-ai-voice-candidate-follow-up.jpg",
+        "exists": true
+      },
+      "titleOk": true,
+      "metaOk": true,
+      "h1Ok": true,
+      "ogOk": true,
+      "schemaOk": true,
+      "inSitemap": true
+    },
+    {
+      "priority": "P2",
+      "name": "AI Recruitment Call Management",
+      "path": "/in/ai-recruitment-call-management",
+      "status": "PASS",
+      "issues": [],
+      "expectedTitle": "AI Recruitment Call Management Software | Huntlo",
+      "expectedMeta": "Track every recruitment call in one place: AI and recruiter calls, outcomes, transcripts, callbacks ",
+      "expectedH1": null,
+      "ogDetail": {
+        "path": "/og_image/in-ai-voice-call-management.jpg",
+        "file": "in-ai-voice-call-management.jpg",
+        "exists": true
+      },
+      "titleOk": true,
+      "metaOk": true,
+      "h1Ok": true,
+      "ogOk": true,
+      "schemaOk": true,
+      "inSitemap": true
+    },
+    {
+      "priority": "P2",
+      "name": "AI Voice Campus Fresher Hiring",
+      "path": "/in/ai-voice-campus-fresher-hiring",
+      "status": "PASS",
+      "issues": [],
+      "expectedTitle": "AI Voice Hiring for Campus & Fresher Drives | Huntlo",
+      "expectedMeta": "Call thousands of students and freshers with AI: confirm interest, eligibility and drive attendance,",
+      "expectedH1": null,
+      "ogDetail": {
+        "path": "/og_image/in-ai-voice-campus-fresher.jpg",
+        "file": "in-ai-voice-campus-fresher.jpg",
+        "exists": true
+      },
+      "titleOk": true,
+      "metaOk": true,
+      "h1Ok": true,
+      "ogOk": true,
+      "schemaOk": true,
+      "inSitemap": true
+    },
+    {
+      "priority": "P3",
+      "name": "AI Voice Candidate Availability Screening",
+      "path": "/in/ai-voice-candidate-availability-screening",
+      "status": "PASS",
+      "issues": [],
+      "expectedTitle": "AI Voice Candidate Availability Screening | Huntlo",
+      "expectedMeta": "AI calls confirm availability, joining date, location and notice period before interviews, so recrui",
+      "expectedH1": null,
+      "ogDetail": {
+        "path": "/og_image/in-ai-voice-candidate-availability-screening.jpg",
+        "file": "in-ai-voice-candidate-availability-screening.jpg",
+        "exists": true
+      },
+      "titleOk": true,
+      "metaOk": true,
+      "h1Ok": true,
+      "ogOk": true,
+      "schemaOk": true,
+      "inSitemap": true
+    },
+    {
+      "priority": "P1",
+      "name": "AI Voice Candidate Database Reactivation",
+      "path": "/in/ai-voice-candidate-database-reactivation",
+      "status": "PASS",
+      "issues": [],
+      "expectedTitle": "AI Voice Calls to Reactivate Candidate Databases | Huntlo",
+      "expectedMeta": "Reactivate your Naukri, job-board and ATS databases with AI voice calls that confirm interest and av",
+      "expectedH1": "Reactivate Your Candidate Database with AI Voice Calls",
+      "ogDetail": {
+        "path": "/og_image/in-ai-voice-candidate-database-reactivation.jpg",
+        "file": "in-ai-voice-candidate-database-reactivation.jpg",
+        "exists": true
+      },
+      "titleOk": true,
+      "metaOk": true,
+      "h1Ok": true,
+      "ogOk": true,
+      "schemaOk": true,
+      "inSitemap": true
+    },
+    {
+      "priority": "P3",
+      "name": "AI Voice Field Sales Hiring",
+      "path": "/in/ai-voice-field-sales-hiring",
+      "status": "PASS",
+      "issues": [],
+      "expectedTitle": "AI Voice Hiring for Field Sales Teams | Huntlo",
+      "expectedMeta": "AI calls screen field sales candidates for territory, two-wheeler, language and availability, then s",
+      "expectedH1": null,
+      "ogDetail": {
+        "path": "/og_image/in-ai-voice-field-sales-hiring.jpg",
+        "file": "in-ai-voice-field-sales-hiring.jpg",
+        "exists": true
+      },
+      "titleOk": true,
+      "metaOk": true,
+      "h1Ok": true,
+      "ogOk": true,
+      "schemaOk": true,
+      "inSitemap": true
+    },
+    {
+      "priority": "P3",
+      "name": "AI Voice Inside Sales Hiring",
+      "path": "/in/ai-voice-inside-sales-hiring",
+      "status": "PASS",
+      "issues": [],
+      "expectedTitle": "AI Voice Hiring for Inside Sales & Telecallers | Huntlo",
+      "expectedMeta": "Hear candidates before you meet them: AI voice calls assess communication, language and pitch basics",
+      "expectedH1": null,
+      "ogDetail": {
+        "path": "/og_image/in-ai-voice-inside-sales-hiring.jpg",
+        "file": "in-ai-voice-inside-sales-hiring.jpg",
+        "exists": true
+      },
+      "titleOk": true,
+      "metaOk": true,
+      "h1Ok": true,
+      "ogOk": true,
+      "schemaOk": true,
+      "inSitemap": true
+    },
+    {
+      "priority": "P2",
+      "name": "AI Voice Retail Frontline Hiring",
+      "path": "/in/ai-voice-retail-frontline-hiring",
+      "status": "PASS",
+      "issues": [],
+      "expectedTitle": "AI Voice Hiring for Retail Frontline Staff | Huntlo",
+      "expectedMeta": "AI voice calls screen retail store candidates for shift, store location and availability, then book ",
+      "expectedH1": null,
+      "ogDetail": {
+        "path": "/og_image/in-ai-voice-retail-frontline.jpg",
+        "file": "in-ai-voice-retail-frontline.jpg",
+        "exists": true
+      },
+      "titleOk": true,
+      "metaOk": true,
+      "h1Ok": true,
+      "ogOk": true,
+      "schemaOk": true,
+      "inSitemap": true
+    },
+    {
+      "priority": "P3",
+      "name": "Recruiting Workflow Automation",
+      "path": "/recruiting-workflow-automation",
+      "status": "PASS",
+      "issues": [],
+      "expectedTitle": "Recruiting Workflow Automation Software | Huntlo",
+      "expectedMeta": "Automate recruiting workflows from first call to offer: AI voice screening, scheduling and follow-up",
+      "expectedH1": null,
+      "ogDetail": {
+        "path": "/og_image/recruiting-workflow-automation.jpg",
+        "file": "recruiting-workflow-automation.jpg",
+        "exists": true
+      },
+      "titleOk": true,
+      "metaOk": true,
+      "h1Ok": true,
+      "ogOk": true,
+      "schemaOk": true,
+      "inSitemap": true
+    },
+    {
+      "priority": "P3",
+      "name": "Automated Candidate Follow Up",
+      "path": "/automated-candidate-follow-up",
+      "status": "PASS",
+      "issues": [],
+      "expectedTitle": "Automated Candidate Follow-Up Software | Huntlo",
+      "expectedMeta": "Recruiter-led automated follow-up with clear cadence, stop conditions and human takeover when a cand",
+      "expectedH1": "Automated Candidate Follow-up with AI Voice",
+      "ogDetail": {
+        "path": "/og_image/automated-candidate-follow-up.jpg",
+        "file": "automated-candidate-follow-up.jpg",
+        "exists": true
+      },
+      "titleOk": true,
+      "metaOk": true,
+      "h1Ok": true,
+      "ogOk": true,
+      "schemaOk": true,
+      "inSitemap": true
+    },
+    {
+      "priority": "P2",
+      "name": "AI Recruiting Staffing Agencies",
+      "path": "/ai-recruiting-staffing-agencies",
+      "status": "PASS",
+      "issues": [],
+      "expectedTitle": "AI Recruiting Software for Staffing Agencies | Huntlo",
+      "expectedMeta": "AI recruiting software for staffing agencies: sourcing, AI voice screening and follow-ups that run b",
+      "expectedH1": "AI Recruiting Software for Staffing Agencies",
+      "ogDetail": {
+        "path": "/og_image/staffing-agencies.jpg",
+        "file": "staffing-agencies.jpg",
+        "exists": true
+      },
+      "titleOk": true,
+      "metaOk": true,
+      "h1Ok": true,
+      "ogOk": true,
+      "schemaOk": true,
+      "inSitemap": true
+    },
+    {
+      "priority": "P2",
+      "name": "Huntlo360",
+      "path": "/huntlo360",
+      "status": "PASS",
+      "issues": [],
+      "expectedTitle": "Huntlo360: Voice-First Hiring Operating System",
+      "expectedMeta": "Huntlo360 brings voice agents, sourcing, screening, workflows and candidate intelligence into one hi",
+      "expectedH1": null,
+      "ogDetail": {
+        "path": "/og_image/huntlo360.jpg",
+        "file": "huntlo360.jpg",
+        "exists": true
+      },
+      "titleOk": true,
+      "metaOk": true,
+      "h1Ok": true,
+      "ogOk": true,
+      "schemaOk": true,
+      "inSitemap": true
+    },
+    {
+      "priority": "P2",
+      "name": "GCC Recruitment Software",
+      "path": "/gcc-recruitment-software",
+      "status": "PASS",
+      "issues": [],
+      "expectedTitle": "GCC Recruitment Software with AI Voice Screening | Huntlo",
+      "expectedMeta": "Recruitment software for Global Capability Centers: AI sourcing, voice screening and interview coord",
+      "expectedH1": null,
+      "ogDetail": {
+        "path": "/og_image/gcc-recruitment-software.jpg",
+        "file": "gcc-recruitment-software.jpg",
+        "exists": true
+      },
+      "titleOk": true,
+      "metaOk": true,
+      "h1Ok": true,
+      "ogOk": true,
+      "schemaOk": true,
+      "inSitemap": true
+    },
+    {
+      "priority": "P3",
+      "name": "GCC Hiring Platform",
+      "path": "/gcc-hiring-platform",
+      "status": "PASS",
+      "issues": [],
+      "expectedTitle": "GCC Hiring Platform for Enterprise Teams | Huntlo",
+      "expectedMeta": "One hiring platform for every GCC workflow: sourcing, AI voice screening, interviews and recruiter o",
+      "expectedH1": "GCC Hiring Platform with AI Voice Screening",
+      "ogDetail": {
+        "path": "/og_image/ai-recruiting-for-gccs.jpg",
+        "file": "ai-recruiting-for-gccs.jpg",
+        "exists": true
+      },
+      "titleOk": true,
+      "metaOk": true,
+      "h1Ok": true,
+      "ogOk": true,
+      "schemaOk": true,
+      "inSitemap": true
+    },
+    {
+      "priority": "P3",
+      "name": "AI Recruiting for GCCs",
+      "path": "/ai-recruiting-for-gccs",
+      "status": "PASS",
+      "issues": [],
+      "expectedTitle": "AI Recruiting for GCCs: More Hires per Recruiter | Huntlo",
+      "expectedMeta": "AI recruiting built for GCCs: voice screening, sourcing and scheduling agents that raise recruiter o",
+      "expectedH1": "AI Recruiting for Global Capability Centers",
+      "ogDetail": {
+        "path": "/og_image/ai-recruiting-for-gccs.jpg",
+        "file": "ai-recruiting-for-gccs.jpg",
+        "exists": true
+      },
+      "titleOk": true,
+      "metaOk": true,
+      "h1Ok": true,
+      "ogOk": true,
+      "schemaOk": true,
+      "inSitemap": true
+    },
+    {
+      "priority": "P3",
+      "name": "GCC Talent Intelligence",
+      "path": "/gcc-talent-intelligence",
+      "status": "PASS",
+      "issues": [],
+      "expectedTitle": "GCC Talent Intelligence Platform | Huntlo",
+      "expectedMeta": "Talent intelligence for GCC hiring: skills supply, candidate intent, pipeline health and recruiter p",
+      "expectedH1": "GCC Talent Intelligence Platform",
+      "ogDetail": {
+        "path": "/og_image/ai-recruiting-for-gccs.jpg",
+        "file": "ai-recruiting-for-gccs.jpg",
+        "exists": true
+      },
+      "titleOk": true,
+      "metaOk": true,
+      "h1Ok": true,
+      "ogOk": true,
+      "schemaOk": true,
+      "inSitemap": true
+    },
+    {
+      "priority": "P3",
+      "name": "GCC Sourcing Automation",
+      "path": "/gcc-sourcing-automation",
+      "status": "PASS",
+      "issues": [],
+      "expectedTitle": "GCC Sourcing Automation with AI | Huntlo",
+      "expectedMeta": "Automate candidate sourcing for Global Capability Centers: discover engineers and specialists faster",
+      "expectedH1": "GCC Sourcing Automation with AI",
+      "ogDetail": {
+        "path": "/og_image/gcc-sourcing-automation.jpg",
+        "file": "gcc-sourcing-automation.jpg",
+        "exists": true
+      },
+      "titleOk": true,
+      "metaOk": true,
+      "h1Ok": true,
+      "ogOk": true,
+      "schemaOk": true,
+      "inSitemap": true
+    },
+    {
+      "priority": "P1",
+      "name": "AI Hiring Agents",
+      "path": "/solutions/ai-hiring-agents",
+      "status": "PASS",
+      "issues": [],
+      "expectedTitle": "AI Voice Hiring Agents for Recruiting Teams | Huntlo",
+      "expectedMeta": "AI voice agents call new applicants within minutes, qualify them, answer questions and book intervie",
+      "expectedH1": "AI Hiring Agents for End-to-End Recruiting",
+      "ogDetail": {
+        "path": "/og_image/solutions-ai-screening.jpg",
+        "file": "solutions-ai-screening.jpg",
+        "exists": true
+      },
+      "titleOk": true,
+      "metaOk": true,
+      "h1Ok": true,
+      "ogOk": true,
+      "schemaOk": true,
+      "inSitemap": true
+    },
+    {
+      "priority": "P1",
+      "name": "AI Onboarding Agents",
+      "path": "/solutions/ai-onboarding-agents",
+      "status": "PASS",
+      "issues": [],
+      "expectedTitle": "AI Onboarding Agents: Joining & Day-1 Calls | Huntlo",
+      "expectedMeta": "AI voice agents confirm joining, chase documents, prepare new hires for Day 1 and flag drop-off risk",
+      "expectedH1": "AI Onboarding Agents with Voice Confirmation",
+      "ogDetail": {
+        "path": "/og_image/industries-ecommerce-qsr.jpg",
+        "file": "industries-ecommerce-qsr.jpg",
+        "exists": true
+      },
+      "titleOk": true,
+      "metaOk": true,
+      "h1Ok": true,
+      "ogOk": true,
+      "schemaOk": true,
+      "inSitemap": true
+    },
+    {
+      "priority": "P1",
+      "name": "AI Retention Agents",
+      "path": "/solutions/ai-retention-agents",
+      "status": "PASS",
+      "issues": [],
+      "expectedTitle": "AI Employee Retention & Check-In Calls | Huntlo",
+      "expectedMeta": "AI voice check-ins at 30/60/90 days capture employee feedback, spot attrition risk early and route c",
+      "expectedH1": "AI Retention Agents for Employee Check-ins",
+      "ogDetail": {
+        "path": "/og_image/industries-manufacturing.jpg",
+        "file": "industries-manufacturing.jpg",
+        "exists": true
+      },
+      "titleOk": true,
+      "metaOk": true,
+      "h1Ok": true,
+      "ogOk": true,
+      "schemaOk": true,
+      "inSitemap": true
+    },
+    {
+      "priority": "P2",
+      "name": "Candidate Qualification",
+      "path": "/solutions/candidate-qualification",
+      "status": "PASS",
+      "issues": [],
+      "expectedTitle": "AI Candidate Qualification by Voice | Huntlo",
+      "expectedMeta": "Qualify candidates through AI voice conversations: capture job fit, availability, pay expectations a",
+      "expectedH1": null,
+      "ogDetail": {
+        "path": "/og_image/industries-staffing-recruitment.jpg",
+        "file": "industries-staffing-recruitment.jpg",
+        "exists": true
+      },
+      "titleOk": true,
+      "metaOk": true,
+      "h1Ok": true,
+      "ogOk": true,
+      "schemaOk": true,
+      "inSitemap": true
+    },
+    {
+      "priority": "P2",
+      "name": "HR Coordination",
+      "path": "/solutions/hr-coordination",
+      "status": "PASS",
+      "issues": [],
+      "expectedTitle": "AI HR Coordination Calls & Workflows | Huntlo",
+      "expectedMeta": "Let AI voice agents handle routine HR coordination: confirmations, reminders, document chases and up",
+      "expectedH1": null,
+      "ogDetail": {
+        "path": "/og_image/industries-logistics-warehouse.jpg",
+        "file": "industries-logistics-warehouse.jpg",
+        "exists": true
+      },
+      "titleOk": true,
+      "metaOk": true,
+      "h1Ok": true,
+      "ogOk": true,
+      "schemaOk": true,
+      "inSitemap": true
+    },
+    {
+      "priority": "P2",
+      "name": "Candidate Sourcing",
+      "path": "/solutions/candidate-sourcing",
+      "status": "PASS",
+      "issues": [],
+      "expectedTitle": "AI Candidate Sourcing Platform | Huntlo",
+      "expectedMeta": "(Keep current text; set rel=canonical to https://www.huntlo.ai/platform/ai-sourcing)",
+      "expectedH1": null,
+      "ogDetail": {
+        "path": "/og_image/solutions-candidate-sourcing.jpg",
+        "file": "solutions-candidate-sourcing.jpg",
+        "exists": true
+      },
+      "titleOk": true,
+      "metaOk": true,
+      "h1Ok": true,
+      "ogOk": true,
+      "schemaOk": true,
+      "inSitemap": true
+    },
+    {
+      "priority": "P2",
+      "name": "AI Screening",
+      "path": "/solutions/ai-screening",
+      "status": "PASS",
+      "issues": [],
+      "expectedTitle": "AI Voice Screening Agent for Candidates | Huntlo",
+      "expectedMeta": "Screen every candidate with an AI voice agent that asks your knockout questions, scores answers and ",
+      "expectedH1": null,
+      "ogDetail": {
+        "path": "/og_image/solutions-ai-screening.jpg",
+        "file": "solutions-ai-screening.jpg",
+        "exists": true
+      },
+      "titleOk": true,
+      "metaOk": true,
+      "h1Ok": true,
+      "ogOk": true,
+      "schemaOk": true,
+      "inSitemap": true
+    },
+    {
+      "priority": "P2",
+      "name": "Interview Coordination",
+      "path": "/solutions/interview-coordination",
+      "status": "PASS",
+      "issues": [],
+      "expectedTitle": "AI Interview Coordination Calls | Huntlo",
+      "expectedMeta": "AI voice agents confirm interview slots, remind candidates, handle reschedules and update recruiters",
+      "expectedH1": null,
+      "ogDetail": {
+        "path": "/og_image/solutions-interview-coordination.jpg",
+        "file": "solutions-interview-coordination.jpg",
+        "exists": true
+      },
+      "titleOk": true,
+      "metaOk": true,
+      "h1Ok": true,
+      "ogOk": true,
+      "schemaOk": true,
+      "inSitemap": true
+    },
+    {
+      "priority": "P0",
+      "name": "Joining Confirmation",
+      "path": "/solutions/joining-confirmation",
+      "status": "PASS",
+      "issues": [],
+      "expectedTitle": "AI Joining Confirmation Calls for New Hires | Huntlo",
+      "expectedMeta": "AI voice calls confirm whether selected candidates will join, capture reasons for hesitation and ale",
+      "expectedH1": null,
+      "ogDetail": {
+        "path": "/og_image/joining-confirmation.jpg",
+        "file": "joining-confirmation.jpg",
+        "exists": true
+      },
+      "titleOk": true,
+      "metaOk": true,
+      "h1Ok": true,
+      "ogOk": true,
+      "schemaOk": true,
+      "inSitemap": true
+    },
+    {
+      "priority": "P2",
+      "name": "Pre Joining Follow Ups",
+      "path": "/solutions/pre-joining-follow-ups",
+      "status": "PASS",
+      "issues": [],
+      "expectedTitle": "Pre-Joining Engagement Calls with AI | Huntlo",
+      "expectedMeta": "Keep offer-accepted candidates engaged until Day 1 with AI voice check-ins, reminders and document f",
+      "expectedH1": null,
+      "ogDetail": {
+        "path": "/og_image/solutions-pre-joining-follow-up.jpg",
+        "file": "solutions-pre-joining-follow-up.jpg",
+        "exists": true
+      },
+      "titleOk": true,
+      "metaOk": true,
+      "h1Ok": true,
+      "ogOk": true,
+      "schemaOk": true,
+      "inSitemap": true
+    },
+    {
+      "priority": "P2",
+      "name": "Day 1 Readiness",
+      "path": "/solutions/day-1-readiness",
+      "status": "PASS",
+      "issues": [],
+      "expectedTitle": "Day-1 Readiness: AI Onboarding Document Calls | Huntlo",
+      "expectedMeta": "AI voice reminders collect onboarding documents, confirm reporting time and location, and make sure ",
+      "expectedH1": null,
+      "ogDetail": {
+        "path": "/og_image/solutions-day-1-readiness.jpg",
+        "file": "solutions-day-1-readiness.jpg",
+        "exists": true
+      },
+      "titleOk": true,
+      "metaOk": true,
+      "h1Ok": true,
+      "ogOk": true,
+      "schemaOk": true,
+      "inSitemap": true
+    },
+    {
+      "priority": "P2",
+      "name": "Employee Check Ins",
+      "path": "/solutions/employee-check-ins",
+      "status": "PASS",
+      "issues": [],
+      "expectedTitle": "AI New-Hire Check-In Calls (30/60/90 Days) | Huntlo",
+      "expectedMeta": "Run 30/60/90-day new-hire check-ins by AI voice call, capture feedback and risks, and route anything",
+      "expectedH1": null,
+      "ogDetail": {
+        "path": "/og_image/solutions-employee-check-ins.jpg",
+        "file": "solutions-employee-check-ins.jpg",
+        "exists": true
+      },
+      "titleOk": true,
+      "metaOk": true,
+      "h1Ok": true,
+      "ogOk": true,
+      "schemaOk": true,
+      "inSitemap": true
+    },
+    {
+      "priority": "P2",
+      "name": "Workforce Feedback",
+      "path": "/solutions/workforce-feedback",
+      "status": "PASS",
+      "issues": [],
+      "expectedTitle": "AI Employee Pulse Surveys by Voice | Huntlo",
+      "expectedMeta": "Collect frontline employee feedback through short AI voice pulse surveys in their language, with res",
+      "expectedH1": null,
+      "ogDetail": {
+        "path": "/og_image/solutions-workforce-feedback.jpg",
+        "file": "solutions-workforce-feedback.jpg",
+        "exists": true
+      },
+      "titleOk": true,
+      "metaOk": true,
+      "h1Ok": true,
+      "ogOk": true,
+      "schemaOk": true,
+      "inSitemap": true
+    },
+    {
+      "priority": "P3",
+      "name": "HR Follow Ups",
+      "path": "/solutions/hr-follow-ups",
+      "status": "PASS",
+      "issues": [],
+      "expectedTitle": "AI HR Follow-Up Calls for Employees | Huntlo",
+      "expectedMeta": "AI voice check-ins collect employee feedback, organise follow-up actions and keep HR on top of every",
+      "expectedH1": null,
+      "ogDetail": {
+        "path": "/og_image/solutions-workforce-feedback.jpg",
+        "file": "solutions-workforce-feedback.jpg",
+        "exists": true
+      },
+      "titleOk": true,
+      "metaOk": true,
+      "h1Ok": true,
+      "ogOk": true,
+      "schemaOk": true,
+      "inSitemap": true
+    },
+    {
+      "priority": "P3",
+      "name": "Concern Identification",
+      "path": "/solutions/concern-identification",
+      "status": "PASS",
+      "issues": [],
+      "expectedTitle": "AI Employee Concern Identification | Huntlo",
+      "expectedMeta": "Surface employee concerns early through AI voice conversations, organise them by theme and route eac",
+      "expectedH1": null,
+      "ogDetail": {
+        "path": "/og_image/solutions-employee-check-ins.jpg",
+        "file": "solutions-employee-check-ins.jpg",
+        "exists": true
+      },
+      "titleOk": true,
+      "metaOk": true,
+      "h1Ok": true,
+      "ogOk": true,
+      "schemaOk": true,
+      "inSitemap": true
+    },
+    {
+      "priority": "P1",
+      "name": "Pricing",
+      "path": "/pricing",
+      "status": "FAIL",
+      "issues": [
+        "OG_PAGE_SPECIFIC_MISSING"
+      ],
+      "expectedTitle": "Huntlo Pricing: AI Voice Agent Plans",
+      "expectedMeta": "Start free for 7 days, then Growth from $99 a month or custom Enterprise plans for high-volume AI vo",
+      "expectedH1": "Huntlo Pricing for AI Voice Agents",
+      "ogDetail": {
+        "path": "/og_image/Platform.jpg",
+        "file": "Platform.jpg",
+        "exists": true
+      },
+      "titleOk": true,
+      "metaOk": true,
+      "h1Ok": true,
+      "ogOk": false,
+      "schemaOk": true,
+      "inSitemap": true
+    },
+    {
+      "priority": "P3",
+      "name": "Industries",
+      "path": "/industries",
+      "status": "FAIL",
+      "issues": [
+        "OG_PAGE_SPECIFIC_MISSING"
+      ],
+      "expectedTitle": "Industries: Voice AI Hiring by Sector | Huntlo",
+      "expectedMeta": "AI voice hiring for logistics, quick commerce, retail and QSR, BPO, manufacturing and staffing, with",
+      "expectedH1": null,
+      "ogDetail": {
+        "path": "/og_image/agentic-ai-platform.jpg",
+        "file": "agentic-ai-platform.jpg",
+        "exists": true
+      },
+      "titleOk": true,
+      "metaOk": true,
+      "h1Ok": true,
+      "ogOk": false,
+      "schemaOk": true,
+      "inSitemap": true
+    },
+    {
+      "priority": "P2",
+      "name": "Logistics Warehousing",
+      "path": "/industries/logistics-warehousing",
+      "status": "PASS",
+      "issues": [],
+      "expectedTitle": "AI Voice Hiring for Logistics & Warehousing | Huntlo",
+      "expectedMeta": "Automate logistics hiring calls, warehouse worker screening, joining coordination and employee follo",
+      "expectedH1": null,
+      "ogDetail": {
+        "path": "/og_image/industries-ecommerce-qsr.jpg",
+        "file": "industries-ecommerce-qsr.jpg",
+        "exists": true
+      },
+      "titleOk": true,
+      "metaOk": true,
+      "h1Ok": true,
+      "ogOk": true,
+      "schemaOk": true,
+      "inSitemap": true
+    },
+    {
+      "priority": "P2",
+      "name": "Ecommerce Quick Commerce",
+      "path": "/industries/ecommerce-quick-commerce",
+      "status": "PASS",
+      "issues": [],
+      "expectedTitle": "AI Voice Hiring for Quick Commerce & Delivery | Huntlo",
+      "expectedMeta": "Screen delivery partners, confirm joining and keep riders engaged with AI voice calls built for quic",
+      "expectedH1": null,
+      "ogDetail": {
+        "path": "/og_image/industries.jpg",
+        "file": "industries.jpg",
+        "exists": true
+      },
+      "titleOk": true,
+      "metaOk": true,
+      "h1Ok": true,
+      "ogOk": true,
+      "schemaOk": true,
+      "inSitemap": true
+    },
+    {
+      "priority": "P2",
+      "name": "Retail QSR",
+      "path": "/industries/retail-qsr",
+      "status": "PASS",
+      "issues": [],
+      "expectedTitle": "AI Voice Hiring for Retail & QSR Teams | Huntlo",
+      "expectedMeta": "Keep every store and restaurant staffed: AI voice calls screen, schedule and onboard retail and QSR ",
+      "expectedH1": null,
+      "ogDetail": {
+        "path": "/og_image/industries-ecommerce-qsr.jpg",
+        "file": "industries-ecommerce-qsr.jpg",
+        "exists": true
+      },
+      "titleOk": true,
+      "metaOk": true,
+      "h1Ok": true,
+      "ogOk": true,
+      "schemaOk": true,
+      "inSitemap": true
+    },
+    {
+      "priority": "P2",
+      "name": "BPO Customer Support",
+      "path": "/industries/bpo-customer-support",
+      "status": "PASS",
+      "issues": [],
+      "expectedTitle": "AI Voice Screening for BPO & Support Hiring | Huntlo",
+      "expectedMeta": "Qualify BPO and customer support candidates with AI voice calls that test communication, check shift",
+      "expectedH1": null,
+      "ogDetail": {
+        "path": "/og_image/industries-retail-qsr.jpg",
+        "file": "industries-retail-qsr.jpg",
+        "exists": true
+      },
+      "titleOk": true,
+      "metaOk": true,
+      "h1Ok": true,
+      "ogOk": true,
+      "schemaOk": true,
+      "inSitemap": true
+    },
+    {
+      "priority": "P2",
+      "name": "Manufacturing",
+      "path": "/industries/manufacturing",
+      "status": "PASS",
+      "issues": [],
+      "expectedTitle": "AI Voice Hiring for Manufacturing Workforces | Huntlo",
+      "expectedMeta": "Connect plant hiring, joining coordination and workforce check-ins with AI voice agents that speak y",
+      "expectedH1": null,
+      "ogDetail": {
+        "path": "/og_image/industries.jpg",
+        "file": "industries.jpg",
+        "exists": true
+      },
+      "titleOk": true,
+      "metaOk": true,
+      "h1Ok": true,
+      "ogOk": true,
+      "schemaOk": true,
+      "inSitemap": true
+    },
+    {
+      "priority": "P2",
+      "name": "Staffing Recruitment",
+      "path": "/industries/staffing-recruitment",
+      "status": "PASS",
+      "issues": [],
+      "expectedTitle": "AI Voice Recruiting for the Staffing Industry | Huntlo",
+      "expectedMeta": "Turn staffing candidate databases into live hiring conversations: AI voice calls source, qualify and",
+      "expectedH1": "AI Voice Recruiting for the Staffing Industry",
+      "ogDetail": {
+        "path": "/og_image/industries-bpo-customer.jpg",
+        "file": "industries-bpo-customer.jpg",
+        "exists": true
+      },
+      "titleOk": true,
+      "metaOk": true,
+      "h1Ok": true,
+      "ogOk": true,
+      "schemaOk": true,
+      "inSitemap": true
+    },
+    {
+      "priority": "P3",
+      "name": "Resources",
+      "path": "/resources",
+      "status": "PASS",
+      "issues": [],
+      "expectedTitle": "Resources: Voice AI Hiring Guides & Tools | Huntlo",
+      "expectedMeta": "Guides, research, calculators and comparisons on voice AI in hiring, recruiting automation and HR wo",
+      "expectedH1": null,
+      "ogDetail": {
+        "path": "/og_image/FAQs.jpg",
+        "file": "FAQs.jpg",
+        "exists": true
+      },
+      "titleOk": true,
+      "metaOk": true,
+      "h1Ok": true,
+      "ogOk": true,
+      "schemaOk": true,
+      "inSitemap": true
+    },
+    {
+      "priority": "P3",
+      "name": "Docs",
+      "path": "/docs",
+      "status": "PASS",
+      "issues": [],
+      "expectedTitle": "Huntlo Docs: Voice Agents, Integrations & API",
+      "expectedMeta": "Product documentation for Huntlo: set up AI voice agents, call flows, telephony, ATS integrations, s",
+      "expectedH1": null,
+      "ogDetail": {
+        "path": "/og_image/contact.jpg",
+        "file": "contact.jpg",
+        "exists": true
+      },
+      "titleOk": true,
+      "metaOk": true,
+      "h1Ok": true,
+      "ogOk": true,
+      "schemaOk": true,
+      "inSitemap": true
+    },
+    {
+      "priority": "P0",
+      "name": "Compare",
+      "path": "/compare",
+      "status": "PASS",
+      "issues": [],
+      "expectedTitle": "Huntlo vs Voice AI & AI Recruiting Platforms (2026)",
+      "expectedMeta": "Compare Huntlo with Hunar.ai, Bolna, Blue Machines, HeyMilo, Paradox, hireEZ and 25+ others on voice",
+      "expectedH1": null,
+      "ogDetail": {
+        "path": "/og_image/resources.jpg",
+        "file": "resources.jpg",
+        "exists": true
+      },
+      "titleOk": true,
+      "metaOk": true,
+      "h1Ok": true,
+      "ogOk": true,
+      "schemaOk": true,
+      "inSitemap": true
+    },
+    {
+      "priority": "P1",
+      "name": "About",
+      "path": "/about",
+      "status": "PASS",
+      "issues": [],
+      "expectedTitle": "About Huntlo: Voice AI for Hiring, Built in India",
+      "expectedMeta": "Huntlo builds AI voice agents for hiring, onboarding and retention. Built in Bangalore by the team b",
+      "expectedH1": null,
+      "ogDetail": {
+        "path": "/og_image/about-voice.jpg",
+        "file": "about-voice.jpg",
+        "exists": true
+      },
+      "titleOk": true,
+      "metaOk": true,
+      "h1Ok": true,
+      "ogOk": true,
+      "schemaOk": true,
+      "inSitemap": true
+    },
+    {
+      "priority": "P3",
+      "name": "Contact",
+      "path": "/contact",
+      "status": "PASS",
+      "issues": [],
+      "expectedTitle": "Contact Huntlo: Sales, Support & Partnerships",
+      "expectedMeta": "Talk to Huntlo about AI voice agents for hiring and HR, demos, partnerships or support. Our team in ",
+      "expectedH1": "Contact Huntlo About AI Voice Agents for Hiring",
+      "ogDetail": {
+        "path": "/og_image/about-voice.jpg",
+        "file": "about-voice.jpg",
+        "exists": true
+      },
+      "titleOk": true,
+      "metaOk": true,
+      "h1Ok": true,
+      "ogOk": true,
+      "schemaOk": true,
+      "inSitemap": true
+    },
+    {
+      "priority": "P1",
+      "name": "FAQs",
+      "path": "/faqs",
+      "status": "PASS",
+      "issues": [],
+      "expectedTitle": "Huntlo FAQ: Voice AI Hiring, Pricing & Integrations",
+      "expectedMeta": "Answers on Huntlo's AI voice agents: languages, call quality, consent, integrations, pricing and how",
+      "expectedH1": "Huntlo FAQs: AI Voice Agents for Hiring",
+      "ogDetail": {
+        "path": "/og_image/Careers.jpg",
+        "file": "Careers.jpg",
+        "exists": true
+      },
+      "titleOk": true,
+      "metaOk": true,
+      "h1Ok": true,
+      "ogOk": true,
+      "schemaOk": true,
+      "inSitemap": true
+    },
+    {
+      "priority": "P2",
+      "name": "Demo",
+      "path": "/demo",
+      "status": "FAIL",
+      "issues": [
+        "OG_PAGE_SPECIFIC_MISSING"
+      ],
+      "expectedTitle": "Watch the Huntlo Demo: AI Voice Agents in Action",
+      "expectedMeta": "Hear a Huntlo AI voice agent screen a candidate, book an interview and log the outcome, then see sou",
+      "expectedH1": null,
+      "ogDetail": {
+        "path": "/og_image/Platform.jpg",
+        "file": "Platform.jpg",
+        "exists": true
+      },
+      "titleOk": true,
+      "metaOk": true,
+      "h1Ok": true,
+      "ogOk": false,
+      "schemaOk": true,
+      "inSitemap": true
+    },
+    {
+      "priority": "P2",
+      "name": "Signup",
+      "path": "/signup",
+      "status": "PASS",
+      "issues": [],
+      "expectedTitle": "Sign Up for Huntlo",
+      "expectedMeta": "Create your Huntlo account and start a free 7-day trial of AI voice agents for hiring.",
+      "expectedH1": null,
+      "ogDetail": {
+        "path": "/og_image/signup-voice.jpg",
+        "file": "signup-voice.jpg",
+        "exists": true
+      },
+      "titleOk": true,
+      "metaOk": true,
+      "h1Ok": true,
+      "ogOk": true,
+      "schemaOk": true,
+      "inSitemap": true
+    },
+    {
+      "priority": "P2",
+      "name": "Login",
+      "path": "/login",
+      "status": "PASS",
+      "issues": [],
+      "expectedTitle": "Log In to Huntlo",
+      "expectedMeta": "Log in to your Huntlo workspace.",
+      "expectedH1": null,
+      "ogDetail": {
+        "path": "/og_image/login-voice.jpg",
+        "file": "login-voice.jpg",
+        "exists": true
+      },
+      "titleOk": true,
+      "metaOk": true,
+      "h1Ok": true,
+      "ogOk": true,
+      "schemaOk": true,
+      "inSitemap": true
+    },
+    {
+      "priority": "P3",
+      "name": "Human AI Hiring",
+      "path": "/human-ai-hiring",
+      "status": "PASS",
+      "issues": [],
+      "expectedTitle": "Human + AI Hiring: AI Calls, Recruiters Decide | Huntlo",
+      "expectedMeta": "Human + AI hiring is Huntlo's model: AI voice agents do the repetitive calls and screening, recruite",
+      "expectedH1": null,
+      "ogDetail": {
+        "path": "/og_image/human-ai-hiring.jpg",
+        "file": "human-ai-hiring.jpg",
+        "exists": true
+      },
+      "titleOk": true,
+      "metaOk": true,
+      "h1Ok": true,
+      "ogOk": true,
+      "schemaOk": true,
+      "inSitemap": true
+    },
+    {
+      "priority": "P3",
+      "name": "Autonomous Recruiting",
+      "path": "/autonomous-recruiting",
+      "status": "PASS",
+      "issues": [],
+      "expectedTitle": "Autonomous Recruiting with Human Oversight | Huntlo",
+      "expectedMeta": "AI agents run repetitive recruiting steps such as screening calls, follow-ups and scheduling, inside",
+      "expectedH1": null,
+      "ogDetail": {
+        "path": "/og_image/human-ai-hiring.jpg",
+        "file": "human-ai-hiring.jpg",
+        "exists": true
+      },
+      "titleOk": true,
+      "metaOk": true,
+      "h1Ok": true,
+      "ogOk": true,
+      "schemaOk": true,
+      "inSitemap": true
+    },
+    {
+      "priority": "P3",
+      "name": "Future of Hiring Infrastructure",
+      "path": "/future-of-hiring-infrastructure",
+      "status": "PASS",
+      "issues": [],
+      "expectedTitle": "The Future of Hiring Infrastructure Is Voice | Huntlo",
+      "expectedMeta": "Why hiring is moving from disconnected tools to connected AI infrastructure, and why voice is becomi",
+      "expectedH1": null,
+      "ogDetail": {
+        "path": "/og_image/human-ai-hiring.jpg",
+        "file": "human-ai-hiring.jpg",
+        "exists": true
+      },
+      "titleOk": true,
+      "metaOk": true,
+      "h1Ok": true,
+      "ogOk": true,
+      "schemaOk": true,
+      "inSitemap": true
+    },
+    {
+      "priority": "P3",
+      "name": "AI Candidate Sourcing",
+      "path": "/capabilities/ai-candidate-sourcing",
+      "status": "PASS",
+      "issues": [],
+      "expectedTitle": "AI Candidate Sourcing Software: Features | Huntlo",
+      "expectedMeta": "How Huntlo's AI sourcing works: natural-language role criteria, multi-source search, fit ranking and",
+      "expectedH1": null,
+      "ogDetail": {
+        "path": "/og_image/capabilities-hub.jpg",
+        "file": "capabilities-hub.jpg",
+        "exists": true
+      },
+      "titleOk": true,
+      "metaOk": true,
+      "h1Ok": true,
+      "ogOk": true,
+      "schemaOk": true,
+      "inSitemap": true
+    },
+    {
+      "priority": "P3",
+      "name": "Vibe Sourcing",
+      "path": "/capabilities/vibe-sourcing",
+      "status": "PASS",
+      "issues": [],
+      "expectedTitle": "Vibe Sourcing Feature: How It Works | Huntlo",
+      "expectedMeta": "How Vibe Sourcing works: describe the ideal hire in plain language and Huntlo ranks candidates by in",
+      "expectedH1": null,
+      "ogDetail": {
+        "path": "/og_image/capabilities-hub.jpg",
+        "file": "capabilities-hub.jpg",
+        "exists": true
+      },
+      "titleOk": true,
+      "metaOk": true,
+      "h1Ok": true,
+      "ogOk": true,
+      "schemaOk": true,
+      "inSitemap": true
+    },
+    {
+      "priority": "P2",
+      "name": "AI Candidate Screening",
+      "path": "/capabilities/ai-candidate-screening",
+      "status": "PASS",
+      "issues": [],
+      "expectedTitle": "AI Candidate Screening Software with Voice | Huntlo",
+      "expectedMeta": "Screen inbound and sourced candidates with context-aware rubrics and AI voice interviews, so every a",
+      "expectedH1": "AI Candidate Screening Software with Voice",
+      "ogDetail": {
+        "path": "/og_image/industries-bpo-customer.jpg",
+        "file": "industries-bpo-customer.jpg",
+        "exists": true
+      },
+      "titleOk": true,
+      "metaOk": true,
+      "h1Ok": true,
+      "ogOk": true,
+      "schemaOk": true,
+      "inSitemap": true
+    },
+    {
+      "priority": "P3",
+      "name": "AI Candidate Matching",
+      "path": "/capabilities/ai-candidate-matching",
+      "status": "PASS",
+      "issues": [],
+      "expectedTitle": "AI Candidate Matching Software | Huntlo",
+      "expectedMeta": "Rank candidates by real fit: AI compares career paths, skills and screening-call answers with each r",
+      "expectedH1": null,
+      "ogDetail": {
+        "path": "/og_image/capabilities-hub.jpg",
+        "file": "capabilities-hub.jpg",
+        "exists": true
+      },
+      "titleOk": true,
+      "metaOk": true,
+      "h1Ok": true,
+      "ogOk": true,
+      "schemaOk": true,
+      "inSitemap": true
+    },
+    {
+      "priority": "P2",
+      "name": "AI Candidate Outreach",
+      "path": "/capabilities/ai-candidate-outreach",
+      "status": "PASS",
+      "issues": [],
+      "expectedTitle": "AI Candidate Outreach Automation Software | Huntlo",
+      "expectedMeta": "How Huntlo outreach works: personalised multi-touch sequences across AI voice, WhatsApp and email, b",
+      "expectedH1": "AI Candidate Outreach Automation Software",
+      "ogDetail": {
+        "path": "/og_image/candidate-outreach.jpg",
+        "file": "candidate-outreach.jpg",
+        "exists": true
+      },
+      "titleOk": true,
+      "metaOk": true,
+      "h1Ok": true,
+      "ogOk": true,
+      "schemaOk": true,
+      "inSitemap": true
+    },
+    {
+      "priority": "P3",
+      "name": "AI Candidate Engagement",
+      "path": "/capabilities/ai-candidate-engagement",
+      "status": "PASS",
+      "issues": [],
+      "expectedTitle": "AI Candidate Engagement Software | Huntlo",
+      "expectedMeta": "Keep candidates informed between first interest and interview with AI follow-up calls, answers to ro",
+      "expectedH1": null,
+      "ogDetail": {
+        "path": "/og_image/capabilities-hub.jpg",
+        "file": "capabilities-hub.jpg",
+        "exists": true
+      },
+      "titleOk": true,
+      "metaOk": true,
+      "h1Ok": true,
+      "ogOk": true,
+      "schemaOk": true,
+      "inSitemap": true
+    },
+    {
+      "priority": "P3",
+      "name": "AI Interview Scheduling",
+      "path": "/capabilities/ai-interview-scheduling",
+      "status": "PASS",
+      "issues": [],
+      "expectedTitle": "AI Interview Scheduling Software | Huntlo",
+      "expectedMeta": "Self-scheduling, panel availability, time zones and AI confirmation calls in one flow, so interviews",
+      "expectedH1": null,
+      "ogDetail": {
+        "path": "/og_image/capabilities-hub.jpg",
+        "file": "capabilities-hub.jpg",
+        "exists": true
+      },
+      "titleOk": true,
+      "metaOk": true,
+      "h1Ok": true,
+      "ogOk": true,
+      "schemaOk": true,
+      "inSitemap": true
+    },
+    {
+      "priority": "P0",
+      "name": "AI Voice Interviews",
+      "path": "/capabilities/ai-voice-interviews",
+      "status": "PASS",
+      "issues": [],
+      "expectedTitle": "AI Voice Interviews for Candidate Screening | Huntlo",
+      "expectedMeta": "Structured AI phone screens that verify availability, notice period, pay expectations and role fit, ",
+      "expectedH1": null,
+      "ogDetail": {
+        "path": "/og_image/platform-ai-engagement.jpg",
+        "file": "platform-ai-engagement.jpg",
+        "exists": true
+      },
+      "titleOk": true,
+      "metaOk": true,
+      "h1Ok": true,
+      "ogOk": true,
+      "schemaOk": true,
+      "inSitemap": true
+    },
+    {
+      "priority": "P3",
+      "name": "AI Recruitment Assessments",
+      "path": "/capabilities/ai-recruitment-assessments",
+      "status": "PASS",
+      "issues": [],
+      "expectedTitle": "AI Recruitment Assessments | Huntlo",
+      "expectedMeta": "Role-based skill assessments between screening and interviews, scored automatically and attached to ",
+      "expectedH1": null,
+      "ogDetail": {
+        "path": "/og_image/capabilities-hub.jpg",
+        "file": "capabilities-hub.jpg",
+        "exists": true
+      },
+      "titleOk": true,
+      "metaOk": true,
+      "h1Ok": true,
+      "ogOk": true,
+      "schemaOk": true,
+      "inSitemap": true
+    },
+    {
+      "priority": "P3",
+      "name": "AI Recruitment CRM",
+      "path": "/capabilities/ai-recruitment-crm",
+      "status": "PASS",
+      "issues": [],
+      "expectedTitle": "AI Recruitment CRM: One Record per Candidate | Huntlo",
+      "expectedMeta": "Every call, transcript, message and stage in one living candidate record, searchable across requisit",
+      "expectedH1": null,
+      "ogDetail": {
+        "path": "/og_image/capabilities-hub.jpg",
+        "file": "capabilities-hub.jpg",
+        "exists": true
+      },
+      "titleOk": true,
+      "metaOk": true,
+      "h1Ok": true,
+      "ogOk": true,
+      "schemaOk": true,
+      "inSitemap": true
+    },
+    {
+      "priority": "P3",
+      "name": "AI Talent Pool Management",
+      "path": "/capabilities/ai-talent-pool-management",
+      "status": "PASS",
+      "issues": [],
+      "expectedTitle": "AI Talent Pool Management | Huntlo",
+      "expectedMeta": "Organise saved candidates into reusable pools by role, skills and status, and refresh availability w",
+      "expectedH1": null,
+      "ogDetail": {
+        "path": "/og_image/capabilities-hub.jpg",
+        "file": "capabilities-hub.jpg",
+        "exists": true
+      },
+      "titleOk": true,
+      "metaOk": true,
+      "h1Ok": true,
+      "ogOk": true,
+      "schemaOk": true,
+      "inSitemap": true
+    },
+    {
+      "priority": "P3",
+      "name": "AI Recruitment Analytics",
+      "path": "/capabilities/ai-recruitment-analytics",
+      "status": "PASS",
+      "issues": [],
+      "expectedTitle": "AI Recruitment Analytics & Call Insights | Huntlo",
+      "expectedMeta": "See outreach volume, call connect rates, screening outcomes, pipeline speed and recruiter productivi",
+      "expectedH1": null,
+      "ogDetail": {
+        "path": "/og_image/platform-voice-ai.jpg",
+        "file": "platform-voice-ai.jpg",
+        "exists": true
+      },
+      "titleOk": true,
+      "metaOk": true,
+      "h1Ok": true,
+      "ogOk": true,
+      "schemaOk": true,
+      "inSitemap": true
+    },
+    {
+      "priority": "P3",
+      "name": "Recruitment Workflow Automation",
+      "path": "/capabilities/recruitment-workflow-automation",
+      "status": "PASS",
+      "issues": [],
+      "expectedTitle": "Recruitment Workflow Automation: Features | Huntlo",
+      "expectedMeta": "How Huntlo workflow automation works: triggers, stop rules, AI voice steps and recruiter approvals t",
+      "expectedH1": "Recruitment Workflow Automation: How It Works",
+      "ogDetail": {
+        "path": "/og_image/capabilities-ai-candidate-sourcing.jpg",
+        "file": "capabilities-ai-candidate-sourcing.jpg",
+        "exists": true
+      },
+      "titleOk": true,
+      "metaOk": true,
+      "h1Ok": true,
+      "ogOk": true,
+      "schemaOk": true,
+      "inSitemap": true
+    },
+    {
+      "priority": "P2",
+      "name": "Learn",
+      "path": "/learn",
+      "status": "FAIL",
+      "issues": [
+        "SITEMAP_MISSING"
+      ],
+      "expectedTitle": "AI Hiring Knowledge Centre: Voice AI & Agents | Huntlo",
+      "expectedMeta": "Plain-English guides to voice AI in hiring, AI recruiting agents, agentic hiring, candidate intellig",
+      "expectedH1": null,
+      "ogDetail": {
+        "path": "/og_image/resources.jpg",
+        "file": "resources.jpg",
+        "exists": true
+      },
+      "titleOk": true,
+      "metaOk": true,
+      "h1Ok": true,
+      "ogOk": true,
+      "schemaOk": true,
+      "inSitemap": false
+    },
+    {
+      "priority": "P3",
+      "name": "What is AI Hiring Intelligence",
+      "path": "/learn/what-is-ai-hiring-intelligence",
+      "status": "FAIL",
+      "issues": [
+        "OG_PAGE_SPECIFIC_MISSING"
+      ],
+      "expectedTitle": "What Is AI Hiring Intelligence? Definition | Huntlo",
+      "expectedMeta": "AI hiring intelligence combines candidate, call and pipeline data so recruiters make better decision",
+      "expectedH1": null,
+      "ogDetail": {
+        "path": null
+      },
+      "titleOk": true,
+      "metaOk": true,
+      "h1Ok": true,
+      "ogOk": false,
+      "schemaOk": true,
+      "inSitemap": true
+    },
+    {
+      "priority": "P2",
+      "name": "What is Agentic Hiring",
+      "path": "/learn/what-is-agentic-hiring",
+      "status": "FAIL",
+      "issues": [
+        "OG_PAGE_SPECIFIC_MISSING"
+      ],
+      "expectedTitle": "What Is Agentic Hiring? AI Agents in Recruiting | Huntlo",
+      "expectedMeta": "Agentic hiring means AI agents plan and complete multi-step hiring tasks, like screening calls and s",
+      "expectedH1": null,
+      "ogDetail": {
+        "path": null
+      },
+      "titleOk": true,
+      "metaOk": true,
+      "h1Ok": true,
+      "ogOk": false,
+      "schemaOk": true,
+      "inSitemap": true
+    },
+    {
+      "priority": "P2",
+      "name": "What Are AI Recruiting Agents",
+      "path": "/learn/what-are-ai-recruiting-agents",
+      "status": "FAIL",
+      "issues": [
+        "OG_PAGE_SPECIFIC_MISSING"
+      ],
+      "expectedTitle": "What Are AI Recruiting Agents? Types & Limits | Huntlo",
+      "expectedMeta": "AI recruiting agents handle sourcing, voice screening, outreach and scheduling within limits recruit",
+      "expectedH1": null,
+      "ogDetail": {
+        "path": null
+      },
+      "titleOk": true,
+      "metaOk": true,
+      "h1Ok": true,
+      "ogOk": false,
+      "schemaOk": true,
+      "inSitemap": true
+    },
+    {
+      "priority": "P3",
+      "name": "What is Candidate Intelligence",
+      "path": "/learn/what-is-candidate-intelligence",
+      "status": "FAIL",
+      "issues": [
+        "OG_PAGE_SPECIFIC_MISSING"
+      ],
+      "expectedTitle": "What Is Candidate Intelligence in Recruitment? | Huntlo",
+      "expectedMeta": "Candidate intelligence is an evidence-based view of a candidate's skills, interest, availability and",
+      "expectedH1": null,
+      "ogDetail": {
+        "path": null
+      },
+      "titleOk": true,
+      "metaOk": true,
+      "h1Ok": true,
+      "ogOk": false,
+      "schemaOk": true,
+      "inSitemap": true
+    },
+    {
+      "priority": "P2",
+      "name": "Conversation Intelligence Recruitment",
+      "path": "/learn/conversation-intelligence-recruitment",
+      "status": "FAIL",
+      "issues": [
+        "OG_PAGE_SPECIFIC_MISSING"
+      ],
+      "expectedTitle": "Conversation Intelligence in Recruitment Explained | Huntlo",
+      "expectedMeta": "Conversation intelligence analyses recruiter and AI voice calls, emails and messages to surface inte",
+      "expectedH1": null,
+      "ogDetail": {
+        "path": null
+      },
+      "titleOk": true,
+      "metaOk": true,
+      "h1Ok": true,
+      "ogOk": false,
+      "schemaOk": true,
+      "inSitemap": true
+    },
+    {
+      "priority": "P3",
+      "name": "AI Hiring Orchestration",
+      "path": "/learn/ai-hiring-orchestration",
+      "status": "FAIL",
+      "issues": [
+        "OG_PAGE_SPECIFIC_MISSING"
+      ],
+      "expectedTitle": "What Is AI Hiring Orchestration? | Huntlo",
+      "expectedMeta": "AI hiring orchestration coordinates AI agents, recruiters and systems so candidates move between sta",
+      "expectedH1": null,
+      "ogDetail": {
+        "path": null
+      },
+      "titleOk": true,
+      "metaOk": true,
+      "h1Ok": true,
+      "ogOk": false,
+      "schemaOk": true,
+      "inSitemap": true
+    },
+    {
+      "priority": "P2",
+      "name": "AI Hiring vs ATS",
+      "path": "/learn/ai-hiring-vs-ats",
+      "status": "FAIL",
+      "issues": [
+        "OG_PAGE_SPECIFIC_MISSING"
+      ],
+      "expectedTitle": "AI Hiring Platform vs ATS: Key Differences | Huntlo",
+      "expectedMeta": "An ATS records applications; AI hiring platforms find, call, screen and engage candidates. See the d",
+      "expectedH1": null,
+      "ogDetail": {
+        "path": null
+      },
+      "titleOk": true,
+      "metaOk": true,
+      "h1Ok": true,
+      "ogOk": false,
+      "schemaOk": true,
+      "inSitemap": true
+    },
+    {
+      "priority": "P2",
+      "name": "Research",
+      "path": "/research",
+      "status": "FAIL",
+      "issues": [
+        "SITEMAP_MISSING"
+      ],
+      "expectedTitle": "AI Hiring Research & Recruitment Benchmarks | Huntlo",
+      "expectedMeta": "Original research on AI voice screening, candidate response rates and recruitment benchmarks for Ind",
+      "expectedH1": null,
+      "ogDetail": {
+        "path": "/og_image/research-hub.jpg",
+        "via": "alias"
+      },
+      "titleOk": true,
+      "metaOk": true,
+      "h1Ok": true,
+      "ogOk": true,
+      "schemaOk": true,
+      "inSitemap": false
+    },
+    {
+      "priority": "P3",
+      "name": "Tools",
+      "path": "/tools",
+      "status": "FAIL",
+      "issues": [
+        "SITEMAP_MISSING"
+      ],
+      "expectedTitle": "Free Recruitment Calculators | Huntlo",
+      "expectedMeta": "Free recruitment calculators for cost per hire and automation ROI, with every formula and assumption",
+      "expectedH1": null,
+      "ogDetail": {
+        "path": "/og_image/tools-cost-per-hire-calculator.jpg",
+        "file": "tools-cost-per-hire-calculator.jpg",
+        "exists": true
+      },
+      "titleOk": true,
+      "metaOk": true,
+      "h1Ok": true,
+      "ogOk": true,
+      "schemaOk": true,
+      "inSitemap": false
+    },
+    {
+      "priority": "P3",
+      "name": "Cost Per Hire Calculator",
+      "path": "/tools/cost-per-hire-calculator",
+      "status": "PASS",
+      "issues": [],
+      "expectedTitle": "Cost Per Hire Calculator: Free Formula | Huntlo",
+      "expectedMeta": "Calculate cost per hire from internal and external recruiting costs using the ANSI/SHRM formula, wit",
+      "expectedH1": null,
+      "ogDetail": {
+        "path": "/og_image/tools-cost-per-hire-calculator.jpg",
+        "file": "tools-cost-per-hire-calculator.jpg",
+        "exists": true
+      },
+      "titleOk": true,
+      "metaOk": true,
+      "h1Ok": true,
+      "ogOk": true,
+      "schemaOk": true,
+      "inSitemap": true
+    },
+    {
+      "priority": "P3",
+      "name": "Recruitment Automation ROI Calculator",
+      "path": "/tools/recruitment-automation-roi-calculator",
+      "status": "PASS",
+      "issues": [],
+      "expectedTitle": "Recruitment Automation ROI Calculator | Huntlo",
+      "expectedMeta": "Estimate hours saved, recruiter time value, ROI and payback from recruitment automation and AI scree",
+      "expectedH1": null,
+      "ogDetail": {
+        "path": "/og_image/tools-cost-per-hire-calculator.jpg",
+        "file": "tools-cost-per-hire-calculator.jpg",
+        "exists": true
+      },
+      "titleOk": true,
+      "metaOk": true,
+      "h1Ok": true,
+      "ogOk": true,
+      "schemaOk": true,
+      "inSitemap": true
+    },
+    {
+      "priority": "P3",
+      "name": "RPO",
+      "path": "/solutions/rpo",
+      "status": "PASS",
+      "issues": [],
+      "expectedTitle": "AI Platform for RPO Providers | Huntlo",
+      "expectedMeta": "Run sourcing, AI voice screening, outreach and scheduling for every RPO client program from one work",
+      "expectedH1": null,
+      "ogDetail": {
+        "path": "/og_image/agentic-hiring.jpg",
+        "file": "agentic-hiring.jpg",
+        "exists": true
+      },
+      "titleOk": true,
+      "metaOk": true,
+      "h1Ok": true,
+      "ogOk": true,
+      "schemaOk": true,
+      "inSitemap": true
+    },
+    {
+      "priority": "P3",
+      "name": "Executive Search",
+      "path": "/solutions/executive-search",
+      "status": "FAIL",
+      "issues": [
+        "OG_PAGE_SPECIFIC_MISSING"
+      ],
+      "expectedTitle": "AI Platform for Executive Search Firms | Huntlo",
+      "expectedMeta": "Map senior talent, prioritise candidates and coordinate outreach for every search, with research and",
+      "expectedH1": null,
+      "ogDetail": {
+        "path": "/og_image/agentic-ai-platform.jpg",
+        "file": "agentic-ai-platform.jpg",
+        "exists": true
+      },
+      "titleOk": true,
+      "metaOk": true,
+      "h1Ok": true,
+      "ogOk": false,
+      "schemaOk": true,
+      "inSitemap": true
+    },
+    {
+      "priority": "P3",
+      "name": "IT Staffing",
+      "path": "/solutions/it-staffing",
+      "status": "PASS",
+      "issues": [],
+      "expectedTitle": "AI Platform for IT Staffing Agencies | Huntlo",
+      "expectedMeta": "Source developers by skill depth, check availability and rates with AI voice calls, and submit revie",
+      "expectedH1": null,
+      "ogDetail": {
+        "path": "/og_image/agentic-hiring.jpg",
+        "file": "agentic-hiring.jpg",
+        "exists": true
+      },
+      "titleOk": true,
+      "metaOk": true,
+      "h1Ok": true,
+      "ogOk": true,
+      "schemaOk": true,
+      "inSitemap": true
+    },
+    {
+      "priority": "P3",
+      "name": "Healthcare Recruitment",
+      "path": "/solutions/healthcare-recruitment",
+      "status": "PASS",
+      "issues": [],
+      "expectedTitle": "AI Healthcare Recruitment Software | Huntlo",
+      "expectedMeta": "Reach nurses, allied health and support staff with AI voice screens, WhatsApp and email outreach and",
+      "expectedH1": null,
+      "ogDetail": {
+        "path": "/og_image/us-ai-recruiting-automation-healthcare-staffing.jpg",
+        "file": "us-ai-recruiting-automation-healthcare-staffing.jpg",
+        "exists": true
+      },
+      "titleOk": true,
+      "metaOk": true,
+      "h1Ok": true,
+      "ogOk": true,
+      "schemaOk": true,
+      "inSitemap": true
+    },
+    {
+      "priority": "P3",
+      "name": "Manufacturing Recruitment",
+      "path": "/solutions/manufacturing-recruitment",
+      "status": "PASS",
+      "issues": [],
+      "expectedTitle": "AI Manufacturing Recruitment Software | Huntlo",
+      "expectedMeta": "Hire plant, production and engineering talent across sites with AI voice and WhatsApp screening for ",
+      "expectedH1": null,
+      "ogDetail": {
+        "path": "/og_image/industries-manufacturing.jpg",
+        "file": "industries-manufacturing.jpg",
+        "exists": true
+      },
+      "titleOk": true,
+      "metaOk": true,
+      "h1Ok": true,
+      "ogOk": true,
+      "schemaOk": true,
+      "inSitemap": true
+    },
+    {
+      "priority": "P3",
+      "name": "BPO Recruitment",
+      "path": "/solutions/bpo-recruitment",
+      "status": "PASS",
+      "issues": [],
+      "expectedTitle": "AI BPO Recruitment Software for Volume Hiring | Huntlo",
+      "expectedMeta": "Screen and schedule large BPO applicant volumes with AI voice calls that check communication, shifts",
+      "expectedH1": null,
+      "ogDetail": {
+        "path": "/og_image/ai-voice-bpo-recruitment.jpg",
+        "file": "ai-voice-bpo-recruitment.jpg",
+        "exists": true
+      },
+      "titleOk": true,
+      "metaOk": true,
+      "h1Ok": true,
+      "ogOk": true,
+      "schemaOk": true,
+      "inSitemap": true
+    },
+    {
+      "priority": "P2",
+      "name": "Global Capability Centers",
+      "path": "/solutions/global-capability-centers",
+      "status": "FAIL",
+      "issues": [
+        "OG_PAGE_SPECIFIC_MISSING"
+      ],
+      "expectedTitle": "AI Hiring for Global Capability Centers | Huntlo",
+      "expectedMeta": "Build engineering, data and operations teams for your GCC with AI sourcing, voice screening and gove",
+      "expectedH1": null,
+      "ogDetail": {
+        "path": "/og_image/agentic-ai-platform.jpg",
+        "file": "agentic-ai-platform.jpg",
+        "exists": true
+      },
+      "titleOk": true,
+      "metaOk": true,
+      "h1Ok": true,
+      "ogOk": false,
+      "schemaOk": true,
+      "inSitemap": true
+    },
+    {
+      "priority": "P3",
+      "name": "Campus Recruitment",
+      "path": "/solutions/campus-recruitment",
+      "status": "FAIL",
+      "issues": [
+        "OG_PAGE_SPECIFIC_MISSING"
+      ],
+      "expectedTitle": "AI Campus Recruitment Software | Huntlo",
+      "expectedMeta": "Run campus drives at scale: AI voice calls to students, assessments, screening and interview schedul",
+      "expectedH1": null,
+      "ogDetail": {
+        "path": null
+      },
+      "titleOk": true,
+      "metaOk": true,
+      "h1Ok": true,
+      "ogOk": false,
+      "schemaOk": true,
+      "inSitemap": true
+    },
+    {
+      "priority": "P1",
+      "name": "Staffing Agencies",
+      "path": "/solutions/staffing-agencies",
+      "status": "PASS",
+      "issues": [],
+      "expectedTitle": "Voice AI Hiring for Staffing Agencies | Huntlo",
+      "expectedMeta": "AI voice agents screen and follow up with candidates for every client requirement, beside your ATS, ",
+      "expectedH1": null,
+      "ogDetail": {
+        "path": "/og_image/industries-staffing-recruitment.jpg",
+        "file": "industries-staffing-recruitment.jpg",
+        "exists": true
+      },
+      "titleOk": true,
+      "metaOk": true,
+      "h1Ok": true,
+      "ogOk": true,
+      "schemaOk": true,
+      "inSitemap": true
+    },
+    {
+      "priority": "P3",
+      "name": "Recruitment Firms",
+      "path": "/solutions/recruitment-firms",
+      "status": "FAIL",
+      "issues": [
+        "OG_PAGE_SPECIFIC_MISSING"
+      ],
+      "expectedTitle": "AI Hiring Infrastructure for Recruitment Firms | Huntlo",
+      "expectedMeta": "Automate sourcing, AI voice screening and follow-ups for recruitment firms, so consultants spend tim",
+      "expectedH1": null,
+      "ogDetail": {
+        "path": "/og_image/agentic-ai-platform.jpg",
+        "file": "agentic-ai-platform.jpg",
+        "exists": true
+      },
+      "titleOk": true,
+      "metaOk": true,
+      "h1Ok": true,
+      "ogOk": false,
+      "schemaOk": true,
+      "inSitemap": true
+    },
+    {
+      "priority": "P3",
+      "name": "Startups",
+      "path": "/solutions/startups",
+      "status": "FAIL",
+      "issues": [
+        "OG_PAGE_SPECIFIC_MISSING"
+      ],
+      "expectedTitle": "AI Hiring for Startups Without a Recruiting Team | Huntlo",
+      "expectedMeta": "Hire fast without a recruiting team: Huntlo sources, screens by AI voice call and schedules intervie",
+      "expectedH1": null,
+      "ogDetail": {
+        "path": "/og_image/agentic-ai-platform.jpg",
+        "file": "agentic-ai-platform.jpg",
+        "exists": true
+      },
+      "titleOk": true,
+      "metaOk": true,
+      "h1Ok": true,
+      "ogOk": false,
+      "schemaOk": true,
+      "inSitemap": true
+    },
+    {
+      "priority": "P2",
+      "name": "Enterprise Hiring",
+      "path": "/solutions/enterprise-hiring",
+      "status": "PASS",
+      "issues": [],
+      "expectedTitle": "Enterprise Voice AI for High-Volume Hiring | Huntlo",
+      "expectedMeta": "Enterprise-grade AI voice agents for high-volume hiring: multilingual screening, scheduling and onbo",
+      "expectedH1": null,
+      "ogDetail": {
+        "path": "/og_image/platform-voice-ai.jpg",
+        "file": "platform-voice-ai.jpg",
+        "exists": true
+      },
+      "titleOk": true,
+      "metaOk": true,
+      "h1Ok": true,
+      "ogOk": true,
+      "schemaOk": true,
+      "inSitemap": true
+    }
+  ]
+}

@@ -1,0 +1,78 @@
+import fs from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const ogDir = path.join(__dirname, "..", "public", "og_image");
+
+const needed = [
+  "capabilities-hub.jpg",
+  "sourcing.jpg",
+  "candidate-outreach.jpg",
+  "integrations.jpg",
+  "platform-ai-sourcing.jpg",
+  "platform-ai-engagement.jpg",
+  "hiring-os.jpg",
+  "agentic-hiring.jpg",
+  "agentic-ai-platform.jpg",
+  "talent-operations.jpg",
+  "recruitment-operations.jpg",
+  "whatsapp-recruiting.jpg",
+  "interview-scheduling.jpg",
+  "follow-up-automation.jpg",
+  "ai-screening-agent.jpg",
+  "ai-interview-agent.jpg",
+  "ai-scheduling-agent.jpg",
+  "recruiting-agents.jpg",
+  "us-agentic-ai-recruiting-software.jpg",
+  "us-ai-interview-scheduling.jpg",
+  "us-ai-candidate-re-engagement.jpg",
+  "us-ai-contract-staffing.jpg",
+  "us-ai-recruiting-agents.jpg",
+  "us-recruitment-agency-automation.jpg",
+  "in-ai-voice-interview-reminders.jpg",
+  "in-ai-voice-security-facility.jpg",
+  "in-ai-voice-interview-scheduling.jpg",
+  "in-ai-voice-recruitment-calling.jpg",
+  "in-ai-voice-logistics-warehouse.jpg",
+  "in-ai-voice-candidate-follow-up.jpg",
+  "in-ai-voice-call-management.jpg",
+  "in-ai-voice-campus-fresher.jpg",
+  "in-ai-voice-retail-frontline.jpg",
+  "staffing-agencies.jpg",
+  "huntlo360.jpg",
+  "gcc-recruitment-software.jpg",
+  "solutions-candidate-qualification.jpg",
+  "solutions-hr-coordination.jpg",
+  "solutions-candidate-sourcing.jpg",
+  "solutions-ai-screening.jpg",
+  "solutions-interview-coordination.jpg",
+  "solutions-pre-joining-follow-up.jpg",
+  "solutions-day-1-readiness.jpg",
+  "solutions-employee-check-ins.jpg",
+  "solutions-workforce-feedback.jpg",
+  "industries-logistics-warehouse.jpg",
+  "industries-ecommerce-qsr.jpg",
+  "industries-retail-qsr.jpg",
+  "industries-bpo-customer.jpg",
+  "industries-manufacturing.jpg",
+  "industries-staffing-recruitment.jpg",
+  "demo-voice.jpg",
+  "signup-voice.jpg",
+  "login-voice.jpg",
+  "capabilities-ai-candidate-screening.jpg",
+  "capabilities-ai-candidate-outreach.jpg",
+  "learn-hub.jpg",
+  "learn-what-is-agentic-hiring.jpg",
+  "learn-what-are-ai-recruiting-agents.jpg",
+  "learn-conversation-intelligence.jpg",
+  "learn-ai-hiring-vs-ats.jpg",
+  "research-hub.jpg",
+  "solutions-global-capability-centers.jpg",
+  "solutions-enterprise-hiring.jpg",
+];
+
+const missing = needed.filter((f) => !fs.existsSync(path.join(ogDir, f)));
+console.log(missing.length === 0 ? `OK ${needed.length} OG files present` : `MISSING ${missing.length}`);
+if (missing.length) console.log(missing.join("\n"));
+process.exit(missing.length ? 1 : 0);

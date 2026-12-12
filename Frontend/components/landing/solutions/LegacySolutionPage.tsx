@@ -12,7 +12,11 @@ import {
   webPageJsonLd,
 } from "@/lib/jsonLd";
 import { getSolutionPage } from "@/lib/solutionPages";
-import { STAFFING_AGENCIES_JSON_LD } from "@/lib/voiceAiAuditJsonLd";
+import {
+  SOLUTIONS_RECRUITMENT_FIRMS_JSON_LD,
+  SOLUTIONS_STARTUPS_JSON_LD,
+  STAFFING_AGENCIES_JSON_LD,
+} from "@/lib/voiceAiAuditJsonLd";
 import {
   absoluteOgImage,
   absoluteUrl,
@@ -139,9 +143,15 @@ export function LegacySolutionPage({ slug }: { slug: string }) {
 
   const schema = solutionSchemas[slug];
   const voiceGraph = voiceGraphBySlug[slug];
-  if (slug === "staffing-agencies") {
+  const auditJsonLdBySlug: Record<string, Record<string, unknown>> = {
+    "staffing-agencies": STAFFING_AGENCIES_JSON_LD as unknown as Record<string, unknown>,
+    "recruitment-firms": SOLUTIONS_RECRUITMENT_FIRMS_JSON_LD as unknown as Record<string, unknown>,
+    startups: SOLUTIONS_STARTUPS_JSON_LD as unknown as Record<string, unknown>,
+  };
+  const auditJsonLd = auditJsonLdBySlug[slug];
+  if (auditJsonLd) {
     jsonLdBlocks.length = 0;
-    jsonLdBlocks.push(STAFFING_AGENCIES_JSON_LD as unknown as Record<string, unknown>);
+    jsonLdBlocks.push(auditJsonLd);
   } else if (voiceGraph) {
     jsonLdBlocks.length = 0;
     jsonLdBlocks.push(

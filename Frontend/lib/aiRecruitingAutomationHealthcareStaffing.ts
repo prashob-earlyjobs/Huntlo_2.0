@@ -6,10 +6,10 @@ export const AI_RECRUITING_AUTOMATION_HEALTHCARE_STAFFING_PATH =
 export const AI_RECRUITING_AUTOMATION_HEALTHCARE_STAFFING_SEO = {
   title: "AI Recruiting Automation for Healthcare Staffing | Huntlo",
   description:
-    "AI voice agents call nurses and allied health candidates, check shifts and availability, then schedule interviews for healthcare staffing teams.",
+    "AI voice agents call nurses and allied health candidates, check licences, shifts and availability, then schedule interviews for your staffing team.",
   ogTitle: "AI Recruiting Automation for Healthcare Staffing | Huntlo",
   ogDescription:
-    "AI voice agents call nurses and allied health candidates, check shifts and availability, then schedule interviews for healthcare staffing teams.",
+    "AI voice agents call nurses and allied health candidates, check licences, shifts and availability, then schedule interviews for your staffing team.",
 } as const;
 
 export function aiRecruitingAutomationHealthcareStaffingMetadata() {
@@ -75,6 +75,10 @@ export const HEALTHCARE_STAFFING_WORKFLOW_STAGES = [
 ] as const;
 
 export const HEALTHCARE_STAFFING_INTERNAL_LINKS = [
+  {
+    label: "Healthcare Recruitment Solutions",
+    href: "/solutions/healthcare-recruitment",
+  },
   { label: "AI Recruiting Agents", href: "/us/ai-recruiting-agents" },
   {
     label: "AI Recruiting Workflow Orchestration",

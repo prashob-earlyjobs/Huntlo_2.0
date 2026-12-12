@@ -105,7 +105,7 @@ export function FollowUpAutomationStory({ reduceMotion }: FollowUpAutomationStor
         <div className="mx-auto max-w-6xl">
           <div className="max-w-3xl">
             <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#0050cb]">
-              Meet Hiring Momentum Intelligence
+              Meet AI follow-up automation
             </p>
             <h2 className="mt-4 text-[1.75rem] font-bold leading-tight tracking-tight text-[#141b2b] md:text-[2.5rem]">
               Understanding before hiring workflows slow down.
@@ -184,7 +184,7 @@ export function FollowUpAutomationStory({ reduceMotion }: FollowUpAutomationStor
                 viewport={{ once: true }}
                 transition={{ delay: reduceMotion ? 0 : index * 0.04, duration: 0.3 }}
                 className={`rounded-2xl border px-4 py-5 ${
-                  item === "Hiring Momentum Intelligence"
+                  item === "Voice follow-up"
                     ? "border-[#0050cb] bg-[#0050cb] text-white"
                     : "border-[#c3c6d6]/35 bg-[#f7f8fc] text-[#141b2b]"
                 }`}
@@ -211,7 +211,7 @@ export function FollowUpAutomationStory({ reduceMotion }: FollowUpAutomationStor
               href="/interview-scheduling"
               className="text-sm font-semibold text-[#0050cb] underline-offset-4 hover:underline"
             >
-              Scheduling Intelligence
+              Interview scheduling
             </Link>
             <span className="text-[#c3c6d6]" aria-hidden>
               ·

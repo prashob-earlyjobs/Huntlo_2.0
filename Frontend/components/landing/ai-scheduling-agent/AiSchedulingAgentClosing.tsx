@@ -101,7 +101,7 @@ export function AiSchedulingAgentFuture() {
             Modern recruiting isn&apos;t becoming workflow driven.
           </h2>
           <p className="mt-5 text-lg font-semibold text-[#141b2b] md:text-xl">
-            It&apos;s becoming intelligence driven.
+            It&apos;s becoming availability checks, booking and reminders.
           </p>
         </div>
 
@@ -139,10 +139,10 @@ export function AiSchedulingAgentFaq() {
       <div className="mx-auto max-w-3xl">
         <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#0050cb]">FAQ</p>
         <h2 className="mt-4 text-[1.75rem] font-bold leading-tight tracking-tight text-[#141b2b] md:text-[2.5rem]">
-          Questions about AI Workflow Intelligence
+          Questions about the AI scheduling agent
         </h2>
         <p className="mt-4 text-base leading-relaxed text-[#434654] md:text-lg">
-          Clear answers for teams moving from scheduling tools to intelligence-driven Agentic Hiring.
+          Clear answers for teams using an AI scheduling agent to book interviews and send reminders.
         </p>
 
         <div className="mt-10 space-y-3">
@@ -181,7 +181,7 @@ export function AiSchedulingAgentFinalCta() {
           Great hiring never stops moving.
         </h2>
         <p className="mx-auto mt-6 max-w-2xl text-base leading-relaxed text-white/65 md:text-lg">
-          Discover how Huntlo is building AI Workflow Intelligence for the future of Human + AI
+          See how Huntlo calls or messages candidates, books interviews and sends reminders for Human + AI
           Hiring.
         </p>
         <div className="mt-9 flex flex-col items-stretch justify-center gap-3 sm:flex-row sm:items-center">
@@ -190,7 +190,7 @@ export function AiSchedulingAgentFinalCta() {
             Explore Huntlo
           </Link>
           <Link href="#workflow-intelligence" className={ghostCtaClass}>
-            Meet AI Workflow Intelligence
+            Meet the AI scheduling agent
           </Link>
         </div>
       </div>

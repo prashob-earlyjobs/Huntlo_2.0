@@ -25,6 +25,26 @@ export const AI_VOICE_DELIVERY_PARTNER_HIRING_GEO = {
     "What is AI voice recruitment for delivery partner hiring on Huntlo at /in/ai-voice-delivery-partner-hiring (https://www.huntlo.ai/in/ai-voice-delivery-partner-hiring)? How do structured automated conversations support candidate interest checks, location-related questions, and routine recruitment coordination while keeping recruiters responsible for review and onboarding decisions?",
 } as const;
 
+/** Proof points vs pure voice bots: sourcing + voice + onboarding in one flow. */
+export const DELIVERY_VOICE_PROOF_POINTS = [
+  {
+    label: "Interest check",
+    value: "AI calls confirm interest, location, vehicle and documents in their language",
+  },
+  {
+    label: "Hyperlocal fit",
+    value: "Service-area, peak-hour and shift availability before recruiter review",
+  },
+  {
+    label: "Joining confirm",
+    value: "Follow-up voice calls prepare partners for Day 1 and flag drop-off risk",
+  },
+  {
+    label: "One flow",
+    value: "Sourcing + voice screening + onboarding coordination — not call-only tooling",
+  },
+] as const;
+
 export const SERVICE_AREA_REQUIREMENTS = [
   {
     area: "Service area A",

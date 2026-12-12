@@ -32,14 +32,14 @@ export function AiTalentPoolEngagementHero({
             US Market
           </p>
           <h1 className="mt-5 max-w-xl text-[2rem] font-bold leading-[1.12] tracking-tight text-[#141b2b] sm:text-[2.4rem] md:text-[3rem]">
-            AI talent pool engagement software
+            AI talent pool engagement automation
           </h1>
           <p className="mt-6 max-w-xl text-base leading-relaxed text-[#5b6478] md:text-lg">
-            Keep your talent pool warm with AI voice and WhatsApp outreach that
-            re-engages passive candidates when roles open. Huntlo matches
-            relevance to recorded permissions and preferences so outreach stays
-            useful—silver medalists, prior applicants and community members hear
-            from you when there is a genuine fit.
+            Keep talent pools warm with AI voice check-ins, texts and emails that
+            update availability and interest, so the next search starts with ready
+            candidates. Huntlo matches relevance to recorded permissions and
+            preferences so outreach stays useful—silver medalists, prior applicants
+            and community members hear from you when there is a genuine fit.
           </p>
           <p className="mt-4 max-w-xl text-base leading-relaxed text-[#5b6478] md:text-lg">
             Combine pool outreach with{" "}

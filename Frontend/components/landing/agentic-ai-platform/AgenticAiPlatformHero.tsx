@@ -81,8 +81,8 @@ export function AgenticAiPlatformHero({ reduceMotion }: AgenticAiPlatformHeroPro
                     </svg>
                   </div>
                   <div>
-                    <p className="text-sm font-semibold text-white">Conversation Intelligence</p>
-                    <p className="text-xs text-white/50">Meaningful engagement at scale</p>
+                    <p className="text-sm font-semibold text-white">Voice follow-up</p>
+                    <p className="text-xs text-white/50">Screen and follow up by voice</p>
                   </div>
                 </div>
                 <div className="flex items-center gap-4">
@@ -92,8 +92,8 @@ export function AgenticAiPlatformHero({ reduceMotion }: AgenticAiPlatformHeroPro
                     </svg>
                   </div>
                   <div>
-                    <p className="text-sm font-semibold text-white">Workflow Intelligence</p>
-                    <p className="text-xs text-white/50">Autonomous hiring flows</p>
+                    <p className="text-sm font-semibold text-white">Scheduling</p>
+                    <p className="text-xs text-white/50">Book interviews for recruiter approval</p>
                   </div>
                 </div>
                 <div className="flex items-center gap-4">

@@ -23,7 +23,7 @@ export function AgenticHiringEnterprise() {
             Governed agents
           </p>
           <h2 className="mt-4 text-[1.5rem] font-bold leading-tight tracking-tight md:text-[2rem]">
-            Enterprise-ready Agentic Hiring™.
+            Enterprise-ready Agentic Hiring.
           </h2>
         </div>
 
@@ -58,7 +58,7 @@ export function AgenticHiringFuture() {
             The future starts here
           </p>
           <h2 className="mt-4 text-[1.5rem] font-bold leading-tight tracking-tight text-[#141b2b] md:text-[2rem]">
-            Recruitment became software. Hiring is becoming intelligence.
+            Agents call, screen and schedule. Recruiters make the decisions.
           </h2>
           <p className="mt-4 text-base leading-relaxed text-[#434654] md:text-lg">
             The next generation of organizations won&apos;t build recruiting operations, hiring
@@ -90,7 +90,7 @@ export function AgenticHiringFuture() {
 
         <p className="mt-8 text-xl font-semibold text-[#141b2b] md:text-2xl">
           Welcome to the future of hiring.
-          <span className="mt-2 block text-[#0050cb]">Welcome to Agentic Hiring™.</span>
+          <span className="mt-2 block text-[#0050cb]">Welcome to Agentic Hiring.</span>
         </p>
       </div>
     </section>
@@ -103,7 +103,7 @@ export function AgenticHiringFaq() {
       <div className="mx-auto max-w-3xl">
         <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#0050cb]">FAQ</p>
         <h2 className="mt-4 text-[1.5rem] font-bold leading-tight tracking-tight text-[#141b2b] md:text-[2rem]">
-          Questions about Agentic Hiring™
+          Questions about Agentic Hiring
         </h2>
         <p className="mt-4 text-base leading-relaxed text-[#434654] md:text-lg">
           Direct answers on what AI agents do, what recruiters keep and how the work is governed.

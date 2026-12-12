@@ -3,9 +3,9 @@ import { buildPageMetadata, OG_IMAGES } from "@/lib/siteMetadata";
 export const AI_RECRUITING_FOR_GCCS_PATH = "/ai-recruiting-for-gccs";
 
 export const AI_RECRUITING_FOR_GCCS_SEO = {
-  title: "AI Recruiting for Global Capability Centers | Huntlo",
+  title: "AI Recruiting for GCCs: More Hires per Recruiter | Huntlo",
   description:
-    "AI recruiting for GCCs: source, voice-screen and coordinate engineering and operations talent with recruiter oversight.",
+    "AI recruiting built for GCCs: voice screening, sourcing and scheduling agents that raise recruiter output without replacing recruiters.",
 } as const;
 
 export function aiRecruitingForGccsMetadata() {
@@ -13,7 +13,7 @@ export function aiRecruitingForGccsMetadata() {
     title: AI_RECRUITING_FOR_GCCS_SEO.title,
     description: AI_RECRUITING_FOR_GCCS_SEO.description,
     ogImage: OG_IMAGES.aiRecruitingForGccs,
-    ogImageAlt: "AI Recruiting for Global Capability Centers — Huntlo",
+    ogImageAlt: "AI Recruiting for GCCs: More Hires per Recruiter — Huntlo",
     path: AI_RECRUITING_FOR_GCCS_PATH,
   });
 }

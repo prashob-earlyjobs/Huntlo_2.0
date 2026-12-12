@@ -4,9 +4,9 @@ export const AI_INTERVIEW_WORKFLOW_AUTOMATION_PATH =
   "/us/ai-interview-workflow-automation";
 
 export const AI_INTERVIEW_WORKFLOW_AUTOMATION_SEO = {
-  title: "AI Interview Workflow Automation | Huntlo",
+  title: "AI Interview Workflow Automation Software | Huntlo",
   description:
-    "Automate interview workflows with AI voice confirmations, reminders, panel coordination and structured feedback collection.",
+    "Automate the work around interviews: AI confirmation calls, reminders, feedback routing and candidate updates, so interviews happen and decisions move.",
 } as const;
 
 export function aiInterviewWorkflowAutomationMetadata() {
@@ -14,7 +14,7 @@ export function aiInterviewWorkflowAutomationMetadata() {
     title: AI_INTERVIEW_WORKFLOW_AUTOMATION_SEO.title,
     description: AI_INTERVIEW_WORKFLOW_AUTOMATION_SEO.description,
     ogImage: OG_IMAGES.usAiInterviewWorkflowAutomation,
-    ogImageAlt: "AI Interview Workflow Automation — Huntlo",
+    ogImageAlt: "AI Interview Workflow Automation Software — Huntlo",
     path: AI_INTERVIEW_WORKFLOW_AUTOMATION_PATH,
   });
 }

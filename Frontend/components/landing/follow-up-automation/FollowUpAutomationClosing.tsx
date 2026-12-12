@@ -140,7 +140,7 @@ export function FollowUpAutomationFaq() {
       <div className="mx-auto max-w-3xl">
         <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#0050cb]">FAQ</p>
         <h2 className="mt-4 text-[1.75rem] font-bold leading-tight tracking-tight text-[#141b2b] md:text-[2.5rem]">
-          Questions about Hiring Momentum Intelligence
+          Questions about AI follow-up automation
         </h2>
         <p className="mt-4 text-base leading-relaxed text-[#434654] md:text-lg">
           Clear answers for teams moving from follow-up sequences to momentum-driven hiring.
@@ -182,7 +182,7 @@ export function FollowUpAutomationFinalCta() {
           Great hiring maintains momentum.
         </h2>
         <p className="mx-auto mt-6 max-w-2xl text-base leading-relaxed text-white/65 md:text-lg">
-          Discover how Huntlo is building Hiring Momentum Intelligence for the future of recruiting.
+          See how Huntlo uses voice calls, WhatsApp and email follow-ups to keep candidates moving.
         </p>
         <div className="mt-9 flex flex-col items-stretch justify-center gap-3 sm:flex-row sm:items-center">
           <BookDemoLink className={primaryCtaClass}>Book Demo</BookDemoLink>

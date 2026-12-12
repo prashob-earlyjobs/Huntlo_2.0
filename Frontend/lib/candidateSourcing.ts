@@ -3,9 +3,9 @@ import { buildPageMetadata, OG_IMAGES } from "@/lib/siteMetadata";
 export const CANDIDATE_SOURCING_PATH = "/candidate-sourcing";
 
 export const CANDIDATE_SOURCING_SEO = {
-  title: "AI Candidate Sourcing with Instant Voice Outreach | Huntlo",
+  title: "Candidate Sourcing Software with AI Outreach | Huntlo",
   description:
-    "Source candidates across platforms and immediately trigger AI voice or WhatsApp outreach so interest is confirmed before a recruiter steps in.",
+    "Source candidates across job boards, databases and the web, then let AI voice and WhatsApp outreach confirm interest before a recruiter steps in.",
 } as const;
 
 export function candidateSourcingMetadata() {
@@ -13,7 +13,7 @@ export function candidateSourcingMetadata() {
     title: CANDIDATE_SOURCING_SEO.title,
     description: CANDIDATE_SOURCING_SEO.description,
     ogImage: OG_IMAGES.candidateSourcing,
-    ogImageAlt: "AI Candidate Sourcing with Instant Voice Outreach — Huntlo",
+    ogImageAlt: "Candidate Sourcing Software with AI Outreach — Huntlo",
     path: CANDIDATE_SOURCING_PATH,
   });
 }

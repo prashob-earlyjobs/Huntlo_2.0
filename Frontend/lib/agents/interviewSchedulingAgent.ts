@@ -10,9 +10,9 @@ export const INTERVIEW_SCHEDULING_AGENT_PATH = "/solutions/interview-coordinatio
 export const INTERVIEW_SCHEDULING_AGENT_CAPABILITY_STATUS: CapabilityStatus = "live";
 
 export const INTERVIEW_SCHEDULING_AGENT_SEO = {
-  title: "AI Interview Coordination & Voice Reminders | Huntlo",
+  title: "AI Interview Coordination Calls | Huntlo",
   description:
-    "Coordinate panels, book interviews and send AI voice reminders so no-shows drop and feedback is collected automatically.",
+    "AI voice agents confirm interview slots, remind candidates, handle reschedules and update recruiters, so more scheduled interviews actually happen.",
 } as const;
 
 export function interviewSchedulingAgentMetadata(): Metadata {
@@ -20,7 +20,7 @@ export function interviewSchedulingAgentMetadata(): Metadata {
     title: INTERVIEW_SCHEDULING_AGENT_SEO.title,
     description: INTERVIEW_SCHEDULING_AGENT_SEO.description,
     ogImage: OG_IMAGES.interviewCoordination,
-    ogImageAlt: "AI Interview Coordination & Voice Reminders — Huntlo",
+    ogImageAlt: "AI Interview Coordination Calls — Huntlo",
     path: INTERVIEW_SCHEDULING_AGENT_PATH,
   });
 
@@ -52,9 +52,9 @@ export const INTERVIEW_SCHEDULING_AGENT: ScreeningWorkflowConfig = {
     { name: "Interview Coordination", href: INTERVIEW_SCHEDULING_AGENT_PATH },
   ],
   hero: {
-    h1: "AI Interview Coordination with Voice Reminders",
+    h1: "AI Interview Coordination Calls",
     answerFirst:
-      "When panels, candidates and recruiters chase each other over email, interviews slip and no-shows rise. Huntlo coordinates interview panels, books slots across calendars, and places AI voice reminder calls before each conversation—capturing confirmations, collecting structured feedback and routing exceptions to recruiters with full transcripts.",
+      "When panels, candidates and recruiters chase each other over email, interviews slip and no-shows rise. Huntlo's AI voice agents confirm interview slots, remind candidates, handle reschedules and update recruiters—so more scheduled interviews actually happen, with transcripts and exception routing for people.",
     primaryCta: { label: "Explore the Workflow", href: "#workflow" },
     secondaryCta: { label: "Book a Demo" },
     capabilityLabel: "Interview scheduling",

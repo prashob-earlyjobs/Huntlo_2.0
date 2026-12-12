@@ -23,7 +23,7 @@ export const STAFFING_RECRUITMENT_SEO = {
 export const STAFFING_RECRUITMENT: IndustryLandingConfig = {
   path: STAFFING_RECRUITMENT_PATH,
   footerName: "Staffing Agencies",
-  aboutName: "AI Voice Recruiting for Staffing Agencies",
+  aboutName: "AI Voice Recruiting for the Staffing Industry",
   seo: STAFFING_RECRUITMENT_SEO,
   breadcrumbs: [
     { name: "Home", href: V2_HOME_PATH },

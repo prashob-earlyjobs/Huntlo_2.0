@@ -106,11 +106,6 @@ export const PLATFORM_AI_ENGAGEMENT: PlatformModuleConfig = {
         "Keep every candidate moving with AI voice calls, WhatsApp and email follow-ups, reply handling and clean recruiter handoffs, all logged on one timeline.",
     },
     {
-      question: "Does the website include a live voice demo?",
-      answer:
-        "No. The website shows visual workflows and offers a way to request a product demonstration.",
-    },
-    {
       question: "Can this replace a human recruiter or HR team?",
       answer:
         "Huntlo is positioned to support routine workflows and information organisation; consequential decisions and sensitive follow-ups require appropriate human oversight.",

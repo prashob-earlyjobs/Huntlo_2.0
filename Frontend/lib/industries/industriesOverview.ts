@@ -5,9 +5,9 @@ import { V2_HOME_PATH } from "@/lib/v2Nav";
 export const INDUSTRIES_OVERVIEW_PATH = "/industries";
 
 export const INDUSTRIES_OVERVIEW_SEO = {
-  title: "AI Voice Hiring for Every Industry | Huntlo",
+  title: "Industries: Voice AI Hiring by Sector | Huntlo",
   description:
-    "See how AI voice agents screen, schedule and follow up with candidates across logistics, retail, BPO, manufacturing and more.",
+    "AI voice hiring for logistics, quick commerce, retail and QSR, BPO, manufacturing and staffing, with workflows tuned to each workforce.",
 } as const;
 
 export const INDUSTRIES_OVERVIEW: PlatformModuleConfig = {
@@ -114,11 +114,6 @@ export const INDUSTRIES_OVERVIEW: PlatformModuleConfig = {
         "From staffing mandates to frontline joining coordination, explore how workflows adapt to different operational contexts.",
     },
     {
-      question: "Does the website include a live voice demo?",
-      answer:
-        "No. The website shows visual workflows and offers a way to request a product demonstration.",
-    },
-    {
       question: "Can this replace a human recruiter or HR team?",
       answer:
         "Huntlo is positioned to support routine workflows and information organisation; consequential decisions and sensitive follow-ups require appropriate human oversight.",
@@ -149,6 +144,7 @@ export function industriesOverviewMetadata() {
     description: INDUSTRIES_OVERVIEW_SEO.description,
     path: INDUSTRIES_OVERVIEW_PATH,
     ogImage: OG_IMAGES.industriesHub,
+    ogImageAlt: "Industries: Voice AI Hiring by Sector — Huntlo",
   });
 }
 

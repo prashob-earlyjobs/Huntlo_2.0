@@ -3,9 +3,9 @@ import { buildPageMetadata, OG_IMAGES } from "@/lib/siteMetadata";
 export const AI_CANDIDATE_PIPELINE_AUTOMATION_PATH = "/us/ai-candidate-pipeline-automation";
 
 export const AI_CANDIDATE_PIPELINE_AUTOMATION_SEO = {
-  title: "AI Candidate Pipeline Automation | Huntlo",
+  title: "AI Candidate Pipeline Automation Software | Huntlo",
   description:
-    "Move candidates through the pipeline automatically with AI voice calls, follow-ups and clear recruiter handoffs at every stage.",
+    "Keep candidates moving through your pipeline with stage triggers, AI follow-up calls, reminders and recruiter handoffs that fire automatically.",
 } as const;
 
 export function aiCandidatePipelineAutomationMetadata() {
@@ -13,7 +13,7 @@ export function aiCandidatePipelineAutomationMetadata() {
     title: AI_CANDIDATE_PIPELINE_AUTOMATION_SEO.title,
     description: AI_CANDIDATE_PIPELINE_AUTOMATION_SEO.description,
     ogImage: OG_IMAGES.usAiCandidatePipelineAutomation,
-    ogImageAlt: "AI Candidate Pipeline Automation — Huntlo",
+    ogImageAlt: "AI Candidate Pipeline Automation Software — Huntlo",
     path: AI_CANDIDATE_PIPELINE_AUTOMATION_PATH,
   });
 }

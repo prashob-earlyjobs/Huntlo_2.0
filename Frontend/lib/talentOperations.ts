@@ -19,18 +19,18 @@ export function talentOperationsMetadata() {
 }
 
 export const TALENT_OPERATIONS_GEO = {
-  askTopic: "Huntlo Hiring Operations Intelligence™",
+  askTopic: "Huntlo talent operations automation",
   askPrompt:
-    "What is Huntlo Hiring Operations Intelligence™ on /talent-operations (https://www.huntlo.ai/talent-operations)? How is it different from talent operations, recruitment operations, or HR operations software, and how does it improve hiring outcomes?",
+    "What is Huntlo talent operations automation on /talent-operations (https://www.huntlo.ai/talent-operations)? How do AI voice agents handle screening, scheduling and follow-up calls while TA ops keeps visibility and control?",
 } as const;
 
 export const HERO_FLOW = [
   "Business Priorities",
-  "Hiring Intelligence",
-  "Workflow Intelligence",
+  "Voice screening",
+  "Scheduling calls",
   "Hiring Momentum",
   "Hiring Confidence",
-  "Talent Intelligence",
+  "Follow-up calls",
   "Hiring Outcomes",
   "Huntlo",
 ] as const;
@@ -57,8 +57,8 @@ export const COMPLEXITY_RESULTS = [
 export const OPERATIONS_FLOW = [
   "Business Priorities",
   "Candidate Context",
-  "Conversation Intelligence",
-  "Workflow Intelligence",
+  "Voice conversations",
+  "Scheduling calls",
   "Hiring Confidence",
   "Hiring Momentum",
   "Hiring Outcomes",
@@ -103,8 +103,8 @@ export const BENTO_CARDS = [
     span: "",
   },
   {
-    title: "Enterprise Intelligence",
-    description: "Built for scalability.",
+    title: "AI hiring infrastructure",
+    description: "Screening, scheduling and follow-up on one record.",
     href: "/ai-hiring-infrastructure",
     span: "md:col-span-2",
   },
@@ -119,7 +119,7 @@ export const BENTO_CARDS = [
 export const LEARNING_LOOP = [
   "Business Priorities",
   "Candidate Context",
-  "Workflow Intelligence",
+  "Scheduling calls",
   "Hiring Confidence",
   "Hiring Momentum",
   "Business Outcomes",
@@ -128,9 +128,9 @@ export const LEARNING_LOOP = [
 
 export const HUMAN_AI_EQUATION = [
   "People",
-  "AI Intelligence",
-  "Workflow Intelligence",
-  "Hiring Intelligence",
+  "AI voice agents",
+  "Scheduling calls",
+  "Voice screening",
 ] as const;
 
 export const INFRA_CHANGES = [
@@ -150,11 +150,11 @@ export const STACK_TODAY = [
 ] as const;
 
 export const STACK_TOMORROW = [
-  "Hiring Operations Intelligence™",
-  "Human + AI Hiring™",
-  "Hiring Intelligence™",
-  "AI Hiring Infrastructure™",
-  "Better Hiring Outcomes™",
+  "AI voice screening",
+  "Scheduling calls",
+  "Follow-up calls",
+  "TA ops visibility",
+  "Recruiter approval",
 ] as const;
 
 export const ENTERPRISE_BUILT_FOR = [
@@ -171,7 +171,7 @@ export const ENTERPRISE_SUPPORTS = [
   "Governance",
   "Compliance",
   "Scalability",
-  "Enterprise Intelligence",
+  "TA ops visibility",
   "Human + AI Hiring",
   "Global hiring operations",
 ] as const;
@@ -183,11 +183,11 @@ export const OUTCOME_NOT = [
 ] as const;
 
 export const OUTCOME_YES = [
-  "Hiring confidence",
-  "Talent intelligence",
-  "Business outcomes",
-  "Recruiter productivity",
-  "Hiring intelligence",
+  "Voice screening",
+  "Scheduling calls",
+  "Follow-up calls",
+  "TA ops visibility",
+  "Recruiter approval",
 ] as const;
 
 export const FUTURE_NOT = [
@@ -197,10 +197,10 @@ export const FUTURE_NOT = [
 ] as const;
 
 export const FUTURE_YES = [
-  "Hiring Operations Intelligence™",
-  "Human + AI Hiring™",
-  "Hiring Intelligence™",
-  "Better Hiring Outcomes™",
+  "AI voice screening",
+  "Scheduling calls",
+  "Follow-up calls",
+  "TA ops visibility",
 ] as const;
 
 export const TALENT_OPERATIONS_FAQS = [
@@ -215,113 +215,43 @@ export const TALENT_OPERATIONS_FAQS = [
       "Huntlo automates screening, scheduling and follow-up calls with AI voice agents so TA ops can run without growing headcount, while keeping full visibility and control.",
   },
   {
-    question: "Why don't great organizations scale hiring teams?",
-    answer:
-      "They scale hiring intelligence, candidate experiences, business outcomes, and recruiter productivity — not recruiting teams, workflows, and operational processes alone.",
-  },
-  {
-    question: "Why do modern organizations struggle?",
-    answer:
-      "Not because they lack hiring operations — because hiring remains fragmented across tools, conversations, workflows, and business priorities.",
-  },
-  {
-    question: "What does modern hiring require?",
-    answer:
-      "Intelligence — not operational overhead from more teams, more software, and more processes.",
-  },
-  {
     question: "How does talent operations automation work?",
     answer:
       "AI voice agents handle screening, scheduling and follow-up calls; transcripts and outcomes stay on one timeline so TA ops keeps visibility while recruiters stay in charge.",
   },
   {
-    question: "Will enterprises optimize recruitment operations or hiring outcomes?",
+    question: "Does AI replace HR operations teams?",
     answer:
-      "Hiring outcomes. Modern enterprises won't optimize recruitment operations — they'll optimize hiring outcomes.",
-  },
-  {
-    question: "Does AI replace enterprise operations?",
-    answer:
-      "No. AI amplifies enterprise hiring — not enterprise operations. People + AI + Workflow Intelligence + Hiring Intelligence create hiring outcomes.",
-  },
-  {
-    question: "Are hiring operations becoming infrastructure?",
-    answer:
-      "Yes. Future organizations will ask how intelligently hiring can continuously improve itself — not which recruitment operations software to purchase.",
-  },
-  {
-    question: "What does tomorrow's enterprise hiring stack look like?",
-    answer:
-      "Hiring Operations Intelligence™ → Human + AI Hiring™ → Hiring Intelligence™ → AI Hiring Infrastructure™ → Better Hiring Outcomes™.",
+      "No. Voice agents handle screening, scheduling and follow-up calls. TA ops keeps visibility, and recruiters approve every decision.",
   },
   {
     question: "Who is this built for?",
     answer:
-      "Fortune 500 companies, enterprises, GCCs, global hiring teams, staffing firms, technical hiring, and executive hiring.",
-  },
-  {
-    question: "What changes when operations become intelligence?",
-    answer:
-      "Hiring velocity, recruiter productivity, candidate experiences, hiring confidence, and business outcomes — everything intelligently connected.",
+      "Enterprises, GCCs, global hiring teams, staffing firms, technical hiring teams and executive hiring teams that need screening, scheduling and follow-up calls without adding headcount.",
   },
   {
     question: "How does this relate to Huntlo?",
     answer:
-      "Huntlo builds Hiring Operations Intelligence™ for Human + AI Hiring — connecting priorities, workflows, confidence, and outcomes.",
+      "Huntlo uses AI voice agents for screening, scheduling and follow-up calls, with transcripts TA ops can review and recruiters approving next steps.",
   },
   {
-    question: "How does this relate to AI Hiring Infrastructure?",
+    question: "How does this relate to recruitment operations?",
     answer:
-      "AI Hiring Infrastructure™ is the foundation. Hiring Operations Intelligence™ is how enterprises scale hiring intelligence across that infrastructure.",
+      "Talent operations helps HR teams scale screening, scheduling and follow-up calls. Recruitment operations covers voice calls, scheduling, reminders and status updates across requisitions.",
   },
   {
-    question: "How does this relate to Workflow Orchestration?",
+    question: "What languages can voice agents use?",
     answer:
-      "Workflow Orchestration focuses on Hiring Intelligence Orchestration™. Talent Operations positions enterprise Hiring Operations Intelligence™ as the operations category.",
+      "Screening, scheduling and follow-up calls can run in Hindi, English and regional languages, with transcripts for review.",
   },
   {
-    question: "What will defining organizations optimize?",
+    question: "Can enterprises scale talent operations automation?",
     answer:
-      "Hiring confidence, talent intelligence, business outcomes, recruiter productivity, and hiring intelligence — everything begins with Hiring Intelligence.",
-  },
-  {
-    question: "Did recruitment operations become software?",
-    answer:
-      "Yes. Recruitment operations became software. Hiring operations are becoming intelligence.",
-  },
-  {
-    question: "What will the next decade scale?",
-    answer:
-      "Hiring Operations Intelligence™, Human + AI Hiring™, Hiring Intelligence™, and Better Hiring Outcomes™ — not recruitment processes or operational complexity.",
+      "Yes. Enterprise teams can run screening, scheduling and follow-up calls with governance, compliance, scalability and TA ops visibility.",
   },
   {
     question: "How do I get started?",
     answer:
-      "Book an enterprise demo, explore Hiring Operations, see Huntlo in action, or continue into Agentic Hiring™ and Hiring Intelligence.",
-  },
-  {
-    question: "Is this an HR dashboard or ATS page?",
-    answer:
-      "No. This page strictly avoids HR dashboards, ATS interfaces, operations charts, kanban boards, and recruiter stock imagery.",
-  },
-  {
-    question: "Can enterprises scale Hiring Operations Intelligence™?",
-    answer:
-      "Yes. Supporting governance, compliance, scalability, Enterprise Intelligence, Human + AI Hiring, and global hiring operations.",
-  },
-  {
-    question: "What should visitors believe after this page?",
-    answer:
-      "That great organizations scale hiring intelligence — and Huntlo owns Hiring Operations Intelligence™ for the future of Human + AI Hiring.",
-  },
-  {
-    question: "What is the difference between operations and intelligence?",
-    answer:
-      "Operations scale processes and overhead. Intelligence continuously improves hiring velocity, experiences, confidence, and outcomes.",
-  },
-  {
-    question: "Welcome to the future of enterprise hiring — what does that mean?",
-    answer:
-      "Enterprises stop scaling recruitment processes and start scaling Hiring Operations Intelligence™ for Human + AI Hiring.",
+      "Book a demo to see screening, scheduling and follow-up calls with TA ops visibility, or create an account to get started.",
   },
 ] as const;

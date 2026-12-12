@@ -3,9 +3,9 @@ import { buildPageMetadata, OG_IMAGES } from "@/lib/siteMetadata";
 export const FOLLOW_UP_AUTOMATION_PATH = "/follow-up-automation";
 
 export const FOLLOW_UP_AUTOMATION_SEO = {
-  title: "AI Follow-Up Automation with Voice Calls | Huntlo",
+  title: "Candidate Follow-Up Automation with AI Calls | Huntlo",
   description:
-    "Automated AI voice calls, WhatsApp and email follow-ups that keep candidates moving and reduce drop-offs between stages.",
+    "Automate candidate follow-ups with AI voice calls, WhatsApp and email so no applicant goes quiet between screening, interview and joining.",
 } as const;
 
 export function followUpAutomationMetadata() {
@@ -13,26 +13,25 @@ export function followUpAutomationMetadata() {
     title: FOLLOW_UP_AUTOMATION_SEO.title,
     description: FOLLOW_UP_AUTOMATION_SEO.description,
     ogImage: OG_IMAGES.followUpAutomation,
-    ogImageAlt: "AI Follow-Up Automation with Voice Calls — Huntlo",
+    ogImageAlt: "Candidate Follow-Up Automation with AI Calls — Huntlo",
     path: FOLLOW_UP_AUTOMATION_PATH,
   });
 }
 
 export const FOLLOW_UP_AUTOMATION_GEO = {
-  askTopic: "Huntlo Hiring Momentum Intelligence",
+  askTopic: "Huntlo candidate follow-up automation with AI calls",
   askPrompt:
-    "What is Huntlo Hiring Momentum Intelligence on /follow-up-automation (https://www.huntlo.ai/follow-up-automation)? How is it different from follow-up automation, and how does it improve hiring velocity and candidate experiences?",
+    "What is Huntlo candidate follow-up automation on /follow-up-automation (https://www.huntlo.ai/follow-up-automation)? How do AI voice calls, WhatsApp and email keep applicants moving between screening, interview and joining?",
 } as const;
 
 export const HERO_MOMENTUM_FLOW = [
-  "Candidate Discovery",
-  "Candidate Conversations",
-  "Response Intelligence",
-  "Hiring Readiness",
-  "Scheduling Intelligence",
-  "Interview Intelligence",
-  "Hiring Momentum",
-  "Hiring Outcomes",
+  "Candidate",
+  "Voice call",
+  "WhatsApp follow-up",
+  "Email follow-up",
+  "Interest check",
+  "Next stage",
+  "Recruiter review",
   "Huntlo",
 ] as const;
 
@@ -69,13 +68,13 @@ export const MOMENTUM_STRUGGLES = [
 ] as const;
 
 export const MOMENTUM_COMBINES = [
-  "Candidate Context",
-  "Conversation Intelligence",
-  "Hiring Readiness",
-  "Interview Intelligence",
-  "Candidate Engagement",
-  "Business Priorities",
-  "Hiring Velocity",
+  "Candidate reply",
+  "Voice follow-up",
+  "WhatsApp follow-up",
+  "Email follow-up",
+  "Interest check",
+  "Next stage",
+  "Recruiter review",
 ] as const;
 
 export const CANDIDATES_REMEMBER = [
@@ -87,13 +86,13 @@ export const CANDIDATES_REMEMBER = [
 ] as const;
 
 export const MEET_HUNTLO_FLOW = [
-  "Candidate Discovery",
-  "Candidate Intelligence",
-  "Conversation Intelligence",
-  "Hiring Momentum Intelligence",
-  "AI Recruiting Agents",
-  "Hiring Outcomes",
-  "AI Hiring Infrastructure",
+  "Outreach",
+  "Voice follow-up",
+  "WhatsApp follow-up",
+  "Email follow-up",
+  "AI recruiting agents",
+  "Next stage",
+  "AI hiring infrastructure",
 ] as const;
 
 export const MOMENTUM_IMPROVES = [
@@ -107,12 +106,12 @@ export const MOMENTUM_IMPROVES = [
 
 export const AGENT_FLOW = [
   "AI Engagement Agent",
-  "Conversation Intelligence",
-  "Hiring Momentum",
-  "Interview Intelligence",
-  "Candidate Experiences",
-  "Hiring Outcomes",
-  "Recruiter Productivity",
+  "Voice follow-up",
+  "WhatsApp follow-up",
+  "Email follow-up",
+  "Interest check",
+  "Next stage",
+  "Recruiter review",
 ] as const;
 
 export const INFRA_CHANGES = [
@@ -132,19 +131,15 @@ export const FUTURE_EQUATION = [
 ] as const;
 
 export const STRATEGIC_STACK = [
-  "AI Hiring Intelligence Infrastructure",
-  "Candidate Discovery",
-  "Candidate Context Intelligence",
-  "Conversation Intelligence",
-  "Response Intelligence",
-  "Hiring Readiness Intelligence",
-  "Hiring Confidence Intelligence",
-  "Scheduling Intelligence",
-  "Interview Intelligence",
-  "Hiring Momentum Intelligence",
-  "Hiring Intelligence",
-  "Business Alignment Intelligence",
-  "Hiring Outcomes",
+  "AI hiring infrastructure",
+  "Candidate outreach",
+  "Voice follow-up",
+  "WhatsApp follow-up",
+  "Email follow-up",
+  "Interest check",
+  "Interview reminder",
+  "Next stage",
+  "Recruiter review",
   "Huntlo",
 ] as const;
 
@@ -165,118 +160,83 @@ export const ENTERPRISE_SUPPORTS = [
   "Integrations",
   "Compliance",
   "Recruiter productivity",
-  "Workflow intelligence",
+  "Voice follow-up",
 ] as const;
 
 export const FOLLOW_UP_AUTOMATION_FAQS = [
   {
-    question: "What is Hiring Momentum Intelligence?",
+    question: "What is AI follow-up automation with voice calls?",
     answer:
-      "Hiring Momentum Intelligence helps recruiting teams keep hiring moving by understanding candidate context, conversations, readiness, engagement, and business priorities — so workflows don't stall between stages.",
+      "Huntlo sends automated AI voice calls, WhatsApp and email follow-ups that keep candidates moving and reduce drop-offs between stages.",
   },
   {
-    question: "How is it different from follow-up automation?",
+    question: "Which channels can follow-ups use?",
     answer:
-      "Follow-up automation focuses on reminders and sequences. Hiring Momentum Intelligence focuses on which candidate interaction should happen next — maintaining experiences, velocity, and outcomes as part of AI Hiring Intelligence Infrastructure.",
+      "Follow-ups can go by AI voice call, WhatsApp or email, depending on how the candidate should be reached next.",
   },
   {
     question: "Can Huntlo automate candidate engagement?",
     answer:
-      "Huntlo helps reduce missed follow-ups and fragmented communication through intelligent momentum across conversations, scheduling, and interviews. Recruiters remain responsible for relationships and decisions.",
+      "Yes. Automated follow-ups check interest and confirm the next step. Recruiters remain responsible for relationships and decisions.",
   },
   {
-    question: "How does Huntlo improve hiring velocity?",
+    question: "How does Huntlo keep candidates moving between stages?",
     answer:
-      "By reducing the wait-follow-up-wait cycle and connecting discovery, conversations, readiness, scheduling, interviews, and decisions without losing momentum between stages.",
+      "Timed voice, WhatsApp and email follow-ups re-check interest, confirm callbacks and move candidates toward the next hiring step.",
   },
   {
     question: "Can enterprises customize workflows?",
     answer:
-      "Yes. Enterprise teams can operate connected hiring momentum workflows with governance, compliance, integrations, scalability, and multi-recruiter support.",
+      "Yes. Enterprise teams can run follow-up calls and messages with governance, integrations, scalability and multi-recruiter support.",
   },
   {
-    question: "How do AI Recruiting Agents maintain candidate momentum?",
+    question: "How do AI Recruiting Agents handle follow-up?",
     answer:
-      "AI Engagement Agents help improve when and how candidate interactions continue using conversation intelligence and hiring momentum signals. Humans remain accountable for judgment and relationships.",
+      "Engagement agents place the follow-up call or message and record the response. Recruiters remain accountable for judgment and relationships.",
   },
   {
-    question: "What role does Candidate Context play?",
+    question: "What languages can follow-up calls use?",
     answer:
-      "Candidate Context helps the next interaction begin with understanding — so engagement feels continuous and relevant rather than like another disconnected reminder.",
+      "Voice follow-ups can run in Hindi, English and regional languages.",
   },
   {
     question: "How does Huntlo reduce candidate drop-offs?",
     answer:
-      "By keeping conversations, readiness, scheduling, and interviews connected — reducing delays, fragmentation, and inconsistent experiences that cause candidates to disengage.",
+      "Follow-up calls and messages reach candidates who have gone quiet, confirm whether they are still interested and flag replies for the recruiter.",
   },
   {
-    question: "Is Hiring Momentum the same as reminder sequences?",
+    question: "Who is AI follow-up automation built for?",
     answer:
-      "No. Candidates don't remember how many reminders were sent. They remember responsiveness, consistency, transparency, communication, and experiences. Momentum is experience-driven, not reminder-driven.",
-  },
-  {
-    question: "Why does hiring break even when talent is strong?",
-    answer:
-      "Great candidates don't disappear overnight. Hiring slows when conversations stop, follow-ups are delayed, interviews are missed, and experiences become fragmented. The gap is momentum.",
-  },
-  {
-    question: "What should teams ask instead of did we send another reminder?",
-    answer:
-      "Ask which candidate interaction should happen next — based on context, readiness, engagement, and hiring velocity.",
-  },
-  {
-    question: "Is Hiring Momentum becoming infrastructure?",
-    answer:
-      "Yes. Modern recruiting is becoming momentum driven, not follow-up driven. Future hiring connects people, relationships, context, experiences, velocity, and outcomes into AI Hiring Infrastructure.",
-  },
-  {
-    question: "Who is Hiring Momentum Intelligence built for?",
-    answer:
-      "Enterprise hiring teams, GCC leaders, technical recruiters, executive hiring teams, staffing firms, recruitment agencies, and high-volume teams that need continuous hiring motion — not more reminder tools.",
+      "Enterprise hiring teams, GCC teams, technical recruiters, staffing firms, recruitment agencies and high-volume teams that need candidates to stay in process.",
   },
   {
     question: "Does Huntlo replace human follow-up?",
     answer:
-      "No. Huntlo is designed so AI improves timing and continuity while humans remain responsible for relationships, judgment, and hiring decisions.",
+      "No. AI places routine follow-ups. People remain responsible for relationships, judgment and hiring decisions.",
   },
   {
     question: "How does this fit Huntlo's broader positioning?",
     answer:
-      "Huntlo is AI Hiring Intelligence Infrastructure — connecting Candidate Discovery, Context, Conversation and Response Intelligence, Hiring Readiness and Confidence, Scheduling, Interview, Hiring Momentum, Hiring Intelligence, Business Alignment, and Hiring Outcomes.",
-  },
-  {
-    question: "Is Huntlo still an AI recruiting platform?",
-    answer:
-      "Huntlo's positioning has evolved. It is AI Hiring Intelligence Infrastructure — focused on better hiring decisions and continuous momentum, not only recruiting automation features.",
-  },
-  {
-    question: "How do candidates experience hiring without fragmentation?",
-    answer:
-      "When discovery, conversations, readiness, scheduling, interviews, decisions, and offers stay connected without losing momentum — candidates experience conversations, not disconnected workflows.",
+      "Follow-up automation sits with Huntlo outreach, screening and scheduling, so a candidate reply stays on the same candidate record.",
   },
   {
     question: "Will recruiters still manage engagement manually?",
     answer:
-      "Recruiters stay accountable for relationships and decisions. Intelligent systems help maintain which interactions should happen next so momentum isn't lost between stages.",
+      "Recruiters stay accountable for relationships and decisions. Agents handle routine follow-up calls and messages between stages.",
   },
   {
-    question: "How does momentum create better hiring outcomes?",
+    question: "How does follow-up connect to interview scheduling?",
     answer:
-      "Future teams optimize hiring momentum rather than follow-up sequences — continuously improving experiences, productivity, velocity, engagement, outcomes, and talent relationships.",
-  },
-  {
-    question: "How does Hiring Momentum relate to Scheduling and Interview Intelligence?",
-    answer:
-      "Scheduling and Interview Intelligence improve when and how conversations happen. Hiring Momentum Intelligence keeps those stages connected so hiring doesn't stall between them.",
+      "A follow-up can confirm interest or a callback, then interview scheduling can book the next conversation from the same record.",
   },
   {
     question: "Can Huntlo support high-volume hiring operations?",
     answer:
-      "Yes. The approach is built for enterprise, GCC, technical, executive, staffing, agency, and high-volume environments with governance, compliance, integrations, and scale.",
+      "Yes. Teams can use voice, WhatsApp and email follow-ups for enterprise, GCC, staffing, agency and high-volume hiring.",
   },
   {
-    question: "How do I get started with Huntlo Hiring Momentum Intelligence?",
+    question: "How do I get started with Huntlo follow-up automation?",
     answer:
-      "Book a demo to see Hiring Momentum in your process, explore related hiring intelligence pages, or create an account to get started.",
+      "Book a demo to see voice, WhatsApp and email follow-ups in your process, or create an account to get started.",
   },
 ] as const;

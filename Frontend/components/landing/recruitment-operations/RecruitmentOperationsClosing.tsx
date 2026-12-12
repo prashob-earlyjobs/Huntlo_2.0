@@ -102,8 +102,8 @@ export function RecruitmentOperationsFuture() {
             Recruiting became operational.
           </h2>
           <p className="mt-5 text-base leading-relaxed text-[#434654] md:text-lg">
-            Hiring is becoming intelligence. The next generation of organizations won&apos;t
-            optimize recruiting processes, recruitment operations, or workflow management.
+            Recruitment operations can run voice calls, scheduling, reminders and status updates
+            across every requisition, with reports for TA leaders.
           </p>
         </div>
 
@@ -151,11 +151,11 @@ export function RecruitmentOperationsFaq() {
       <div className="mx-auto max-w-3xl">
         <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#0050cb]">FAQ</p>
         <h2 className="mt-4 text-[1.75rem] font-bold leading-tight tracking-tight text-[#141b2b] md:text-[2.5rem]">
-          Questions about Recruiting Excellence Intelligence™
+          Questions about recruitment operations automation
         </h2>
         <p className="mt-4 text-base leading-relaxed text-[#434654] md:text-lg">
-          Clear answers for recruiting leaders evaluating excellence — not another operations
-          tool.
+          Clear answers for recruiting leaders evaluating voice calls, scheduling, reminders and
+          status updates.
         </p>
 
         <div className="mt-10 space-y-3">
@@ -191,19 +191,19 @@ export function RecruitmentOperationsFinalCta() {
       />
       <div className="relative mx-auto max-w-3xl text-center">
         <h2 className="text-[1.75rem] font-bold leading-tight tracking-tight md:text-[2.5rem]">
-          Great recruiting teams scale intelligence.
+          Recruiting teams can run operations across every requisition.
         </h2>
         <p className="mx-auto mt-6 max-w-2xl text-base leading-relaxed text-white/65 md:text-lg">
-          Discover how Huntlo is building Recruiting Excellence Intelligence™ for the future of
-          Human + AI Hiring.
+          See how Huntlo runs voice calls, scheduling, reminders and status updates across
+          requisitions.
         </p>
         <div className="mt-9 flex flex-col items-stretch justify-center gap-3 sm:flex-row sm:items-center">
           <BookDemoLink className={primaryCtaClass}>Book Enterprise Demo</BookDemoLink>
           <Link href="#recruiting-excellence" className={secondaryCtaClass}>
-            Explore Recruiting Excellence
+            Explore recruitment operations
           </Link>
           <Link href="/agentic-hiring" className={ghostCtaClass}>
-            Meet Agentic Hiring™
+            Meet Agentic Hiring
           </Link>
         </div>
       </div>

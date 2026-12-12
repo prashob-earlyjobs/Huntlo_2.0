@@ -5,7 +5,7 @@ export const GCC_TALENT_INTELLIGENCE_PATH = "/gcc-talent-intelligence";
 export const GCC_TALENT_INTELLIGENCE_SEO = {
   title: "GCC Talent Intelligence Platform | Huntlo",
   description:
-    "Get talent intelligence for GCC hiring: candidate signals, call insights and market data to build engineering and operations teams faster.",
+    "Talent intelligence for GCC hiring: skills supply, candidate intent, pipeline health and recruiter productivity in one view.",
 } as const;
 
 export function gccTalentIntelligenceMetadata() {

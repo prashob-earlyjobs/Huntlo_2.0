@@ -6,7 +6,7 @@ export const AI_CANDIDATE_RESPONSE_INTELLIGENCE_PATH =
 export const AI_CANDIDATE_RESPONSE_INTELLIGENCE_SEO = {
   title: "AI Candidate Response Intelligence | Huntlo",
   description:
-    "Turn candidate replies and call answers into next steps: AI reads intent, flags urgency and routes follow-ups, with recruiters in control of decisions.",
+    "Turn candidate replies and call answers into next steps: AI reads intent, flags urgency and routes follow-ups, with recruiters in control of every handoff.",
 } as const;
 
 export function aiCandidateResponseIntelligenceMetadata() {

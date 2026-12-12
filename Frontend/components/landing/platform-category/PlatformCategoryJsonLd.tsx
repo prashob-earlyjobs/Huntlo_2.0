@@ -1,58 +1,25 @@
 import { JsonLd } from "@/components/seo/JsonLd";
+import { faqPageJsonLd } from "@/lib/jsonLd";
+import type { PlatformCategoryPageContent } from "@/lib/platformCategoryPages";
 import {
-  articleGraphJsonLd,
-  faqPageJsonLd,
-  schemaDisplayName,
-  voiceProductGraphJsonLd,
-  webPageJsonLd,
-} from "@/lib/jsonLd";
-import { PLATFORM_PATH, type PlatformCategoryPageContent } from "@/lib/platformCategoryPages";
-import { absoluteUrl, OG_IMAGES } from "@/lib/siteMetadata";
+  AUTONOMOUS_RECRUITING_JSON_LD,
+  FUTURE_OF_HIRING_INFRASTRUCTURE_JSON_LD,
+  HUMAN_AI_HIRING_JSON_LD,
+} from "@/lib/voiceAiAuditJsonLd";
 
-const VOICE_PRODUCT_SLUGS = new Set(["human-ai-hiring", "autonomous-recruiting"]);
+const AUDIT_JSON_LD_BY_SLUG: Record<string, Record<string, unknown>> = {
+  "human-ai-hiring": HUMAN_AI_HIRING_JSON_LD as unknown as Record<string, unknown>,
+  "autonomous-recruiting": AUTONOMOUS_RECRUITING_JSON_LD as unknown as Record<string, unknown>,
+  "future-of-hiring-infrastructure":
+    FUTURE_OF_HIRING_INFRASTRUCTURE_JSON_LD as unknown as Record<string, unknown>,
+};
 
 export function PlatformCategoryJsonLd({ page }: { page: PlatformCategoryPageContent }) {
-  const pageUrl = absoluteUrl(page.path);
-  const ogImage = page.seo.ogImage ?? OG_IMAGES.platform;
-  const schemaName = schemaDisplayName(page.seo.title);
+  const primaryLd = AUDIT_JSON_LD_BY_SLUG[page.slug];
 
-  const schemaBreadcrumbs = [
-    { name: "Home", item: absoluteUrl("/") },
-    { name: "Platform", item: absoluteUrl(PLATFORM_PATH) },
-    { name: schemaName, item: pageUrl },
-  ];
-
-  const primaryLd =
-    page.variant === "editorial" || page.slug === "future-of-hiring-infrastructure"
-      ? articleGraphJsonLd({
-          articleId: `${pageUrl}#article`,
-          url: pageUrl,
-          headline: schemaName,
-          description: page.seo.description,
-          authorName: "Huntlo Editorial",
-          datePublished: "2025-06-01",
-          definedTerm: {
-            name: "Voice hiring infrastructure",
-            description: page.seo.description,
-          },
-          breadcrumbs: schemaBreadcrumbs,
-        })
-      : VOICE_PRODUCT_SLUGS.has(page.slug)
-        ? voiceProductGraphJsonLd({
-            pageId: `${pageUrl}#webpage`,
-            url: pageUrl,
-            name: schemaName,
-            description: page.seo.description,
-            breadcrumbs: schemaBreadcrumbs,
-          })
-        : webPageJsonLd({
-            name: schemaName,
-            description: page.seo.description,
-            url: pageUrl,
-            primaryImageOfPage: ogImage,
-            aboutName: page.name,
-            mainEntityName: `Huntlo ${page.name}`,
-          });
+  if (!primaryLd) {
+    return null;
+  }
 
   return <JsonLd data={[primaryLd, faqPageJsonLd([...page.faqs])]} />;
 }

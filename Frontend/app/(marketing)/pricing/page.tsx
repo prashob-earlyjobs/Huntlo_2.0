@@ -9,6 +9,7 @@ import { buildPageMetadata, OG_IMAGES } from "@/lib/siteMetadata";
 const title = "Huntlo Pricing: AI Voice Agent Plans";
 const description =
   "Start free for 7 days, then Growth from $99 a month or custom Enterprise plans for high-volume AI voice screening, scheduling and follow-up calls.";
+const h1 = "Huntlo Pricing for AI Voice Agents";
 const schemaName = schemaDisplayName(title);
 
 export const metadata = buildPageMetadata({
@@ -42,7 +43,7 @@ export default async function PricingPage() {
         <LandingPricingSection
           pricingPlans={pricingPlans}
           showPlanContext
-          heading="Huntlo Pricing for AI Voice Agents"
+          heading={h1}
         />
       </main>
       <LandingFooter />

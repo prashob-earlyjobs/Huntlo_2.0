@@ -30,14 +30,12 @@ export function VibeSourcingHero({ reduceMotion }: VibeSourcingHeroProps) {
             Vibe Sourcing
           </p>
           <h1 className="mt-5 max-w-xl text-[2rem] font-bold leading-[1.1] tracking-tight sm:text-[2.45rem] md:text-[3.1rem] lg:text-[3.3rem]">
-            AI talent matching by fit
-            <span className="mt-2 block text-white/75">
-              skills, experience and work style—not vague culture jargon
-            </span>
+            Vibe Sourcing: Intent-Driven
+            <span className="mt-2 block text-white/75">Candidate Search</span>
           </h1>
           <p className="mt-6 max-w-xl text-base leading-relaxed text-white/70 md:text-lg">
-            Vibe Sourcing means finding people whose skills, experience and work style match what
-            the role actually needs. Describe the hire in plain language; Huntlo uses AI signals to
+            Describe who would succeed in the role in plain words. Vibe Sourcing turns hiring intent
+            into ranked candidates, ready for AI voice screening. Huntlo uses AI signals to
             surface candidates who fit that profile instead of keyword-only search results.
           </p>
           <p className="mt-4 max-w-xl text-base leading-relaxed text-white/70 md:text-lg">

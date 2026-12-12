@@ -33,14 +33,14 @@ export function AiExecutiveSearchAutomationHero({
             AI executive search automation for US firms
           </h1>
           <p className="mt-6 max-w-xl text-base leading-relaxed text-[#434654] md:text-lg">
-            Support executive search with AI research coordination, candidate
-            engagement and follow-ups, so partners spend time on relationships,
-            not admin. Huntlo helps firms organize target research, prepare discreet
-            outreach for consultant review, coordinate responses, and schedule
-            interviews while preserving the judgment and confidentiality that define
-            leadership search. Partners remain accountable for client relationships and
-            sensitive evaluations; automation supports repeatable coordination inside
-            approved boundaries.
+            US executive search teams use Huntlo to coordinate research, candidate
+            outreach and follow-ups, so partners spend their time on relationships.
+            Huntlo helps firms organize target research, prepare discreet outreach for
+            consultant review, coordinate responses, and schedule interviews while
+            preserving the judgment and confidentiality that define leadership search.
+            Partners remain accountable for client relationships and sensitive
+            evaluations; automation supports repeatable coordination inside approved
+            boundaries.
           </p>
           <p className="mt-4 max-w-xl text-base leading-relaxed text-[#434654] md:text-lg">
             When voice fits the workflow, connect follow-ups through{" "}

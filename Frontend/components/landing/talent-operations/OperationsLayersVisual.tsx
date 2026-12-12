@@ -43,7 +43,7 @@ export function OperationsLayersVisual({ reduceMotion }: OperationsLayersVisualP
           transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
         >
           <p className="text-[0.55rem] font-semibold uppercase tracking-[0.18em] text-[#8eb0ff]">
-            Hiring Operations Intelligence™
+            Talent operations
           </p>
           <p className="mt-1 text-sm font-bold text-white sm:text-base">{core}</p>
         </motion.div>
@@ -53,7 +53,7 @@ export function OperationsLayersVisual({ reduceMotion }: OperationsLayersVisualP
             <motion.li
               key={step}
               className={`flex items-center gap-3 rounded-2xl border px-3.5 py-2.5 ${
-                step === "Hiring Intelligence"
+                step === "Voice screening"
                   ? "border-[#0050cb]/50 bg-[#0050cb]/20"
                   : "border-white/10 bg-[#0b1528]/80"
               }`}

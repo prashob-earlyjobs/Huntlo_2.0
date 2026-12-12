@@ -1,0 +1,59 @@
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebPage",
+   "@id": "https://www.huntlo.ai/in/ai-voice-interview-scheduling#webpage",
+   "url": "https://www.huntlo.ai/in/ai-voice-interview-scheduling",
+   "name": "AI Voice Interview Scheduling for Recruiters",
+   "description": "AI voice calls confirm candidate interest, pick an interview slot, send reminders and reschedule automatically, in Hindi, English and more.",
+   "isPartOf": {
+    "@id": "https://www.huntlo.ai/#website"
+   },
+   "publisher": {
+    "@id": "https://www.huntlo.ai/#organization"
+   }
+  },
+  {
+   "@type": "Service",
+   "name": "AI Voice Interview Scheduling for Recruiters",
+   "serviceType": "AI voice interview scheduling",
+   "description": "AI voice calls confirm candidate interest, pick an interview slot, send reminders and reschedule automatically, in Hindi, English and more.",
+   "provider": {
+    "@id": "https://www.huntlo.ai/#organization"
+   },
+   "url": "https://www.huntlo.ai/in/ai-voice-interview-scheduling",
+   "areaServed": {
+    "@type": "Country",
+    "name": "India"
+   },
+   "availableLanguage": [
+    "en",
+    "hi"
+   ]
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://www.huntlo.ai/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "India",
+     "item": "https://www.huntlo.ai/in"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "AI Voice Interview Scheduling for Recruiters",
+     "item": "https://www.huntlo.ai/in/ai-voice-interview-scheduling"
+    }
+   ]
+  }
+ ]
+}

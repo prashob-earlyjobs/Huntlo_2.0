@@ -6,13 +6,13 @@ export const TOOLS_PATH = "/tools";
 export const TOOLS_OG_IMAGE = OG_IMAGES.toolsHub;
 
 export const TOOLS_SEO = {
-  title: "Free AI Hiring Calculators & Tools | Huntlo",
+  title: "Free Recruitment Calculators | Huntlo",
   description:
-    "Free tools for recruiters: cost-per-hire calculator, recruitment automation ROI calculator and more.",
-  ogTitle: "Free AI Hiring Calculators & Tools",
+    "Free recruitment calculators for cost per hire and automation ROI, with every formula and assumption shown so you can check the maths.",
+  ogTitle: "Free Recruitment Calculators | Huntlo",
   ogDescription:
-    "Free tools for recruiters: cost-per-hire calculator, recruitment automation ROI calculator and more.",
-  ogImageAlt: "Free AI Hiring Calculators & Tools — Huntlo",
+    "Free recruitment calculators for cost per hire and automation ROI, with every formula and assumption shown so you can check the maths.",
+  ogImageAlt: "Free Recruitment Calculators — Huntlo",
 } as const;
 
 export function toolsMetadata() {
@@ -224,10 +224,10 @@ export const TOOL_PAGES: ToolPage[] = [
     seo: {
       title: "Recruitment Automation ROI Calculator | Huntlo",
       description:
-        "Estimate the ROI of AI voice agents for screening and follow-ups. See time and cost savings before you start a trial.",
+        "Estimate hours saved, recruiter time value, ROI and payback from recruitment automation and AI screening calls using your own numbers.",
       ogTitle: "Recruitment Automation ROI Calculator",
       ogDescription:
-        "Estimate the ROI of AI voice agents for screening and follow-ups. See time and cost savings before you start a trial.",
+        "Estimate hours saved, recruiter time value, ROI and payback from recruitment automation and AI screening calls using your own numbers.",
       ogImage: OG_IMAGES.toolsRecruitmentAutomationRoiCalculator,
       ogImageAlt: "Recruitment Automation ROI Calculator — Huntlo",
     },

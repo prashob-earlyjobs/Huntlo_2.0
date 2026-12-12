@@ -3,9 +3,9 @@ import { buildPageMetadata, OG_IMAGES } from "@/lib/siteMetadata";
 export const WHATSAPP_RECRUITING_PATH = "/whatsapp-recruiting";
 
 export const WHATSAPP_RECRUITING_SEO = {
-  title: "WhatsApp Recruiting with AI Voice Follow-ups | Huntlo",
+  title: "WhatsApp Recruiting Automation for India | Huntlo",
   description:
-    "Engage candidates on WhatsApp with AI voice call handoffs, timed follow-ups and reply tracking so no candidate drops off.",
+    "Screen, schedule and follow up with candidates on WhatsApp, and switch to an AI voice call when they don't reply. Built for high-volume hiring in India.",
 } as const;
 
 export function whatsappRecruitingMetadata() {
@@ -13,21 +13,21 @@ export function whatsappRecruitingMetadata() {
     title: WHATSAPP_RECRUITING_SEO.title,
     description: WHATSAPP_RECRUITING_SEO.description,
     ogImage: OG_IMAGES.whatsappRecruiting,
-    ogImageAlt: "WhatsApp Recruiting with AI Voice Follow-ups — Huntlo",
+    ogImageAlt: "WhatsApp Recruiting Automation for India — Huntlo",
     path: WHATSAPP_RECRUITING_PATH,
   });
 }
 
 export const WHATSAPP_RECRUITING_GEO = {
-  askTopic: "Huntlo WhatsApp Recruiting with AI Voice",
+  askTopic: "Huntlo WhatsApp Recruiting Automation for India",
   askPrompt:
-    "What is Huntlo WhatsApp recruiting on /whatsapp-recruiting (https://www.huntlo.ai/whatsapp-recruiting)? How do AI voice call handoffs, timed follow-ups and reply tracking reduce candidate drop-off?",
+    "What is Huntlo WhatsApp recruiting on /whatsapp-recruiting (https://www.huntlo.ai/whatsapp-recruiting)? How do WhatsApp sequences switch to AI voice calls when candidates don't reply for high-volume hiring in India?",
 } as const;
 
 export const HERO_FLOW = [
   "Candidate Intent",
   "Real Time Conversations",
-  "Conversation Intelligence",
+  "WhatsApp reply",
   "Hiring Momentum",
   "Candidate Relationships",
   "Hiring Confidence",
@@ -89,7 +89,7 @@ export const BENTO_CARDS = [
     span: "md:col-span-2",
   },
   {
-    title: "Conversation Intelligence",
+    title: "WhatsApp replies",
     description: "Create exceptional hiring experiences.",
     href: "/outreach-engine",
     span: "",
@@ -101,7 +101,7 @@ export const BENTO_CARDS = [
     span: "",
   },
   {
-    title: "Workflow Intelligence",
+    title: "Timed follow-ups",
     description: "Move hiring forward intelligently.",
     href: "/workflow-orchestration",
     span: "md:col-span-2",
@@ -119,7 +119,7 @@ export const LEARNING_LOOP = [
   "Real Time Conversations",
   "Hiring Momentum",
   "Candidate Relationships",
-  "Conversation Intelligence",
+  "WhatsApp reply",
   "Hiring Confidence",
   "Hiring Outcomes",
 ] as const;
@@ -133,11 +133,11 @@ export const TRADITIONAL_PROVIDES = [
 ] as const;
 
 export const HUNTLO_PROVIDES = [
-  "Real Time Hiring Intelligence™",
-  "Conversation Intelligence™",
-  "Candidate Relationships™",
-  "Human + AI Hiring™",
-  "Hiring Outcomes™",
+  "WhatsApp conversations",
+  "AI voice follow-ups",
+  "Timed follow-ups",
+  "Reply tracking",
+  "Recruiter review",
 ] as const;
 
 export const VELOCITY_SUPPORTS = [
@@ -167,11 +167,11 @@ export const STACK_TODAY = [
 ] as const;
 
 export const STACK_TOMORROW = [
-  "Real Time Hiring Intelligence™",
-  "Conversation Intelligence™",
-  "Human + AI Hiring™",
-  "Hiring Outcomes™",
-  "AI Hiring Infrastructure™",
+  "WhatsApp conversations",
+  "AI voice follow-ups",
+  "Timed follow-ups",
+  "Reply tracking",
+  "AI hiring infrastructure",
 ] as const;
 
 export const FUTURE_NOT = [
@@ -181,171 +181,111 @@ export const FUTURE_NOT = [
 ] as const;
 
 export const FUTURE_YES = [
-  "Real Time Hiring Intelligence™",
-  "Conversation Intelligence™",
-  "Human + AI Hiring™",
-  "Better Hiring Outcomes™",
+  "WhatsApp conversations",
+  "AI voice follow-ups",
+  "Reply tracking",
+  "Recruiter review",
 ] as const;
 
 export const WHATSAPP_RECRUITING_FAQS = [
   {
-    question: "What is Real Time Hiring Intelligence™?",
+    question: "What is WhatsApp recruiting with AI voice follow-ups?",
     answer:
-      "It is how organizations continuously understand candidate intent, conversation readiness, priorities, experiences, momentum, and outcomes — so hiring happens in real time, not after days of waiting.",
+      "Huntlo engages candidates on WhatsApp, then uses AI voice call handoffs, timed follow-ups and reply tracking so candidates do not drop off.",
   },
   {
     question: "How is Huntlo different from WhatsApp recruiting platforms?",
     answer:
-      "WhatsApp recruiting platforms optimize automation, bulk messaging, and campaigns. Real-Time Hiring Intelligence™ optimizes hiring momentum and meaningful conversations at the right moment.",
+      "Bulk WhatsApp tools send templates and campaigns. Huntlo tracks replies and can hand a conversation to an AI voice follow-up when a candidate needs a call.",
   },
   {
-    question: "Can Huntlo maintain hiring momentum?",
+    question: "Can Huntlo follow up when a candidate goes quiet?",
     answer:
-      "Yes. Modern organizations lose talent when hiring momentum breaks between conversations. Real-Time Hiring Intelligence™ keeps momentum continuous.",
+      "Yes. Timed WhatsApp follow-ups and AI voice calls can check interest and confirm the next step, with replies tracked for the recruiter.",
   },
   {
     question: "Does Huntlo support enterprise hiring?",
     answer:
-      "Yes. Built for high-velocity hiring across enterprise, GCC, technical, volume, and global hiring teams.",
+      "Yes. Teams can use WhatsApp conversations and voice follow-ups across enterprise, GCC, technical, volume and global hiring.",
   },
   {
     question: "Can Huntlo improve candidate response rates?",
     answer:
-      "Better responses come from immediate, contextual, conversational experiences — not more reminders. Real time engagement creates meaningful conversations.",
+      "WhatsApp messages plus a voice follow-up give candidates another way to reply. Recruiters review the replies before the next step.",
   },
   {
     question: "Can Huntlo support global hiring teams?",
     answer:
-      "Yes. Supports global hiring, GCC hiring, multi-channel conversations, and Human + AI Hiring.",
+      "Yes. WhatsApp conversations and voice follow-ups can support global hiring, GCC hiring and multi-channel outreach.",
   },
   {
-    question: "What is Human + AI Hiring™?",
+    question: "What is Human + AI Hiring?",
     answer:
-      "Human + AI Hiring™ is how people and AI continuously collaborate so conversations happen at the right moment — without replacing recruiters.",
+      "AI agents handle WhatsApp follow-ups and voice handoffs. Recruiters review replies and decide who moves forward.",
   },
   {
     question: "Is this WhatsApp automation software?",
     answer:
-      "No. This page sells Real-Time Hiring Intelligence™ — not WhatsApp automation, bulk messaging, campaigns, or follow-up tools.",
+      "Huntlo uses WhatsApp for candidate conversations, then adds voice follow-ups, timed follow-ups and reply tracking. Recruiters still approve next steps.",
   },
   {
-    question: "Why do modern organizations lose talent?",
+    question: "Why do candidates drop off between messages?",
     answer:
-      "Not because they lack messaging platforms — because hiring momentum breaks between conversations.",
+      "A candidate may miss a WhatsApp message. A timed follow-up or voice call can check whether they are still interested.",
   },
   {
-    question: "What do exceptional candidates expect?",
+    question: "How does a voice handoff work?",
     answer:
-      "Hiring experiences that are immediate, contextual, conversational, and meaningful.",
+      "When a WhatsApp conversation needs a call, Huntlo can place an AI voice follow-up and keep the reply with the candidate record.",
   },
   {
-    question: "What does traditional recruiting look like vs modern hiring?",
+    question: "How does this relate to email outreach?",
     answer:
-      "Traditional recruiting is applied → waiting → email → waiting → interview → waiting → offer. Modern hiring is intent → conversation → momentum → real-time engagement → confidence → outcomes.",
+      "Email outreach covers email-led conversations. WhatsApp recruiting covers WhatsApp threads plus AI voice follow-ups.",
   },
   {
-    question: "What question will future organizations ask?",
+    question: "How does this relate to follow-up automation?",
     answer:
-      "Not “Which message should we send?” — “Which conversations should happen right now?”",
+      "Follow-up automation covers voice, WhatsApp and email follow-ups. WhatsApp recruiting focuses on WhatsApp conversations with voice handoffs.",
   },
   {
-    question: "Why shouldn't organizations optimize messaging channels?",
+    question: "How does this relate to candidate engagement?",
     answer:
-      "Because real-time hiring creates better outcomes. Organizations should optimize hiring momentum — not channels alone.",
+      "Candidate engagement covers ongoing conversations. WhatsApp recruiting uses WhatsApp replies and voice follow-ups to keep those conversations moving.",
   },
   {
-    question: "Why Huntlo instead of traditional platforms?",
+    question: "How does this relate to agentic hiring?",
     answer:
-      "Traditional platforms provide WhatsApp automation, campaigns, templates, messaging, and more software. Huntlo provides Real Time Hiring Intelligence™, Conversation Intelligence™, Candidate Relationships™, Human + AI Hiring™, and Hiring Outcomes™.",
+      "Agentic hiring uses AI agents for coordination. On WhatsApp, agents can send follow-ups and place voice calls while recruiters approve the next step.",
   },
   {
-    question: "How does this relate to Intent Driven Outreach / email-outreach?",
+    question: "Can volume and technical hiring use WhatsApp recruiting?",
     answer:
-      "/email-outreach owns Intent Driven Outreach™ for email-led conversations. /whatsapp-recruiting owns Real-Time Hiring Intelligence™ for real-time hiring momentum.",
+      "Yes. Volume and technical hiring teams can use WhatsApp conversations, timed follow-ups and voice handoffs.",
   },
   {
-    question: "How does this relate to Conversation Intelligence / outreach-engine?",
+    question: "Can WhatsApp recruiting support GCC hiring?",
     answer:
-      "/outreach-engine owns Conversation Intelligence™ broadly. This page deepens real-time conversation velocity and hiring momentum.",
+      "Yes. GCC, global and enterprise hiring teams can use WhatsApp conversations and multi-channel follow-ups.",
   },
   {
-    question: "How does this relate to Hiring Momentum / follow-up automation?",
+    question: "Does AI replace recruiters on WhatsApp?",
     answer:
-      "Hiring Momentum keeps engagement continuous. Real-Time Hiring Intelligence™ ensures conversations begin and continue without waiting days.",
+      "No. Agents send follow-ups and place voice calls. Recruiters review replies and decide who moves forward.",
   },
   {
-    question: "How does this relate to Candidate Engagement?",
+    question: "Can multi-channel conversations work with WhatsApp recruiting?",
     answer:
-      "Candidate Relationship Intelligence™ deepens relationships. Real-Time Hiring Intelligence™ keeps those relationships moving in minutes, not days.",
+      "Yes. A candidate can be reached on WhatsApp, then followed up by AI voice call when a conversation needs a call.",
   },
   {
-    question: "How does this relate to Agentic Hiring?",
+    question: "What languages can voice follow-ups use?",
     answer:
-      "Agentic Hiring™ is Human + AI Hiring. Real-Time Hiring Intelligence™ is how AI and people keep conversations happening at the right moment.",
-  },
-  {
-    question: "Does this page show WhatsApp screenshots or messaging dashboards?",
-    answer:
-      "No. This page strictly avoids WhatsApp screenshots, messaging dashboards, campaign reports, and recruiter interfaces.",
-  },
-  {
-    question: "Can volume and technical hiring use Real-Time Hiring Intelligence?",
-    answer:
-      "Yes. Built for high-velocity hiring including volume hiring and technical hiring.",
-  },
-  {
-    question: "What does “real time hiring is becoming infrastructure” mean?",
-    answer:
-      "Today stacks WhatsApp automation, bulk messaging, and recruitment processes. Tomorrow stacks Real Time Hiring Intelligence™, Conversation Intelligence™, Human + AI Hiring™, outcomes, and AI Hiring Infrastructure™.",
-  },
-  {
-    question: "Candidate relationships scale better hiring — how?",
-    answer:
-      "Exceptional organizations continuously improve velocity, productivity, momentum, experiences, outcomes, and confidence — beginning with Real Time Hiring Intelligence™.",
-  },
-  {
-    question: "Great hiring doesn't happen through messaging platforms — what does?",
-    answer:
-      "Meaningful conversations at the right moment — optimized through Real Time Hiring Intelligence™, Conversation Intelligence™, Human + AI Hiring™, and better outcomes.",
+      "Voice follow-ups can run in Hindi, English and regional languages.",
   },
   {
     question: "How do I get started?",
     answer:
-      "Book an enterprise demo, explore Real Time Hiring™, see Huntlo in action, or continue into Agentic Hiring™.",
-  },
-  {
-    question: "What should visitors believe after this page?",
-    answer:
-      "That great hiring happens in real time — and Huntlo owns Real-Time Hiring Intelligence™ for Human + AI Hiring.",
-  },
-  {
-    question: "Can Real-Time Hiring Intelligence support GCC hiring?",
-    answer:
-      "Yes. Supports GCC hiring, global hiring, enterprise hiring, and multi-channel conversations.",
-  },
-  {
-    question: "Hiring momentum happens in minutes — what does that mean?",
-    answer:
-      "Modern hiring doesn't wait days between steps. Intent, conversation, momentum, engagement, confidence, and outcomes stay intelligently connected.",
-  },
-  {
-    question: "Everything continuously moving — what does that mean?",
-    answer:
-      "Candidate conversations never stop moving — from intent through real-time engagement to hiring outcomes.",
-  },
-  {
-    question: "Welcome to the future of real time hiring — what does that mean?",
-    answer:
-      "Organizations stop optimizing messaging campaigns and WhatsApp automation — and start continuously improving Real Time Hiring Intelligence™.",
-  },
-  {
-    question: "Does AI replace recruiters in real-time hiring?",
-    answer:
-      "No. Human + AI Hiring™ is built around recruiters — amplifying when conversations should happen right now.",
-  },
-  {
-    question: "Can multi-channel conversations work with Real-Time Hiring Intelligence?",
-    answer:
-      "Yes. High-velocity hiring supports multi-channel conversations — everything intelligently connected.",
+      "Book a demo to see WhatsApp conversations, voice follow-ups and reply tracking, or create an account to get started.",
   },
 ] as const;

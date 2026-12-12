@@ -184,6 +184,7 @@ export const GOVERNANCE_PRINCIPLES = [
 ] as const;
 
 export const INTEGRATION_INTERNAL_LINKS = [
+  { label: "Integrations", href: "/integrations" },
   {
     label: "AI Recruiting Workflow Orchestration",
     href: "/us/ai-recruiting-workflow-orchestration",

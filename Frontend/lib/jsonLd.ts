@@ -407,8 +407,12 @@ export type ArticleGraphInput = {
   description: string;
   /** Named Person author for rich results; defaults to Organization "Huntlo". */
   authorName?: string;
+  /** Named Person reviewer for E-E-A-T (optional). */
+  reviewerName?: string;
   /** ISO-8601 date (YYYY-MM-DD). */
   datePublished?: string;
+  /** ISO-8601 date (YYYY-MM-DD). */
+  dateModified?: string;
   definedTerm?: { name: string; description: string };
   breadcrumbs: { name: string; item: string }[];
 };
@@ -420,7 +424,9 @@ export function articleGraphJsonLd({
   headline,
   description,
   authorName,
+  reviewerName,
   datePublished,
+  dateModified,
   definedTerm,
   breadcrumbs,
 }: ArticleGraphInput) {
@@ -436,9 +442,13 @@ export function articleGraphJsonLd({
         author: authorName
           ? { "@type": "Person", name: authorName }
           : { "@type": "Organization", name: "Huntlo" },
+        ...(reviewerName
+          ? { reviewedBy: { "@type": "Person", name: reviewerName } }
+          : {}),
         publisher: { "@id": "https://www.huntlo.ai/#organization" },
         mainEntityOfPage: url,
         ...(datePublished ? { datePublished } : {}),
+        ...(dateModified ? { dateModified } : {}),
       },
       ...(definedTerm
         ? [
@@ -1393,14 +1403,16 @@ const INTEGRATION_LIST_ITEMS: MarketingJsonLdItem[] = [
 ];
 
 const RECRUITING_AGENT_LIST_ITEMS: MarketingJsonLdItem[] = [
+  { name: "AI Recruiting Agent", url: `${MARKETING_SITE_ORIGIN}/ai-recruiting-agent` },
+  { name: "AI Screening Agent", url: `${MARKETING_SITE_ORIGIN}/ai-screening-agent` },
+  { name: "AI Interview Agent", url: `${MARKETING_SITE_ORIGIN}/ai-interview-agent` },
+  { name: "AI Scheduling Agent", url: `${MARKETING_SITE_ORIGIN}/ai-scheduling-agent` },
+  { name: "AI Sourcing Agent", url: `${MARKETING_SITE_ORIGIN}/ai-sourcing-agent` },
+  { name: "AI Outreach Agent", url: `${MARKETING_SITE_ORIGIN}/ai-outreach-agent` },
   { name: "AI Voice Recruiter", url: `${MARKETING_SITE_ORIGIN}/ai-voice-recruiter` },
   { name: "Voice AI Infrastructure", url: `${MARKETING_SITE_ORIGIN}/platform/voice-ai` },
-  { name: "AI Recruiting Agent", url: `${MARKETING_SITE_ORIGIN}/ai-recruiting-agent` },
-  { name: "AI Hiring Infrastructure", url: `${MARKETING_SITE_ORIGIN}/ai-hiring-infrastructure` },
   { name: "Agentic Hiring", url: `${MARKETING_SITE_ORIGIN}/agentic-hiring` },
   { name: "Agentic AI Platform", url: `${MARKETING_SITE_ORIGIN}/agentic-ai-platform` },
-  { name: "Security", url: `${MARKETING_SITE_ORIGIN}/security` },
-  { name: "Integrations", url: `${MARKETING_SITE_ORIGIN}/integrations` },
 ];
 
 const INTEGRATIONS_TITLE =

@@ -21,6 +21,27 @@ import {
 } from "@/lib/jsonLd";
 import { absoluteUrl, buildPageMetadata, OG_IMAGES } from "@/lib/siteMetadata";
 import { SOLUTION_PAGE_SLUGS } from "@/lib/solutionPages";
+import {
+  SOLUTIONS_BPO_RECRUITMENT_JSON_LD,
+  SOLUTIONS_CAMPUS_RECRUITMENT_JSON_LD,
+  SOLUTIONS_EXECUTIVE_SEARCH_JSON_LD,
+  SOLUTIONS_HEALTHCARE_RECRUITMENT_JSON_LD,
+  SOLUTIONS_IT_STAFFING_JSON_LD,
+  SOLUTIONS_MANUFACTURING_RECRUITMENT_JSON_LD,
+  SOLUTIONS_RPO_JSON_LD,
+} from "@/lib/voiceAiAuditJsonLd";
+
+const AUDIT_JSON_LD_BY_SLUG: Record<string, Record<string, unknown>> = {
+  rpo: SOLUTIONS_RPO_JSON_LD as unknown as Record<string, unknown>,
+  "executive-search": SOLUTIONS_EXECUTIVE_SEARCH_JSON_LD as unknown as Record<string, unknown>,
+  "it-staffing": SOLUTIONS_IT_STAFFING_JSON_LD as unknown as Record<string, unknown>,
+  "healthcare-recruitment":
+    SOLUTIONS_HEALTHCARE_RECRUITMENT_JSON_LD as unknown as Record<string, unknown>,
+  "manufacturing-recruitment":
+    SOLUTIONS_MANUFACTURING_RECRUITMENT_JSON_LD as unknown as Record<string, unknown>,
+  "bpo-recruitment": SOLUTIONS_BPO_RECRUITMENT_JSON_LD as unknown as Record<string, unknown>,
+  "campus-recruitment": SOLUTIONS_CAMPUS_RECRUITMENT_JSON_LD as unknown as Record<string, unknown>,
+};
 
 type PageProps = {
   params: Promise<{ slug: string }>;
@@ -53,10 +74,10 @@ const INDUSTRY_OG_BY_SLUG: Record<string, string> = {
 
 const INDUSTRY_OG_ALT_BY_SLUG: Record<string, string> = {
   rpo: "AI Platform for RPO Providers — Huntlo",
-  "executive-search": "AI Support for Executive Search Firms — Huntlo",
-  "it-staffing": "AI Voice Screening for IT Staffing — Huntlo",
-  "healthcare-recruitment": "AI Voice Hiring for Healthcare Recruitment — Huntlo",
-  "manufacturing-recruitment": "AI Voice Hiring for Manufacturing Recruitment — Huntlo",
+  "executive-search": "AI Platform for Executive Search Firms — Huntlo",
+  "it-staffing": "AI Platform for IT Staffing Agencies — Huntlo",
+  "healthcare-recruitment": "AI Healthcare Recruitment Software — Huntlo",
+  "manufacturing-recruitment": "AI Manufacturing Recruitment Software — Huntlo",
   "bpo-recruitment": "AI BPO Recruitment Software for Volume Hiring — Huntlo",
   "campus-recruitment": "AI Campus Recruitment Software — Huntlo",
   "global-capability-centers": "AI Hiring for Global Capability Centers — Huntlo",
@@ -94,6 +115,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     ogImage: industryOgImage,
     ogImageAlt: INDUSTRY_OG_ALT_BY_SLUG[slug] ?? page.seo.title,
     path: solutionPath(page.slug),
+    canonical: page.seo.canonical,
   });
 }
 
@@ -116,35 +138,39 @@ export default async function SolutionPage({ params }: PageProps) {
 
   const schemaName = schemaDisplayName(page.seo.title);
   const serviceType = INDUSTRY_SERVICE_TYPE_BY_SLUG[slug];
+  const auditJsonLd = AUDIT_JSON_LD_BY_SLUG[slug];
+  const faqLd = faqPageJsonLd(page.faqs);
 
-  const jsonLdData = VOICE_SERVICE_INDUSTRY_SLUGS.has(slug) && serviceType
-    ? [
-        voiceServiceGraphJsonLd({
-          pageId: `${pageUrl}#webpage`,
-          url: pageUrl,
-          name: schemaName,
-          description: page.seo.description,
-          serviceType,
-          breadcrumbs: [
-            { name: "Home", item: absoluteUrl("/") },
-            { name: "Solutions", item: absoluteUrl("/solutions/ai-hiring-agents") },
-            { name: schemaName, item: pageUrl },
-          ],
-        }),
-        faqPageJsonLd(page.faqs),
-      ]
-    : [
-        webPageJsonLd({
-          name: schemaName,
-          description: page.seo.description,
-          url: path,
-          primaryImageOfPage: OG_IMAGES.solutions,
-          aboutName: page.name,
-          mainEntityName: `Huntlo ${page.name}`,
-        }),
-        breadcrumbJsonLd(breadcrumbTrail),
-        faqPageJsonLd(page.faqs),
-      ];
+  const jsonLdData = auditJsonLd
+    ? [auditJsonLd, faqLd]
+    : VOICE_SERVICE_INDUSTRY_SLUGS.has(slug) && serviceType
+      ? [
+          voiceServiceGraphJsonLd({
+            pageId: `${pageUrl}#webpage`,
+            url: pageUrl,
+            name: schemaName,
+            description: page.seo.description,
+            serviceType,
+            breadcrumbs: [
+              { name: "Home", item: absoluteUrl("/") },
+              { name: "Solutions", item: absoluteUrl("/solutions/ai-hiring-agents") },
+              { name: schemaName, item: pageUrl },
+            ],
+          }),
+          faqLd,
+        ]
+      : [
+          webPageJsonLd({
+            name: schemaName,
+            description: page.seo.description,
+            url: path,
+            primaryImageOfPage: OG_IMAGES.solutions,
+            aboutName: page.name,
+            mainEntityName: `Huntlo ${page.name}`,
+          }),
+          breadcrumbJsonLd(breadcrumbTrail),
+          faqLd,
+        ];
 
   return (
     <>

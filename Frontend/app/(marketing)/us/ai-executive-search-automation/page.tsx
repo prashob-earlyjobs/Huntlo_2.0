@@ -4,37 +4,19 @@ import { AiExecutiveSearchAutomationPage } from "@/components/landing/ai-executi
 import { JsonLd } from "@/components/seo/JsonLd";
 import {
   AI_EXECUTIVE_SEARCH_AUTOMATION_FAQS,
-  AI_EXECUTIVE_SEARCH_AUTOMATION_PATH,
-  AI_EXECUTIVE_SEARCH_AUTOMATION_SEO,
   aiExecutiveSearchAutomationMetadata,
 } from "@/lib/aiExecutiveSearchAutomation";
-import { faqPageJsonLd, schemaDisplayName, voiceServiceGraphJsonLd } from "@/lib/jsonLd";
-import { absoluteUrl } from "@/lib/siteMetadata";
+import { faqPageJsonLd } from "@/lib/jsonLd";
+import { US_AI_EXECUTIVE_SEARCH_AUTOMATION_JSON_LD } from "@/lib/voiceAiAuditJsonLd";
 
 export const metadata: Metadata = aiExecutiveSearchAutomationMetadata();
 
-const schemaName = schemaDisplayName(AI_EXECUTIVE_SEARCH_AUTOMATION_SEO.title);
-
 export default function AiExecutiveSearchAutomationRoutePage() {
-  const pageUrl = absoluteUrl(AI_EXECUTIVE_SEARCH_AUTOMATION_PATH);
-
   return (
     <>
       <JsonLd
         data={[
-          voiceServiceGraphJsonLd({
-            pageId: `${pageUrl}#webpage`,
-            url: pageUrl,
-            name: schemaName,
-            description: AI_EXECUTIVE_SEARCH_AUTOMATION_SEO.description,
-            serviceType: "executive search automation",
-            areaServed: "United States",
-            breadcrumbs: [
-              { name: "Home", item: absoluteUrl("/") },
-              { name: "United States", item: absoluteUrl("/") },
-              { name: schemaName, item: pageUrl },
-            ],
-          }),
+          US_AI_EXECUTIVE_SEARCH_AUTOMATION_JSON_LD as unknown as Record<string, unknown>,
           faqPageJsonLd([...AI_EXECUTIVE_SEARCH_AUTOMATION_FAQS]),
         ]}
       />

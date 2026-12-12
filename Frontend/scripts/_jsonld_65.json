@@ -1,0 +1,59 @@
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebPage",
+   "@id": "https://www.huntlo.ai/capabilities/ai-talent-pool-management#webpage",
+   "url": "https://www.huntlo.ai/capabilities/ai-talent-pool-management",
+   "name": "AI Talent Pool Management",
+   "description": "Organise saved candidates into reusable pools by role, skills and status, and refresh availability with AI voice check-ins before you search again.",
+   "isPartOf": {
+    "@id": "https://www.huntlo.ai/#website"
+   },
+   "publisher": {
+    "@id": "https://www.huntlo.ai/#organization"
+   }
+  },
+  {
+   "@type": "SoftwareApplication",
+   "name": "AI Talent Pool Management",
+   "applicationCategory": "BusinessApplication",
+   "operatingSystem": "Web",
+   "description": "Organise saved candidates into reusable pools by role, skills and status, and refresh availability with AI voice check-ins before you search again.",
+   "url": "https://www.huntlo.ai/capabilities/ai-talent-pool-management",
+   "publisher": {
+    "@id": "https://www.huntlo.ai/#organization"
+   },
+   "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD",
+    "description": "7-day free trial",
+    "url": "https://www.huntlo.ai/pricing"
+   }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://www.huntlo.ai/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Capabilities",
+     "item": "https://www.huntlo.ai/capabilities"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "AI Talent Pool Management",
+     "item": "https://www.huntlo.ai/capabilities/ai-talent-pool-management"
+    }
+   ]
+  }
+ ]
+}

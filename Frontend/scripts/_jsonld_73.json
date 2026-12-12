@@ -1,0 +1,57 @@
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebPage",
+   "@id": "https://www.huntlo.ai/tools/recruitment-automation-roi-calculator#webpage",
+   "url": "https://www.huntlo.ai/tools/recruitment-automation-roi-calculator",
+   "name": "Recruitment Automation ROI Calculator",
+   "description": "Estimate hours saved, recruiter time value, ROI and payback from recruitment automation and AI screening calls using your own numbers.",
+   "isPartOf": {
+    "@id": "https://www.huntlo.ai/#website"
+   },
+   "publisher": {
+    "@id": "https://www.huntlo.ai/#organization"
+   }
+  },
+  {
+   "@type": "WebApplication",
+   "name": "Recruitment Automation ROI Calculator",
+   "applicationCategory": "BusinessApplication",
+   "operatingSystem": "Web",
+   "url": "https://www.huntlo.ai/tools/recruitment-automation-roi-calculator",
+   "description": "Estimate hours saved, recruiter time value, ROI and payback from recruitment automation and AI screening calls using your own numbers.",
+   "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+   },
+   "publisher": {
+    "@id": "https://www.huntlo.ai/#organization"
+   }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://www.huntlo.ai/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Tools",
+     "item": "https://www.huntlo.ai/tools"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "Recruitment Automation ROI Calculator",
+     "item": "https://www.huntlo.ai/tools/recruitment-automation-roi-calculator"
+    }
+   ]
+  }
+ ]
+}

@@ -30,16 +30,16 @@ export function WhatsappRecruitingHero({ reduceMotion }: WhatsappRecruitingHeroP
             WhatsApp Recruiting
           </p>
           <h1 className="mt-5 max-w-xl text-[2rem] font-bold leading-[1.1] tracking-tight sm:text-[2.45rem] md:text-[3.1rem] lg:text-[3.3rem]">
-            WhatsApp Recruiting with
-            <span className="mt-2 block text-white/75">AI Voice Follow-ups</span>
+            WhatsApp Recruiting Automation
+            <span className="mt-2 block text-white/75">for India</span>
           </h1>
           <p className="mt-6 max-w-xl text-base leading-relaxed text-white/70 md:text-lg">
-            Engage candidates on WhatsApp with AI voice call handoffs, timed follow-ups and reply
-            tracking so no candidate drops off.
+            Screen, schedule and follow up with candidates on WhatsApp, and switch to an AI voice
+            call when they don&apos;t reply. Built for high-volume hiring in India.
           </p>
           <p className="mt-4 max-w-xl text-base leading-relaxed text-white/70 md:text-lg">
-            When chats stall, voice agents continue in Hindi, English and regional languages —
-            transcripts sync to your ATS while recruiters stay in charge of every handoff.
+            Voice handoffs continue in Hindi, English and regional languages — transcripts sync to
+            your ATS while recruiters stay in charge of every handoff.
           </p>
 
           <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:flex-wrap">

@@ -3,9 +3,9 @@ import { buildPageMetadata, OG_IMAGES } from "@/lib/siteMetadata";
 export const AI_RECRUITING_AGENTS_PATH = "/us/ai-recruiting-agents";
 
 export const AI_RECRUITING_AGENTS_SEO = {
-  title: "AI Recruiting Agents with Voice Agents | Huntlo",
+  title: "AI Recruiting Agents for US Talent Teams | Huntlo",
   description:
-    "US hiring teams can deploy Huntlo AI recruiting agents that screen and follow up by voice, with recruiters approving every step.",
+    "AI recruiting agents that screen by phone, schedule, follow up and update your ATS, so US talent teams hire faster with recruiters approving each step.",
 } as const;
 
 export function aiRecruitingAgentsMetadata() {
@@ -13,7 +13,7 @@ export function aiRecruitingAgentsMetadata() {
     title: AI_RECRUITING_AGENTS_SEO.title,
     description: AI_RECRUITING_AGENTS_SEO.description,
     ogImage: OG_IMAGES.usAiRecruitingAgents,
-    ogImageAlt: "AI Recruiting Agents with Voice Agents — Huntlo",
+    ogImageAlt: "AI Recruiting Agents for US Talent Teams — Huntlo",
     path: AI_RECRUITING_AGENTS_PATH,
   });
 }
@@ -83,6 +83,8 @@ export const INTERNAL_LINKS = [
   { label: "Agentic AI Recruiting Software", href: "/us/agentic-ai-recruiting-software" },
   { label: "AI Recruiting Workflow Orchestration", href: "/us/ai-recruiting-workflow-orchestration" },
   { label: "AI Candidate Re-Engagement", href: "/us/ai-candidate-re-engagement" },
+  { label: "AI Contract Staffing Automation", href: "/us/ai-contract-staffing-automation" },
+  { label: "Recruitment Agency Automation", href: "/us/recruitment-agency-automation" },
 ] as const;
 
 export const AI_RECRUITING_AGENTS_FAQS = [

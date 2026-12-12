@@ -3,9 +3,9 @@ import { buildPageMetadata, OG_IMAGES } from "@/lib/siteMetadata";
 export const EMAIL_OUTREACH_PATH = "/email-outreach";
 
 export const EMAIL_OUTREACH_SEO = {
-  title: "Email Outreach That Escalates to Voice | Huntlo",
+  title: "Recruiting Email Outreach Automation | Huntlo",
   description:
-    "Send email sequences that automatically escalate to AI voice calls when candidates don’t reply, so no one falls through.",
+    "Send personalised recruiting email sequences that follow up on their own, track replies and escalate interested candidates to an AI voice call or recruiter.",
 } as const;
 
 export function emailOutreachMetadata() {
@@ -13,7 +13,7 @@ export function emailOutreachMetadata() {
     title: EMAIL_OUTREACH_SEO.title,
     description: EMAIL_OUTREACH_SEO.description,
     ogImage: OG_IMAGES.emailOutreach,
-    ogImageAlt: "Email Outreach That Escalates to Voice — Huntlo",
+    ogImageAlt: "Recruiting Email Outreach Automation — Huntlo",
     path: EMAIL_OUTREACH_PATH,
   });
 }

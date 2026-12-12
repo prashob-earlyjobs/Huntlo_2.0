@@ -135,7 +135,7 @@ export function AiInterviewAgentSystems({ reduceMotion }: AiInterviewAgentSystem
             Infrastructure shift
           </p>
           <h2 className="mt-4 text-[1.5rem] font-bold leading-tight tracking-tight text-[#141b2b] md:text-[1.85rem]">
-            Interview intelligence is becoming infrastructure.
+            Interview scheduling, reminders and feedback stay on one candidate record.
           </h2>
           <p className="mt-4 text-base leading-relaxed text-[#434654]">
             Modern organizations won&apos;t ask which interview software to use. They&apos;ll ask
@@ -156,7 +156,7 @@ export function AiInterviewAgentSystems({ reduceMotion }: AiInterviewAgentSystem
               href="/interview-scheduling"
               className="text-sm font-semibold text-[#0050cb] underline-offset-4 hover:underline"
             >
-              Scheduling Intelligence
+              Interview scheduling
             </Link>
             <span className="text-[#c3c6d6]" aria-hidden>
               ·

@@ -33,12 +33,16 @@ export function AiRecruitingAutomationHealthcareStaffingHero({
             AI Recruiting Automation for Healthcare Staffing
           </h1>
           <p className="mt-6 max-w-xl text-base leading-relaxed text-[#434654] md:text-lg">
-            A healthcare staffing team receives a new requirement. The
-            organization needs qualified professionals, and the timeline is
-            important. Recruiters begin reviewing candidates, contacting
-            relevant professionals and coordinating the next stages of the
-            process. But healthcare staffing involves more than candidate
-            interest.
+            AI voice agents call nurses and allied health candidates, check
+            licences, shifts and availability, then schedule interviews for your
+            staffing team. See the broader{" "}
+            <Link
+              href="/solutions/healthcare-recruitment"
+              className="font-semibold text-[#0050cb] underline-offset-2 hover:underline"
+            >
+              healthcare recruitment solutions
+            </Link>{" "}
+            page for industry coverage.
           </p>
           <p className="mt-4 max-w-xl text-base leading-relaxed text-[#434654] md:text-lg">
             Role requirements may include professional credentials, relevant

@@ -245,6 +245,36 @@ export const AI_VOICE_RELATED = [
     label: "AI Voice Candidate Screening for India",
     note: "Screen thousands of applicants by AI phone call in Hindi, English and regional languages: fit, availability and pay checks with transcripts and scores.",
   },
+  {
+    href: "/in/ai-voice-interview-reminder-calls",
+    label: "AI Interview Reminder Calls",
+    note: "Confirm attendance and flag interview drop-offs",
+  },
+  {
+    href: "/in/ai-voice-security-facility-staffing",
+    label: "Security & Facility Staffing",
+    note: "Voice screens for shifts, location and experience",
+  },
+  {
+    href: "/in/ai-voice-campus-fresher-hiring",
+    label: "Campus & Fresher Hiring",
+    note: "Voice screens for students and freshers",
+  },
+  {
+    href: "/talent-operations",
+    label: "Talent Operations Automation",
+    note: "Screening, scheduling and follow-up calls for HR teams",
+  },
+  {
+    href: "/us/ai-contract-staffing-automation",
+    label: "US Contract Staffing Automation",
+    note: "Availability checks and follow-up for contract roles",
+  },
+  {
+    href: "/us/recruitment-agency-automation",
+    label: "US Recruitment Agency Automation",
+    note: "Screening and follow-up across client mandates",
+  },
   { href: "/ai-voice-screening-high-volume-hiring", label: "AI Voice Screening for High Volume", note: "Volume-focused screening" },
   { href: "/bulk-ai-calling-recruitment", label: "Bulk AI Calling for Recruitment", note: "Mass outreach campaigns" },
   { href: "/compare/bolna", label: "Bolna vs Huntlo", note: "Voice toolkit vs hiring system" },

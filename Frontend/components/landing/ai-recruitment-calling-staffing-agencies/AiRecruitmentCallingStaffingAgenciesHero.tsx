@@ -32,12 +32,11 @@ export function AiRecruitmentCallingStaffingAgenciesHero({
             AI recruitment calling · Staffing agencies · India
           </p>
           <h1 className="mt-5 max-w-xl text-[2rem] font-bold leading-[1.12] tracking-tight text-[#141b2b] sm:text-[2.35rem] md:text-[2.9rem]">
-            AI recruitment calling system for India
+            AI Recruitment Calling for Staffing Agencies
           </h1>
           <p className="mt-6 max-w-xl text-base leading-relaxed text-[#5b6478] md:text-lg">
-            Run high-volume recruitment calls with AI voice agents in Hindi, English and
-            regional languages. Transcripts and recruiter review are built in before
-            consultants take the next step.
+            Let AI make the first call: screen candidates for every client requirement,
+            confirm interest and availability, and pass ready profiles to recruiters.
           </p>
           <p className="mt-4 max-w-xl text-base leading-relaxed text-[#5b6478] md:text-lg">
             Built on{" "}

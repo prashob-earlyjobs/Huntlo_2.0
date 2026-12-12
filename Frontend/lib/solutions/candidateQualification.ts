@@ -6,9 +6,9 @@ import { V2_HOME_PATH } from "@/lib/v2Nav";
 export const CANDIDATE_QUALIFICATION_PATH = "/solutions/candidate-qualification";
 
 export const CANDIDATE_QUALIFICATION_SEO = {
-  title: "AI Candidate Qualification with Voice Screening | Huntlo",
+  title: "AI Candidate Qualification by Voice | Huntlo",
   description:
-    "Qualify candidates faster with AI voice calls that check skills, availability and fit, then shortlist with scores and transcripts.",
+    "Qualify candidates through AI voice conversations: capture job fit, availability, pay expectations and readiness with structured outcomes.",
 } as const;
 
 export const CANDIDATE_QUALIFICATION: PlatformModuleConfig = {
@@ -21,7 +21,7 @@ export const CANDIDATE_QUALIFICATION: PlatformModuleConfig = {
     { name: "Candidate Qualification", href: CANDIDATE_QUALIFICATION_PATH },
   ],
   eyebrow: "Huntlo · AI Candidate Qualification",
-  h1: "AI Candidate Qualification with Voice Screening",
+  h1: "AI Candidate Qualification by Voice",
   heroBody:
     "Qualify candidates faster with AI voice calls in Hindi, English and regional languages that check skills, availability and role fit — then deliver scores and transcripts so recruiters stay in charge. Huntlo's voice agents run structured screening conversations, capture responses against your criteria and shortlist ready candidates for recruiter review before anyone dials again.",
   heroPills: [

@@ -5,9 +5,9 @@ import { V2_HOME_PATH } from "@/lib/v2Nav";
 export const CANDIDATE_SOURCING_PATH = "/solutions/candidate-sourcing";
 
 export const CANDIDATE_SOURCING_SEO = {
-  title: "AI Candidate Sourcing with Voice Outreach | Huntlo",
+  title: "AI Candidate Sourcing Platform | Huntlo",
   description:
-    "Source candidates across platforms and immediately trigger AI voice or WhatsApp outreach so interest is confirmed before a recruiter steps in.",
+    "Discover relevant profiles, build shortlists and connect candidate sourcing to engagement with Huntlo.",
 } as const;
 
 export const CANDIDATE_SOURCING: PlatformModuleConfig = {
@@ -20,7 +20,7 @@ export const CANDIDATE_SOURCING: PlatformModuleConfig = {
     { name: "Candidate Sourcing", href: CANDIDATE_SOURCING_PATH },
   ],
   eyebrow: "Huntlo · Candidate Sourcing",
-  h1: "AI Candidate Sourcing with Voice Outreach",
+  h1: "AI Candidate Sourcing Platform",
   heroBody:
     "Source candidates across platforms and immediately trigger AI voice or WhatsApp outreach in Hindi, English and regional languages — so interest is confirmed before a recruiter steps in. Huntlo helps teams move from role requirements to discovery, shortlists and voice-first engagement, with transcripts and response status ready for recruiter review when it is time to call.",
   heroPills: [
@@ -95,9 +95,9 @@ export const CANDIDATE_SOURCING: PlatformModuleConfig = {
         "Search should lead somewhere. Huntlo AI Sourcing helps teams move from role requirements to candidate discovery, focused shortlists and meaningful outreach.",
     },
     {
-      question: "Does the website include a live voice demo?",
+      question: "How does candidate sourcing start a voice conversation?",
       answer:
-        "No. The website shows visual workflows and offers a way to request a product demonstration.",
+        "Huntlo sources candidates across platforms and can trigger AI voice or WhatsApp outreach so interest is confirmed before a recruiter steps in.",
     },
     {
       question: "Can this replace a human recruiter or HR team?",
@@ -129,7 +129,8 @@ export function candidateSourcingMetadata() {
     path: CANDIDATE_SOURCING_PATH,
     ogImage: OG_IMAGES.solutionsCandidateSourcing,
     ogImageAlt: "AI Candidate Sourcing with Voice Outreach — Huntlo",
-    canonical: "https://www.huntlo.ai/platform/ai-sourcing",
+    // Commercial brand page owns the topic; solutions module consolidates here.
+    canonical: "https://www.huntlo.ai/candidate-sourcing",
   });
 }
 

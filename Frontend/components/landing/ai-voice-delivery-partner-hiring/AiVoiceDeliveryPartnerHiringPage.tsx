@@ -9,6 +9,7 @@ import { AI_VOICE_DELIVERY_PARTNER_HIRING_GEO } from "@/lib/aiVoiceDeliveryPartn
 import { AiVoiceDeliveryPartnerHiringClosing } from "./AiVoiceDeliveryPartnerHiringClosing";
 import { AiVoiceDeliveryPartnerHiringHero } from "./AiVoiceDeliveryPartnerHiringHero";
 import { AiVoiceDeliveryPartnerHiringSections } from "./AiVoiceDeliveryPartnerHiringSections";
+import { AiVoiceDeliveryPartnerProofPoints } from "./AiVoiceDeliveryPartnerProofPoints";
 
 export function AiVoiceDeliveryPartnerHiringPage() {
   const reduceMotion = !!useReducedMotion();
@@ -18,6 +19,7 @@ export function AiVoiceDeliveryPartnerHiringPage() {
       <LandingNav />
       <main>
         <AiVoiceDeliveryPartnerHiringHero reduceMotion={reduceMotion} />
+        <AiVoiceDeliveryPartnerProofPoints reduceMotion={reduceMotion} />
         <AiVoiceDeliveryPartnerHiringSections reduceMotion={reduceMotion} />
         <AiVoiceDeliveryPartnerHiringClosing reduceMotion={reduceMotion} />
       </main>

@@ -3,7 +3,7 @@ import { buildPageMetadata, OG_IMAGES } from "@/lib/siteMetadata";
 export const AI_VOICE_RETAIL_FRONTLINE_HIRING_PATH = "/in/ai-voice-retail-frontline-hiring";
 
 export const AI_VOICE_RETAIL_FRONTLINE_HIRING_SEO = {
-  title: "AI Voice Screening for Retail Frontline | Huntlo",
+  title: "AI Voice Hiring for Retail Frontline Staff | Huntlo",
   description:
     "AI voice calls screen retail store candidates for shift, store location and availability, then book interviews with store managers in their language.",
 } as const;
@@ -14,7 +14,7 @@ export function aiVoiceRetailFrontlineHiringMetadata() {
     description: AI_VOICE_RETAIL_FRONTLINE_HIRING_SEO.description,
     ogImage: OG_IMAGES.inAiVoiceRetailFrontline,
     ogImageAlt:
-      "AI Voice Screening for Retail Frontline with voice waveform — Huntlo",
+      "AI Voice Hiring for Retail Frontline Staff with voice waveform — Huntlo",
     path: AI_VOICE_RETAIL_FRONTLINE_HIRING_PATH,
   });
 }

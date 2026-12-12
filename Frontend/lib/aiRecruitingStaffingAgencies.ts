@@ -109,6 +109,12 @@ export const GUARDRAILS = [
 
 export const HUNTLO_FIT = [
   {
+    title: "Staffing agencies solution",
+    description:
+      "Start from the staffing agencies pillar for agency hiring workflows, then return here for the AI recruiting software category view.",
+    href: "/solutions/staffing-agencies",
+  },
+  {
     title: "Candidate sourcing",
     description: "Explore how Huntlo supports discovery workflows for open roles.",
     href: "/candidate-sourcing",

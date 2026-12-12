@@ -27,7 +27,7 @@ export function RecruitmentOperationsStory({
               Recruiting teams are managing more than ever before.
             </h2>
             <p className="mt-5 text-base leading-relaxed text-[#434654] md:text-lg">
-              Modern recruiting requires intelligence — not operational complexity.
+              Recruitment operations need voice calls, scheduling, reminders and status updates across requisitions.
             </p>
           </div>
 
@@ -71,7 +71,7 @@ export function RecruitmentOperationsStory({
               Introducing
             </p>
             <h2 className="mt-4 text-[1.75rem] font-bold leading-tight tracking-tight md:text-[2.5rem]">
-              Introducing Recruiting Excellence Intelligence™
+              Recruitment operations automation
             </h2>
             <p className="mt-5 text-base leading-relaxed text-white/65 md:text-lg">
               Everything continuously improving — without recruiting leaders continuously managing

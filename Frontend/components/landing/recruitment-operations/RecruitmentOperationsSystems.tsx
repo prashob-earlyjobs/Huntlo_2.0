@@ -72,10 +72,10 @@ export function RecruitmentOperationsSystems({
               Recruiter productivity
             </p>
             <h2 className="mt-4 text-[1.75rem] font-bold leading-tight tracking-tight text-[#141b2b] md:text-[2.5rem]">
-              Recruiter productivity is becoming intelligence.
+              Recruiters can review calls, schedules and status updates in one place.
             </h2>
             <p className="mt-5 text-base leading-relaxed text-[#434654] md:text-lg">
-              Everything begins with Hiring Intelligence.
+              Voice calls, scheduling and reminders stay on one requisition record.
             </p>
           </div>
 
@@ -196,7 +196,7 @@ export function RecruitmentOperationsSystems({
               Future recruiting organization
             </p>
             <h2 className="mt-4 text-[1.75rem] font-bold leading-tight tracking-tight md:text-[2.5rem]">
-              From recruitment operations to Recruiting Excellence Intelligence™.
+              From manual recruitment operations to AI voice calls and status updates.
             </h2>
           </div>
 

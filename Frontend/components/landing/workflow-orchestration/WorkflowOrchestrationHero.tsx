@@ -30,14 +30,14 @@ export function WorkflowOrchestrationHero({ reduceMotion }: WorkflowOrchestratio
             Workflow Orchestration
           </p>
           <h1 className="mt-5 max-w-xl text-[2rem] font-bold leading-[1.1] tracking-tight sm:text-[2.45rem] md:text-[3.1rem] lg:text-[3.3rem]">
-            Workflow orchestration
-            <span className="mt-2 block text-white/75">for AI hiring</span>
+            Recruiting workflow
+            <span className="mt-2 block text-white/75">orchestration</span>
           </h1>
           <p className="mt-6 max-w-xl text-base leading-relaxed text-white/70 md:text-lg">
-            Orchestrate multi-step hiring workflows with AI voice agents so screening, scheduling
-            and follow-ups run automatically under recruiter rules. One workflow can trigger a
-            screen call, wait for a transcript, schedule the next conversation, and escalate to a
-            human when the agent hits an edge case.
+            Orchestrate recruiting steps so each one triggers the next: AI calls, reminders,
+            approvals and handoffs run on rules, with recruiters in control. One workflow can
+            trigger a screen call, wait for a transcript, schedule the next conversation, and
+            escalate to a human when the agent hits an edge case.
           </p>
           <p className="mt-4 max-w-xl text-base leading-relaxed text-white/70 md:text-lg">
             Steps connect through the{" "}

@@ -48,7 +48,7 @@ export type SolutionPage = {
   cardDescription: string;
   /** Row in the hub's "which solution fits" table. */
   fit: { motion: string; startWith: string };
-  seo: { title: string; description: string };
+  seo: { title: string; description: string; canonical?: string };
   /** `title` overrides the H1 when it should differ from `name`. */
   hero: { title?: string; accent: string; summary: string; chips: string[] };
   answer: { question: string; text: string };
@@ -350,12 +350,12 @@ const EXECUTIVE_SEARCH: SolutionPage = {
     startWith: "Market mapping and candidate prioritization",
   },
   seo: {
-    title: "AI Support for Executive Search Firms | Huntlo",
+    title: "AI Platform for Executive Search Firms | Huntlo",
     description:
-      "Support executive search with AI research coordination, candidate engagement and follow-ups so partners focus on relationships.",
+      "Map senior talent, prioritise candidates and coordinate outreach for every search, with research and follow-ups automated.",
   },
   hero: {
-    title: "AI Support for Executive Search Firms",
+    title: "AI Platform for Executive Search Firms",
     accent: "Map senior talent faster. Keep every relationship personal.",
     summary:
       "Support retained searches with AI research coordination, candidate engagement and follow-ups—while partners and consultants own every client relationship, approach and shortlist recommendation.",
@@ -604,15 +604,15 @@ const IT_STAFFING: SolutionPage = {
     startWith: "Skill-depth matching and availability screens",
   },
   seo: {
-    title: "AI Voice Screening for IT Staffing | Huntlo",
+    title: "AI Platform for IT Staffing Agencies | Huntlo",
     description:
-      "Screen IT candidates faster with AI voice calls that check skills, availability and notice period before a recruiter joins.",
+      "Source developers by skill depth, check availability and rates with AI voice calls, and submit reviewed shortlists to clients faster.",
   },
   hero: {
-    title: "AI Voice Screening for IT Staffing",
+    title: "AI Recruiting Platform for IT Staffing Agencies",
     accent: "Fill technical requisitions faster with skill-aware sourcing.",
     summary:
-      "Screen IT candidates faster with AI voice calls that check skills, availability and notice period before a recruiter joins—then submit recruiter-reviewed shortlists while client requisitions are still open.",
+      "Source developers by skill depth, check availability and rates with AI voice calls, and submit reviewed shortlists to clients faster—while recruiters keep ownership of every client submission.",
     chips: [
       "Skill-depth matching",
       "Availability and rate screens",
@@ -855,15 +855,15 @@ const HEALTHCARE: SolutionPage = {
     startWith: "WhatsApp outreach, availability screens and self-scheduling",
   },
   seo: {
-    title: "AI Voice Hiring for Healthcare Recruitment | Huntlo",
+    title: "AI Healthcare Recruitment Software | Huntlo",
     description:
-      "Screen healthcare candidates with AI voice calls that check shifts, location, certifications and availability.",
+      "Reach nurses, allied health and support staff with AI voice screens, WhatsApp and email outreach and self-scheduling for interviews.",
   },
   hero: {
-    title: "AI Voice Hiring for Healthcare Recruitment",
+    title: "AI Recruitment Software for Healthcare Hiring",
     accent: "Reach clinical talent faster, with recruiters on every decision.",
     summary:
-      "Screen healthcare candidates with AI voice calls that check shifts, location, certifications and availability—then schedule around rosters while recruiters verify credentials and make every hiring decision.",
+      "Reach nurses, allied health and support staff with AI voice screens, WhatsApp and email outreach and self-scheduling for interviews—while recruiters verify credentials and make every hiring decision.",
     chips: [
       "Shift and availability screens",
       "WhatsApp outreach",
@@ -1106,15 +1106,15 @@ const MANUFACTURING: SolutionPage = {
     startWith: "WhatsApp outreach and shift and location screens",
   },
   seo: {
-    title: "AI Voice Hiring for Manufacturing Recruitment | Huntlo",
+    title: "AI Manufacturing Recruitment Software | Huntlo",
     description:
-      "Hire plant and production workers faster with AI voice calls that check shifts, location and availability across sites.",
+      "Hire plant, production and engineering talent across sites with AI voice and WhatsApp screening for shift, location and skills.",
   },
   hero: {
-    title: "AI Voice Hiring for Manufacturing Recruitment",
+    title: "AI Recruitment Software for Manufacturing Hiring",
     accent: "Staff every shift and site with less manual coordination.",
     summary:
-      "Hire plant and production workers faster with AI voice calls that check shifts, location and availability across sites—then coordinate site interviews while plant teams retain skills, safety and hiring decisions.",
+      "Hire plant, production and engineering talent across sites with AI voice and WhatsApp screening for shift, location and skills—while plant teams retain skills, safety and hiring decisions.",
     chips: [
       "Multi-site hiring",
       "WhatsApp-first outreach",
@@ -1361,6 +1361,7 @@ const BPO: SolutionPage = {
     title: "AI BPO Recruitment Software for Volume Hiring | Huntlo",
     description:
       "Screen and schedule large BPO applicant volumes with AI voice calls that check communication, shifts and availability for support roles.",
+    canonical: "https://www.huntlo.ai/solutions/bpo-recruitment",
   },
   hero: {
     title: "AI BPO Recruitment Software for Volume Hiring",

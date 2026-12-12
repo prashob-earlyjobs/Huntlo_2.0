@@ -1,0 +1,59 @@
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebPage",
+   "@id": "https://www.huntlo.ai/capabilities/ai-recruitment-crm#webpage",
+   "url": "https://www.huntlo.ai/capabilities/ai-recruitment-crm",
+   "name": "AI Recruitment CRM: One Record per Candidate",
+   "description": "Every call, transcript, message and stage in one living candidate record, searchable across requisitions and ready for re-engagement.",
+   "isPartOf": {
+    "@id": "https://www.huntlo.ai/#website"
+   },
+   "publisher": {
+    "@id": "https://www.huntlo.ai/#organization"
+   }
+  },
+  {
+   "@type": "SoftwareApplication",
+   "name": "AI Recruitment CRM: One Record per Candidate",
+   "applicationCategory": "BusinessApplication",
+   "operatingSystem": "Web",
+   "description": "Every call, transcript, message and stage in one living candidate record, searchable across requisitions and ready for re-engagement.",
+   "url": "https://www.huntlo.ai/capabilities/ai-recruitment-crm",
+   "publisher": {
+    "@id": "https://www.huntlo.ai/#organization"
+   },
+   "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD",
+    "description": "7-day free trial",
+    "url": "https://www.huntlo.ai/pricing"
+   }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://www.huntlo.ai/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Capabilities",
+     "item": "https://www.huntlo.ai/capabilities"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "AI Recruitment CRM: One Record per Candidate",
+     "item": "https://www.huntlo.ai/capabilities/ai-recruitment-crm"
+    }
+   ]
+  }
+ ]
+}

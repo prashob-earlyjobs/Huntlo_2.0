@@ -37,8 +37,8 @@ export function AiRecruitingAgentsHero({
             AI recruiting agents with voice agents
           </h1>
           <p className="mt-6 max-w-xl text-base leading-relaxed text-[#434654] md:text-lg">
-            US-focused AI recruiting agents where voice agents handle screening and
-            follow-ups by phone while recruiters approve every step. Huntlo coordinates
+            US hiring teams can deploy AI recruiting agents that screen and
+            follow up by phone while recruiters approve every step. Huntlo coordinates
             permitted tasks across your stack—outreach, screening, scheduling handoffs—with
             transcripts and human gates at every exception.
           </p>

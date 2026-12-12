@@ -4,33 +4,19 @@ import { AiRecruitingForGccsPage } from "@/components/landing/ai-recruiting-for-
 import { JsonLd } from "@/components/seo/JsonLd";
 import {
   AI_RECRUITING_FOR_GCCS_FAQS,
-  AI_RECRUITING_FOR_GCCS_PATH,
-  AI_RECRUITING_FOR_GCCS_SEO,
   aiRecruitingForGccsMetadata,
 } from "@/lib/aiRecruitingForGccs";
-import { faqPageJsonLd, schemaDisplayName, voiceProductGraphJsonLd } from "@/lib/jsonLd";
-import { absoluteUrl } from "@/lib/siteMetadata";
+import { faqPageJsonLd } from "@/lib/jsonLd";
+import { AI_RECRUITING_FOR_GCCS_JSON_LD } from "@/lib/voiceAiAuditJsonLd";
 
 export const metadata: Metadata = aiRecruitingForGccsMetadata();
 
 export default function AiRecruitingForGccsRoutePage() {
-  const pageUrl = absoluteUrl(AI_RECRUITING_FOR_GCCS_PATH);
-  const schemaName = schemaDisplayName(AI_RECRUITING_FOR_GCCS_SEO.title);
-
   return (
     <>
       <JsonLd
         data={[
-          voiceProductGraphJsonLd({
-            pageId: `${pageUrl}#webpage`,
-            url: pageUrl,
-            name: schemaName,
-            description: AI_RECRUITING_FOR_GCCS_SEO.description,
-            breadcrumbs: [
-              { name: "Home", item: absoluteUrl("/") },
-              { name: schemaName, item: pageUrl },
-            ],
-          }),
+          AI_RECRUITING_FOR_GCCS_JSON_LD as unknown as Record<string, unknown>,
           faqPageJsonLd([...AI_RECRUITING_FOR_GCCS_FAQS]),
         ]}
       />

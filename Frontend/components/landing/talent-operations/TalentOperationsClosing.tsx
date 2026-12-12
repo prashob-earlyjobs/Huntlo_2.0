@@ -96,9 +96,8 @@ export function TalentOperationsFuture() {
             Recruitment operations became software.
           </h2>
           <p className="mt-5 text-base leading-relaxed text-[#434654] md:text-lg">
-            Hiring operations are becoming intelligence. The organizations that define the next
-            decade won&apos;t scale recruitment processes, hiring operations, or operational
-            complexity.
+            Talent operations can scale screening, scheduling and follow-up calls while TA ops
+            keeps visibility and recruiters approve every decision.
           </p>
         </div>
 
@@ -146,11 +145,11 @@ export function TalentOperationsFaq() {
       <div className="mx-auto max-w-3xl">
         <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#0050cb]">FAQ</p>
         <h2 className="mt-4 text-[1.75rem] font-bold leading-tight tracking-tight text-[#141b2b] md:text-[2.5rem]">
-          Questions about Hiring Operations Intelligence™
+          Questions about talent operations automation
         </h2>
         <p className="mt-4 text-base leading-relaxed text-[#434654] md:text-lg">
-          Clear answers for enterprises evaluating Hiring Operations Intelligence™ — not another
-          recruitment ops tool.
+          Clear answers for HR teams evaluating screening, scheduling and follow-up calls with TA
+          ops visibility.
         </p>
 
         <div className="mt-10 space-y-3">
@@ -186,19 +185,19 @@ export function TalentOperationsFinalCta() {
       />
       <div className="relative mx-auto max-w-3xl text-center">
         <h2 className="text-[1.75rem] font-bold leading-tight tracking-tight md:text-[2.5rem]">
-          Great organizations scale hiring intelligence.
+          HR teams can scale screening, scheduling and follow-up calls.
         </h2>
         <p className="mx-auto mt-6 max-w-2xl text-base leading-relaxed text-white/65 md:text-lg">
-          Discover how Huntlo is building Hiring Operations Intelligence™ for the future of Human +
-          AI Hiring.
+          See how AI voice agents handle screening, scheduling and follow-up calls while TA ops
+          keeps control.
         </p>
         <div className="mt-9 flex flex-col items-stretch justify-center gap-3 sm:flex-row sm:items-center">
           <BookDemoLink className={primaryCtaClass}>Book Enterprise Demo</BookDemoLink>
-          <Link href="/talent-intelligence" className={secondaryCtaClass}>
-            Explore Hiring Intelligence
+          <Link href="/recruitment-operations" className={secondaryCtaClass}>
+            Explore recruitment operations
           </Link>
           <Link href="/agentic-hiring" className={ghostCtaClass}>
-            Meet Agentic Hiring™
+            Meet Agentic Hiring
           </Link>
         </div>
       </div>
