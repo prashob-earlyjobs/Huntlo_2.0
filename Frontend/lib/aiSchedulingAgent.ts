@@ -5,7 +5,7 @@ export const AI_SCHEDULING_AGENT_PATH = "/ai-scheduling-agent";
 export const AI_SCHEDULING_AGENT_SEO = {
   title: "AI Scheduling Agent for Interviews | Huntlo",
   description:
-    "Automated interview scheduling with AI voice confirmations and reminders across time zones and panels.",
+    "An AI scheduling agent that calls or messages candidates, confirms availability, books interviews, sends reminders and reschedules no-shows.",
 } as const;
 
 export function aiSchedulingAgentMetadata() {
@@ -19,19 +19,19 @@ export function aiSchedulingAgentMetadata() {
 }
 
 export const AI_SCHEDULING_AGENT_GEO = {
-  askTopic: "Huntlo AI Workflow Intelligence",
+  askTopic: "Huntlo AI Scheduling Agent",
   askPrompt:
-    "What is Huntlo AI Workflow Intelligence on /ai-scheduling-agent (https://www.huntlo.ai/ai-scheduling-agent)? How is an AI Scheduling Agent different from scheduling automation, and how does it improve hiring velocity and Agentic Hiring?",
+    "What is Huntlo's AI scheduling agent on /ai-scheduling-agent (https://www.huntlo.ai/ai-scheduling-agent)? How does it call or message candidates, confirm availability, book interviews, send reminders and reschedule no-shows?",
 } as const;
 
 export const HERO_WORKFLOW_FLOW = [
-  "Candidate Discovery",
-  "Conversation Intelligence",
-  "Hiring Readiness",
-  "Workflow Intelligence",
-  "Interview Intelligence",
-  "Hiring Momentum",
-  "Hiring Outcomes",
+  "Candidate",
+  "Call or message",
+  "Confirm availability",
+  "Book interview",
+  "Send reminder",
+  "Reschedule no-show",
+  "Recruiter review",
   "Huntlo",
 ] as const;
 
@@ -74,33 +74,33 @@ export const MODERN_FLOW = [
 ] as const;
 
 export const WORKFLOW_COMBINES = [
-  "Candidate Context",
-  "Hiring Intent",
-  "Conversation Intelligence",
-  "Hiring Confidence",
-  "Business Priorities",
-  "Workflow Intelligence",
-  "Hiring Outcomes",
+  "Candidate availability",
+  "Call or message",
+  "Confirm availability",
+  "Book interview",
+  "Send reminder",
+  "Reschedule no-show",
+  "Recruiter review",
 ] as const;
 
 export const LEARNING_LOOP = [
-  "Candidate Signals",
-  "Hiring Momentum",
-  "Conversation Intelligence",
-  "Workflow Intelligence",
-  "Business Priorities",
-  "Hiring Outcomes",
-  "Recruiter Productivity",
+  "Candidate reply",
+  "Confirm availability",
+  "Book interview",
+  "Send reminder",
+  "Reschedule",
+  "Attendance",
+  "Recruiter review",
 ] as const;
 
 export const MEET_HUNTLO_FLOW = [
-  "Candidate Discovery",
-  "Candidate Intelligence",
-  "Conversation Intelligence",
-  "Workflow Intelligence",
-  "AI Scheduling Agents",
-  "Hiring Outcomes",
-  "AI Hiring Infrastructure",
+  "Shortlist",
+  "Confirm availability",
+  "Book interview",
+  "AI Scheduling Agent",
+  "Reminder",
+  "Reschedule",
+  "AI hiring infrastructure",
 ] as const;
 
 export const WORKFLOW_IMPROVES = [
@@ -114,12 +114,12 @@ export const WORKFLOW_IMPROVES = [
 
 export const AGENT_FLOW = [
   "AI Scheduling Agent",
-  "Workflow Intelligence",
-  "Hiring Momentum",
-  "Candidate Experiences",
-  "Business Alignment",
-  "Hiring Outcomes",
-  "Recruiter Decisions",
+  "Confirm availability",
+  "Book interview",
+  "Send reminder",
+  "Reschedule no-show",
+  "Attendance",
+  "Recruiter decisions",
 ] as const;
 
 export const CANDIDATES_REMEMBER = [
@@ -148,7 +148,7 @@ export const FUTURE_EQUATION = [
   "People",
   "Relationships",
   "Context",
-  "Workflow Intelligence",
+  "Interview booking",
   "Hiring Outcomes",
 ] as const;
 
@@ -175,111 +175,76 @@ export const AI_SCHEDULING_AGENT_FAQS = [
   {
     question: "What is an AI Scheduling Agent?",
     answer:
-      "An AI Scheduling Agent helps recruiting teams move hiring forward intelligently by coordinating workflows around context, conversations, readiness, and outcomes — not by managing calendars alone.",
+      "Huntlo's AI scheduling agent calls or messages candidates, confirms availability, books interviews, sends reminders and reschedules no-shows.",
   },
   {
     question: "How is it different from scheduling automation?",
     answer:
-      "Scheduling automation focuses on slots, invites, and calendar availability. AI Workflow Intelligence focuses on which hiring outcome should happen next — so workflows create velocity instead of operational complexity.",
+      "Calendar tools share available slots. The scheduling agent contacts the candidate, confirms a time, books the interview and follows up if the candidate does not attend.",
   },
   {
-    question: "What is AI Workflow Intelligence?",
+    question: "How does the agent confirm availability?",
     answer:
-      "AI Workflow Intelligence continuously understands candidate context, hiring intent, conversation intelligence, hiring confidence, business priorities, workflow intelligence, and hiring outcomes — before recruiters coordinate fragmented workflows.",
+      "It calls or messages the candidate, records the time they can attend and books the interview against that availability.",
   },
   {
-    question: "Can Huntlo orchestrate hiring workflows?",
+    question: "Can Huntlo send interview reminders?",
     answer:
-      "Yes. Huntlo connects discovery, conversations, readiness, scheduling intelligence, interview intelligence, and hiring momentum so hiring moves forward without recruiters becoming workflow managers.",
+      "Yes. After an interview is booked, the agent can send a reminder and flag candidates who need to reschedule.",
   },
   {
     question: "How do AI Recruiting Agents improve recruiter productivity?",
     answer:
-      "AI Scheduling Agents continuously learn from signals, momentum, workflow intelligence, and outcomes — helping reduce delays, fragmentation, and coordination overhead while humans stay responsible for decisions.",
+      "The scheduling agent handles availability checks, booking and reminders so recruiters spend less time chasing interview times.",
   },
   {
     question: "Can enterprises customize hiring workflows?",
     answer:
-      "Yes. Enterprise teams can operate connected AI workflow intelligence with governance, compliance, integrations, scalability, and multi-recruiter support.",
+      "Yes. Enterprise teams can run interview booking and reminders with governance, integrations, scalability and multi-recruiter support.",
   },
   {
     question: "What is Agentic Hiring?",
     answer:
-      "Agentic Hiring is Human + AI hiring where intelligent agents help discovery, conversations, readiness, workflows, and interviews move forward — while humans lead relationships and decisions.",
+      "Agentic hiring uses AI agents for coordination such as scheduling, while recruiters approve bookings and keep hiring decisions.",
   },
   {
     question: "Is this a calendar or ATS workflow builder?",
     answer:
-      "No. The page and product direction focus on AI Workflow Intelligence — intelligent orchestration for hiring outcomes — rather than calendars, ATS builders, kanban boards, or automation diagrams.",
-  },
-  {
-    question: "Why isn't scheduling the real bottleneck?",
-    answer:
-      "Hiring slows when workflows fragment across conversations, decisions, interviews, and experiences. The gap is usually workflow intelligence — not the ability to schedule interviews.",
-  },
-  {
-    question: "What should teams ask instead of which workflow happens next?",
-    answer:
-      "Ask which hiring outcome should happen next — based on context, intent, conversations, confidence, and business priorities.",
-  },
-  {
-    question: "Is Workflow Intelligence becoming infrastructure?",
-    answer:
-      "Yes. Modern organizations will ask how hiring can intelligently move itself forward, not only which scheduling software to use.",
+      "No. The scheduling agent contacts candidates, books interviews and reschedules no-shows. Recruiters still approve the booking.",
   },
   {
     question: "Who is AI Scheduling Agent built for?",
     answer:
-      "CHROs, enterprise leaders, VP Talent Acquisition, founders, recruitment leaders, GCC leaders, technical hiring teams, and staffing leaders building Agentic Hiring.",
+      "Recruiters, talent acquisition teams, staffing firms and enterprise hiring teams that need interviews booked and attended.",
   },
   {
     question: "Does Huntlo replace human coordination?",
     answer:
-      "No. Huntlo is built for Human + AI hiring. AI Scheduling Agents improve continuity and momentum while humans remain responsible for relationships, judgment, and decisions.",
+      "No. The agent books and reminds. Recruiters remain responsible for relationships, exceptions and hiring decisions.",
   },
   {
-    question: "How does this relate to Scheduling Intelligence?",
+    question: "What languages can scheduling calls use?",
     answer:
-      "Scheduling Intelligence focuses on seamless candidate experiences around interview timing. AI Workflow Intelligence and AI Scheduling Agents deepen orchestration across the full hiring journey.",
-  },
-  {
-    question: "What do candidates remember about scheduling?",
-    answer:
-      "Candidates don't remember interview slots, calendar invites, scheduling emails, or hiring workflows. They remember experiences, conversations, transparency, responsiveness, and relationships.",
-  },
-  {
-    question: "Is modern recruiting workflow-driven or intelligence-driven?",
-    answer:
-      "Intelligence-driven. Modern recruiting isn't becoming workflow driven — it's becoming intelligence driven.",
-  },
-  {
-    question: "Will AI Scheduling Agents never stop learning?",
-    answer:
-      "They continuously learn from workflow intelligence, hiring momentum, candidate experiences, business alignment, hiring outcomes, and recruiter decisions.",
+      "Scheduling calls and reminders can run in Hindi, English and regional languages.",
   },
   {
     question: "How does this fit Huntlo's broader stack?",
     answer:
-      "Huntlo is AI Hiring Intelligence Infrastructure. AI Scheduling Agents connect Candidate Discovery, Candidate Intelligence, Conversation Intelligence, Workflow Intelligence, Hiring Outcomes, and AI Hiring Infrastructure.",
+      "The scheduling agent sits with Huntlo screening, interview reminders and follow-up, so a booked interview stays on the same candidate record.",
   },
   {
-    question: "How does workflow intelligence create hiring velocity?",
+    question: "How does Huntlo reschedule a no-show?",
     answer:
-      "Future teams optimize hiring outcomes rather than workflows alone — continuously improving productivity, experiences, velocity, alignment, confidence, and talent outcomes.",
+      "If a candidate misses the interview, the agent can contact them again, offer another time and leave the new booking for recruiter review.",
   },
   {
     question: "Can Huntlo support high-volume and enterprise operations?",
     answer:
-      "Yes. The approach is built for enterprise, GCC, technical, executive, agency, staffing, and global hiring environments.",
+      "Yes. Teams can use scheduling calls, reminders and reschedules for enterprise, GCC, agency, staffing and high-volume hiring.",
   },
   {
-    question: "Should hiring feel operational or intelligent?",
+    question: "How do I get started with Huntlo AI Scheduling Agents?",
     answer:
-      "Intelligent. Great hiring shouldn't feel operational. It should feel intelligent — with workflows that move hiring forward automatically.",
-  },
-  {
-    question: "How do I get started with Huntlo AI Workflow Intelligence?",
-    answer:
-      "Book a demo to see AI Workflow Intelligence in your process, explore Workflow Orchestration and related pages, or create an account to get started.",
+      "Book a demo to see availability checks, booking, reminders and reschedules in your process, or create an account to get started.",
   },
 ] as const;

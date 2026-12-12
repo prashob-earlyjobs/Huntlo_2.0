@@ -27,8 +27,8 @@ export function AiVoiceCandidateScreeningSystems({
               A Practical AI Voice Screening Workflow
             </h2>
             <p className="mt-5 text-base leading-relaxed text-[#5b6478] md:text-lg">
-              This is a proposed workflow pattern. Each automated step must be matched to verified
-              product functionality before publication.
+              Huntlo AI voice agents call applicants, capture fit, availability and pay answers,
+              then return transcripts and scores for recruiter review.
             </p>
           </div>
 

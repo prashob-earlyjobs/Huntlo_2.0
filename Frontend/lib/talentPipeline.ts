@@ -3,9 +3,9 @@ import { buildPageMetadata, OG_IMAGES } from "@/lib/siteMetadata";
 export const TALENT_PIPELINE_PATH = "/talent-pipeline";
 
 export const TALENT_PIPELINE_SEO = {
-  title: "Talent Pipeline Management with AI Voice | Huntlo",
+  title: "Talent Pipeline Management & Re-Engagement | Huntlo",
   description:
-    "Build and maintain a talent pipeline. AI voice outreach keeps passive candidates engaged until the right role appears.",
+    "Build talent pipelines that stay warm: organise past applicants and re-engage them with AI voice calls and WhatsApp when the next role opens.",
 } as const;
 
 export function talentPipelineMetadata() {
@@ -13,7 +13,7 @@ export function talentPipelineMetadata() {
     title: TALENT_PIPELINE_SEO.title,
     description: TALENT_PIPELINE_SEO.description,
     ogImage: OG_IMAGES.talentPipeline,
-    ogImageAlt: "Talent Pipeline Management with AI Voice — Huntlo",
+    ogImageAlt: "Talent Pipeline Management & Re-Engagement — Huntlo",
     path: TALENT_PIPELINE_PATH,
   });
 }

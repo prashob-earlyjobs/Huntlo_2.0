@@ -40,12 +40,11 @@ export function AiVoiceDeliveryPartnerHiringHero({
             India · Delivery Partner Hiring
           </p>
           <h1 className="mt-5 max-w-xl text-[2rem] font-bold leading-[1.12] tracking-tight text-[#0b1220] sm:text-[2.4rem] md:text-[3rem]">
-            Voice screening for delivery partners.
+            AI Voice Hiring for Delivery Partners
           </h1>
           <p className="mt-6 max-w-xl text-base leading-relaxed text-[#5b6478] md:text-lg">
-            Screen delivery and logistics partners with AI voice calls that check
-            availability, location, vehicle and experience — then shortlist with
-            full transcripts while recruiters stay in charge.
+            Onboard delivery partners at local-demand speed: AI calls check interest,
+            location, vehicle and documents in their language, then confirm joining.
           </p>
           <p className="mt-4 max-w-xl text-base leading-relaxed text-[#5b6478] md:text-lg">
             <strong className="font-semibold text-[#0b1220]">

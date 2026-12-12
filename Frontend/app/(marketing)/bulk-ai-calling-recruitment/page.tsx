@@ -8,7 +8,7 @@ import {
   BULK_AI_CALLING_RECRUITMENT_SEO,
   bulkAiCallingRecruitmentMetadata,
 } from "@/lib/bulkAiCallingRecruitment";
-import { breadcrumbJsonLd, faqPageJsonLd, featureSoftwareApplicationJsonLd, webPageJsonLd } from "@/lib/jsonLd";
+import { breadcrumbJsonLd, faqPageJsonLd, featureSoftwareApplicationJsonLd, schemaDisplayName, webPageJsonLd } from "@/lib/jsonLd";
 import { absoluteUrl, OG_IMAGES } from "@/lib/siteMetadata";
 
 export const metadata: Metadata = bulkAiCallingRecruitmentMetadata();
@@ -21,10 +21,10 @@ export default function BulkAiCallingRecruitmentRoutePage() {
       <JsonLd
         data={[
           webPageJsonLd({
-            name: BULK_AI_CALLING_RECRUITMENT_SEO.title,
+            name: schemaDisplayName(BULK_AI_CALLING_RECRUITMENT_SEO.title),
             description: BULK_AI_CALLING_RECRUITMENT_SEO.description,
             url: pageUrl,
-            primaryImageOfPage: OG_IMAGES.platform,
+            primaryImageOfPage: OG_IMAGES.bulkAiCallingRecruitment,
             aboutName: "Bulk AI Calling for Recruitment in India",
             mainEntityName: "Huntlo Bulk AI Calling Recruitment",
             aboutSoftware: true,

@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 
 import { LegacyHuntloHomePage } from "@/components/huntlo/LegacyHuntloHomePage";
 import { JsonLd } from "@/components/seo/JsonLd";
-import { homeOrganizationSoftwareGraphJsonLd } from "@/lib/jsonLd";
+import { faqPageJsonLd, homeOrganizationSoftwareGraphJsonLd } from "@/lib/jsonLd";
+import { HOMEPAGE_VISIBLE_FAQS } from "@/lib/homepageVisibleFaqs";
 import { buildPageMetadata, OG_IMAGES } from "@/lib/siteMetadata";
 
 const title = "Huntlo: Voice AI Infrastructure for Hiring & HR";
@@ -21,7 +22,12 @@ export const metadata: Metadata = buildPageMetadata({
 export default function HomePage() {
   return (
     <>
-      <JsonLd data={homeOrganizationSoftwareGraphJsonLd()} />
+      <JsonLd
+        data={[
+          homeOrganizationSoftwareGraphJsonLd(),
+          faqPageJsonLd([...HOMEPAGE_VISIBLE_FAQS]),
+        ]}
+      />
       <LegacyHuntloHomePage />
     </>
   );

@@ -13,6 +13,20 @@ import {
   plainText,
 } from "@/lib/learnPages";
 import { absoluteUrl, buildPageMetadata } from "@/lib/siteMetadata";
+import {
+  LEARN_AI_HIRING_ORCHESTRATION_JSON_LD,
+  LEARN_WHAT_IS_AI_HIRING_INTELLIGENCE_JSON_LD,
+  LEARN_WHAT_IS_CANDIDATE_INTELLIGENCE_JSON_LD,
+} from "@/lib/voiceAiAuditJsonLd";
+
+const AUDIT_JSON_LD_BY_SLUG: Record<string, Record<string, unknown>> = {
+  "what-is-ai-hiring-intelligence":
+    LEARN_WHAT_IS_AI_HIRING_INTELLIGENCE_JSON_LD as unknown as Record<string, unknown>,
+  "what-is-candidate-intelligence":
+    LEARN_WHAT_IS_CANDIDATE_INTELLIGENCE_JSON_LD as unknown as Record<string, unknown>,
+  "ai-hiring-orchestration":
+    LEARN_AI_HIRING_ORCHESTRATION_JSON_LD as unknown as Record<string, unknown>,
+};
 
 type PageProps = {
   params: Promise<{ slug: string }>;
@@ -31,19 +45,19 @@ const LEARN_SCHEMA_OVERRIDES: Record<
     breadcrumbName: "What Is AI Hiring Intelligence?",
     definedTermName: "AI Hiring Intelligence",
     definedTermDescription:
-      "AI hiring intelligence combines candidate, call and pipeline data so recruiters make better decisions faster.",
+      "AI hiring intelligence combines candidate, call and pipeline data so recruiters make better decisions. Definition, examples and how it works.",
   },
   "what-is-candidate-intelligence": {
-    breadcrumbName: "What Is Candidate Intelligence?",
+    breadcrumbName: "What Is Candidate Intelligence in Recruitment?",
     definedTermName: "Candidate Intelligence",
     definedTermDescription:
-      "Candidate intelligence turns every interaction — especially AI voice calls — into structured signals about skills, availability and intent.",
+      "Candidate intelligence is an evidence-based view of a candidate's skills, interest, availability and history with your team. How it works.",
   },
   "ai-hiring-orchestration": {
     breadcrumbName: "What Is AI Hiring Orchestration?",
     definedTermName: "AI Hiring Orchestration",
     definedTermDescription:
-      "AI hiring orchestration connects sourcing, screening, scheduling and follow-ups so each stage triggers the next automatically.",
+      "AI hiring orchestration coordinates AI agents, recruiters and systems so candidates move between stages without manual chasing.",
   },
   "what-is-agentic-hiring": {
     breadcrumbName: "What Is Agentic Hiring?",
@@ -68,6 +82,18 @@ const LEARN_SCHEMA_OVERRIDES: Record<
     definedTermName: "AI Hiring Platform vs ATS",
     definedTermDescription:
       "An ATS records applications; AI hiring platforms find, call, screen and engage candidates.",
+  },
+  "what-is-voice-ai-recruiting": {
+    breadcrumbName: "What Is Voice AI Recruiting?",
+    definedTermName: "Voice AI Recruiting",
+    definedTermDescription:
+      "Voice AI recruiting uses AI phone agents to call, screen, schedule and follow up with candidates while recruiters review transcripts and decide.",
+  },
+  "voice-ai-hiring-india": {
+    breadcrumbName: "Voice AI Hiring in India",
+    definedTermName: "Voice AI Hiring in India",
+    definedTermDescription:
+      "Voice AI hiring in India uses phone agents for candidate conversations, with language coverage, consent and telephony reviewed by the hiring team.",
   },
 };
 
@@ -117,34 +143,42 @@ export default async function LearnGuidePage({ params }: PageProps) {
   const definedTermName = schemaOverride?.definedTermName ?? page.name;
   const definedTermDescription =
     schemaOverride?.definedTermDescription ?? page.seo.description;
+  const auditJsonLd = AUDIT_JSON_LD_BY_SLUG[slug];
+  const faqLd = faqPageJsonLd(
+    page.faqs.map((faq) => ({ question: faq.question, answer: plainText(faq.answer) })),
+  );
 
   return (
     <>
       <JsonLd
-        data={[
-          articleGraphJsonLd({
-            articleId: `${url}#article`,
-            url,
-            headline,
-            description: page.seo.description,
-            authorName: page.author?.name,
-            datePublished: page.published,
-            definedTerm: page.definedTerm
-              ? {
-                  name: definedTermName,
-                  description: definedTermDescription,
-                }
-              : undefined,
-            breadcrumbs: [
-              { name: "Home", item: absoluteUrl("/") },
-              { name: "Learn", item: absoluteUrl(LEARN_PATH) },
-              { name: breadcrumbName, item: url },
-            ],
-          }),
-          faqPageJsonLd(
-            page.faqs.map((faq) => ({ question: faq.question, answer: plainText(faq.answer) })),
-          ),
-        ]}
+        data={
+          auditJsonLd
+            ? [auditJsonLd, faqLd]
+            : [
+                articleGraphJsonLd({
+                  articleId: `${url}#article`,
+                  url,
+                  headline,
+                  description: page.seo.description,
+                  authorName: page.author?.name,
+                  reviewerName: page.reviewer?.name,
+                  datePublished: page.published,
+                  dateModified: page.lastUpdated,
+                  definedTerm: page.definedTerm
+                    ? {
+                        name: definedTermName,
+                        description: definedTermDescription,
+                      }
+                    : undefined,
+                  breadcrumbs: [
+                    { name: "Home", item: absoluteUrl("/") },
+                    { name: "Learn", item: absoluteUrl(LEARN_PATH) },
+                    { name: breadcrumbName, item: url },
+                  ],
+                }),
+                faqLd,
+              ]
+        }
       />
       <LearnArticlePage page={page} />
     </>

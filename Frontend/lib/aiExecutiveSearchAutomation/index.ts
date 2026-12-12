@@ -4,9 +4,9 @@ export const AI_EXECUTIVE_SEARCH_AUTOMATION_PATH =
   "/us/ai-executive-search-automation";
 
 export const AI_EXECUTIVE_SEARCH_AUTOMATION_SEO = {
-  title: "AI Automation for Executive Search Firms | Huntlo",
+  title: "AI Executive Search Automation for US Firms | Huntlo",
   description:
-    "Support executive search with AI research coordination, candidate engagement and follow-ups, so partners spend time on relationships, not admin.",
+    "US executive search teams use Huntlo to coordinate research, candidate outreach and follow-ups, so partners spend their time on relationships.",
 } as const;
 
 export function aiExecutiveSearchAutomationMetadata() {
@@ -14,7 +14,7 @@ export function aiExecutiveSearchAutomationMetadata() {
     title: AI_EXECUTIVE_SEARCH_AUTOMATION_SEO.title,
     description: AI_EXECUTIVE_SEARCH_AUTOMATION_SEO.description,
     ogImage: OG_IMAGES.usAiExecutiveSearchAutomation,
-    ogImageAlt: "AI Automation for Executive Search Firms — Huntlo",
+    ogImageAlt: "AI Executive Search Automation for US Firms — Huntlo",
     path: AI_EXECUTIVE_SEARCH_AUTOMATION_PATH,
   });
 }
@@ -71,6 +71,10 @@ export const EXECUTIVE_SEARCH_WORKFLOW_STAGES = [
 ] as const;
 
 export const EXECUTIVE_SEARCH_INTERNAL_LINKS = [
+  {
+    label: "Executive Search Solutions",
+    href: "/solutions/executive-search",
+  },
   { label: "AI Voice Recruiter", href: "/ai-voice-recruiter" },
   { label: "Voice AI Infrastructure", href: "/platform/voice-ai" },
   { label: "AI Recruiting Agents", href: "/us/ai-recruiting-agents" },
@@ -78,7 +82,10 @@ export const EXECUTIVE_SEARCH_INTERNAL_LINKS = [
     label: "AI Candidate Re-Engagement",
     href: "/us/ai-candidate-re-engagement",
   },
-  { label: "AI Recruiting Workflow Orchestration", href: "/us/ai-recruiting-workflow-orchestration" },
+  {
+    label: "AI Recruiting Workflow Orchestration",
+    href: "/us/ai-recruiting-workflow-orchestration",
+  },
 ] as const;
 
 export const AI_EXECUTIVE_SEARCH_AUTOMATION_FAQS = [

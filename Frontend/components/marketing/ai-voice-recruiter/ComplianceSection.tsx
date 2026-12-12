@@ -11,7 +11,7 @@ const POINTS = [
   {
     icon: Languages,
     title: "Localized for India",
-    body: "Fluent Hindi and English today, with more Indian languages on the way for broader reach.",
+    body: "Screening calls in Hindi, English and regional languages, with recruiters in charge of every conversation.",
   },
   {
     icon: ShieldCheck,

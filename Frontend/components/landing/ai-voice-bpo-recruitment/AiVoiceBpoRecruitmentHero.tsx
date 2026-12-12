@@ -33,10 +33,9 @@ export function AiVoiceBpoRecruitmentHero({
             AI Voice Screening for High-Volume BPO Hiring
           </h1>
           <p className="mt-6 max-w-xl text-base leading-relaxed text-[#434654] md:text-lg">
-            Huntlo&apos;s AI voice agents screen BPO candidates 24/7 in Hindi,
-            English and regional languages — checking communication skills,
-            shifts, notice period and availability — then shortlist with full
-            transcripts so recruiters stay in charge.
+            Screen BPO candidates by AI voice call in Hindi, English and regional
+            languages: check communication, shifts and location, run fluency
+            checks and book interviews for hundreds of seats a day.
           </p>
           <p className="mt-4 max-w-xl text-base leading-relaxed text-[#434654] md:text-lg">
             This is the India-focused commercial page for BPO voice screening.

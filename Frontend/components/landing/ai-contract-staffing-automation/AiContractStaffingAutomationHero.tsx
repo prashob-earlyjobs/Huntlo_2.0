@@ -37,8 +37,8 @@ export function AiContractStaffingAutomationHero({
             AI contract staffing automation with voice agents
           </h1>
           <p className="mt-6 max-w-xl text-base leading-relaxed text-[#434654] md:text-lg">
-            US-focused AI contract staffing automation where voice agents handle screening
-            and follow-up calls while recruiters approve every step. Huntlo checks current
+            Contract staffing teams in the US can use voice agents to screen
+            contractors and follow up while recruiters approve every step. Huntlo checks current
             availability, assignment timing, and interest—then routes qualified contractors
             to your team with full call transcripts.
           </p>

@@ -9,27 +9,22 @@ import { LearnSection, learnTheme, learnToneAt } from "@/components/landing/lear
 import { MaterialIcon } from "@/components/landing/MaterialIcon";
 import { CenteredFaq } from "@/components/landing/product-ui/CenteredFaq";
 import { JsonLd } from "@/components/seo/JsonLd";
-import { collectionPageGraphJsonLd, faqPageJsonLd, schemaDisplayName } from "@/lib/jsonLd";
+import { faqPageJsonLd } from "@/lib/jsonLd";
 import { formatLearnDate, plainText } from "@/lib/learnPages";
 import { RESEARCH_PATH, RESEARCH_REPORTS, researchPath } from "@/lib/researchPages";
 import {
   TOOL_PAGES,
   TOOLS_HUB_FAQS,
-  TOOLS_PATH,
-  TOOLS_SEO,
-  TOOLS_STANDARDS,
   toolBreadcrumbs,
   toolPath,
   toolsMetadata,
 } from "@/lib/toolsPages";
-import { absoluteUrl } from "@/lib/siteMetadata";
+import { TOOLS_HUB_JSON_LD } from "@/lib/voiceAiAuditJsonLd";
 
 export const metadata: Metadata = toolsMetadata();
 
 export default function ToolsHubPage() {
   const lastUpdated = TOOL_PAGES.map((tool) => tool.lastUpdated).sort().at(-1) ?? "";
-  const pageUrl = absoluteUrl(TOOLS_PATH);
-  const schemaName = schemaDisplayName(TOOLS_SEO.title);
 
   const toolsTone = learnToneAt(0);
   const tools = learnTheme(toolsTone);
@@ -41,20 +36,7 @@ export default function ToolsHubPage() {
     <>
       <JsonLd
         data={[
-          collectionPageGraphJsonLd({
-            pageId: `${pageUrl}#webpage`,
-            url: pageUrl,
-            name: schemaName,
-            description: TOOLS_SEO.description,
-            items: TOOL_PAGES.map((tool) => ({
-              name: tool.name,
-              url: absoluteUrl(toolPath(tool.slug)),
-            })),
-            breadcrumbs: [
-              { name: "Home", item: absoluteUrl("/") },
-              { name: "Tools", item: pageUrl },
-            ],
-          }),
+          TOOLS_HUB_JSON_LD as unknown as Record<string, unknown>,
           faqPageJsonLd(TOOLS_HUB_FAQS.map((faq) => ({ question: faq.question, answer: plainText(faq.answer) }))),
         ]}
       />
@@ -64,11 +46,12 @@ export default function ToolsHubPage() {
           <EditorialHero
             breadcrumbs={toolBreadcrumbs()}
             eyebrow="Tools · Free recruitment calculators"
-            title="Free AI Hiring Calculators & Tools"
+            title="Free Recruitment Calculators"
             answerLabel="What these are"
-            answer="Free tools for recruiters on this page: a cost-per-hire calculator using the ANSI/SHRM formula and a recruitment automation ROI calculator for screening and follow-up work. Each tool shows its formula and assumptions on the page, runs in your browser, and needs no sign-up; results are estimates you can check by hand, not guaranteed savings."
+            answer="Free recruitment calculators for cost per hire and automation ROI, with every formula and assumption shown so you can check the maths. Also includes a voice AI screening cost calculator that compares cost per screened candidate for an AI call versus a recruiter call. Each tool runs in your browser with no sign-up; results are estimates you can check by hand, not guaranteed savings."
             chips={[
               { icon: "calculate", label: `${TOOL_PAGES.length} calculators` },
+              { icon: "call", label: "Voice AI screening cost" },
               { icon: "lock", label: "No sign-up; inputs stay in your browser" },
               {
                 icon: "event_available",
@@ -88,7 +71,7 @@ export default function ToolsHubPage() {
             icon="construction"
             eyebrow="Calculators"
             title="Which calculator do you need?"
-            intro="Start with cost per hire to see what recruiting costs today, then use the ROI calculator to estimate what automation could change."
+            intro="Start with cost per hire to see what recruiting costs today, use the ROI calculator to estimate automation savings, or compare AI voice screening cost per candidate against recruiter screens."
           >
             <ul className="grid gap-5 md:grid-cols-2 md:gap-6">
               {TOOL_PAGES.map((tool) => (

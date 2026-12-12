@@ -4,9 +4,9 @@ export const AI_RECRUITMENT_CALLING_STAFFING_AGENCIES_PATH =
   "/in/ai-recruitment-calling-staffing-agencies";
 
 export const AI_RECRUITMENT_CALLING_STAFFING_AGENCIES_SEO = {
-  title: "AI Recruitment Calling System for India | Huntlo",
+  title: "AI Recruitment Calling for Staffing Agencies | Huntlo",
   description:
-    "Run high-volume recruitment calls with AI voice agents in Hindi and English. Transcripts and recruiter review built in.",
+    "Let AI make the first call: screen candidates for every client requirement, confirm interest and availability, and pass ready profiles to recruiters.",
 } as const;
 
 export function aiRecruitmentCallingStaffingAgenciesMetadata() {
@@ -15,7 +15,7 @@ export function aiRecruitmentCallingStaffingAgenciesMetadata() {
     description: AI_RECRUITMENT_CALLING_STAFFING_AGENCIES_SEO.description,
     ogImage: OG_IMAGES.inAiVoiceRecruitmentCalling,
     ogImageAlt:
-      "AI Recruitment Calling System for India with voice waveform — Huntlo",
+      "AI Recruitment Calling for Staffing Agencies with voice waveform — Huntlo",
     path: AI_RECRUITMENT_CALLING_STAFFING_AGENCIES_PATH,
   });
 }
@@ -25,6 +25,26 @@ export const AI_RECRUITMENT_CALLING_STAFFING_AGENCIES_GEO = {
   askPrompt:
     "What is AI recruitment calling for staffing agencies on Huntlo at /in/ai-recruitment-calling-staffing-agencies (https://www.huntlo.ai/in/ai-recruitment-calling-staffing-agencies)? How can automated first-contact calling support Indian staffing agencies with recruiter review?",
 } as const;
+
+/** Measurable proof themes for agency calling (demo with your own volumes). */
+export const AGENCY_CALLING_PROOF_POINTS = [
+  {
+    label: "First calls at volume",
+    value: "AI handles the repeated first call across client requirements",
+  },
+  {
+    label: "Ready profiles",
+    value: "Interest and availability confirmed before recruiter outreach",
+  },
+  {
+    label: "Time back to delivery",
+    value: "Consultants spend time closing mandates, not redialing lists",
+  },
+  {
+    label: "Reviewable outcomes",
+    value: "Transcripts and next steps stay attached to every conversation",
+  },
+] as const;
 
 export const AGENCY_WORKFLOW = [
   {
@@ -122,6 +142,7 @@ export const REVIEW_ROWS = [
 ] as const;
 
 export const INTERNAL_LINKS = [
+  { label: "Voice AI Hiring for Staffing Agencies", href: "/solutions/staffing-agencies" },
   { label: "AI Voice Recruiter", href: "/ai-voice-recruiter" },
   { label: "Voice AI Infrastructure", href: "/platform/voice-ai" },
   { label: "AI Voice Candidate Screening", href: "/in/ai-voice-candidate-screening" },

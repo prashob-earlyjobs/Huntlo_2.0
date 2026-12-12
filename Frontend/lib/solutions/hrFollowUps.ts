@@ -7,9 +7,9 @@ import { V2_HOME_PATH } from "@/lib/v2Nav";
 export const HR_FOLLOW_UPS_PATH = "/solutions/hr-follow-ups";
 
 export const HR_FOLLOW_UPS_SEO = {
-  title: "AI HR Follow-up Calls for Candidates & Employees | Huntlo",
+  title: "AI HR Follow-Up Calls for Employees | Huntlo",
   description:
-    "Automate HR follow-ups with AI voice calls for candidates and new hires, so nothing falls through after offer or joining.",
+    "AI voice check-ins collect employee feedback, organise follow-up actions and keep HR on top of every open issue, at any headcount.",
 } as const;
 
 export const HR_FOLLOW_UPS: PlatformModuleConfig = {
@@ -22,9 +22,9 @@ export const HR_FOLLOW_UPS: PlatformModuleConfig = {
     { name: "HR Follow-Ups", href: HR_FOLLOW_UPS_PATH },
   ],
   eyebrow: "Huntlo · AI HR Follow-Ups",
-  h1: "AI HR Follow-up Calls for Candidates, New Hires and Employees",
+  h1: "AI HR Follow-Up Calls for Employees",
   heroBody:
-    "After offer or joining, candidates and new hires still need clear next steps—and HR teams need them visible. Huntlo combines AI voice follow-up calls with structured workflows so post-offer updates, new-hire check-ins and employee feedback move toward human review instead of slipping through the cracks.",
+    "AI voice check-ins collect employee feedback, organise follow-up actions and keep HR on top of every open issue—at any headcount. Huntlo combines conversational check-ins with structured workflows so employee feedback moves toward human review instead of slipping through the cracks.",
   heroPills: [
     { icon: "users", label: "Check-in" },
     { icon: "clipboard", label: "Feedback summary" },
@@ -149,6 +149,7 @@ export function hrFollowUpsMetadata() {
     description: HR_FOLLOW_UPS_SEO.description,
     path: HR_FOLLOW_UPS_PATH,
     ogImage: OG_IMAGES.solutionsHrFollowUps,
+    ogImageAlt: "AI HR Follow-Up Calls for Employees — Huntlo",
   });
 }
 

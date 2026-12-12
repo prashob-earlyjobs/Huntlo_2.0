@@ -3,9 +3,9 @@ import { buildPageMetadata, OG_IMAGES } from "@/lib/siteMetadata";
 export const CANDIDATE_ENGAGEMENT_PATH = "/candidate-engagement";
 
 export const CANDIDATE_ENGAGEMENT_SEO = {
-  title: "AI Candidate Engagement with Voice & WhatsApp | Huntlo",
+  title: "Candidate Engagement Software with AI Calls | Huntlo",
   description:
-    "Keep candidates engaged with AI voice calls, WhatsApp and email sequences that reply, follow up and hand off to recruiters.",
+    "Engage candidates with timely AI voice calls, WhatsApp nudges and updates that reduce drop-offs between application, interview and joining.",
 } as const;
 
 export function candidateEngagementMetadata() {
@@ -13,7 +13,7 @@ export function candidateEngagementMetadata() {
     title: CANDIDATE_ENGAGEMENT_SEO.title,
     description: CANDIDATE_ENGAGEMENT_SEO.description,
     ogImage: OG_IMAGES.candidateEngagement,
-    ogImageAlt: "AI Candidate Engagement with Voice & WhatsApp — Huntlo",
+    ogImageAlt: "Candidate Engagement Software with AI Calls — Huntlo",
     path: CANDIDATE_ENGAGEMENT_PATH,
   });
 }
@@ -156,6 +156,7 @@ export const MULTI_CHANNELS = [
 ] as const;
 
 export const ENTERPRISE_BUILT_FOR = [
+  { label: "AI Engagement", href: "/platform/ai-engagement" },
   { label: "Enterprises", href: "/solutions/enterprise-hiring" },
   { label: "GCCs", href: "/solutions/global-capability-centers" },
   { label: "Recruitment agencies", href: "/solutions/recruitment-firms" },

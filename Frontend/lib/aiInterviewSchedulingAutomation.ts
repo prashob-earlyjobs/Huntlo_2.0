@@ -4,9 +4,9 @@ export const AI_INTERVIEW_SCHEDULING_AUTOMATION_PATH =
   "/us/ai-interview-scheduling-automation";
 
 export const AI_INTERVIEW_SCHEDULING_AUTOMATION_SEO = {
-  title: "AI Interview Scheduling with Voice Agents | Huntlo",
+  title: "AI Interview Scheduling Automation for US Teams | Huntlo",
   description:
-    "US-focused AI interview scheduling where voice agents confirm times and send reminders while recruiters approve every step.",
+    "Automate interview scheduling with AI calls and texts: self-booking, panel coordination, reminders and rescheduling, with recruiter oversight.",
 } as const;
 
 export function aiInterviewSchedulingAutomationMetadata() {
@@ -14,15 +14,15 @@ export function aiInterviewSchedulingAutomationMetadata() {
     title: AI_INTERVIEW_SCHEDULING_AUTOMATION_SEO.title,
     description: AI_INTERVIEW_SCHEDULING_AUTOMATION_SEO.description,
     ogImage: OG_IMAGES.usAiInterviewScheduling,
-    ogImageAlt: "AI Interview Scheduling with Voice Agents — Huntlo",
+    ogImageAlt: "AI Interview Scheduling Automation for US Teams — Huntlo",
     path: AI_INTERVIEW_SCHEDULING_AUTOMATION_PATH,
   });
 }
 
 export const AI_INTERVIEW_SCHEDULING_AUTOMATION_GEO = {
-  askTopic: "Huntlo AI interview scheduling automation",
+  askTopic: "Huntlo AI interview scheduling automation for US teams",
   askPrompt:
-    "What is AI interview scheduling automation on Huntlo at /us/ai-interview-scheduling-automation (https://www.huntlo.ai/us/ai-interview-scheduling-automation)? How does it coordinate availability, confirmations, reminders, and rescheduling while keeping recruiters in control?",
+    "What is AI interview scheduling automation on Huntlo at /us/ai-interview-scheduling-automation (https://www.huntlo.ai/us/ai-interview-scheduling-automation)? How do AI calls and texts handle self-booking, panel coordination, reminders and rescheduling with recruiter oversight?",
 } as const;
 
 export const FRICTION_THREAD = [
@@ -141,6 +141,7 @@ export const EXCEPTION_QUEUE = [
 ] as const;
 
 export const INTERNAL_LINKS = [
+  { label: "AI Interview Scheduling", href: "/interview-scheduling" },
   { label: "AI Voice Recruiter", href: "/ai-voice-recruiter" },
   { label: "Voice AI Infrastructure", href: "/platform/voice-ai" },
   {

@@ -13,9 +13,9 @@ export const HIGH_VOLUME_HIRING_WORKFLOWS_CAPABILITY_STATUS: CapabilityStatus =
   "planned";
 
 export const HIGH_VOLUME_HIRING_WORKFLOWS_SEO = {
-  title: "High-Volume Hiring Workflows | AI Voice Workflows | Huntlo",
+  title: "High-Volume Hiring Workflows with Voice | Huntlo",
   description:
-    "Explore bulk recruitment campaigns with Huntlo AI voice workflows. See practical use cases, human-reviewed outcomes and a clear path from conversation to action.",
+    "AI voice workflows for bulk recruitment campaigns that screen, follow up and hand reviewable outcomes to recruiters.",
 } as const;
 
 export function highVolumeHiringWorkflowsMetadata(): Metadata {
@@ -24,7 +24,8 @@ export function highVolumeHiringWorkflowsMetadata(): Metadata {
     description: HIGH_VOLUME_HIRING_WORKFLOWS_SEO.description,
     ogTitle: HIGH_VOLUME_HIRING_WORKFLOWS_SEO.title,
     ogDescription: HIGH_VOLUME_HIRING_WORKFLOWS_SEO.description,
-    ogImage: OG_IMAGES.platform,
+    ogImage: OG_IMAGES.agentsHighVolumeHiringWorkflows,
+    ogImageAlt: "High-Volume Hiring Workflows with Voice — Huntlo",
     path: HIGH_VOLUME_HIRING_WORKFLOWS_PATH,
   });
 
@@ -58,7 +59,7 @@ export const HIGH_VOLUME_HIRING_WORKFLOWS: ScreeningWorkflowConfig = {
     },
   ],
   hero: {
-    h1: "High-Volume Hiring Workflows That Moves Work Forward",
+    h1: "High-Volume Hiring Workflows with Voice",
     answerFirst:
       "A new site needs many people through several hiring stages. Huntlo helps teams organise relevant voice conversations, capture structured answers and direct the result to the right person. Move beyond repeated calls toward clear, reviewable actions.",
     primaryCta: { label: "Explore the Workflow", href: "#workflow" },

@@ -30,7 +30,7 @@ export function AiRecruitingForGccsHero({ reduceMotion }: AiRecruitingForGccsHer
             AI Recruiting for GCCs
           </p>
           <h1 className="mt-5 max-w-xl text-[2.1rem] font-bold leading-[1.08] tracking-tight sm:text-[2.6rem] md:text-[3.05rem]">
-            AI that makes recruiters more productive — not replace them
+            AI Recruiting for Global Capability Centers
           </h1>
           <p className="mt-6 max-w-lg text-base leading-relaxed text-white/65 md:text-lg">
             Automate sourcing, screening, engagement, and coordination so GCC recruiters spend time

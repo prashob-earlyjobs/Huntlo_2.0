@@ -3,9 +3,9 @@ import { buildPageMetadata, OG_IMAGES } from "@/lib/siteMetadata";
 export const AI_RECRUITING_STAFFING_AGENCIES_PATH = "/ai-recruiting-staffing-agencies";
 
 export const AI_RECRUITING_STAFFING_AGENCIES_SEO = {
-  title: "AI Recruiting for Staffing Agencies | Huntlo",
+  title: "AI Recruiting Software for Staffing Agencies | Huntlo",
   description:
-    "AI voice agents screen and follow up with candidates for every client requirement so agencies fill more roles.",
+    "AI recruiting software for staffing agencies: sourcing, AI voice screening and follow-ups that run beside your ATS with clean client handoffs.",
 } as const;
 
 export function aiRecruitingStaffingAgenciesMetadata() {
@@ -13,7 +13,7 @@ export function aiRecruitingStaffingAgenciesMetadata() {
     title: AI_RECRUITING_STAFFING_AGENCIES_SEO.title,
     description: AI_RECRUITING_STAFFING_AGENCIES_SEO.description,
     ogImage: OG_IMAGES.staffingAgencies,
-    ogImageAlt: "AI Recruiting for Staffing Agencies with voice waveform — Huntlo",
+    ogImageAlt: "Voice AI Hiring for Staffing Agencies with voice waveform — Huntlo",
     path: AI_RECRUITING_STAFFING_AGENCIES_PATH,
   });
 }
@@ -108,6 +108,12 @@ export const GUARDRAILS = [
 ] as const;
 
 export const HUNTLO_FIT = [
+  {
+    title: "Staffing agencies solution",
+    description:
+      "Start from the staffing agencies pillar for agency hiring workflows, then return here for the AI recruiting software category view.",
+    href: "/solutions/staffing-agencies",
+  },
   {
     title: "Candidate sourcing",
     description: "Explore how Huntlo supports discovery workflows for open roles.",

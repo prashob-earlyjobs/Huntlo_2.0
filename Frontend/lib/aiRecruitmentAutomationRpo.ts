@@ -104,6 +104,7 @@ export const RPO_EVALUATION_AREAS = [
 ] as const;
 
 export const RPO_INTERNAL_LINKS = [
+  { label: "RPO Solutions", href: "/solutions/rpo" },
   { label: "AI Voice Recruiter", href: "/ai-voice-recruiter" },
   { label: "Voice AI Infrastructure", href: "/platform/voice-ai" },
   { label: "AI Recruiting Workflow Orchestration", href: "/us/ai-recruiting-workflow-orchestration" },

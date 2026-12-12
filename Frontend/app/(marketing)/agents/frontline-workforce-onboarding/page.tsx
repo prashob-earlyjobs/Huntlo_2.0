@@ -4,34 +4,28 @@ import { ScreeningWorkflowPage } from "@/components/landing/agents/screening-wor
 import { JsonLd } from "@/components/seo/JsonLd";
 import {
   FRONTLINE_WORKFORCE_ONBOARDING,
-  FRONTLINE_WORKFORCE_ONBOARDING_CAPABILITY_STATUS,
   FRONTLINE_WORKFORCE_ONBOARDING_SEO,
   frontlineWorkforceOnboardingMetadata,
   frontlineWorkforceOnboardingPageUrl,
 } from "@/lib/agents/frontlineWorkforceOnboarding";
-import { isIndexableCapability } from "@/lib/agents/types";
-import { breadcrumbJsonLd, faqPageJsonLd, webPageJsonLd } from "@/lib/jsonLd";
+import { breadcrumbJsonLd, faqPageJsonLd, schemaDisplayName, webPageJsonLd } from "@/lib/jsonLd";
 import { OG_IMAGES } from "@/lib/siteMetadata";
 
 export const metadata: Metadata = frontlineWorkforceOnboardingMetadata();
 
 export default function FrontlineWorkforceOnboardingPage() {
   const pageUrl = frontlineWorkforceOnboardingPageUrl();
-  const indexable = isIndexableCapability(
-    FRONTLINE_WORKFORCE_ONBOARDING_CAPABILITY_STATUS
-  );
   const config = FRONTLINE_WORKFORCE_ONBOARDING;
 
   return (
     <>
-      {indexable ? (
-        <JsonLd
+      <JsonLd
           data={[
             webPageJsonLd({
-              name: FRONTLINE_WORKFORCE_ONBOARDING_SEO.title,
+              name: schemaDisplayName(FRONTLINE_WORKFORCE_ONBOARDING_SEO.title),
               description: FRONTLINE_WORKFORCE_ONBOARDING_SEO.description,
               url: pageUrl,
-              primaryImageOfPage: OG_IMAGES.platform,
+              primaryImageOfPage: OG_IMAGES.agentsFrontlineWorkforceOnboarding,
               aboutName: "Frontline Workforce Onboarding",
               mainEntityName: "Huntlo Frontline Workforce Onboarding",
             }),
@@ -43,8 +37,7 @@ export default function FrontlineWorkforceOnboardingPage() {
             ),
             faqPageJsonLd([...config.faqs]),
           ]}
-        />
-      ) : null}
+      />
       <ScreeningWorkflowPage config={config} />
     </>
   );

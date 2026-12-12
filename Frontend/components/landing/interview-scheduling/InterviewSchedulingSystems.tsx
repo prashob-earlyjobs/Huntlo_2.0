@@ -25,7 +25,7 @@ export function InterviewSchedulingSystems({ reduceMotion }: InterviewScheduling
               From calendars to velocity
             </p>
             <h2 className="mt-4 text-[1.75rem] font-bold leading-tight tracking-tight text-[#141b2b] md:text-[2.5rem]">
-              Scheduling is becoming hiring intelligence.
+              Scheduling includes voice confirmation and reminder calls.
             </h2>
             <p className="mt-5 text-base leading-relaxed text-[#434654] md:text-lg">
               Future recruiting teams won&apos;t optimize calendar workflows. They&apos;ll optimize
@@ -72,7 +72,7 @@ export function InterviewSchedulingSystems({ reduceMotion }: InterviewScheduling
               >
                 <div
                   className={`flex max-w-md items-center gap-4 rounded-full border px-5 py-3.5 ${
-                    item === "Scheduling Intelligence"
+                    item === "Voice confirmation"
                       ? "border-[#0050cb]/50 bg-[#0050cb]/20"
                       : "border-white/12 bg-white/[0.05]"
                   }`}
@@ -119,7 +119,7 @@ export function InterviewSchedulingSystems({ reduceMotion }: InterviewScheduling
             Infrastructure shift
           </p>
           <h2 className="mt-4 text-[1.5rem] font-bold leading-tight tracking-tight text-[#141b2b] md:text-[1.85rem]">
-            Scheduling Intelligence is becoming infrastructure.
+            Interview scheduling stays connected to reminders and follow-up.
           </h2>
           <p className="mt-4 text-base leading-relaxed text-[#434654]">
             Future recruiting teams won&apos;t ask which interview slot is available. They&apos;ll
@@ -145,10 +145,10 @@ export function InterviewSchedulingSystems({ reduceMotion }: InterviewScheduling
               Positioning
             </p>
             <h2 className="mt-4 text-[1.75rem] font-bold leading-tight tracking-tight text-[#141b2b] md:text-[2.35rem]">
-              Not sourcing plus automation. AI Hiring Intelligence Infrastructure.
+              Self-scheduling, voice confirmation and reminder calls in one flow.
             </h2>
             <p className="mt-5 text-base leading-relaxed text-[#434654] md:text-lg">
-              Scheduling Intelligence is one connected layer — from discovery and conversations
+              Interview scheduling connects self-scheduling, voice confirmation and reminder calls
               through readiness, confidence, interviews, alignment, and hiring outcomes.
             </p>
           </div>
@@ -159,8 +159,8 @@ export function InterviewSchedulingSystems({ reduceMotion }: InterviewScheduling
                 <li key={item} className="flex items-center">
                   <div
                     className={`min-w-[9.5rem] rounded-2xl border px-4 py-4 text-center ${
-                      item === "Scheduling Intelligence" ||
-                      item === "AI Hiring Intelligence Infrastructure"
+                      item === "Voice confirmation" ||
+                      item === "AI hiring infrastructure"
                         ? "border-[#0050cb] bg-[#0050cb] text-white"
                         : "border-[#c3c6d6]/40 bg-[#f7f8fc] text-[#141b2b]"
                     }`}
@@ -182,7 +182,7 @@ export function InterviewSchedulingSystems({ reduceMotion }: InterviewScheduling
               href="/interview-orchestration"
               className="text-sm font-semibold text-[#0050cb] underline-offset-4 hover:underline"
             >
-              Interview Intelligence
+              Interview orchestration
             </Link>
             <span className="text-[#c3c6d6]" aria-hidden>
               ·

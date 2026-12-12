@@ -3,9 +3,9 @@ import { buildPageMetadata, OG_IMAGES } from "@/lib/siteMetadata";
 export const AUTOMATED_CANDIDATE_FOLLOW_UP_PATH = "/automated-candidate-follow-up";
 
 export const AUTOMATED_CANDIDATE_FOLLOW_UP_SEO = {
-  title: "Automated Candidate Follow-up with AI Voice | Huntlo",
+  title: "Automated Candidate Follow-Up Software | Huntlo",
   description:
-    "Automate candidate follow-ups with AI voice calls, WhatsApp and email so no candidate drops off between stages.",
+    "Recruiter-led automated follow-up with clear cadence, stop conditions and human takeover when a candidate replies, calls back or opts out.",
 } as const;
 
 export function automatedCandidateFollowUpMetadata() {
@@ -13,12 +13,15 @@ export function automatedCandidateFollowUpMetadata() {
     title: AUTOMATED_CANDIDATE_FOLLOW_UP_SEO.title,
     description: AUTOMATED_CANDIDATE_FOLLOW_UP_SEO.description,
     ogImage: OG_IMAGES.automatedCandidateFollowUp,
-    ogImageAlt: "Automated Candidate Follow-up with AI Voice — Huntlo",
+    ogImageAlt: "Automated Candidate Follow-Up Software — Huntlo",
     path: AUTOMATED_CANDIDATE_FOLLOW_UP_PATH,
+    // Near-duplicate of /follow-up-automation — consolidate ranking to the master.
+    canonical: "https://www.huntlo.ai/follow-up-automation",
   });
 }
 
 export const INTERNAL_LINKS = [
+  { label: "AI Engagement", href: "/platform/ai-engagement" },
   { label: "AI Voice Recruiter", href: "/ai-voice-recruiter" },
   { label: "Voice AI Infrastructure", href: "/platform/voice-ai" },
   { label: "AI Follow-Up Automation", href: "/follow-up-automation" },

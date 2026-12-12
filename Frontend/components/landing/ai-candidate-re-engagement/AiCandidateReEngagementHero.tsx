@@ -37,7 +37,7 @@ export function AiCandidateReEngagementHero({
             AI candidate re-engagement with voice agents
           </h1>
           <p className="mt-6 max-w-xl text-base leading-relaxed text-[#434654] md:text-lg">
-            US-focused AI candidate re-engagement where voice agents revive dormant talent
+            US teams can re-engage dormant candidates with voice agents that revive past applicants
             and follow up by phone while recruiters approve every step. Huntlo matches
             previous applicants to open roles, runs structured voice outreach, and
             surfaces interest with full transcripts—not another mass email blast.

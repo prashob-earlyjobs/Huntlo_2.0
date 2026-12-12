@@ -191,7 +191,7 @@ export function RecruitingAgentsStory({ reduceMotion }: RecruitingAgentsStoryPro
             </h2>
             <p className="mt-5 text-base leading-relaxed text-[#434654] md:text-lg">
               Modern enterprises don&apos;t need another ATS, sourcing tool, or scheduling
-              platform. They need Hiring Intelligence Infrastructure.
+              platform. They need recruiting agents that work under recruiter-set rules.
             </p>
           </div>
 
@@ -225,7 +225,7 @@ export function RecruitingAgentsStory({ reduceMotion }: RecruitingAgentsStoryPro
               href="/ai-hiring-infrastructure"
               className="font-semibold text-[#0050cb] underline-offset-4 hover:underline"
             >
-              Explore AI Hiring Intelligence Infrastructure
+              Explore AI hiring infrastructure
             </Link>
             .
           </p>

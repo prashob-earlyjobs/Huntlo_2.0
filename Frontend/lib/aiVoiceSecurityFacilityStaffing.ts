@@ -4,9 +4,9 @@ export const AI_VOICE_SECURITY_FACILITY_STAFFING_PATH =
   "/in/ai-voice-security-facility-staffing";
 
 export const AI_VOICE_SECURITY_FACILITY_STAFFING_SEO = {
-  title: "AI Voice Screening for Security & Facilities | Huntlo",
+  title: "AI Voice Hiring for Security & Facility Staff | Huntlo",
   description:
-    "Screen security and facilities candidates with AI voice calls in Hindi and English that check shifts, location and experience.",
+    "AI voice agents call security guards and facility staff candidates, check site, shift and availability in their language, and schedule joining.",
 } as const;
 
 export function aiVoiceSecurityFacilityStaffingMetadata() {
@@ -15,7 +15,7 @@ export function aiVoiceSecurityFacilityStaffingMetadata() {
     description: AI_VOICE_SECURITY_FACILITY_STAFFING_SEO.description,
     ogImage: OG_IMAGES.inAiVoiceSecurityFacility,
     ogImageAlt:
-      "AI Voice Screening for Security & Facilities with voice waveform — Huntlo",
+      "AI Voice Hiring for Security & Facility Staff with voice waveform — Huntlo",
     path: AI_VOICE_SECURITY_FACILITY_STAFFING_PATH,
   });
 }

@@ -6,10 +6,10 @@ export const AI_RECRUITING_AUTOMATION_HEALTHCARE_STAFFING_PATH =
 export const AI_RECRUITING_AUTOMATION_HEALTHCARE_STAFFING_SEO = {
   title: "AI Recruiting Automation for Healthcare Staffing | Huntlo",
   description:
-    "Explore AI recruiting workflows for healthcare staffing teams managing candidate engagement, scheduling coordination and recruitment operations.",
-  ogTitle: "Healthcare Staffing Requires Speed. It Also Requires Careful Coordination.",
+    "AI voice agents call nurses and allied health candidates, check licences, shifts and availability, then schedule interviews for your staffing team.",
+  ogTitle: "AI Recruiting Automation for Healthcare Staffing | Huntlo",
   ogDescription:
-    "AI recruiting automation for healthcare staffing focuses on coordinating appropriate recruitment activities while preserving human review of qualifications, compliance requirements and hiring decisions.",
+    "AI voice agents call nurses and allied health candidates, check licences, shifts and availability, then schedule interviews for your staffing team.",
 } as const;
 
 export function aiRecruitingAutomationHealthcareStaffingMetadata() {
@@ -18,7 +18,8 @@ export function aiRecruitingAutomationHealthcareStaffingMetadata() {
     description: AI_RECRUITING_AUTOMATION_HEALTHCARE_STAFFING_SEO.description,
     ogTitle: AI_RECRUITING_AUTOMATION_HEALTHCARE_STAFFING_SEO.ogTitle,
     ogDescription: AI_RECRUITING_AUTOMATION_HEALTHCARE_STAFFING_SEO.ogDescription,
-    ogImage: OG_IMAGES.platform,
+    ogImage: OG_IMAGES.usAiRecruitingAutomationHealthcareStaffing,
+    ogImageAlt: "AI Recruiting Automation for Healthcare Staffing — Huntlo",
     path: AI_RECRUITING_AUTOMATION_HEALTHCARE_STAFFING_PATH,
   });
 }
@@ -74,6 +75,10 @@ export const HEALTHCARE_STAFFING_WORKFLOW_STAGES = [
 ] as const;
 
 export const HEALTHCARE_STAFFING_INTERNAL_LINKS = [
+  {
+    label: "Healthcare Recruitment Solutions",
+    href: "/solutions/healthcare-recruitment",
+  },
   { label: "AI Recruiting Agents", href: "/us/ai-recruiting-agents" },
   {
     label: "AI Recruiting Workflow Orchestration",

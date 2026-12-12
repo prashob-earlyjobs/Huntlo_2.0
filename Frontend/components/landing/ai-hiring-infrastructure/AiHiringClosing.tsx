@@ -50,7 +50,7 @@ export function AiHiringFaq() {
       <div className="mx-auto max-w-3xl">
         <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#0050cb]">FAQ</p>
         <h2 className="mt-4 text-[1.5rem] font-bold leading-tight tracking-tight text-[#141b2b] md:text-[2rem]">
-          Questions about AI Hiring Intelligence Infrastructure
+          Questions about AI Hiring Infrastructure
         </h2>
         <p className="mt-4 text-base leading-relaxed text-[#434654] md:text-lg">
           Direct answers for leaders comparing a connected hiring layer with a stack of recruiting tools.

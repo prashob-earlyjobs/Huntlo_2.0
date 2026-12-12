@@ -1,0 +1,51 @@
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebPage",
+   "@id": "https://www.huntlo.ai/solutions/healthcare-recruitment#webpage",
+   "url": "https://www.huntlo.ai/solutions/healthcare-recruitment",
+   "name": "AI Healthcare Recruitment Software",
+   "description": "Reach nurses, allied health and support staff with AI voice screens, WhatsApp and email outreach and self-scheduling for interviews.",
+   "isPartOf": {
+    "@id": "https://www.huntlo.ai/#website"
+   },
+   "publisher": {
+    "@id": "https://www.huntlo.ai/#organization"
+   }
+  },
+  {
+   "@type": "Service",
+   "name": "AI Healthcare Recruitment Software",
+   "serviceType": "healthcare recruitment software",
+   "description": "Reach nurses, allied health and support staff with AI voice screens, WhatsApp and email outreach and self-scheduling for interviews.",
+   "provider": {
+    "@id": "https://www.huntlo.ai/#organization"
+   },
+   "url": "https://www.huntlo.ai/solutions/healthcare-recruitment"
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://www.huntlo.ai/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Solutions",
+     "item": "https://www.huntlo.ai/solutions"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "AI Healthcare Recruitment Software",
+     "item": "https://www.huntlo.ai/solutions/healthcare-recruitment"
+    }
+   ]
+  }
+ ]
+}

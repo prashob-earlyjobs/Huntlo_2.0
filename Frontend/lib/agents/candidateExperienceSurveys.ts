@@ -13,9 +13,9 @@ export const CANDIDATE_EXPERIENCE_SURVEYS_CAPABILITY_STATUS: CapabilityStatus =
   "planned";
 
 export const CANDIDATE_EXPERIENCE_SURVEYS_SEO = {
-  title: "Candidate Experience Surveys | AI Voice Workflows | Huntlo",
+  title: "Candidate Experience Surveys by Voice | Huntlo",
   description:
-    "Explore candidate journey feedback with Huntlo AI voice workflows. See practical use cases, human-reviewed outcomes and a clear path from conversation to action.",
+    "AI voice surveys that collect candidate journey feedback, capture transcripts and summarise themes for recruiting teams.",
 } as const;
 
 export function candidateExperienceSurveysMetadata(): Metadata {
@@ -24,7 +24,8 @@ export function candidateExperienceSurveysMetadata(): Metadata {
     description: CANDIDATE_EXPERIENCE_SURVEYS_SEO.description,
     ogTitle: CANDIDATE_EXPERIENCE_SURVEYS_SEO.title,
     ogDescription: CANDIDATE_EXPERIENCE_SURVEYS_SEO.description,
-    ogImage: OG_IMAGES.platform,
+    ogImage: OG_IMAGES.agentsCandidateExperienceSurveys,
+    ogImageAlt: "Candidate Experience Surveys by Voice — Huntlo",
     path: CANDIDATE_EXPERIENCE_SURVEYS_PATH,
   });
 
@@ -58,7 +59,7 @@ export const CANDIDATE_EXPERIENCE_SURVEYS: ScreeningWorkflowConfig = {
     },
   ],
   hero: {
-    h1: "Candidate Experience Surveys That Moves Work Forward",
+    h1: "Candidate Experience Surveys by Voice",
     answerFirst:
       "Recruiters want to learn why applicants disengage. Huntlo helps teams organise relevant voice conversations, capture structured answers and direct the result to the right person. Move beyond repeated calls toward clear, reviewable actions.",
     primaryCta: { label: "Explore the Workflow", href: "#workflow" },

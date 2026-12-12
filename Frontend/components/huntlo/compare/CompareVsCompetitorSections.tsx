@@ -38,6 +38,14 @@ import { cn } from "@/lib/utils";
 
 const HUNTLO_FIT_ICONS = [Search, MessageSquare, UserCheck, Workflow] as const;
 
+function huntloFitGridClass(count: number) {
+  if (count <= 1) return "grid-cols-1";
+  if (count === 2) return "sm:grid-cols-2";
+  if (count === 3) return "sm:grid-cols-3";
+  if (count === 4) return "sm:grid-cols-2 lg:grid-cols-4";
+  return "sm:grid-cols-2 lg:grid-cols-3";
+}
+
 function ComparisonApproachDemo({ content }: { content: CompareVsCompetitorContent }) {
   const tabs: InteractiveTab[] = useMemo(
     () => [
@@ -1004,7 +1012,12 @@ export function CompareVsCompetitorWhereHuntloFits({
           titleId="huntlo-fits-h2"
           title={content.whereHuntloFits.h2}
         />
-        <div className="mt-14 grid gap-px overflow-hidden rounded-[20px] border border-border bg-border sm:grid-cols-2 lg:grid-cols-4">
+        <div
+          className={cn(
+            "mt-14 grid gap-px overflow-hidden rounded-[20px] border border-border bg-border",
+            huntloFitGridClass(content.whereHuntloFits.cards.length),
+          )}
+        >
           {content.whereHuntloFits.cards.map((card, index) => {
             const Icon = HUNTLO_FIT_ICONS[index] ?? ShieldCheck;
             return (

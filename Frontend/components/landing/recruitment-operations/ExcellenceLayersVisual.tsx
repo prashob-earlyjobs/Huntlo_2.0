@@ -43,7 +43,7 @@ export function ExcellenceLayersVisual({ reduceMotion }: ExcellenceLayersVisualP
           transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
         >
           <p className="text-[0.55rem] font-semibold uppercase tracking-[0.18em] text-[#8eb0ff]">
-            Recruiting Excellence Intelligence™
+            Recruitment operations
           </p>
           <p className="mt-1 text-sm font-bold text-white sm:text-base">{core}</p>
         </motion.div>

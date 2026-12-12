@@ -1,0 +1,51 @@
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebPage",
+   "@id": "https://www.huntlo.ai/solutions/bpo-recruitment#webpage",
+   "url": "https://www.huntlo.ai/solutions/bpo-recruitment",
+   "name": "AI BPO Recruitment Software for Volume Hiring",
+   "description": "Screen and schedule large BPO applicant volumes with AI voice calls that check communication, shifts and availability for support roles.",
+   "isPartOf": {
+    "@id": "https://www.huntlo.ai/#website"
+   },
+   "publisher": {
+    "@id": "https://www.huntlo.ai/#organization"
+   }
+  },
+  {
+   "@type": "Service",
+   "name": "AI BPO Recruitment Software for Volume Hiring",
+   "serviceType": "BPO recruitment software",
+   "description": "Screen and schedule large BPO applicant volumes with AI voice calls that check communication, shifts and availability for support roles.",
+   "provider": {
+    "@id": "https://www.huntlo.ai/#organization"
+   },
+   "url": "https://www.huntlo.ai/solutions/bpo-recruitment"
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://www.huntlo.ai/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Solutions",
+     "item": "https://www.huntlo.ai/solutions"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "AI BPO Recruitment Software for Volume Hiring",
+     "item": "https://www.huntlo.ai/solutions/bpo-recruitment"
+    }
+   ]
+  }
+ ]
+}

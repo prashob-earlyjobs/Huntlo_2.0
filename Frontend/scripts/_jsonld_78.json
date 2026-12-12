@@ -1,0 +1,51 @@
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebPage",
+   "@id": "https://www.huntlo.ai/solutions/manufacturing-recruitment#webpage",
+   "url": "https://www.huntlo.ai/solutions/manufacturing-recruitment",
+   "name": "AI Manufacturing Recruitment Software",
+   "description": "Hire plant, production and engineering talent across sites with AI voice and WhatsApp screening for shift, location and skills.",
+   "isPartOf": {
+    "@id": "https://www.huntlo.ai/#website"
+   },
+   "publisher": {
+    "@id": "https://www.huntlo.ai/#organization"
+   }
+  },
+  {
+   "@type": "Service",
+   "name": "AI Manufacturing Recruitment Software",
+   "serviceType": "manufacturing recruitment software",
+   "description": "Hire plant, production and engineering talent across sites with AI voice and WhatsApp screening for shift, location and skills.",
+   "provider": {
+    "@id": "https://www.huntlo.ai/#organization"
+   },
+   "url": "https://www.huntlo.ai/solutions/manufacturing-recruitment"
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://www.huntlo.ai/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Solutions",
+     "item": "https://www.huntlo.ai/solutions"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "AI Manufacturing Recruitment Software",
+     "item": "https://www.huntlo.ai/solutions/manufacturing-recruitment"
+    }
+   ]
+  }
+ ]
+}

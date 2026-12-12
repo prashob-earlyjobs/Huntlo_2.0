@@ -4,13 +4,12 @@ export const AI_RECRUITING_WORKFLOW_INTEGRATION_PATH =
   "/us/ai-recruiting-workflow-integration";
 
 export const AI_RECRUITING_WORKFLOW_INTEGRATION_SEO = {
-  title: "AI Recruiting Workflow Integration Software | Huntlo",
+  title: "AI Recruiting Workflow Integration with Your ATS | Huntlo",
   description:
-    "Connect ATS, engagement, and interview systems with AI recruiting workflow integration—so events, context, and approved actions move without manual copy-paste.",
-  ogTitle:
-    "Your Recruiting Tools Should Work Together. Your Recruiters Shouldn't Have to Connect Everything Manually.",
+    "Connect your ATS, calendars and messaging with Huntlo so AI voice call outcomes, transcripts and next steps sync back automatically.",
+  ogTitle: "AI Recruiting Workflow Integration with Your ATS | Huntlo",
   ogDescription:
-    "AI recruiting workflow integration focuses on connecting recruitment activities across systems so information, events, and approved actions move through a coordinated process.",
+    "Connect your ATS, calendars and messaging with Huntlo so AI voice call outcomes, transcripts and next steps sync back automatically.",
 } as const;
 
 export function aiRecruitingWorkflowIntegrationMetadata() {
@@ -19,7 +18,8 @@ export function aiRecruitingWorkflowIntegrationMetadata() {
     description: AI_RECRUITING_WORKFLOW_INTEGRATION_SEO.description,
     ogTitle: AI_RECRUITING_WORKFLOW_INTEGRATION_SEO.ogTitle,
     ogDescription: AI_RECRUITING_WORKFLOW_INTEGRATION_SEO.ogDescription,
-    ogImage: OG_IMAGES.platform,
+    ogImage: OG_IMAGES.usAiRecruitingWorkflowIntegration,
+    ogImageAlt: "AI Recruiting Workflow Integration with Your ATS — Huntlo",
     path: AI_RECRUITING_WORKFLOW_INTEGRATION_PATH,
   });
 }
@@ -184,6 +184,7 @@ export const GOVERNANCE_PRINCIPLES = [
 ] as const;
 
 export const INTEGRATION_INTERNAL_LINKS = [
+  { label: "Integrations", href: "/integrations" },
   {
     label: "AI Recruiting Workflow Orchestration",
     href: "/us/ai-recruiting-workflow-orchestration",

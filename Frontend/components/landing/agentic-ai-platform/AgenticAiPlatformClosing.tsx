@@ -96,7 +96,7 @@ export function AgenticAiPlatformFuture() {
           </h2>
           <p className="mt-5 text-base leading-relaxed text-[#434654] md:text-lg">
             They should intelligently improve outcomes with autonomous agents. The organizations that define the next
-            decade won&apos;t automate hiring. They&apos;ll intelligently orchestrate it with Agentic Hiring™.
+            decade won&apos;t automate hiring. They&apos;ll use voice agents to screen and follow up, with recruiters approving every step.
           </p>
         </div>
 
@@ -112,7 +112,7 @@ export function AgenticAiPlatformFuture() {
         </ul>
 
         <p className="mt-10 text-xl font-semibold text-[#141b2b] md:text-2xl">
-          Welcome to the future of agentic hiring intelligence.
+          Voice agents screen and follow up, with recruiters approving every step.
         </p>
       </div>
     </section>
@@ -165,7 +165,7 @@ export function AgenticAiPlatformFinalCta() {
       <div className="relative mx-auto max-w-3xl text-center">
         <h2 className="text-[1.75rem] font-bold leading-tight tracking-tight md:text-[2.5rem]">
           Great hiring doesn&apos;t orchestrate tasks.
-          <span className="mt-2 block text-[#8eb0ff]">It orchestrates intelligence with agents.</span>
+          <span className="mt-2 block text-[#8eb0ff]">It uses agents, with recruiters approving every step.</span>
         </h2>
         <p className="mx-auto mt-6 max-w-2xl text-base leading-relaxed text-white/65 md:text-lg">
           Discover how Huntlo is building the Agentic AI Recruiting Platform for the future of
@@ -177,7 +177,7 @@ export function AgenticAiPlatformFinalCta() {
             Explore Agentic Workflows
           </Link>
           <Link href="/agentic-hiring" className={ghostCtaClass}>
-            Meet Agentic Hiring™
+            Meet Agentic Hiring
           </Link>
         </div>
       </div>

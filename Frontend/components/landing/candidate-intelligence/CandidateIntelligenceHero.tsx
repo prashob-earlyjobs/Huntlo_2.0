@@ -32,18 +32,23 @@ export function CandidateIntelligenceHero({
             Candidate Intelligence
           </p>
           <h1 className="mt-5 max-w-xl text-[2rem] font-bold leading-[1.1] tracking-tight sm:text-[2.45rem] md:text-[3.1rem] lg:text-[3.3rem]">
-            Candidate Intelligence from
-            <span className="mt-2 block text-white/75">Every Voice Call</span>
+            Candidate Intelligence
+            <span className="mt-2 block text-white/75">Beyond the Resume</span>
           </h1>
           <p className="mt-6 max-w-xl text-base leading-relaxed text-white/70 md:text-lg">
-            Each AI voice call is more than a checkbox — it becomes structured candidate intelligence
-            your team can search and share. Huntlo captures skills, availability, salary
-            expectations, intent and red flags from phone screens and follow-ups, with full
-            transcripts in Hindi, English and regional languages.
+            See each candidate&apos;s skills, availability, intent and conversation history in one
+            profile, built from AI voice calls, replies and screening answers — with transcripts in
+            Hindi, English and regional languages.
           </p>
           <p className="mt-4 max-w-xl text-base leading-relaxed text-white/70 md:text-lg">
-            Recruiters edit scores, flag concerns and push qualified profiles forward — with every
-            interaction adding context beyond the resume. Connect intelligence to{" "}
+            For the definition of the category, see{" "}
+            <Link
+              href="/learn/what-is-candidate-intelligence"
+              className="text-[#8eb0ff] underline-offset-2 hover:underline"
+            >
+              what is candidate intelligence
+            </Link>
+            . Connect this commercial view to{" "}
             <Link href="/screening" className="text-[#8eb0ff] underline-offset-2 hover:underline">
               screening
             </Link>{" "}

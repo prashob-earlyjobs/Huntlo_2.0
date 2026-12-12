@@ -13,9 +13,9 @@ export const FRONTLINE_CANDIDATE_SCREENING_CAPABILITY_STATUS: CapabilityStatus =
   "planned";
 
 export const FRONTLINE_CANDIDATE_SCREENING_SEO = {
-  title: "Frontline Candidate Screening | AI Voice Workflows | Huntlo",
+  title: "Frontline Candidate Screening by Voice | Huntlo",
   description:
-    "Explore logistics, retail and warehouse roles with Huntlo AI voice workflows. See practical use cases, human-reviewed outcomes and a clear path from conversation to action.",
+    "AI voice screening for logistics, retail and warehouse roles that checks shifts, location and availability.",
 } as const;
 
 export function frontlineCandidateScreeningMetadata(): Metadata {
@@ -24,7 +24,8 @@ export function frontlineCandidateScreeningMetadata(): Metadata {
     description: FRONTLINE_CANDIDATE_SCREENING_SEO.description,
     ogTitle: FRONTLINE_CANDIDATE_SCREENING_SEO.title,
     ogDescription: FRONTLINE_CANDIDATE_SCREENING_SEO.description,
-    ogImage: OG_IMAGES.platform,
+    ogImage: OG_IMAGES.agentsFrontlineCandidateScreening,
+    ogImageAlt: "Frontline Candidate Screening by Voice — Huntlo",
     path: FRONTLINE_CANDIDATE_SCREENING_PATH,
   });
 
@@ -58,7 +59,7 @@ export const FRONTLINE_CANDIDATE_SCREENING: ScreeningWorkflowConfig = {
     },
   ],
   hero: {
-    h1: "Frontline Candidate Screening That Moves Work Forward",
+    h1: "Frontline Candidate Screening by Voice",
     answerFirst:
       "A warehouse needs applicants who understand site and shift requirements. Huntlo helps teams organise relevant voice conversations, capture structured answers and direct the result to the right person. Move beyond repeated calls toward clear, reviewable actions.",
     primaryCta: { label: "Explore the Workflow", href: "#workflow" },

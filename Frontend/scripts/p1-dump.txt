@@ -1,0 +1,491 @@
+﻿COLUMNS:
+0	Page Name
+1	URL
+2	Section
+3	Priority
+4	Recommended Action
+5	Current Title
+6	Current Title Length
+7	Current Meta Description
+8	Current H1
+9	Canonical
+10	OG Title
+11	OG Image
+12	Twitter Card
+13	Schema Found
+14	Audit Comments
+15	Best Page Title
+16	New Title Length
+17	Best Meta Description
+18	New Desc Length
+19	Primary Keyword
+20	Secondary Keywords
+21	Competitor / Alternative Keywords
+22	Positioning & Content Notes
+23	Recommended Schema Types
+24	Best Schema (JSON-LD, ready to paste)
+25	Best OG / Twitter Image
+26	Data Read
+
+Detected priority col: Priority
+Detected changes col: Recommended Action
+
+Priority value counts:
+  "P3": 82
+  "P2": 64
+  "P1": 15
+  "P0": 7
+
+=== P1 ROWS (15) ===
+
+---
+URL: https://www.huntlo.ai/screening
+Priority: P1
+Changes Required / Action: Reposition as voice screening
+Best Title: 
+Best Meta: Huntlo's AI voice agent calls every applicant, asks role-specific questions, checks availability and pay, then scores and shortlists with full transcripts.
+Current Title: AI Candidate Screening | Huntlo Screening
+Current Meta: Automate candidate screening, evaluate qualifications against role criteria, and surface qualified talent before interviews.
+Recommended Action: Reposition as voice screening
+Current H1: Qualify Faster. Screen Smarter.
+Canonical: Self (OK)
+OG Title: same as title
+OG Image: Platform.jpg
+Schema Found: Not detected
+Positioning & Content Notes: Title 'AI Candidate Screening | Huntlo Screening' repeats the brand and has no differentiator. Screening by voice is the highest-intent use case in this category — make this page say it.
+Recommended Schema Types: WebPage + SoftwareApplication + BreadcrumbList + FAQPage if Q&As on page
+Best Schema (JSON-LD, ready to paste): <script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebPage",
+   "@id": "https://www.huntlo.ai/screening#webpage",
+   "url": "https://www.huntlo.ai/screening",
+   "name": "AI Candidate Screening by Phone Call",
+   "description": "Huntlo's AI voice agent calls every applicant, asks role-specific questions, checks availability and pay, then scores and shortlists with full transcripts.",
+   "isPartOf": {
+    "@id": "https://www.huntlo.ai/#website"
+
+Best OG / Twitter Image: Page-specific 1200×630 image, e.g. /og_image/screening.jpg, with page headline + voice waveform; add og:image:alt and twitter:image
+
+---
+URL: https://www.huntlo.ai/platform
+Priority: P1
+Changes Required / Action: Reposition platform as voice-first
+Best Title: 
+Best Meta: One platform for AI voice agents across the workforce journey: sourcing, screening calls, interview scheduling, joining confirmation and employee check-ins.
+Current Title: Huntlo Platform | Agentic AI Hiring Infrastructure
+Current Meta: Explore Huntlo's connected AI hiring platform for sourcing, outreach, screening, interviews and workflows, with recruiters in control of every decision.
+Recommended Action: Reposition platform as voice-first
+Current H1: One connected system for Human + AI hiring.
+Canonical: Self (OK)
+OG Title: Huntlo Platform: One Connected System for Human + AI Hiring
+OG Image: Platform.jpg
+Schema Found: Not detected
+Positioning & Content Notes: Meta still describes the pre-voice product (sourcing/outreach/screening). The /platform/* children are already voice-led; make the parent match. Add SoftwareApplication + ItemList of the 4 platform modules.
+Recommended Schema Types: WebPage + SoftwareApplication + BreadcrumbList + FAQPage if Q&As on page
+Best Schema (JSON-LD, ready to paste): <script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebPage",
+   "@id": "https://www.huntlo.ai/platform#webpage",
+   "url": "https://www.huntlo.ai/platform",
+   "name": "Huntlo Platform: Voice AI Agents for Hiring & HR",
+   "description": "One platform for AI voice agents across the workforce journey: sourcing, screening calls, interview scheduling, joining confirmation and employee check-ins.",
+   "isPartOf": {
+    "@id": "https://www.huntlo.ai
+Best OG / Twitter Image: Page-specific 1200×630 image, e.g. /og_image/platform.jpg, with page headline + voice waveform; add og:image:alt and twitter:image
+
+---
+URL: https://www.huntlo.ai/platform/conversation-intelligence
+Priority: P1
+Changes Required / Action: Own 'recruitment call intelligence'
+Best Title: 
+Best Meta: Every AI and recruiter call becomes structured data: transcripts, summaries, intent, availability and red flags, ready for review and the next action.
+Current Title: Conversation Intelligence for Recruiting | Huntlo
+Current Meta: Explore structured workforce conversation insights, reviewable summaries and follow-up actions.
+Recommended Action: Own 'recruitment call intelligence'
+Current H1: When the conversation ends, the information shouldn't disappear.
+Canonical: Self (OK)
+OG Title: same as title
+OG Image: Platform.jpg
+Schema Found: Not detected
+Positioning & Content Notes: Strong differentiator vs pure voice-bot vendors (Bolna, Blue Machines) whose output is a call, not hiring data. Add example output (structured fields) and Dataset-like screenshots. Description is short (~95 chars); expand.
+Recommended Schema Types: WebPage + SoftwareApplication + BreadcrumbList + FAQPage if Q&As on page
+Best Schema (JSON-LD, ready to paste): <script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebPage",
+   "@id": "https://www.huntlo.ai/platform/conversation-intelligence#webpage",
+   "url": "https://www.huntlo.ai/platform/conversation-intelligence",
+   "name": "Conversation Intelligence for Recruiting Calls",
+   "description": "Every AI and recruiter call becomes structured data: transcripts, summaries, intent, availability and red flags, ready for review and the next action.",
+   "is
+Best OG / Twitter Image: Page-specific 1200×630 image, e.g. /og_image/platform-conversation-intelligence.jpg, with page headline + voice waveform; add og:image:alt and twitter:image
+
+---
+URL: https://www.huntlo.ai/ai-hiring-infrastructure
+Priority: P1
+Changes Required / Action: Reposition category page to voice
+Best Title: 
+Best Meta: Huntlo is AI hiring infrastructure: voice agents, candidate intelligence and workflows that run screening, scheduling and follow-ups at any volume.
+Current Title: AI Hiring Intelligence Infrastructure
+Current Meta: AI Hiring Intelligence Infrastructure connects talent discovery, candidate context, conversations and recruiting workflows… (truncated, >160)
+Recommended Action: Reposition category page to voice
+Current H1: Hiring is becomingintelligence infrastructure.
+Canonical: Self (OK)
+OG Title: Hiring Is Becoming Intelligence Infrastructure
+OG Image: Platform.jpg
+Schema Found: Not detected
+Positioning & Content Notes: Title has no brand and the description is truncated (>160). Category page from the July plan; keep live but inject the voice angle so it supports, not competes with, /platform/voice-ai.
+Recommended Schema Types: WebPage + SoftwareApplication + BreadcrumbList + FAQPage if Q&As on page
+Best Schema (JSON-LD, ready to paste): <script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebPage",
+   "@id": "https://www.huntlo.ai/ai-hiring-infrastructure#webpage",
+   "url": "https://www.huntlo.ai/ai-hiring-infrastructure",
+   "name": "AI Hiring Infrastructure Built on Voice Agents",
+   "description": "Huntlo is AI hiring infrastructure: voice agents, candidate intelligence and workflows that run screening, scheduling and follow-ups at any volume.",
+   "isPartOf": {
+    "@id": "
+Best OG / Twitter Image: Page-specific 1200×630 image, e.g. /og_image/ai-hiring-infrastructure.jpg, with page headline + voice waveform; add og:image:alt and twitter:image
+
+---
+URL: https://www.huntlo.ai/ai-recruiting-agent
+Priority: P1
+Changes Required / Action: Fix title; de-duplicate from /agentic-hiring
+Best Title: 
+Best Meta: Huntlo's AI recruiting agent calls applicants, screens them by voice, books interviews and follows up, then hands qualified candidates to your recruiters.
+Current Title: not detected / unclear
+Current Meta: Hiring isn't becoming automated — it's becoming agentic. Huntlo AI Hiring Intelligence Agents™ power Human + AI Hiring™, Agentic… (truncated)
+Recommended Action: Fix title; de-duplicate from /agentic-hiring
+Current H1: Hiring Isn't Becoming Automated.It's Becoming Agentic.
+Canonical: Self (OK)
+OG Title: Hiring Isn't Becoming Automated. It's Becoming Agentic.
+OG Image: Platform.jpg
+Schema Found: Not detected
+Positioning & Content Notes: Title not detected; OG title and H1 are identical to /agentic-hiring — Google may treat as duplicate. 'AI recruiting agent' has good commercial intent; make this a concrete product page.
+Recommended Schema Types: WebPage + SoftwareApplication + BreadcrumbList + FAQPage if Q&As on page
+Best Schema (JSON-LD, ready to paste): <script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebPage",
+   "@id": "https://www.huntlo.ai/ai-recruiting-agent#webpage",
+   "url": "https://www.huntlo.ai/ai-recruiting-agent",
+   "name": "AI Recruiting Agent That Calls and Screens",
+   "description": "Huntlo's AI recruiting agent calls applicants, screens them by voice, books interviews and follows up, then hands qualified candidates to your recruiters.",
+   "isPartOf": {
+    "@id": "https:/
+Best OG / Twitter Image: Page-specific 1200×630 image, e.g. /og_image/ai-recruiting-agent.jpg, with page headline + voice waveform; add og:image:alt and twitter:image
+
+---
+URL: https://www.huntlo.ai/in/ai-voice-candidate-screening
+Priority: P1
+Changes Required / Action: Strong; India voice screening pillar
+Best Title: 
+Best Meta: Screen thousands of applicants by AI phone call in Hindi, English and regional languages: fit, availability and pay checks with transcripts and scores.
+Current Title: AI Voice Candidate Screening Software | Huntlo
+Current Meta: AI voice candidate screening software for India: structured calls for fit and availability, transcripts for recruiters, and… (truncated)
+Recommended Action: Strong; India voice screening pillar
+Current H1: Thousands of Applications. Hundreds of Calls. Too Little Time to Speak to Everyone.
+Canonical: Self (OK)
+OG Title: Thousands of Applications. Hundreds of Calls. Too Little Time to Speak to Everyone.
+OG Image: Platform.jpg
+Schema Found: Not detected
+Positioning & Content Notes: Good page. Make it the India twin of /ai-voice-recruiter and cross-link both.
+Recommended Schema Types: WebPage + Service (areaServed India, availableLanguage) + BreadcrumbList + FAQPage if Q&As on page
+Best Schema (JSON-LD, ready to paste): <script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebPage",
+   "@id": "https://www.huntlo.ai/in/ai-voice-candidate-screening#webpage",
+   "url": "https://www.huntlo.ai/in/ai-voice-candidate-screening",
+   "name": "AI Voice Candidate Screening for India",
+   "description": "Screen thousands of applicants by AI phone call in Hindi, English and regional languages: fit, availability and pay checks with transcripts and scores.",
+   "isPartOf": {
+  
+Best OG / Twitter Image: Page-specific 1200×630 image, e.g. /og_image/in-ai-voice-candidate-screening.jpg, with page headline + voice waveform; add og:image:alt and twitter:image
+
+---
+URL: https://www.huntlo.ai/in/ai-voice-delivery-partner-hiring
+Priority: P1
+Changes Required / Action: Strong vs Hunar; add proof
+Best Title: 
+Best Meta: Onboard delivery partners at local-demand speed: AI calls check interest, location, vehicle and documents in their language, then confirm joining.
+Current Title: AI Voice Recruitment for Delivery Partner Hiring | Huntlo
+Current Meta: Explore AI voice calling workflows for delivery partner recruitment, including candidate interest checks, location… (truncated)
+Recommended Action: Strong vs Hunar; add proof
+Current H1: Delivery Partner Hiring Happens at the Speed of Local Demand.
+Canonical: Self (OK)
+OG Title: Delivery Partner Hiring Happens at the Speed of Local Demand.
+OG Image: Platform.jpg
+Schema Found: Not detected
+Positioning & Content Notes: Hunar's flagship customers (Swiggy, Zepto) are exactly this segment. Win with sourcing + voice + onboarding in one flow.
+Recommended Schema Types: WebPage + Service (areaServed India, availableLanguage) + BreadcrumbList + FAQPage if Q&As on page
+Best Schema (JSON-LD, ready to paste): <script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebPage",
+   "@id": "https://www.huntlo.ai/in/ai-voice-delivery-partner-hiring#webpage",
+   "url": "https://www.huntlo.ai/in/ai-voice-delivery-partner-hiring",
+   "name": "AI Voice Hiring for Delivery Partners",
+   "description": "Onboard delivery partners at local-demand speed: AI calls check interest, location, vehicle and documents in their language, then confirm joining.",
+   "isPartOf": {
+
+Best OG / Twitter Image: Page-specific 1200×630 image, e.g. /og_image/in-ai-voice-delivery-partner-hiring.jpg, with page headline + voice waveform; add og:image:alt and twitter:image
+
+---
+URL: https://www.huntlo.ai/in/ai-voice-candidate-database-reactivation
+Priority: P1
+Changes Required / Action: Strong; add numbers
+Best Title: 
+Best Meta: Reactivate your Naukri, job-board and ATS databases with AI voice calls that confirm interest and availability and route warm candidates to recruiters.
+Current Title: AI Voice Candidate Database Reactivation | Huntlo
+Current Meta: Reactivate your talent database with AI voice calls: confirm interest and availability, capture replies, and route warm… (truncated)
+Recommended Action: Strong; add numbers
+Current H1: Your Recruitment Database Is Full of Candidates. How Many Are Still Available?
+Canonical: Self (OK)
+OG Title: Your Recruitment Database Is Full of Candidates. How Many Are Still Available?
+OG Image: Platform.jpg
+Schema Found: Not detected
+Positioning & Content Notes: High-intent agency use case. Add 'calls per hour' and connect-rate stats.
+Recommended Schema Types: WebPage + Service (areaServed India, availableLanguage) + BreadcrumbList + FAQPage if Q&As on page
+Best Schema (JSON-LD, ready to paste): <script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebPage",
+   "@id": "https://www.huntlo.ai/in/ai-voice-candidate-database-reactivation#webpage",
+   "url": "https://www.huntlo.ai/in/ai-voice-candidate-database-reactivation",
+   "name": "AI Voice Calls to Reactivate Candidate Databases",
+   "description": "Reactivate your Naukri, job-board and ATS databases with AI voice calls that confirm interest and availability and route warm candidates to
+Best OG / Twitter Image: Page-specific 1200×630 image, e.g. /og_image/in-ai-voice-candidate-database-reactivation.jpg, with page headline + voice waveform; add og:image:alt and twitter:image
+
+---
+URL: https://www.huntlo.ai/solutions/ai-hiring-agents
+Priority: P1
+Changes Required / Action: Expand short description
+Best Title: 
+Best Meta: AI voice agents call new applicants within minutes, qualify them, answer questions and book interviews, so no candidate waits for a recruiter.
+Current Title: AI Hiring Agents for Recruiting Teams | Huntlo
+Current Meta: Explore candidate outreach, screening, qualification and interview coordination workflows.
+Recommended Action: Expand short description
+Current H1: A candidate applied. The conversation shouldn't have to wait.
+Canonical: Self (OK)
+OG Title: same as title
+OG Image: Solutions.jpg
+Schema Found: Not detected
+Positioning & Content Notes: Description ~85 chars. Part of the hire/onboard/retain trio — Huntlo's clearest difference from Bolna (hiring-only) and Blue Machines (horizontal).
+Recommended Schema Types: WebPage + Service + BreadcrumbList + FAQPage if Q&As on page
+Best Schema (JSON-LD, ready to paste): <script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebPage",
+   "@id": "https://www.huntlo.ai/solutions/ai-hiring-agents#webpage",
+   "url": "https://www.huntlo.ai/solutions/ai-hiring-agents",
+   "name": "AI Voice Hiring Agents for Recruiting Teams",
+   "description": "AI voice agents call new applicants within minutes, qualify them, answer questions and book interviews, so no candidate waits for a recruiter.",
+   "isPartOf": {
+    "@id": "http
+Best OG / Twitter Image: Page-specific 1200×630 image, e.g. /og_image/solutions-ai-hiring-agents.jpg, with page headline + voice waveform; add og:image:alt and twitter:image
+
+---
+URL: https://www.huntlo.ai/solutions/ai-onboarding-agents
+Priority: P1
+Changes Required / Action: Expand description; own onboarding voice
+Best Title: 
+Best Meta: AI voice agents confirm joining, chase documents, prepare new hires for Day 1 and flag drop-off risk before the start date. HR sees every outcome.
+Current Title: AI Employee Onboarding Agents | Huntlo
+Current Meta: Explore joining confirmation, Day 1 readiness and HR follow-up workflows.
+Recommended Action: Expand description; own onboarding voice
+Current H1: The offer is accepted. The joining journey is just beginning.
+Canonical: Self (OK)
+OG Title: same as title
+OG Image: Solutions.jpg
+Schema Found: Not detected
+Positioning & Content Notes: Description ~75 chars. Offer-to-joining drop-off is a big India pain; few voice vendors own it in search.
+Recommended Schema Types: WebPage + Service + BreadcrumbList + FAQPage if Q&As on page
+Best Schema (JSON-LD, ready to paste): <script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebPage",
+   "@id": "https://www.huntlo.ai/solutions/ai-onboarding-agents#webpage",
+   "url": "https://www.huntlo.ai/solutions/ai-onboarding-agents",
+   "name": "AI Onboarding Agents: Joining & Day-1 Calls",
+   "description": "AI voice agents confirm joining, chase documents, prepare new hires for Day 1 and flag drop-off risk before the start date. HR sees every outcome.",
+   "isPartOf": {
+    
+Best OG / Twitter Image: Page-specific 1200×630 image, e.g. /og_image/solutions-ai-onboarding-agents.jpg, with page headline + voice waveform; add og:image:alt and twitter:image
+
+---
+URL: https://www.huntlo.ai/solutions/ai-retention-agents
+Priority: P1
+Changes Required / Action: Expand description
+Best Title: 
+Best Meta: AI voice check-ins at 30/60/90 days capture employee feedback, spot attrition risk early and route concerns to HR for a human follow-up.
+Current Title: AI Employee Retention & Check-in Agents | Huntlo
+Current Meta: Explore structured employee check-ins, feedback routing and responsible HR follow-up.
+Recommended Action: Expand description
+Current H1: The first sign of a problem is often a conversation.
+Canonical: Self (OK)
+OG Title: same as title
+OG Image: Solutions.jpg
+Schema Found: Not detected
+Positioning & Content Notes: Description ~85 chars. Retention via voice is a unique angle for 'voice AI for HR'.
+Recommended Schema Types: WebPage + Service + BreadcrumbList + FAQPage if Q&As on page
+Best Schema (JSON-LD, ready to paste): <script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebPage",
+   "@id": "https://www.huntlo.ai/solutions/ai-retention-agents#webpage",
+   "url": "https://www.huntlo.ai/solutions/ai-retention-agents",
+   "name": "AI Employee Retention & Check-In Calls",
+   "description": "AI voice check-ins at 30/60/90 days capture employee feedback, spot attrition risk early and route concerns to HR for a human follow-up.",
+   "isPartOf": {
+    "@id": "https://w
+Best OG / Twitter Image: Page-specific 1200×630 image, e.g. /og_image/solutions-ai-retention-agents.jpg, with page headline + voice waveform; add og:image:alt and twitter:image
+
+---
+URL: https://www.huntlo.ai/pricing
+Priority: P1
+Changes Required / Action: Add H1 + Offer schema; voice pricing
+Best Title: 
+Best Meta: Start free for 7 days, then Growth from $99 a month or custom Enterprise plans for high-volume AI voice screening, scheduling and follow-up calls.
+Current Title: Huntlo Pricing — Agentic AI Recruiting Infrastructure Plans | Huntlo
+Current Meta: Transparent, performance-based pricing for agentic AI recruiting — free trial, starter plans from $99/seat/month, and… (truncated)
+Recommended Action: Add H1 + Offer schema; voice pricing
+Current H1: MISSING (no H1; main heading is H2 'Transparent, Performance-Based Pricing for Every Team Size')
+Canonical: Self (OK)
+OG Title: same as title
+OG Image: Pricing.jpg
+Schema Found: Not detected
+Positioning & Content Notes: No H1. Voice buyers compare per-minute/per-call cost — Bolna publishes usage pricing. Add voice usage pricing (₹ and $) and an Offer/AggregateOffer schema. Verify $99 matches live page (cached Oct 5).
+Recommended Schema Types: WebPage + SoftwareApplication with Offers + FAQPage + BreadcrumbList
+Best Schema (JSON-LD, ready to paste): <script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebPage",
+   "@id": "https://www.huntlo.ai/pricing#webpage",
+   "url": "https://www.huntlo.ai/pricing",
+   "name": "Huntlo Pricing: Voice AI Hiring Plans",
+   "description": "Start free for 7 days, then Growth from $99 a month or custom Enterprise plans for high-volume AI voice screening, scheduling and follow-up calls.",
+   "isPartOf": {
+    "@id": "https://www.huntlo.ai/#website"
+   },
+   "pu
+Best OG / Twitter Image: Page-specific 1200×630 image, e.g. /og_image/pricing.jpg, with page headline + voice waveform; add og:image:alt and twitter:image
+
+---
+URL: https://www.huntlo.ai/about
+Priority: P1
+Changes Required / Action: Update to voice positioning + E-E-A-T
+Best Title: 
+Best Meta: Huntlo builds AI voice agents for hiring, onboarding and retention. Built in Bangalore by the team behind EarlyJobs, for agencies, enterprises and GCCs.
+Current Title: About Huntlo — Agentic AI Recruiting Infrastructure | Huntlo
+Current Meta: Huntlo is agentic AI recruiting infrastructure built by the EarlyJobs team… (truncated)
+Recommended Action: Update to voice positioning + E-E-A-T
+Current H1: About Huntlo — Building Agentic AI Infrastructure for the Future of Recruiting
+Canonical: Self (OK)
+OG Title: same as title
+OG Image: About.jpg
+Schema Found: Not detected
+Positioning & Content Notes: Still 'agentic AI recruiting infrastructure' (pre-voice). Add founders (Person schema with sameAs LinkedIn), legal entity, address — strongest E-E-A-T lever for AI answers.
+Recommended Schema Types: AboutPage + Organization (founders as Person) + BreadcrumbList
+Best Schema (JSON-LD, ready to paste): <script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "AboutPage",
+   "@id": "https://www.huntlo.ai/about#webpage",
+   "url": "https://www.huntlo.ai/about",
+   "name": "About Huntlo: Voice AI for Hiring, Built in India",
+   "description": "Huntlo builds AI voice agents for hiring, onboarding and retention. Built in Bangalore by the team behind EarlyJobs, for agencies, enterprises and GCCs.",
+   "isPartOf": {
+    "@id": "https://www.huntlo.ai/#websi
+Best OG / Twitter Image: Page-specific 1200×630 image, e.g. /og_image/about.jpg, with page headline + voice waveform; add og:image:alt and twitter:image
+
+---
+URL: https://www.huntlo.ai/faqs
+Priority: P1
+Changes Required / Action: Add FAQPage schema; voice questions
+Best Title: 
+Best Meta: Answers on Huntlo's AI voice agents: languages, call quality, consent, integrations, pricing and how recruiters stay in control of hiring decisions.
+Current Title: Huntlo FAQ - Agentic AI Recruiting, Sourcing & Outreach Explained
+Current Meta: Covers sourcing, outreach, AI voice screening, pricing, integrations (over 160 chars)
+Recommended Action: Add FAQPage schema; voice questions
+Current H1: Agentic AI Recruiting FAQ — Everything About Huntlo's Hiring Infrastructure
+Canonical: Self (OK)
+OG Title: same as title
+OG Image: FAQs.jpg
+Schema Found: Not detected
+Positioning & Content Notes: 34 FAQs but no FAQPage schema — the easiest AEO/GEO win on the site. Add voice questions: languages, recording consent, DPDP Act, accuracy, human handoff.
+Recommended Schema Types: FAQPage (all on-page Q&As) + BreadcrumbList
+Best Schema (JSON-LD, ready to paste): <script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "FAQPage",
+   "@id": "https://www.huntlo.ai/faqs#webpage",
+   "url": "https://www.huntlo.ai/faqs",
+   "name": "Huntlo FAQ: Voice AI Hiring, Pricing & Integrations",
+   "description": "Answers on Huntlo's AI voice agents: languages, call quality, consent, integrations, pricing and how recruiters stay in control of hiring decisions.",
+   "isPartOf": {
+    "@id": "https://www.huntlo.ai/#website"
+  
+Best OG / Twitter Image: Page-specific 1200×630 image, e.g. /og_image/faqs.jpg, with page headline + voice waveform; add og:image:alt and twitter:image
+
+---
+URL: https://www.huntlo.ai/solutions/staffing-agencies
+Priority: P1
+Changes Required / Action: Staffing pillar; title too long
+Best Title: 
+Best Meta: AI voice agents screen and follow up with candidates for every client requirement, beside your ATS, so agencies fill more roles per recruiter.
+Current Title: Agentic AI Hiring Infrastructure for Staffing Agencies | Huntlo AI
+Current Meta: Huntlo AI is an Agentic AI Hiring Infrastructure for staffing agencies.… (truncated)
+Recommended Action: Staffing pillar; title too long
+Current H1: Agentic AI Hiring Infrastructure for Staffing Agencies
+Canonical: unclear
+OG Title: same as title
+OG Image: Solutions.jpg
+Schema Found: Not detected
+Positioning & Content Notes: Pillar for the 4-URL staffing cluster. Brand suffix 'Huntlo AI' is inconsistent with the rest of the site.
+Recommended Schema Types: WebPage + Service + BreadcrumbList + FAQPage if Q&As on page
+Best Schema (JSON-LD, ready to paste): <script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebPage",
+   "@id": "https://www.huntlo.ai/solutions/staffing-agencies#webpage",
+   "url": "https://www.huntlo.ai/solutions/staffing-agencies",
+   "name": "Voice AI Hiring for Staffing Agencies",
+   "description": "AI voice agents screen and follow up with candidates for every client requirement, beside your ATS, so agencies fill more roles per recruiter.",
+   "isPartOf": {
+    "@id": "https://
+Best OG / Twitter Image: Page-specific 1200×630 image, e.g. /og_image/solutions-staffing-agencies.jpg, with page headline + voice waveform; add og:image:alt and twitter:image
+

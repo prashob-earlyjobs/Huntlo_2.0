@@ -18,7 +18,7 @@ export function ComparisonSection({ reduceMotion = false }: ComparisonSectionPro
             Why Huntlo
           </p>
           <h2 className="mt-4 font-[family-name:var(--font-epilogue)] text-[1.75rem] font-bold leading-tight tracking-tight text-[#141b2b] md:text-[2.35rem]">
-            AI Voice Recruiter vs Hunar.ai, Bolna and Blue Machines
+            AI Voice Recruiter vs Hunar.ai, Bolna, Blue Machines and Jivika
           </h2>
           <p className="mt-4 text-base leading-relaxed text-[#434654] md:text-lg">
             Huntlo is the commercial pillar for AI voice recruiting — multilingual screens with
@@ -26,7 +26,7 @@ export function ComparisonSection({ reduceMotion = false }: ComparisonSectionPro
           </p>
         </div>
 
-        <div className="mt-14 grid gap-5 md:grid-cols-2 xl:grid-cols-4">
+        <div className="mt-14 grid gap-5 md:grid-cols-2 xl:grid-cols-3">
           {AI_VOICE_COMPARISON.map((column, index) => (
             <motion.article
               key={column.name}

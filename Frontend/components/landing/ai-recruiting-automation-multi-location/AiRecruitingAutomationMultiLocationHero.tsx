@@ -30,24 +30,22 @@ export function AiRecruitingAutomationMultiLocationHero({
             United States
           </p>
           <h1 className="mt-5 max-w-xl text-[2rem] font-bold leading-[1.1] tracking-tight text-[#141b2b] sm:text-[2.45rem] md:text-[3.1rem] lg:text-[3.3rem]">
-            Hiring Across Locations Should Not Mean Managing Separate Operations.
+            AI Recruiting Automation for Multi-Location Hiring
           </h1>
           <p className="mt-6 max-w-xl text-base leading-relaxed text-[#434654] md:text-lg">
-            A company is hiring across ten locations. Each location needs people.
-            Each hiring manager has different availability. Candidate interest
-            varies by geography, and recruiting teams must coordinate interviews,
-            updates and follow-ups across multiple hiring pipelines. The company
-            may have a central talent acquisition team, but the daily work is
-            distributed. One location moves candidates quickly. Another has
-            unanswered applications. A third is waiting for interview
-            confirmations.
+            Hire across stores, sites and branches from one system: AI voice
+            screening, location matching and scheduling with local manager
+            visibility. When a company is hiring across ten locations, each
+            hiring manager has different availability, candidate interest varies
+            by geography, and recruiting teams must coordinate interviews,
+            updates and follow-ups across multiple hiring pipelines.
           </p>
           <p className="mt-4 max-w-xl text-base leading-relaxed text-[#434654] md:text-lg">
             AI recruiting automation for multi-location hiring helps
             organizations design coordinated recruitment workflows across
-            locations, teams and hiring processes. The opportunity is to reduce
-            unnecessary operational fragmentation without removing local
-            decision-making.
+            locations, teams and hiring processes — so no candidate stalls
+            between a voice screen, a location match and a local interview —
+            without removing local decision-making.
           </p>
 
           <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:flex-wrap">

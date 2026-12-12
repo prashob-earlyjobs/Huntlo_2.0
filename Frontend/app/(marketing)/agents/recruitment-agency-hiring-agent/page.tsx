@@ -4,34 +4,28 @@ import { ScreeningWorkflowPage } from "@/components/landing/agents/screening-wor
 import { JsonLd } from "@/components/seo/JsonLd";
 import {
   RECRUITMENT_AGENCY_HIRING_AGENT,
-  RECRUITMENT_AGENCY_HIRING_AGENT_CAPABILITY_STATUS,
   RECRUITMENT_AGENCY_HIRING_AGENT_SEO,
   recruitmentAgencyHiringAgentMetadata,
   recruitmentAgencyHiringAgentPageUrl,
 } from "@/lib/agents/recruitmentAgencyHiringAgent";
-import { isIndexableCapability } from "@/lib/agents/types";
-import { breadcrumbJsonLd, faqPageJsonLd, webPageJsonLd } from "@/lib/jsonLd";
+import { breadcrumbJsonLd, faqPageJsonLd, schemaDisplayName, webPageJsonLd } from "@/lib/jsonLd";
 import { OG_IMAGES } from "@/lib/siteMetadata";
 
 export const metadata: Metadata = recruitmentAgencyHiringAgentMetadata();
 
 export default function RecruitmentAgencyHiringAgentPage() {
   const pageUrl = recruitmentAgencyHiringAgentPageUrl();
-  const indexable = isIndexableCapability(
-    RECRUITMENT_AGENCY_HIRING_AGENT_CAPABILITY_STATUS
-  );
   const config = RECRUITMENT_AGENCY_HIRING_AGENT;
 
   return (
     <>
-      {indexable ? (
-        <JsonLd
+      <JsonLd
           data={[
             webPageJsonLd({
-              name: RECRUITMENT_AGENCY_HIRING_AGENT_SEO.title,
+              name: schemaDisplayName(RECRUITMENT_AGENCY_HIRING_AGENT_SEO.title),
               description: RECRUITMENT_AGENCY_HIRING_AGENT_SEO.description,
               url: pageUrl,
-              primaryImageOfPage: OG_IMAGES.platform,
+              primaryImageOfPage: OG_IMAGES.agentsRecruitmentAgencyHiringAgent,
               aboutName: "Recruitment Agency Hiring Agent",
               mainEntityName: "Huntlo Recruitment Agency Hiring Agent",
             }),
@@ -43,8 +37,7 @@ export default function RecruitmentAgencyHiringAgentPage() {
             ),
             faqPageJsonLd([...config.faqs]),
           ]}
-        />
-      ) : null}
+      />
       <ScreeningWorkflowPage config={config} />
     </>
   );

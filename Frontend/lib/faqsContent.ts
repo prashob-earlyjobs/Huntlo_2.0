@@ -154,6 +154,26 @@ export const FAQ_SECTIONS: FaqSection[] = [
         answer:
           "Yes. Every AI voice conversation produces a transcript and structured summary so recruiters can audit what was asked, what the candidate said, and how the score was derived before advancing anyone.",
       },
+      {
+        question: "How is recording consent handled for AI voice calls?",
+        answer:
+          "Huntlo includes consent handling on workforce calls and consent messages for calls. Customers are responsible for obtaining necessary consents, providing required notices, and ensuring candidate-data use complies with applicable law. Recording and AI analysis should be disclosed where local rules require it.",
+      },
+      {
+        question: "How does Huntlo handle personal data under India's DPDP Act?",
+        answer:
+          "Huntlo processes personal data as described in its Privacy Policy, including consent where processing is consent-based. Huntlo does not publish a DPDP certification claim. Customers remain responsible for notices and consents required by applicable law, including India's Digital Personal Data Protection Act where it applies.",
+      },
+      {
+        question: "How accurate are Huntlo AI voice screening transcripts and scores?",
+        answer:
+          "AI-assisted outputs may be inaccurate or incomplete. Transcripts and scores are provided for recruiter review, and hiring teams can override or refine AI assessments. Huntlo does not promise perfect transcription or screening accuracy.",
+      },
+      {
+        question: "When does an AI voice conversation hand off to a human recruiter?",
+        answer:
+          "AI voice agents handle calling, screening, scheduling and follow-ups. Recruiters review transcripts, scores and shortlists, then approve consequential hiring decisions. Sensitive follow-ups stay with a human recruiter or HR reviewer.",
+      },
     ],
   },
   {
@@ -186,7 +206,7 @@ export const FAQ_SECTIONS: FaqSection[] = [
       {
         question: "How does Huntlo improve recruiter productivity?",
         answer:
-          "Huntlo automates the repetitive recruiting tasks that consume most recruiter time — candidate sourcing across 50+ platforms, profile enrichment, multi-channel outreach, follow-ups, AI voice screening, and interview scheduling. Based on aggregate data from 200+ Huntlo recruiting teams, customers report 72% response rates and significantly reduced time-to-shortlist compared to manual workflows.",
+          "Huntlo automates the repetitive recruiting tasks that consume most recruiter time — candidate sourcing, profile enrichment, multi-channel outreach, follow-ups, AI voice screening, and interview scheduling — so recruiters can spend more time reviewing transcripts and making hiring decisions.",
       },
       {
         question: "Can multiple recruiters collaborate?",
@@ -196,7 +216,7 @@ export const FAQ_SECTIONS: FaqSection[] = [
       {
         question: "Does Huntlo support recruitment agencies?",
         answer:
-          "Yes. Recruitment and staffing agencies use Huntlo to manage multiple client mandates simultaneously — each open req gets its own campaign workspace with dedicated sourcing sessions, outreach sequences, reply tracking, and client-ready pipeline visibility. Agencies report filling mandates 3x faster with the same team size.",
+          "Yes. Recruitment and staffing agencies use Huntlo to manage multiple client mandates simultaneously — each open req gets its own campaign workspace with dedicated sourcing sessions, outreach sequences, reply tracking, and client-ready pipeline visibility, with recruiters staying in charge of every placement decision.",
       },
     ],
   },
@@ -269,7 +289,7 @@ export const FAQ_SECTIONS: FaqSection[] = [
       {
         question: "How much does Huntlo cost?",
         answer:
-          "Huntlo offers a 7-day free trial with 3 active roles and 30 candidate searches. Paid plans start at $99 per seat per month (₹8,999/month in India) on the Starter plan. Enterprise pricing is available for high-volume teams with custom requirements. Visit the pricing page or book a demo for a tailored quote.",
+          "Huntlo starts with a 7-day free trial, then Growth from $99 a month. Enterprise pricing is custom for high-volume teams. See the pricing page or book a demo for a tailored quote.",
       },
       {
         question: "How quickly can teams get started?",

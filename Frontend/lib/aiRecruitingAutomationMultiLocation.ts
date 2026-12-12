@@ -6,10 +6,10 @@ export const AI_RECRUITING_AUTOMATION_MULTI_LOCATION_PATH =
 export const AI_RECRUITING_AUTOMATION_MULTI_LOCATION_SEO = {
   title: "AI Recruiting Automation for Multi-Location Hiring | Huntlo",
   description:
-    "Explore AI recruiting workflows for coordinating candidate engagement, interviews and recruitment operations across multiple hiring locations.",
-  ogTitle: "Hiring Across Locations Should Not Mean Managing Separate Operations",
+    "Hire across stores, sites and branches from one system: AI voice screening, location matching and scheduling with local manager visibility.",
+  ogTitle: "AI Recruiting Automation for Multi-Location Hiring | Huntlo",
   ogDescription:
-    "AI recruiting automation for multi-location hiring helps organizations design coordinated recruitment workflows across locations, teams and hiring processes while preserving local decision-making.",
+    "Hire across stores, sites and branches from one system: AI voice screening, location matching and scheduling with local manager visibility.",
 } as const;
 
 export function aiRecruitingAutomationMultiLocationMetadata() {
@@ -18,7 +18,8 @@ export function aiRecruitingAutomationMultiLocationMetadata() {
     description: AI_RECRUITING_AUTOMATION_MULTI_LOCATION_SEO.description,
     ogTitle: AI_RECRUITING_AUTOMATION_MULTI_LOCATION_SEO.ogTitle,
     ogDescription: AI_RECRUITING_AUTOMATION_MULTI_LOCATION_SEO.ogDescription,
-    ogImage: OG_IMAGES.platform,
+    ogImage: OG_IMAGES.usAiRecruitingAutomationMultiLocation,
+    ogImageAlt: "AI Recruiting Automation for Multi-Location Hiring — Huntlo",
     path: AI_RECRUITING_AUTOMATION_MULTI_LOCATION_PATH,
   });
 }

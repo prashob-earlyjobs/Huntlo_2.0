@@ -30,14 +30,14 @@ export function HiringWorkflowsHero({ reduceMotion }: HiringWorkflowsHeroProps) 
             Hiring Workflows
           </p>
           <h1 className="mt-5 max-w-xl text-[2rem] font-bold leading-[1.1] tracking-tight sm:text-[2.45rem] md:text-[3.1rem] lg:text-[3.3rem]">
-            Hiring workflows powered by
-            <span className="mt-2 block text-white/75">AI voice agents</span>
+            Hiring workflow automation
+            <span className="mt-2 block text-white/75">with voice agents</span>
           </h1>
           <p className="mt-6 max-w-xl text-base leading-relaxed text-white/70 md:text-lg">
-            Design hiring workflows where AI voice agents handle screening, scheduling and follow-up
-            calls while recruiters approve the decisions. Each step—who gets called, what gets
-            asked, when to nudge—runs from rules your team sets, not ad-hoc reminders in separate
-            tools.
+            Automate hiring workflows end to end: AI voice screening, scheduling, reminders and
+            follow-ups trigger each other so no candidate stalls between steps. Each step—who gets
+            called, what gets asked, when to nudge—runs from rules your team sets, not ad-hoc
+            reminders in separate tools.
           </p>
           <p className="mt-4 max-w-xl text-base leading-relaxed text-white/70 md:text-lg">
             Voice agents can run first-pass{" "}

@@ -50,11 +50,14 @@ export function RecruitingAgentsHero({ reduceMotion }: RecruitingAgentsHeroProps
           </p>
 
           <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-            <Link href="/ai-voice-recruiter" className={primaryCtaClass}>
-              AI Voice Recruiter
+            <Link href="/ai-screening-agent" className={primaryCtaClass}>
+              AI Screening Agent
             </Link>
-            <Link href="/platform/voice-ai" className={secondaryCtaClass}>
-              Voice AI Platform
+            <Link href="/ai-interview-agent" className={secondaryCtaClass}>
+              AI Interview Agent
+            </Link>
+            <Link href="/ai-scheduling-agent" className={ghostCtaClass}>
+              AI Scheduling Agent
             </Link>
             <BookDemoLink className={ghostCtaClass}>Book Enterprise Demo</BookDemoLink>
           </div>

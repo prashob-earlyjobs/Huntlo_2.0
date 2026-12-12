@@ -28,33 +28,20 @@ export function AiRecruitingAgentHero({ reduceMotion }: AiRecruitingAgentHeroPro
           transition={{ duration: 0.65 }}
         >
           <p className="text-xs font-semibold uppercase tracking-[0.28em] text-[#8eb0ff]">
-            AI Hiring Intelligence Agents™
+            AI recruiting agent
           </p>
           <h1 className="mt-5 max-w-xl text-[2.05rem] font-bold leading-[1.08] tracking-tight sm:text-[2.55rem] md:text-[3.2rem] lg:text-[3.45rem]">
-            Hiring Isn&apos;t Becoming Automated.
-            <span className="mt-2 block text-white/75">It&apos;s Becoming Agentic.</span>
+            AI Recruiting Agent That Calls and Screens
           </h1>
           <p className="mt-6 max-w-xl text-base leading-relaxed text-white/70 md:text-lg">
-            The future of hiring will not be defined by AI recruiters replacing human recruiters. It
-            will be defined by Human Intelligence and Artificial Intelligence continuously working
-            together to create exceptional hiring outcomes.
-          </p>
-          <p className="mt-4 max-w-xl text-base leading-relaxed text-white/70 md:text-lg">
-            Future organizations won&apos;t simply hire faster. They&apos;ll continuously understand
-            talent better, create meaningful candidate conversations, intelligently orchestrate
-            hiring workflows, improve hiring confidence, and accelerate business outcomes.
-          </p>
-          <p className="mt-8 text-lg font-semibold tracking-tight md:text-xl">
-            Welcome To AI Hiring Intelligence Agents™.
-            <span className="mt-1 block text-base font-medium text-[#8eb0ff] md:text-lg">
-              Built for the future of Human + AI Hiring.
-            </span>
+            Huntlo&apos;s AI recruiting agent calls applicants, screens them by voice, books
+            interviews and follows up, then hands qualified candidates to your recruiters.
           </p>
 
           <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
             <BookDemoLink className={primaryCtaClass}>Book Enterprise Demo</BookDemoLink>
-            <Link href="#ai-hiring-intelligence-agents" className={secondaryCtaClass}>
-              Meet AI Hiring Intelligence Agents™
+            <Link href="#ai-recruiting-agent-workflow" className={secondaryCtaClass}>
+              See how the agent calls and screens
             </Link>
             <Link href="/demo" className={ghostCtaClass}>
               See Huntlo In Action

@@ -34,12 +34,11 @@ export function AiVoiceCandidateDatabaseReactivationHero({
             India Market
           </p>
           <h1 className="mt-5 max-w-xl text-[2rem] font-bold leading-[1.1] tracking-tight text-[#141b2b] sm:text-[2.45rem] md:text-[3.1rem] lg:text-[3.3rem]">
-            Voice-based candidate reactivation.
+            Reactivate Your Candidate Database with AI Voice Calls
           </h1>
           <p className="mt-6 max-w-xl text-base leading-relaxed text-[#5b6478] md:text-lg">
-            Re-engage past applicants with AI voice calls in Hindi and English. Check availability
-            and interest, then move warm candidates back into active pipelines with recruiters in
-            control.
+            Reactivate your Naukri, job-board and ATS databases with AI voice calls that confirm
+            interest and availability and route warm candidates to recruiters.
           </p>
           <p className="mt-6 max-w-xl text-base leading-relaxed text-[#434654] md:text-lg">
             A staffing agency receives a new hiring requirement. The team has

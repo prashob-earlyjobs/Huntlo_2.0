@@ -1,0 +1,59 @@
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebPage",
+   "@id": "https://www.huntlo.ai/capabilities/ai-recruitment-analytics#webpage",
+   "url": "https://www.huntlo.ai/capabilities/ai-recruitment-analytics",
+   "name": "AI Recruitment Analytics & Call Insights",
+   "description": "See outreach volume, call connect rates, screening outcomes, pipeline speed and recruiter productivity in one recruitment analytics view.",
+   "isPartOf": {
+    "@id": "https://www.huntlo.ai/#website"
+   },
+   "publisher": {
+    "@id": "https://www.huntlo.ai/#organization"
+   }
+  },
+  {
+   "@type": "SoftwareApplication",
+   "name": "AI Recruitment Analytics & Call Insights",
+   "applicationCategory": "BusinessApplication",
+   "operatingSystem": "Web",
+   "description": "See outreach volume, call connect rates, screening outcomes, pipeline speed and recruiter productivity in one recruitment analytics view.",
+   "url": "https://www.huntlo.ai/capabilities/ai-recruitment-analytics",
+   "publisher": {
+    "@id": "https://www.huntlo.ai/#organization"
+   },
+   "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD",
+    "description": "7-day free trial",
+    "url": "https://www.huntlo.ai/pricing"
+   }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://www.huntlo.ai/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Capabilities",
+     "item": "https://www.huntlo.ai/capabilities"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "AI Recruitment Analytics & Call Insights",
+     "item": "https://www.huntlo.ai/capabilities/ai-recruitment-analytics"
+    }
+   ]
+  }
+ ]
+}

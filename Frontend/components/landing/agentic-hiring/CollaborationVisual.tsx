@@ -111,7 +111,7 @@ export function CollaborationVisual({ reduceMotion }: CollaborationVisualProps) 
               }
             >
               <p className="text-[0.7rem] font-semibold text-white/90 sm:text-xs">
-                {step === "Agentic Hiring" ? "Agentic Hiring™" : step}
+                {step}
               </p>
             </motion.div>
           ))}

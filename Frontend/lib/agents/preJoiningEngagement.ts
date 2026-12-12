@@ -10,9 +10,9 @@ export const PRE_JOINING_ENGAGEMENT_PATH = "/solutions/pre-joining-follow-ups";
 export const PRE_JOINING_ENGAGEMENT_CAPABILITY_STATUS: CapabilityStatus = "live";
 
 export const PRE_JOINING_ENGAGEMENT_SEO = {
-  title: "AI Pre-Joining Follow-up Calls | Huntlo",
+  title: "Pre-Joining Engagement Calls with AI | Huntlo",
   description:
-    "AI voice agents call candidates before joining day to confirm documents, date and readiness, reducing last-minute drop-offs.",
+    "Keep offer-accepted candidates engaged until Day 1 with AI voice check-ins, reminders and document follow-ups that flag drop-off risk early.",
 } as const;
 
 export function preJoiningEngagementMetadata(): Metadata {
@@ -20,7 +20,7 @@ export function preJoiningEngagementMetadata(): Metadata {
     title: PRE_JOINING_ENGAGEMENT_SEO.title,
     description: PRE_JOINING_ENGAGEMENT_SEO.description,
     ogImage: OG_IMAGES.preJoiningFollowUp,
-    ogImageAlt: "AI Pre-Joining Follow-up Calls — Huntlo",
+    ogImageAlt: "Pre-Joining Engagement Calls with AI — Huntlo",
     path: PRE_JOINING_ENGAGEMENT_PATH,
   });
 
@@ -52,9 +52,9 @@ export const PRE_JOINING_ENGAGEMENT: ScreeningWorkflowConfig = {
     { name: "Pre-Joining Follow-ups", href: PRE_JOINING_ENGAGEMENT_PATH },
   ],
   hero: {
-    h1: "AI Pre-Joining Follow-up Calls Before Joining Day",
+    h1: "Pre-Joining Engagement Calls with AI",
     answerFirst:
-      "Offer-accepted candidates often go quiet in the days before Day 1. Huntlo's AI voice agents place pre-joining confirmation calls to verify start date, document status and readiness—capturing transcripts, flagging drop-off risk early and routing unclear answers to HR instead of relying on forms alone.",
+      "Offer-accepted candidates often go quiet in the days before Day 1. Huntlo keeps them engaged with AI voice check-ins, reminders and document follow-ups that confirm start date and readiness, flag drop-off risk early and route unclear answers to HR.",
     primaryCta: { label: "Explore the Workflow", href: "#workflow" },
     secondaryCta: { label: "Book a Demo" },
     capabilityLabel: "Pre-joining communication",
@@ -208,6 +208,7 @@ export const PRE_JOINING_ENGAGEMENT: ScreeningWorkflowConfig = {
     subhead: "Book a Huntlo workflow discussion.",
   },
   relatedLinks: [
+    { label: "AI Voice Recruiter", href: "/ai-voice-recruiter" },
     { label: "AI Onboarding Agents", href: "/solutions/ai-onboarding-agents" },
     {
       label: "Joining Confirmation",

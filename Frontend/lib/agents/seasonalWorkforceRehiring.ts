@@ -13,9 +13,9 @@ export const SEASONAL_WORKFORCE_REHIRING_CAPABILITY_STATUS: CapabilityStatus =
   "planned";
 
 export const SEASONAL_WORKFORCE_REHIRING_SEO = {
-  title: "Seasonal Workforce Rehiring | AI Voice Workflows | Huntlo",
+  title: "Seasonal Workforce Rehiring by Voice | Huntlo",
   description:
-    "Explore seasonal return campaigns with Huntlo AI voice workflows. See practical use cases, human-reviewed outcomes and a clear path from conversation to action.",
+    "AI voice campaigns that contact seasonal workers, confirm return interest and availability, and route replies to recruiters.",
 } as const;
 
 export function seasonalWorkforceRehiringMetadata(): Metadata {
@@ -24,7 +24,8 @@ export function seasonalWorkforceRehiringMetadata(): Metadata {
     description: SEASONAL_WORKFORCE_REHIRING_SEO.description,
     ogTitle: SEASONAL_WORKFORCE_REHIRING_SEO.title,
     ogDescription: SEASONAL_WORKFORCE_REHIRING_SEO.description,
-    ogImage: OG_IMAGES.platform,
+    ogImage: OG_IMAGES.agentsSeasonalWorkforceRehiring,
+    ogImageAlt: "Seasonal Workforce Rehiring by Voice — Huntlo",
     path: SEASONAL_WORKFORCE_REHIRING_PATH,
   });
 
@@ -58,7 +59,7 @@ export const SEASONAL_WORKFORCE_REHIRING: ScreeningWorkflowConfig = {
     },
   ],
   hero: {
-    h1: "Seasonal Workforce Rehiring That Moves Work Forward",
+    h1: "Seasonal Workforce Rehiring by Voice",
     answerFirst:
       "A peak-season operation needs experienced returning workers. Huntlo helps teams organise relevant voice conversations, capture structured answers and direct the result to the right person. Move beyond repeated calls toward clear, reviewable actions.",
     primaryCta: { label: "Explore the Workflow", href: "#workflow" },

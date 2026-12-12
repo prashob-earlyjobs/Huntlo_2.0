@@ -3,9 +3,9 @@ import { buildPageMetadata, OG_IMAGES } from "@/lib/siteMetadata";
 export const HUNTLO360_PATH = "/huntlo360";
 
 export const HUNTLO360_SEO = {
-  title: "Huntlo360: AI Native Hiring Operating System | Huntlo",
+  title: "Huntlo360: Voice-First Hiring Operating System",
   description:
-    "Huntlo360 is the AI native hiring OS that connects voice agents, sourcing, screening and workflows with recruiters approving every decision.",
+    "Huntlo360 brings voice agents, sourcing, screening, workflows and candidate intelligence into one hiring operating system for agencies and enterprises.",
 } as const;
 
 export function huntlo360Metadata() {
@@ -13,7 +13,7 @@ export function huntlo360Metadata() {
     title: HUNTLO360_SEO.title,
     description: HUNTLO360_SEO.description,
     ogImage: OG_IMAGES.huntlo360,
-    ogImageAlt: "Huntlo360: AI Native Hiring Operating System — Huntlo",
+    ogImageAlt: "Huntlo360: Voice-First Hiring Operating System — Huntlo",
     path: HUNTLO360_PATH,
   });
 }

@@ -19,6 +19,7 @@ export function aiSourcingAgentMetadata() {
 }
 
 export const INTERNAL_LINKS = [
+  { label: "AI Candidate Sourcing", href: "/sourcing" },
   { label: "AI Voice Recruiter", href: "/ai-voice-recruiter" },
   { label: "Voice AI Infrastructure", href: "/platform/voice-ai" },
   { label: "AI Outreach Agent", href: "/ai-outreach-agent" },
@@ -146,6 +147,7 @@ export const HUNTLO_PROVIDES = [
 ] as const;
 
 export const ENTERPRISE_BUILT_FOR = [
+  { label: "AI Candidate Sourcing", href: "/sourcing" },
   { label: "Fortune 500 Organizations", href: "/solutions/enterprise-hiring" },
   { label: "Enterprises", href: "/solutions/enterprise-hiring" },
   { label: "GCCs", href: "/solutions/global-capability-centers" },

@@ -3,32 +3,67 @@ import type { Metadata } from "next";
 import { FaqsPageContent } from "@/components/landing/FaqsPageContent";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { FAQ_SECTIONS } from "@/lib/faqsContent";
-import { breadcrumbJsonLd, faqPageJsonLd, flattenFaqSectionsForSchema } from "@/lib/jsonLd";
+import { flattenFaqSectionsForSchema, schemaDisplayName } from "@/lib/jsonLd";
 import { buildPageMetadata, OG_IMAGES } from "@/lib/siteMetadata";
 
-const title = "Huntlo FAQs: AI Voice Agents for Hiring";
+const title = "Huntlo FAQ: Voice AI Hiring, Pricing & Integrations";
 const description =
-  "Answers to common questions about Huntlo AI voice agents, languages, pricing, ATS integration, transcripts and how recruiters stay in control.";
+  "Answers on Huntlo's AI voice agents: languages, call quality, consent, integrations, pricing and how recruiters stay in control of hiring decisions.";
 
 export const metadata: Metadata = buildPageMetadata({
   title,
   description,
   ogImage: OG_IMAGES.faqsVoice,
-  ogImageAlt: "Huntlo FAQs: AI Voice Agents for Hiring",
+  ogImageAlt:
+    "Huntlo FAQ: Voice AI Hiring, Pricing and Integrations visual with page headline and voice waveform",
   path: "/faqs",
 });
 
 export default function FaqsPage() {
+  const faqs = flattenFaqSectionsForSchema(FAQ_SECTIONS);
+
   return (
     <>
       <JsonLd
-        data={[
-          faqPageJsonLd(flattenFaqSectionsForSchema(FAQ_SECTIONS)),
-          breadcrumbJsonLd([
-            { name: "Home", href: "https://www.huntlo.ai/" },
-            { name: "Huntlo FAQs: AI Voice Agents for Hiring", href: "https://www.huntlo.ai/faqs" },
-          ]),
-        ]}
+        data={{
+          "@context": "https://schema.org",
+          "@graph": [
+            {
+              "@type": "FAQPage",
+              "@id": "https://www.huntlo.ai/faqs#webpage",
+              url: "https://www.huntlo.ai/faqs",
+              name: schemaDisplayName(title),
+              description,
+              isPartOf: { "@id": "https://www.huntlo.ai/#website" },
+              publisher: { "@id": "https://www.huntlo.ai/#organization" },
+              mainEntity: faqs.map((item) => ({
+                "@type": "Question",
+                name: item.question,
+                acceptedAnswer: {
+                  "@type": "Answer",
+                  text: item.answer,
+                },
+              })),
+            },
+            {
+              "@type": "BreadcrumbList",
+              itemListElement: [
+                {
+                  "@type": "ListItem",
+                  position: 1,
+                  name: "Home",
+                  item: "https://www.huntlo.ai/",
+                },
+                {
+                  "@type": "ListItem",
+                  position: 2,
+                  name: schemaDisplayName(title),
+                  item: "https://www.huntlo.ai/faqs",
+                },
+              ],
+            },
+          ],
+        }}
       />
       <FaqsPageContent />
     </>

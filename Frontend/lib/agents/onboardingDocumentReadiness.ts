@@ -13,7 +13,7 @@ export const ONBOARDING_DOCUMENT_READINESS_CAPABILITY_STATUS: CapabilityStatus =
 export const ONBOARDING_DOCUMENT_READINESS_SEO = {
   title: "Day-1 Readiness: AI Onboarding Document Calls | Huntlo",
   description:
-    "Confirm Day-1 readiness with AI voice calls that check documents, travel and start-date details with full transcripts.",
+    "AI voice reminders collect onboarding documents, confirm reporting time and location, and make sure every new hire is ready on Day 1.",
 } as const;
 
 export function onboardingDocumentReadinessMetadata(): Metadata {
@@ -209,6 +209,7 @@ export const ONBOARDING_DOCUMENT_READINESS: ScreeningWorkflowConfig = {
     subhead: "Book a Huntlo workflow discussion.",
   },
   relatedLinks: [
+    { label: "AI Voice Recruiter", href: "/ai-voice-recruiter" },
     { label: "AI Onboarding Agents", href: "/solutions/ai-onboarding-agents" },
     {
       label: "Joining Confirmation",

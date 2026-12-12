@@ -30,12 +30,12 @@ export function AiScreeningAgentHero({ reduceMotion }: AiScreeningAgentHeroProps
             AI Screening Agent
           </p>
           <h1 className="mt-5 max-w-xl text-[2rem] font-bold leading-[1.12] tracking-tight sm:text-[2.35rem] md:text-[3rem] lg:text-[3.25rem]">
-            AI Screening Agent for
-            <span className="mt-2 block text-white/75">Phone Screens</span>
+            AI Screening Agent:
+            <span className="mt-2 block text-white/75">Voice Interviews at Scale</span>
           </h1>
           <p className="mt-6 max-w-xl text-base leading-relaxed text-white/70 md:text-lg">
-            Huntlo&apos;s AI screening agent calls applicants, asks role-specific questions, checks
-            availability and pay, then scores and shortlists with transcripts.
+            Huntlo&apos;s AI screening agent runs voice interviews with every applicant, asks
+            role-specific questions, scores answers and flags who to advance.
           </p>
           <p className="mt-4 max-w-xl text-base leading-relaxed text-white/70 md:text-lg">
             Calls run in Hindi, English and regional languages — recruiters review transcripts, edit

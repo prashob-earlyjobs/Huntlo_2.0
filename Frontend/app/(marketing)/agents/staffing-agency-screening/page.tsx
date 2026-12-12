@@ -4,34 +4,28 @@ import { ScreeningWorkflowPage } from "@/components/landing/agents/screening-wor
 import { JsonLd } from "@/components/seo/JsonLd";
 import {
   STAFFING_AGENCY_SCREENING,
-  STAFFING_AGENCY_SCREENING_CAPABILITY_STATUS,
   STAFFING_AGENCY_SCREENING_SEO,
   staffingAgencyScreeningMetadata,
   staffingAgencyScreeningPageUrl,
 } from "@/lib/agents/staffingAgencyScreening";
-import { isIndexableCapability } from "@/lib/agents/types";
-import { breadcrumbJsonLd, faqPageJsonLd, webPageJsonLd } from "@/lib/jsonLd";
+import { breadcrumbJsonLd, faqPageJsonLd, schemaDisplayName, webPageJsonLd } from "@/lib/jsonLd";
 import { OG_IMAGES } from "@/lib/siteMetadata";
 
 export const metadata: Metadata = staffingAgencyScreeningMetadata();
 
 export default function StaffingAgencyScreeningPage() {
   const pageUrl = staffingAgencyScreeningPageUrl();
-  const indexable = isIndexableCapability(
-    STAFFING_AGENCY_SCREENING_CAPABILITY_STATUS
-  );
   const config = STAFFING_AGENCY_SCREENING;
 
   return (
     <>
-      {indexable ? (
-        <JsonLd
+      <JsonLd
           data={[
             webPageJsonLd({
-              name: STAFFING_AGENCY_SCREENING_SEO.title,
+              name: schemaDisplayName(STAFFING_AGENCY_SCREENING_SEO.title),
               description: STAFFING_AGENCY_SCREENING_SEO.description,
               url: pageUrl,
-              primaryImageOfPage: OG_IMAGES.platform,
+              primaryImageOfPage: OG_IMAGES.agentsStaffingAgencyScreening,
               aboutName: "Staffing Agency Screening",
               mainEntityName: "Huntlo Staffing Agency Screening",
             }),
@@ -43,8 +37,7 @@ export default function StaffingAgencyScreeningPage() {
             ),
             faqPageJsonLd([...config.faqs]),
           ]}
-        />
-      ) : null}
+      />
       <ScreeningWorkflowPage config={config} />
     </>
   );

@@ -18,7 +18,8 @@ export function agentsHubMetadata(): Metadata {
     title: AGENTS_HUB_SEO.title,
     description: AGENTS_HUB_SEO.description,
     path: AGENTS_HUB_PATH,
-    ogImage: OG_IMAGES.platform,
+    ogImage: OG_IMAGES.agentsHub,
+    ogImageAlt: "AI Agents for Voice Hiring Workflows — Huntlo",
   });
 
   const indexable = isIndexableCapability(AGENTS_HUB_CAPABILITY_STATUS);

@@ -13,9 +13,9 @@ export const FRONTLINE_WORKFORCE_ONBOARDING_CAPABILITY_STATUS: CapabilityStatus 
   "planned";
 
 export const FRONTLINE_WORKFORCE_ONBOARDING_SEO = {
-  title: "Frontline Workforce Onboarding | AI Voice Workflows | Huntlo",
+  title: "Frontline Workforce Onboarding by Voice | Huntlo",
   description:
-    "Explore distributed frontline joining with Huntlo AI voice workflows. See practical use cases, human-reviewed outcomes and a clear path from conversation to action.",
+    "AI voice onboarding for distributed frontline joiners that confirms readiness, documents and start details for HR.",
 } as const;
 
 export function frontlineWorkforceOnboardingMetadata(): Metadata {
@@ -24,7 +24,8 @@ export function frontlineWorkforceOnboardingMetadata(): Metadata {
     description: FRONTLINE_WORKFORCE_ONBOARDING_SEO.description,
     ogTitle: FRONTLINE_WORKFORCE_ONBOARDING_SEO.title,
     ogDescription: FRONTLINE_WORKFORCE_ONBOARDING_SEO.description,
-    ogImage: OG_IMAGES.platform,
+    ogImage: OG_IMAGES.agentsFrontlineWorkforceOnboarding,
+    ogImageAlt: "Frontline Workforce Onboarding by Voice — Huntlo",
     path: FRONTLINE_WORKFORCE_ONBOARDING_PATH,
   });
 
@@ -58,7 +59,7 @@ export const FRONTLINE_WORKFORCE_ONBOARDING: ScreeningWorkflowConfig = {
     },
   ],
   hero: {
-    h1: "Frontline Workforce Onboarding That Moves Work Forward",
+    h1: "Frontline Workforce Onboarding by Voice",
     answerFirst:
       "Workers at multiple sites need clear first-day instructions. Huntlo helps teams organise relevant voice conversations, capture structured answers and direct the result to the right person. Move beyond repeated calls toward clear, reviewable actions.",
     primaryCta: { label: "Explore the Workflow", href: "#workflow" },

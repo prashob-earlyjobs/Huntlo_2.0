@@ -2,16 +2,11 @@ import type { Metadata } from "next";
 
 import { PlatformModulePage } from "@/components/huntlo/platform/PlatformModulePage";
 import { JsonLd } from "@/components/seo/JsonLd";
-import { faqPageJsonLd, schemaDisplayName, voiceProductGraphJsonLd } from "@/lib/jsonLd";
-import {
-  AI_RETENTION_AGENTS,
-  AI_RETENTION_AGENTS_SEO,
-  aiRetentionAgentsMetadata,
-} from "@/lib/solutions/aiRetentionAgents";
+import { faqPageJsonLd } from "@/lib/jsonLd";
+import { AI_RETENTION_AGENTS, aiRetentionAgentsMetadata } from "@/lib/solutions/aiRetentionAgents";
+import { AI_RETENTION_AGENTS_JSON_LD } from "@/lib/voiceAiAuditJsonLd";
 
 export const metadata: Metadata = aiRetentionAgentsMetadata();
-
-const schemaName = schemaDisplayName(AI_RETENTION_AGENTS_SEO.title);
 
 export default function AiRetentionAgentsPage() {
   const config = AI_RETENTION_AGENTS;
@@ -20,20 +15,7 @@ export default function AiRetentionAgentsPage() {
     <>
       <JsonLd
         data={[
-          voiceProductGraphJsonLd({
-            pageId: "https://www.huntlo.ai/solutions/ai-retention-agents#webpage",
-            url: "https://www.huntlo.ai/solutions/ai-retention-agents",
-            name: schemaName,
-            description: AI_RETENTION_AGENTS_SEO.description,
-            breadcrumbs: [
-              { name: "Home", item: "https://www.huntlo.ai/" },
-              { name: "Solutions", item: "https://www.huntlo.ai/solutions" },
-              {
-                name: schemaName,
-                item: "https://www.huntlo.ai/solutions/ai-retention-agents",
-              },
-            ],
-          }),
+          AI_RETENTION_AGENTS_JSON_LD as unknown as Record<string, unknown>,
           faqPageJsonLd([...config.faqs]),
         ]}
       />

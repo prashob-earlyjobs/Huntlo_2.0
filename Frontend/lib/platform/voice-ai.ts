@@ -36,11 +36,12 @@ export const PLATFORM_VOICE: PlatformModuleConfig = {
     "Recruiters and HR stay accountable for hiring decisions, joining exceptions and sensitive follow-ups. AI handles the repetitive voice work.",
   proofPoints: [
     { label: "Languages", value: "Hindi, English & regional languages" },
-    { label: "Latency", value: "Sub-second conversational turn-taking" },
-    { label: "Concurrency", value: "Parallel outbound screens at hiring volume" },
-    { label: "Telephony", value: "Carrier / CPaaS partners for India & global dialing" },
-    { label: "Compliance", value: "Consent prompts, call recording & audit-ready logs" },
-    { label: "API access", value: "Trigger calls, pull transcripts and sync outcomes" },
+    { label: "Latency", value: "Confirm conversational latency for your telephony setup in a demo" },
+    { label: "Concurrency", value: "Parallel outbound screens at hiring volume; confirm concurrency in a demo" },
+    { label: "Telephony", value: "Outbound and inbound voice calling for hiring and HR conversations" },
+    { label: "Compliance / consent", value: "Consent handling on workforce calls, with recruiters in charge" },
+    { label: "Call recording", value: "Call transcripts and human review built in" },
+    { label: "API", value: "API access for triggering calls, pulling transcripts and syncing outcomes" },
   ],
   howStages: [
     {
@@ -123,6 +124,12 @@ export const PLATFORM_VOICE: PlatformModuleConfig = {
     { label: "AI Voice Recruiter", href: "/ai-voice-recruiter" },
     { label: "AI Voice Interviews", href: "/capabilities/ai-voice-interviews" },
     { label: "Conversation Intelligence", href: "/platform/conversation-intelligence" },
+    { label: "AI Hiring Agents", href: "/solutions/ai-hiring-agents" },
+    { label: "AI Onboarding Agents", href: "/solutions/ai-onboarding-agents" },
+    { label: "AI Retention Agents", href: "/solutions/ai-retention-agents" },
+    { label: "Enterprise Hiring", href: "/solutions/enterprise-hiring" },
+    { label: "Integrations", href: "/integrations" },
+    { label: "AI Recruitment Analytics", href: "/capabilities/ai-recruitment-analytics" },
   ],
   aboutName: "Huntlo Voice AI Infrastructure",
 };

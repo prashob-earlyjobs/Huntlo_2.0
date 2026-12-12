@@ -1,0 +1,471 @@
+﻿
+======== #61 AI Candidate Engagement ========
+Action: Verify canonical
+URL: https://www.huntlo.ai/capabilities/ai-candidate-engagement
+Best Title: AI Candidate Engagement Software | Huntlo
+Best Meta: Keep candidates informed between first interest and interview with AI follow-up calls, answers to role questions and timely updates.
+Schema Rec: WebPage + SoftwareApplication + BreadcrumbList + FAQPage if Q&As on page
+Notes: Canonical not confirmed.
+MISSING FILE: lib/capabilitiesPages.ts
+FOUND: lib/capabilityPages.ts (145403 chars)
+FOUND: app/(marketing)/capabilities/[slug]/page.tsx (4190 chars)
+SLUG HIT in lib/capabilityPages.ts
+CHECKS: {
+  titleLikely: true,
+  metaLikely: true,
+  hasJsonLd: true,
+  hasCanonical: true,
+  hasAuthor: true,
+  hasVoice: true,
+  pureOk: false,
+  needsWork: true
+}
+
+======== #62 AI Interview Scheduling ========
+Action: Add voice
+URL: https://www.huntlo.ai/capabilities/ai-interview-scheduling
+Best Title: AI Interview Scheduling Software | Huntlo
+Best Meta: Self-scheduling, panel availability, time zones and AI confirmation calls in one flow, so interviews get booked and attended without back-and-forth.
+Schema Rec: WebPage + SoftwareApplication + BreadcrumbList + FAQPage if Q&As on page
+Notes: 
+MISSING FILE: lib/capabilitiesPages.ts
+FOUND: lib/capabilityPages.ts (145403 chars)
+FOUND: app/(marketing)/capabilities/[slug]/page.tsx (4190 chars)
+SLUG HIT in lib/capabilityPages.ts
+CHECKS: {
+  titleLikely: true,
+  metaLikely: true,
+  hasJsonLd: true,
+  hasCanonical: true,
+  hasAuthor: true,
+  hasVoice: true,
+  pureOk: false,
+  needsWork: true
+}
+
+======== #63 AI Recruitment Assessments ========
+Action: OK
+URL: https://www.huntlo.ai/capabilities/ai-recruitment-assessments
+Best Title: AI Recruitment Assessments | Huntlo
+Best Meta: Role-based skill assessments between screening and interviews, scored automatically and attached to each candidate's profile.
+Schema Rec: WebPage + SoftwareApplication + BreadcrumbList + FAQPage if Q&As on page
+Notes: 
+MISSING FILE: lib/capabilitiesPages.ts
+FOUND: lib/capabilityPages.ts (145403 chars)
+FOUND: app/(marketing)/capabilities/[slug]/page.tsx (4190 chars)
+SLUG HIT in lib/capabilityPages.ts
+CHECKS: {
+  titleLikely: true,
+  metaLikely: true,
+  hasJsonLd: true,
+  hasCanonical: true,
+  hasAuthor: true,
+  hasVoice: true,
+  pureOk: true,
+  needsWork: false
+}
+
+======== #64 AI Recruitment CRM ========
+Action: OK
+URL: https://www.huntlo.ai/capabilities/ai-recruitment-crm
+Best Title: AI Recruitment CRM: One Record per Candidate | Huntlo
+Best Meta: Every call, transcript, message and stage in one living candidate record, searchable across requisitions and ready for re-engagement.
+Schema Rec: WebPage + SoftwareApplication + BreadcrumbList + FAQPage if Q&As on page
+Notes: 
+MISSING FILE: lib/capabilitiesPages.ts
+FOUND: lib/capabilityPages.ts (145403 chars)
+FOUND: app/(marketing)/capabilities/[slug]/page.tsx (4190 chars)
+SLUG HIT in lib/capabilityPages.ts
+CHECKS: {
+  titleLikely: false,
+  metaLikely: false,
+  hasJsonLd: true,
+  hasCanonical: true,
+  hasAuthor: true,
+  hasVoice: true,
+  pureOk: true,
+  needsWork: false
+}
+
+======== #65 AI Talent Pool Management ========
+Action: OK
+URL: https://www.huntlo.ai/capabilities/ai-talent-pool-management
+Best Title: AI Talent Pool Management | Huntlo
+Best Meta: Organise saved candidates into reusable pools by role, skills and status, and refresh availability with AI voice check-ins before you search again.
+Schema Rec: WebPage + SoftwareApplication + BreadcrumbList + FAQPage if Q&As on page
+Notes: 
+MISSING FILE: lib/capabilitiesPages.ts
+FOUND: lib/capabilityPages.ts (145403 chars)
+FOUND: app/(marketing)/capabilities/[slug]/page.tsx (4190 chars)
+SLUG HIT in lib/capabilityPages.ts
+CHECKS: {
+  titleLikely: true,
+  metaLikely: false,
+  hasJsonLd: true,
+  hasCanonical: true,
+  hasAuthor: true,
+  hasVoice: true,
+  pureOk: true,
+  needsWork: false
+}
+
+======== #66 AI Recruitment Analytics ========
+Action: Add voice metrics
+URL: https://www.huntlo.ai/capabilities/ai-recruitment-analytics
+Best Title: AI Recruitment Analytics & Call Insights | Huntlo
+Best Meta: See outreach volume, call connect rates, screening outcomes, pipeline speed and recruiter productivity in one recruitment analytics view.
+Schema Rec: WebPage + SoftwareApplication + BreadcrumbList + FAQPage if Q&As on page
+Notes: Add voice KPIs (connect rate, completion rate, avg call duration) — these are what voice buyers ask for.
+MISSING FILE: lib/capabilitiesPages.ts
+FOUND: lib/capabilityPages.ts (145403 chars)
+FOUND: app/(marketing)/capabilities/[slug]/page.tsx (4190 chars)
+SLUG HIT in lib/capabilityPages.ts
+CHECKS: {
+  titleLikely: false,
+  metaLikely: false,
+  hasJsonLd: true,
+  hasCanonical: true,
+  hasAuthor: true,
+  hasVoice: true,
+  pureOk: false,
+  needsWork: true
+}
+
+======== #67 Recruitment Workflow Automation ========
+Action: Canonical decision
+URL: https://www.huntlo.ai/capabilities/recruitment-workflow-automation
+Best Title: Recruitment Workflow Automation | Huntlo
+Best Meta: Connect sourcing, voice screening, outreach and scheduling with engagement-based triggers so candidates move through the pipeline automatically.
+Schema Rec: WebPage + SoftwareApplication + BreadcrumbList + FAQPage if Q&As on page
+Notes: Near-duplicate of /recruiting-workflow-automation.
+MISSING FILE: lib/capabilitiesPages.ts
+FOUND: lib/capabilityPages.ts (145403 chars)
+FOUND: app/(marketing)/capabilities/[slug]/page.tsx (4190 chars)
+FOUND: lib/recruitingWorkflowAutomation.ts (7419 chars)
+SLUG HIT in lib/capabilityPages.ts
+CHECKS: {
+  titleLikely: true,
+  metaLikely: false,
+  hasJsonLd: true,
+  hasCanonical: true,
+  hasAuthor: true,
+  hasVoice: true,
+  pureOk: false,
+  needsWork: true
+}
+
+======== #68 What is AI Hiring Intelligence ========
+Action: Add author
+URL: https://www.huntlo.ai/learn/what-is-ai-hiring-intelligence
+Best Title: What Is AI Hiring Intelligence? Definition | Huntlo
+Best Meta: AI hiring intelligence combines candidate, call and pipeline data so recruiters make better decisions. Definition, examples and how it works.
+Schema Rec: Article (named author, dates) + DefinedTerm + BreadcrumbList + FAQPage if Q&As on page
+Notes: No named author. Add Person author + reviewer for E-E-A-T.
+MISSING FILE: app/(marketing)/learn/what-is-ai-hiring-intelligence/page.tsx
+MISSING FILE: lib/learn/whatIsAiHiringIntelligence.ts
+FOUND: lib/learnPages.ts (125271 chars)
+CHECKS: {
+  titleLikely: true,
+  metaLikely: true,
+  hasJsonLd: true,
+  hasCanonical: false,
+  hasAuthor: true,
+  hasVoice: true,
+  pureOk: false,
+  needsWork: true
+}
+
+======== #69 What is Candidate Intelligence ========
+Action: Add author
+URL: https://www.huntlo.ai/learn/what-is-candidate-intelligence
+Best Title: What Is Candidate Intelligence in Recruitment? | Huntlo
+Best Meta: Candidate intelligence is an evidence-based view of a candidate's skills, interest, availability and history with your team. How it works.
+Schema Rec: Article (named author, dates) + DefinedTerm + BreadcrumbList + FAQPage if Q&As on page
+Notes: 
+MISSING FILE: app/(marketing)/learn/what-is-candidate-intelligence/page.tsx
+MISSING FILE: lib/learn/whatIsCandidateIntelligence.ts
+FOUND: lib/learnPages.ts (125271 chars)
+CHECKS: {
+  titleLikely: false,
+  metaLikely: false,
+  hasJsonLd: true,
+  hasCanonical: false,
+  hasAuthor: true,
+  hasVoice: true,
+  pureOk: false,
+  needsWork: true
+}
+
+======== #70 AI Hiring Orchestration ========
+Action: Trim title
+URL: https://www.huntlo.ai/learn/ai-hiring-orchestration
+Best Title: What Is AI Hiring Orchestration? | Huntlo
+Best Meta: AI hiring orchestration coordinates AI agents, recruiters and systems so candidates move between stages without manual chasing.
+Schema Rec: Article (named author, dates) + DefinedTerm + BreadcrumbList + FAQPage if Q&As on page
+Notes: Title ~70 chars.
+MISSING FILE: app/(marketing)/learn/ai-hiring-orchestration/page.tsx
+MISSING FILE: lib/learn/aiHiringOrchestration.ts
+FOUND: lib/learnPages.ts (125271 chars)
+CHECKS: {
+  titleLikely: true,
+  metaLikely: false,
+  hasJsonLd: true,
+  hasCanonical: false,
+  hasAuthor: true,
+  hasVoice: true,
+  pureOk: false,
+  needsWork: true
+}
+
+======== #71 Tools ========
+Action: Add brand
+URL: https://www.huntlo.ai/tools
+Best Title: Free Recruitment Calculators | Huntlo
+Best Meta: Free recruitment calculators for cost per hire and automation ROI, with every formula and assumption shown so you can check the maths.
+Schema Rec: CollectionPage + ItemList + BreadcrumbList
+Notes: Add a 'voice AI screening cost calculator' (cost per screened candidate: AI call vs recruiter call).
+FOUND: app/(marketing)/tools/page.tsx (9709 chars)
+FOUND: lib/toolsPages.ts (28777 chars)
+FOUND: lib/marketingPages.ts (16906 chars)
+CHECKS: {
+  titleLikely: false,
+  metaLikely: false,
+  hasJsonLd: true,
+  hasCanonical: false,
+  hasAuthor: true,
+  hasVoice: true,
+  pureOk: false,
+  needsWork: true
+}
+
+======== #72 Cost Per Hire Calculator ========
+Action: Verify canonical
+URL: https://www.huntlo.ai/tools/cost-per-hire-calculator
+Best Title: Cost Per Hire Calculator: Free Formula | Huntlo
+Best Meta: Calculate cost per hire from internal and external recruiting costs using the ANSI/SHRM formula, with a full breakdown you can share.
+Schema Rec: WebApplication + BreadcrumbList + FAQPage (formula Q&As)
+Notes: Canonical not confirmed. WebApplication schema.
+MISSING FILE: app/(marketing)/tools/cost-per-hire-calculator/page.tsx
+MISSING FILE: lib/tools/costPerHireCalculator.ts
+FOUND: lib/toolsPages.ts (28777 chars)
+CHECKS: {
+  titleLikely: true,
+  metaLikely: true,
+  hasJsonLd: true,
+  hasCanonical: false,
+  hasAuthor: true,
+  hasVoice: true,
+  pureOk: false,
+  needsWork: true
+}
+
+======== #73 Recruitment Automation ROI Calculator ========
+Action: OK
+URL: https://www.huntlo.ai/tools/recruitment-automation-roi-calculator
+Best Title: Recruitment Automation ROI Calculator | Huntlo
+Best Meta: Estimate hours saved, recruiter time value, ROI and payback from recruitment automation and AI screening calls using your own numbers.
+Schema Rec: WebApplication + BreadcrumbList + FAQPage (formula Q&As)
+Notes: 
+MISSING FILE: app/(marketing)/tools/recruitment-automation-roi-calculator/page.tsx
+MISSING FILE: lib/tools/recruitmentAutomationRoiCalculator.ts
+FOUND: lib/toolsPages.ts (28777 chars)
+CHECKS: {
+  titleLikely: true,
+  metaLikely: false,
+  hasJsonLd: true,
+  hasCanonical: false,
+  hasAuthor: true,
+  hasVoice: true,
+  pureOk: true,
+  needsWork: false
+}
+
+======== #74 RPO ========
+Action: Add voice
+URL: https://www.huntlo.ai/solutions/rpo
+Best Title: AI Platform for RPO Providers | Huntlo
+Best Meta: Run sourcing, AI voice screening, outreach and scheduling for every RPO client program from one workspace, with per-client reporting.
+Schema Rec: WebPage + Service + BreadcrumbList + FAQPage if Q&As on page
+Notes: 
+MISSING FILE: app/(v2)/solutions/rpo/page.tsx
+MISSING FILE: app/(marketing)/solutions/rpo/page.tsx
+MISSING FILE: lib/solutions/rpo.ts
+FOUND: lib/solutionPages.ts (36977 chars)
+CHECKS: {
+  titleLikely: false,
+  metaLikely: false,
+  hasJsonLd: false,
+  hasCanonical: false,
+  hasAuthor: true,
+  hasVoice: true,
+  pureOk: false,
+  needsWork: true
+}
+
+======== #75 Executive Search ========
+Action: OK
+URL: https://www.huntlo.ai/solutions/executive-search
+Best Title: AI Platform for Executive Search Firms | Huntlo
+Best Meta: Map senior talent, prioritise candidates and coordinate outreach for every search, with research and follow-ups automated.
+Schema Rec: WebPage + Service + BreadcrumbList + FAQPage if Q&As on page
+Notes: 
+MISSING FILE: app/(v2)/solutions/executive-search/page.tsx
+MISSING FILE: lib/solutions/executiveSearch.ts
+FOUND: lib/solutionPages.ts (36977 chars)
+CHECKS: {
+  titleLikely: false,
+  metaLikely: false,
+  hasJsonLd: false,
+  hasCanonical: false,
+  hasAuthor: true,
+  hasVoice: true,
+  pureOk: true,
+  needsWork: false
+}
+
+======== #76 IT Staffing ========
+Action: OK
+URL: https://www.huntlo.ai/solutions/it-staffing
+Best Title: AI Platform for IT Staffing Agencies | Huntlo
+Best Meta: Source developers by skill depth, check availability and rates with AI voice calls, and submit reviewed shortlists to clients faster.
+Schema Rec: WebPage + Service + BreadcrumbList + FAQPage if Q&As on page
+Notes: 
+MISSING FILE: app/(v2)/solutions/it-staffing/page.tsx
+MISSING FILE: lib/solutions/itStaffing.ts
+FOUND: lib/solutionPages.ts (36977 chars)
+CHECKS: {
+  titleLikely: false,
+  metaLikely: false,
+  hasJsonLd: false,
+  hasCanonical: false,
+  hasAuthor: true,
+  hasVoice: true,
+  pureOk: true,
+  needsWork: false
+}
+
+======== #77 Healthcare Recruitment ========
+Action: OK
+URL: https://www.huntlo.ai/solutions/healthcare-recruitment
+Best Title: AI Healthcare Recruitment Software | Huntlo
+Best Meta: Reach nurses, allied health and support staff with AI voice screens, WhatsApp and email outreach and self-scheduling for interviews.
+Schema Rec: WebPage + Service + BreadcrumbList + FAQPage if Q&As on page
+Notes: 
+MISSING FILE: app/(v2)/solutions/healthcare-recruitment/page.tsx
+MISSING FILE: lib/solutions/healthcareRecruitment.ts
+FOUND: lib/solutionPages.ts (36977 chars)
+CHECKS: {
+  titleLikely: false,
+  metaLikely: false,
+  hasJsonLd: false,
+  hasCanonical: false,
+  hasAuthor: true,
+  hasVoice: true,
+  pureOk: true,
+  needsWork: false
+}
+
+======== #78 Manufacturing Recruitment ========
+Action: OK
+URL: https://www.huntlo.ai/solutions/manufacturing-recruitment
+Best Title: AI Manufacturing Recruitment Software | Huntlo
+Best Meta: Hire plant, production and engineering talent across sites with AI voice and WhatsApp screening for shift, location and skills.
+Schema Rec: WebPage + Service + BreadcrumbList + FAQPage if Q&As on page
+Notes: 
+MISSING FILE: app/(v2)/solutions/manufacturing-recruitment/page.tsx
+MISSING FILE: lib/solutions/manufacturingRecruitment.ts
+FOUND: lib/solutionPages.ts (36977 chars)
+CHECKS: {
+  titleLikely: false,
+  metaLikely: false,
+  hasJsonLd: false,
+  hasCanonical: false,
+  hasAuthor: true,
+  hasVoice: true,
+  pureOk: true,
+  needsWork: false
+}
+
+======== #79 BPO Recruitment ========
+Action: Verify canonical
+URL: https://www.huntlo.ai/solutions/bpo-recruitment
+Best Title: AI BPO Recruitment Software for Volume Hiring | Huntlo
+Best Meta: Screen and schedule large BPO applicant volumes with AI voice calls that check communication, shifts and availability for support roles.
+Schema Rec: WebPage + Service + BreadcrumbList + FAQPage if Q&As on page
+Notes: Canonical not confirmed. Title ~62 chars.
+MISSING FILE: app/(v2)/solutions/bpo-recruitment/page.tsx
+MISSING FILE: lib/solutions/bpoRecruitment.ts
+FOUND: lib/solutionPages.ts (36977 chars)
+CHECKS: {
+  titleLikely: false,
+  metaLikely: false,
+  hasJsonLd: false,
+  hasCanonical: false,
+  hasAuthor: true,
+  hasVoice: true,
+  pureOk: false,
+  needsWork: true
+}
+
+======== #80 Campus Recruitment ========
+Action: OK
+URL: https://www.huntlo.ai/solutions/campus-recruitment
+Best Title: AI Campus Recruitment Software | Huntlo
+Best Meta: Run campus drives at scale: AI voice calls to students, assessments, screening and interview scheduling for graduate hiring.
+Schema Rec: WebPage + Service + BreadcrumbList + FAQPage if Q&As on page
+Notes: 
+MISSING FILE: app/(v2)/solutions/campus-recruitment/page.tsx
+MISSING FILE: lib/solutions/campusRecruitment.ts
+FOUND: lib/solutionPages.ts (36977 chars)
+CHECKS: {
+  titleLikely: false,
+  metaLikely: false,
+  hasJsonLd: false,
+  hasCanonical: false,
+  hasAuthor: true,
+  hasVoice: true,
+  pureOk: true,
+  needsWork: false
+}
+
+======== #81 Recruitment Firms ========
+Action: Shorten title
+URL: https://www.huntlo.ai/solutions/recruitment-firms
+Best Title: AI Hiring Infrastructure for Recruitment Firms | Huntlo
+Best Meta: Automate sourcing, AI voice screening and follow-ups for recruitment firms, so consultants spend time on clients and closes.
+Schema Rec: WebPage + Service + BreadcrumbList + FAQPage if Q&As on page
+Notes: Title ~67 chars; 'Huntlo AI' suffix inconsistent.
+MISSING FILE: app/(v2)/solutions/recruitment-firms/page.tsx
+MISSING FILE: lib/solutions/recruitmentFirms.ts
+FOUND: lib/solutionPages.ts (36977 chars)
+CHECKS: {
+  titleLikely: true,
+  metaLikely: true,
+  hasJsonLd: false,
+  hasCanonical: false,
+  hasAuthor: true,
+  hasVoice: true,
+  pureOk: false,
+  needsWork: true
+}
+
+======== #82 Startups ========
+Action: Trim description
+URL: https://www.huntlo.ai/solutions/startups
+Best Title: AI Hiring for Startups Without a Recruiting Team | Huntlo
+Best Meta: Hire fast without a recruiting team: Huntlo sources, screens by AI voice call and schedules interviews so founders only meet the best candidates.
+Schema Rec: WebPage + Service + BreadcrumbList + FAQPage if Q&As on page
+Notes: Description ~230 chars, title ~60. Mentions 'AI video interviews' — verify that is still offered.
+MISSING FILE: app/(v2)/solutions/startups/page.tsx
+MISSING FILE: lib/solutions/startups.ts
+FOUND: lib/solutionPages.ts (36977 chars)
+CHECKS: {
+  titleLikely: true,
+  metaLikely: true,
+  hasJsonLd: false,
+  hasCanonical: false,
+  hasAuthor: true,
+  hasVoice: true,
+  pureOk: false,
+  needsWork: true
+}

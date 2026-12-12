@@ -13,6 +13,11 @@ import {
 } from "@/lib/jsonLd";
 import { getSolutionPage } from "@/lib/solutionPages";
 import {
+  SOLUTIONS_RECRUITMENT_FIRMS_JSON_LD,
+  SOLUTIONS_STARTUPS_JSON_LD,
+  STAFFING_AGENCIES_JSON_LD,
+} from "@/lib/voiceAiAuditJsonLd";
+import {
   absoluteOgImage,
   absoluteUrl,
   buildPageMetadata,
@@ -34,7 +39,8 @@ export function legacySolutionMetadata(slug: string): Metadata {
   const ogImage = ogImageBySlug[slug] ?? OG_IMAGES.solutions;
 
   const ogImageAltBySlug: Record<string, string> = {
-    "staffing-agencies": "Voice AI Hiring for Staffing Agencies — Huntlo",
+    "staffing-agencies":
+      "Voice AI Hiring for Staffing Agencies visual with page headline and voice waveform — Huntlo",
     "enterprise-hiring": "Enterprise Voice AI for High-Volume Hiring — Huntlo",
     "recruitment-firms": "AI Hiring Infrastructure for Recruitment Firms — Huntlo",
     startups: "AI Hiring for Startups Without a Recruiting Team — Huntlo",
@@ -59,7 +65,7 @@ export function LegacySolutionPage({ slug }: { slug: string }) {
 
   const breadcrumbItems = [
     { label: "Home", href: "/" },
-    { label: "Solutions", href: "/solutions" },
+    { label: "Solutions", href: "/solutions/ai-hiring-agents" },
     { label: page.breadcrumbLabel ?? page.title.replace(/^For /, "") },
   ];
 
@@ -137,7 +143,16 @@ export function LegacySolutionPage({ slug }: { slug: string }) {
 
   const schema = solutionSchemas[slug];
   const voiceGraph = voiceGraphBySlug[slug];
-  if (voiceGraph) {
+  const auditJsonLdBySlug: Record<string, Record<string, unknown>> = {
+    "staffing-agencies": STAFFING_AGENCIES_JSON_LD as unknown as Record<string, unknown>,
+    "recruitment-firms": SOLUTIONS_RECRUITMENT_FIRMS_JSON_LD as unknown as Record<string, unknown>,
+    startups: SOLUTIONS_STARTUPS_JSON_LD as unknown as Record<string, unknown>,
+  };
+  const auditJsonLd = auditJsonLdBySlug[slug];
+  if (auditJsonLd) {
+    jsonLdBlocks.length = 0;
+    jsonLdBlocks.push(auditJsonLd);
+  } else if (voiceGraph) {
     jsonLdBlocks.length = 0;
     jsonLdBlocks.push(
       voiceServiceGraphJsonLd({
@@ -148,7 +163,7 @@ export function LegacySolutionPage({ slug }: { slug: string }) {
         serviceType: voiceGraph.serviceType,
         breadcrumbs: [
           { name: "Home", item: "https://www.huntlo.ai/" },
-          { name: "Solutions", item: "https://www.huntlo.ai/solutions" },
+          { name: "Solutions", item: "https://www.huntlo.ai/solutions/ai-hiring-agents" },
           {
             name: voiceGraph.name,
             item: pageUrl,

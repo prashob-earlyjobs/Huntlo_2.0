@@ -4,34 +4,28 @@ import { ScreeningWorkflowPage } from "@/components/landing/agents/screening-wor
 import { JsonLd } from "@/components/seo/JsonLd";
 import {
   EMPLOYEE_PULSE_SURVEYS,
-  EMPLOYEE_PULSE_SURVEYS_CAPABILITY_STATUS,
   EMPLOYEE_PULSE_SURVEYS_SEO,
   employeePulseSurveysMetadata,
   employeePulseSurveysPageUrl,
 } from "@/lib/agents/employeePulseSurveys";
-import { isIndexableCapability } from "@/lib/agents/types";
-import { breadcrumbJsonLd, faqPageJsonLd, webPageJsonLd } from "@/lib/jsonLd";
+import { breadcrumbJsonLd, faqPageJsonLd, schemaDisplayName, webPageJsonLd } from "@/lib/jsonLd";
 import { OG_IMAGES } from "@/lib/siteMetadata";
 
 export const metadata: Metadata = employeePulseSurveysMetadata();
 
 export default function EmployeePulseSurveysPage() {
   const pageUrl = employeePulseSurveysPageUrl();
-  const indexable = isIndexableCapability(
-    EMPLOYEE_PULSE_SURVEYS_CAPABILITY_STATUS
-  );
   const config = EMPLOYEE_PULSE_SURVEYS;
 
   return (
     <>
-      {indexable ? (
-        <JsonLd
+      <JsonLd
           data={[
             webPageJsonLd({
-              name: EMPLOYEE_PULSE_SURVEYS_SEO.title,
+              name: schemaDisplayName(EMPLOYEE_PULSE_SURVEYS_SEO.title),
               description: EMPLOYEE_PULSE_SURVEYS_SEO.description,
               url: pageUrl,
-              primaryImageOfPage: OG_IMAGES.platform,
+              primaryImageOfPage: OG_IMAGES.agentsEmployeePulseSurveys,
               aboutName: "Employee Pulse Surveys",
               mainEntityName: "Huntlo Employee Pulse Surveys",
             }),
@@ -43,8 +37,7 @@ export default function EmployeePulseSurveysPage() {
             ),
             faqPageJsonLd([...config.faqs]),
           ]}
-        />
-      ) : null}
+      />
       <ScreeningWorkflowPage config={config} />
     </>
   );

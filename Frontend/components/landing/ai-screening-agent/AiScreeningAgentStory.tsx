@@ -29,9 +29,8 @@ export function AiScreeningAgentStory({ reduceMotion }: AiScreeningAgentStoryPro
               Hiring isn&apos;t becoming screening driven.
             </h2>
             <p className="mt-5 text-base leading-relaxed text-[#434654] md:text-lg">
-              Great hiring decisions require more than candidate evaluations. They require hiring
-              intelligence. Modern recruiting isn&apos;t becoming filtering driven. It&apos;s
-              becoming understanding driven.
+              Phone screens collect role answers, availability and pay, then leave a transcript
+              and score for recruiter review.
             </p>
           </div>
 
@@ -104,7 +103,7 @@ export function AiScreeningAgentStory({ reduceMotion }: AiScreeningAgentStoryPro
         <div className="mx-auto max-w-6xl">
           <div className="max-w-3xl">
             <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#0050cb]">
-              Meet Hiring Decision Intelligence
+              Meet the AI screening agent
             </p>
             <h2 className="mt-4 text-[1.75rem] font-bold leading-tight tracking-tight text-[#141b2b] md:text-[2.5rem]">
               Understanding before hiring decisions are made.
@@ -185,7 +184,7 @@ export function AiScreeningAgentStory({ reduceMotion }: AiScreeningAgentStoryPro
               <li
                 key={item}
                 className={`rounded-2xl border px-4 py-5 ${
-                  item === "AI Screening Agents" || item === "Hiring Decision Intelligence"
+                  item === "AI Screening Agent" || item === "Phone screen"
                     ? "border-[#0050cb] bg-[#0050cb] text-white"
                     : "border-[#c3c6d6]/35 bg-[#f7f8fc] text-[#141b2b]"
                 }`}
@@ -212,7 +211,7 @@ export function AiScreeningAgentStory({ reduceMotion }: AiScreeningAgentStoryPro
               href="/interview-orchestration"
               className="text-sm font-semibold text-[#0050cb] underline-offset-4 hover:underline"
             >
-              Interview Intelligence
+              Interview orchestration
             </Link>
             <span className="text-[#c3c6d6]" aria-hidden>
               ·

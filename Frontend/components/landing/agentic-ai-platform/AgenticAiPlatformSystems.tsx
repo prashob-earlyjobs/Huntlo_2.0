@@ -73,7 +73,7 @@ export function AgenticAiPlatformSystems({
               Continuous learning
             </p>
             <h2 className="mt-4 text-[1.75rem] font-bold leading-tight tracking-tight text-[#141b2b] md:text-[2.5rem]">
-              Agent intelligence never stops learning.
+              Agents screen, source and follow up under recruiter approval.
             </h2>
             <p className="mt-5 text-base leading-relaxed text-[#434654] md:text-lg">
               Everything continuously improving itself through agent reasoning.
@@ -107,7 +107,7 @@ export function AgenticAiPlatformSystems({
               Human + AI + Agent Hiring
             </p>
             <h2 className="mt-4 text-[1.75rem] font-bold leading-tight tracking-tight md:text-[2.5rem]">
-              AI agents don&apos;t replace hiring teams. They amplify hiring intelligence.
+              Voice agents screen and follow up. Recruiters approve every step.
             </h2>
           </div>
 
@@ -148,7 +148,7 @@ export function AgenticAiPlatformSystems({
               Infrastructure & metrics
             </p>
             <h2 className="mt-4 text-[1.75rem] font-bold leading-tight tracking-tight text-[#141b2b] md:text-[2.5rem]">
-              Agentic hiring intelligence is becoming infrastructure.
+              Voice agents, sourcing agents and recruiter approval stay connected.
             </h2>
             <p className="mt-5 text-base leading-relaxed text-[#434654] md:text-lg">
               Future organizations won&apos;t ask which workflow automation software to buy.
@@ -197,7 +197,7 @@ export function AgenticAiPlatformSystems({
             </div>
           </div>
           <p className="mt-8 text-base font-semibold text-[#141b2b]">
-            Future hiring belongs to outcome intelligence with agent orchestration - not process intelligence.
+            Voice agents screen and follow up, and recruiters approve every step.
           </p>
         </div>
       </section>
@@ -213,7 +213,7 @@ export function AgenticAiPlatformSystems({
               Future of agentic hiring
             </p>
             <h2 className="mt-4 text-[1.75rem] font-bold leading-tight tracking-tight md:text-[2.5rem]">
-              From workflow automation to Agentic Hiring™.
+              From workflow automation to voice agents and recruiter approval.
             </h2>
           </div>
 

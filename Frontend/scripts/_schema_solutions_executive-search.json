@@ -1,0 +1,51 @@
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebPage",
+   "@id": "https://www.huntlo.ai/solutions/executive-search#webpage",
+   "url": "https://www.huntlo.ai/solutions/executive-search",
+   "name": "AI Platform for Executive Search Firms",
+   "description": "Map senior talent, prioritise candidates and coordinate outreach for every search, with research and follow-ups automated.",
+   "isPartOf": {
+    "@id": "https://www.huntlo.ai/#website"
+   },
+   "publisher": {
+    "@id": "https://www.huntlo.ai/#organization"
+   }
+  },
+  {
+   "@type": "Service",
+   "name": "AI Platform for Executive Search Firms",
+   "serviceType": "executive search software",
+   "description": "Map senior talent, prioritise candidates and coordinate outreach for every search, with research and follow-ups automated.",
+   "provider": {
+    "@id": "https://www.huntlo.ai/#organization"
+   },
+   "url": "https://www.huntlo.ai/solutions/executive-search"
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://www.huntlo.ai/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Solutions",
+     "item": "https://www.huntlo.ai/solutions"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "AI Platform for Executive Search Firms",
+     "item": "https://www.huntlo.ai/solutions/executive-search"
+    }
+   ]
+  }
+ ]
+}

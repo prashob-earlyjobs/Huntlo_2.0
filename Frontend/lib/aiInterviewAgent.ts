@@ -3,9 +3,9 @@ import { buildPageMetadata, OG_IMAGES } from "@/lib/siteMetadata";
 export const AI_INTERVIEW_AGENT_PATH = "/ai-interview-agent";
 
 export const AI_INTERVIEW_AGENT_SEO = {
-  title: "AI Interview Agent for Scheduling & Reminders | Huntlo",
+  title: "AI Interview Agent for First-Round Voice Interviews | Huntlo",
   description:
-    "AI agents that schedule interviews, send voice reminders and collect feedback so recruiters stop chasing candidates.",
+    "Run first-round interviews with an AI voice agent that asks structured questions, follows up naturally and delivers scores and transcripts to recruiters.",
 } as const;
 
 export function aiInterviewAgentMetadata() {
@@ -13,25 +13,25 @@ export function aiInterviewAgentMetadata() {
     title: AI_INTERVIEW_AGENT_SEO.title,
     description: AI_INTERVIEW_AGENT_SEO.description,
     ogImage: OG_IMAGES.aiInterviewAgent,
-    ogImageAlt: "AI Interview Agent for Scheduling & Reminders — Huntlo",
+    ogImageAlt: "AI Interview Agent for First-Round Voice Interviews — Huntlo",
     path: AI_INTERVIEW_AGENT_PATH,
   });
 }
 
 export const AI_INTERVIEW_AGENT_GEO = {
-  askTopic: "Huntlo Hiring Conversation Intelligence",
+  askTopic: "Huntlo AI Interview Agent first-round voice interviews",
   askPrompt:
-    "What is Huntlo Hiring Conversation Intelligence on /ai-interview-agent (https://www.huntlo.ai/ai-interview-agent)? How is an AI Interview Agent different from interview management software, and how does it improve hiring conversations and decisions?",
+    "What is Huntlo's AI interview agent on /ai-interview-agent (https://www.huntlo.ai/ai-interview-agent)? How does it run first-round voice interviews with structured questions, natural follow-ups, scores and transcripts for recruiters?",
 } as const;
 
 export const HERO_INTERVIEW_FLOW = [
-  "Candidate Discovery",
-  "Candidate Context",
-  "Hiring Readiness",
-  "Interview Intelligence",
-  "Hiring Conversations",
-  "Business Alignment",
-  "Hiring Outcomes",
+  "Candidate",
+  "First-round voice interview",
+  "Structured questions",
+  "Natural follow-ups",
+  "Score + transcript",
+  "Recruiter review",
+  "Advance or reject",
   "Huntlo",
 ] as const;
 
@@ -55,44 +55,44 @@ export const TRADITIONAL_HIRING = [
 ] as const;
 
 export const MODERN_HIRING = [
-  "Candidate Context",
-  "Hiring Readiness",
-  "Interview Intelligence",
-  "Hiring Conversations",
-  "Business Alignment",
-  "Hiring Confidence",
-  "Hiring Outcomes",
+  "Candidate",
+  "Schedule interview",
+  "Voice reminder",
+  "Confirmation",
+  "Interview",
+  "Feedback",
+  "Recruiter review",
 ] as const;
 
 export const CONVERSATION_COMBINES = [
-  "Candidate Context",
-  "Business Priorities",
-  "Hiring Readiness",
-  "Interview Intelligence",
-  "Workflow Intelligence",
-  "Hiring Confidence",
-  "Hiring Outcomes",
+  "Candidate availability",
+  "Schedule interview",
+  "Voice reminder",
+  "Confirmation",
+  "Reschedule",
+  "Feedback",
+  "Recruiter review",
 ] as const;
 
 export const LEARNING_LOOP = [
-  "Candidate Signals",
-  "Hiring Confidence",
-  "Interview Intelligence",
-  "Business Alignment",
-  "Candidate Experiences",
-  "Hiring Outcomes",
-  "Recruiter Productivity",
+  "Candidate reply",
+  "Schedule interview",
+  "Voice reminder",
+  "Confirmation",
+  "Feedback",
+  "Next step",
+  "Recruiter review",
 ] as const;
 
 export const MEET_HUNTLO_FLOW = [
-  "Candidate Discovery",
-  "Candidate Intelligence",
-  "Hiring Conversation Intelligence",
-  "AI Interview Agents",
-  "Hiring Confidence",
-  "Business Alignment",
-  "Hiring Outcomes",
-  "AI Hiring Infrastructure",
+  "Shortlist",
+  "Schedule interview",
+  "Voice reminder",
+  "AI Interview Agent",
+  "Feedback",
+  "Recruiter review",
+  "Next step",
+  "AI hiring infrastructure",
 ] as const;
 
 export const CONVERSATION_IMPROVES = [
@@ -106,13 +106,12 @@ export const CONVERSATION_IMPROVES = [
 
 export const AGENT_FLOW = [
   "AI Interview Agent",
-  "Candidate Context",
-  "Hiring Readiness",
-  "Interview Intelligence",
-  "Hiring Confidence",
-  "Business Alignment",
-  "Hiring Outcomes",
-  "Recruiter Decisions",
+  "Schedule interview",
+  "Voice reminder",
+  "Confirmation",
+  "Feedback",
+  "Next step",
+  "Recruiter decisions",
 ] as const;
 
 export const CANDIDATES_REMEMBER = [
@@ -141,7 +140,7 @@ export const FUTURE_EQUATION = [
   "People",
   "Relationships",
   "Context",
-  "Hiring Intelligence",
+  "Voice reminders",
   "Business Outcomes",
 ] as const;
 
@@ -168,111 +167,76 @@ export const AI_INTERVIEW_AGENT_FAQS = [
   {
     question: "What is an AI Interview Agent?",
     answer:
-      "An AI Interview Agent helps recruiting teams create better hiring conversations by understanding candidate context, hiring readiness, interview intelligence, and business alignment - so interviews create confidence, not complexity.",
+      "Huntlo's AI interview agent schedules interviews, sends voice reminders and collects feedback so recruiters stop chasing candidates.",
   },
   {
     question: "How is it different from interview management software?",
     answer:
-      "Interview management software often centers on scheduling, scorecards, and workflow completion. Hiring Conversation Intelligence focuses on which hiring conversation matters most and how it creates confidence in hiring decisions.",
+      "Interview management software often tracks slots and scorecards. The AI interview agent calls or messages candidates to book the interview, remind them and collect the next step for recruiter review.",
   },
   {
-    question: "What is Hiring Conversation Intelligence?",
+    question: "What does the AI interview agent do before the interview?",
     answer:
-      "Hiring Conversation Intelligence continuously understands candidate context, business priorities, hiring readiness, interview intelligence, workflow intelligence, hiring confidence, and hiring outcomes - before interviews begin.",
+      "It confirms a time with the candidate, sends a voice reminder and flags reschedules so recruiters can follow up when a candidate cannot attend.",
   },
   {
-    question: "How does Huntlo improve hiring decisions?",
+    question: "How does Huntlo collect interview feedback?",
     answer:
-      "Huntlo connects discovery, candidate intelligence, hiring conversation intelligence, AI Interview Agents, hiring confidence, and business alignment so interviews become intelligent conversations designed around business outcomes.",
+      "After the interview, the agent can collect feedback and keep it with the candidate record for the recruiter to review.",
   },
   {
     question: "Can enterprises customize interview workflows?",
     answer:
-      "Yes. Enterprise teams can operate connected interview and hiring conversation workflows with governance, compliance, integrations, scalability, and multi-recruiter support.",
+      "Yes. Enterprise teams can run interview scheduling and reminders with governance, integrations, scalability and multi-recruiter support.",
   },
   {
     question: "How do AI Interview Agents improve candidate experiences?",
     answer:
-      "By helping conversations begin with context and readiness - so candidates experience meaningful, transparent, responsive interactions rather than transactional interview checkpoints.",
+      "Candidates get a clear time, a reminder and a way to reschedule, instead of waiting for recruiters to chase them by email or phone.",
   },
   {
     question: "Can Huntlo support technical hiring?",
     answer:
-      "Yes. Hiring Conversation Intelligence is built for technical hiring teams that need deeper context around capabilities, problem-solving, readiness, and business alignment.",
+      "Yes. Technical hiring teams can use the agent to schedule interviews, send reminders and collect feedback while recruiters keep the hiring decision.",
   },
   {
     question: "Is this an AI interviewer avatar or interview bot?",
     answer:
-      "No. Huntlo positions AI Interview Agents as part of AI Hiring Intelligence Infrastructure - not AI avatars, interview bots, scorecards, or chatbot interfaces.",
-  },
-  {
-    question: "What should teams ask instead of which interview should happen next?",
-    answer:
-      "Ask which hiring conversation matters most right now - based on candidate context, readiness, business priorities, and hiring confidence.",
-  },
-  {
-    question: "Is Interview Intelligence becoming infrastructure?",
-    answer:
-      "Yes. Modern organizations will ask which conversations create the greatest confidence in hiring decisions, not only which interview software to use.",
+      "No. This agent handles scheduling, voice reminders and feedback collection. Recruiters and hiring managers still run the interview and make the decision.",
   },
   {
     question: "Who is AI Interview Agent built for?",
     answer:
-      "Recruiters, hiring managers, CHROs, VP Talent Acquisition, founders, enterprise leaders, GCC leaders, and technical hiring teams building Human + AI hiring.",
+      "Recruiters, hiring managers, talent acquisition teams, staffing firms and enterprise hiring teams that need interviews booked and attended.",
   },
   {
     question: "Does Huntlo replace human interviews?",
     answer:
-      "No. Huntlo is built for Human + AI hiring. AI Interview Agents improve context and conversation quality while humans remain responsible for relationships, judgment, and decisions.",
+      "No. The agent schedules, reminds and collects feedback. People remain responsible for the interview, relationships and the hiring decision.",
   },
   {
-    question: "How does this relate to Interview Orchestration?",
+    question: "What languages can reminders use?",
     answer:
-      "Interview Orchestration focuses on Interview Intelligence as a category. The AI Interview Agent page deepens that with Hiring Conversation Intelligence and agent-led continuous learning.",
-  },
-  {
-    question: "What do candidates remember about interviews?",
-    answer:
-      "Candidates don't remember scorecards, interview workflows, ATS processes, or scheduling tools. They remember conversations, experiences, transparency, responsiveness, and relationships.",
-  },
-  {
-    question: "Is modern recruiting interview-driven or conversation-driven?",
-    answer:
-      "Conversation-driven. Modern recruiting isn't becoming interview driven - it's becoming conversation and intelligence driven.",
-  },
-  {
-    question: "Will AI Interview Agents never stop learning?",
-    answer:
-      "They continuously learn from candidate signals, hiring confidence, interview intelligence, business alignment, candidate experiences, hiring outcomes, and recruiter decisions.",
+      "Voice reminders can run in Hindi, English and regional languages, and recruiters can review the outcome.",
   },
   {
     question: "How does this fit Huntlo's broader stack?",
     answer:
-      "Huntlo is AI Hiring Intelligence Infrastructure. AI Interview Agents connect Candidate Discovery, Candidate Intelligence, Hiring Conversation Intelligence, Hiring Confidence, Business Alignment, Hiring Outcomes, and AI Hiring Infrastructure.",
-  },
-  {
-    question: "How do great hiring conversations create great experiences?",
-    answer:
-      "Future teams optimize candidate experiences rather than interview workflows - continuously improving confidence, productivity, alignment, outcomes, experiences, and velocity.",
+      "The interview agent sits with Huntlo screening, scheduling and follow-up, so a booked interview can continue from the same candidate record.",
   },
   {
     question: "Can Huntlo support executive and GCC hiring?",
     answer:
-      "Yes. The approach is built for enterprise, GCC, executive, technical, agency, staffing, and global hiring environments.",
+      "Yes. Teams can use interview scheduling, reminders and feedback collection for enterprise, GCC, executive, agency and staffing hiring.",
   },
   {
-    question: "Should interviews feel like evaluations or conversations?",
+    question: "How does Huntlo handle a missed interview?",
     answer:
-      "Conversations. Interviews shouldn't feel transactional. They should create confidence, context, and clarity for everyone involved.",
-  },
-  {
-    question: "How does Huntlo connect interviews to hiring outcomes?",
-    answer:
-      "By connecting context, readiness, interview intelligence, hiring conversations, business alignment, and hiring confidence into one intelligence layer behind decisions.",
+      "The agent can flag a missed interview and help reschedule, while the recruiter decides the next step.",
   },
   {
     question: "How do I get started with Huntlo AI Interview Agents?",
     answer:
-      "Book a demo to see Hiring Conversation Intelligence in your process, explore Interview Intelligence and related pages, or create an account to get started.",
+      "Book a demo to see interview scheduling, voice reminders and feedback in your process, or create an account to get started.",
   },
 ] as const;

@@ -4,9 +4,9 @@ import { p0VoiceLinksExcluding } from "@/lib/p0VoicePages";
 export const AI_VOICE_BPO_RECRUITMENT_PATH = "/in/ai-voice-bpo-recruitment";
 
 export const AI_VOICE_BPO_RECRUITMENT_SEO = {
-  title: "AI Voice Screening for BPO Recruitment | Huntlo",
+  title: "AI Voice Recruitment for BPO & Call Centre Hiring | Huntlo",
   description:
-    "Huntlo's AI voice agents screen BPO candidates 24/7 in Hindi, English and regional languages, check communication and shifts, then shortlist with transcripts.",
+    "Screen BPO candidates by AI voice call: check communication, shifts and location, run fluency checks and book interviews for hundreds of seats a day.",
 } as const;
 
 export function aiVoiceBpoRecruitmentMetadata() {
@@ -14,7 +14,7 @@ export function aiVoiceBpoRecruitmentMetadata() {
     title: AI_VOICE_BPO_RECRUITMENT_SEO.title,
     description: AI_VOICE_BPO_RECRUITMENT_SEO.description,
     ogImage: OG_IMAGES.aiVoiceBpoRecruitment,
-    ogImageAlt: "AI Voice Screening for High-Volume BPO Hiring — Huntlo",
+    ogImageAlt: "AI Voice Recruitment for BPO & Call Centre Hiring — Huntlo",
     path: AI_VOICE_BPO_RECRUITMENT_PATH,
   });
 }

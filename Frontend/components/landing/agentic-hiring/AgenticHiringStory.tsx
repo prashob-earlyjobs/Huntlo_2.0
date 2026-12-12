@@ -74,10 +74,10 @@ export function AgenticHiringStory({ reduceMotion }: AgenticHiringStoryProps) {
               Category definition
             </p>
             <h2 className="mt-4 text-[1.5rem] font-bold leading-tight tracking-tight md:text-[2rem]">
-              What is Agentic Hiring™?
+              What is Agentic Hiring?
             </h2>
             <p className="mt-4 text-base leading-relaxed text-white/65 md:text-lg">
-              Agentic Hiring™ is an approach to hiring where AI agents continuously work alongside
+              Agentic hiring is an approach where AI agents call, screen and schedule alongside
               hiring teams, so recruiters spend their time on judgment rather than logistics.
             </p>
           </div>

@@ -132,7 +132,7 @@ export function RecruitingAgentsFuture() {
               href="/ai-hiring-infrastructure"
               className="rounded-2xl border border-[#0050cb]/25 bg-[#0050cb]/8 px-4 py-3 text-[#0050cb]"
             >
-              AI Hiring Intelligence Infrastructure
+              AI hiring infrastructure
             </Link>
             <span className="text-[#434654]" aria-hidden>
               →
@@ -160,7 +160,7 @@ export function RecruitingAgentsFuture() {
               The future starts here
             </p>
             <h2 className="mt-4 text-[1.75rem] font-bold leading-tight tracking-tight text-[#141b2b] md:text-[2.5rem]">
-              Recruiting became software. Hiring is becoming intelligence.
+              Recruiting agents source, screen, schedule and follow up under recruiter-set rules.
             </h2>
             <p className="mt-5 text-base leading-relaxed text-[#434654] md:text-lg">
               The next decade won&apos;t be defined by ATS platforms, recruiting automation, or
@@ -200,8 +200,8 @@ export function RecruitingAgentsFuture() {
               Category ladder
             </p>
             <p className="mt-3 max-w-2xl text-sm leading-relaxed text-[#434654]">
-              Everything we&apos;ve built ladders into Agentic Hiring and AI Hiring Intelligence
-              Infrastructure.
+              Everything we&apos;ve built ladders into sourcing, voice screening, scheduling and
+              follow-up agents.
             </p>
             <div className="mt-6 flex flex-wrap gap-2">
               {CATEGORY_LADDER.map((item) => (
@@ -235,8 +235,8 @@ export function RecruitingAgentsFaq() {
           Questions about the future of hiring
         </h2>
         <p className="mt-4 text-base leading-relaxed text-[#434654] md:text-lg">
-          Clear answers on AI Recruiting Agents, Agentic Hiring, and AI Hiring Intelligence
-          Infrastructure.
+          Clear answers on AI recruiting agents for sourcing, voice screening, scheduling and
+          follow-ups.
         </p>
 
         <div className="mt-10 space-y-3">
@@ -276,8 +276,8 @@ export function RecruitingAgentsFinalCta() {
           <span className="mt-2 block text-[#8eb0ff]">It will be Human + AI.</span>
         </h2>
         <p className="mx-auto mt-6 max-w-2xl text-base leading-relaxed text-white/65 md:text-lg">
-          Discover how Huntlo is building the world&apos;s first AI Hiring Intelligence
-          Infrastructure for Agentic Hiring.
+          See how Huntlo recruiting agents source, screen, schedule and follow up under
+          recruiter-set rules.
         </p>
         <div className="mt-9 flex flex-col items-stretch justify-center gap-3 sm:flex-row sm:items-center">
           <BookDemoLink className={primaryCtaClass}>Book Enterprise Demo</BookDemoLink>

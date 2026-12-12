@@ -29,7 +29,7 @@ export function DecisionSignalVisual({ reduceMotion }: DecisionSignalVisualProps
           transition={{ duration: 0.4 }}
         >
           <p className="text-[0.65rem] font-semibold uppercase tracking-[0.18em] text-[#8eb0ff]">
-            Hiring Decision Intelligence
+            AI screening agent
           </p>
           <p className="mt-1 text-sm font-semibold text-white sm:text-base">
             Understanding before decisions
@@ -41,7 +41,7 @@ export function DecisionSignalVisual({ reduceMotion }: DecisionSignalVisualProps
             <motion.span
               key={step}
               className={`rounded-full border px-3.5 py-2 text-[0.7rem] font-medium sm:text-xs ${
-                step === "Hiring Decision Intelligence"
+                step === "Phone screen"
                   ? "border-[#0050cb]/50 bg-[#0050cb]/25 text-white"
                   : "border-white/12 bg-[#0b1528]/80 text-white/85"
               }`}

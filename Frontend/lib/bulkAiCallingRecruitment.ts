@@ -17,7 +17,8 @@ export function bulkAiCallingRecruitmentMetadata() {
     description: BULK_AI_CALLING_RECRUITMENT_SEO.description,
     ogTitle: BULK_AI_CALLING_RECRUITMENT_SEO.ogTitle,
     ogDescription: BULK_AI_CALLING_RECRUITMENT_SEO.ogDescription,
-    ogImage: OG_IMAGES.platform,
+    ogImage: OG_IMAGES.bulkAiCallingRecruitment,
+    ogImageAlt: "Bulk AI Calling for Recruitment — Huntlo",
     path: BULK_AI_CALLING_RECRUITMENT_PATH,
   });
 }

@@ -28,7 +28,7 @@ export default function CandidateQualificationPage() {
             serviceType: "AI candidate qualification with voice screening",
             breadcrumbs: [
               { name: "Home", item: "https://www.huntlo.ai/" },
-              { name: "Solutions", item: "https://www.huntlo.ai/solutions" },
+              { name: "Solutions", item: "https://www.huntlo.ai/solutions/ai-hiring-agents" },
               {
                 name: "AI Hiring Agents",
                 item: "https://www.huntlo.ai/solutions/ai-hiring-agents",

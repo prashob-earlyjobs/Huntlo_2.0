@@ -70,7 +70,7 @@ export function HiringOsSystems({ reduceMotion }: HiringOsSystemsProps) {
               Human + AI Hiring
             </p>
             <h2 className="mt-4 text-[1.5rem] font-bold leading-tight tracking-tight md:text-[2rem]">
-              AI doesn&apos;t replace hiring teams. It amplifies hiring intelligence.
+              AI voice agents handle coordination. Recruiters approve every decision.
             </h2>
           </div>
 
@@ -111,7 +111,7 @@ export function HiringOsSystems({ reduceMotion }: HiringOsSystemsProps) {
               Continuous learning
             </p>
             <h2 className="mt-4 text-[1.5rem] font-bold leading-tight tracking-tight text-[#141b2b] md:text-[2rem]">
-              Hiring intelligence never stops learning.
+              Agents and recruiters share one candidate record.
             </h2>
             <p className="mt-4 text-base leading-relaxed text-[#434654] md:text-lg">
               Everything intelligently connected.
@@ -190,10 +190,10 @@ export function HiringOsSystems({ reduceMotion }: HiringOsSystemsProps) {
         <div className="mx-auto max-w-6xl">
           <div className="max-w-3xl">
             <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#0050cb]">
-              Intelligence infrastructure
+              One hiring system
             </p>
             <h2 className="mt-4 text-[1.5rem] font-bold leading-tight tracking-tight text-[#141b2b] md:text-[2rem]">
-              Modern hiring requires intelligence infrastructure.
+              Modern hiring needs one system for agents and recruiters.
             </h2>
             <p className="mt-4 text-base leading-relaxed text-[#434654] md:text-lg">
               Future organizations won&apos;t ask which ATS to buy. They&apos;ll ask how
@@ -217,7 +217,7 @@ export function HiringOsSystems({ reduceMotion }: HiringOsSystemsProps) {
               href="/ai-hiring-infrastructure"
               className="text-sm font-semibold text-[#0050cb] underline-offset-4 hover:underline"
             >
-              Explore AI Hiring Intelligence Infrastructure
+              Explore AI hiring infrastructure
             </Link>
           </div>
         </div>

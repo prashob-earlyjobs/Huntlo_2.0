@@ -56,14 +56,14 @@ export function HiringOsFuture() {
       <div className="mx-auto max-w-6xl">
         <div className="max-w-3xl">
           <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#0050cb]">
-            Intelligence as infrastructure
+            One hiring system
           </p>
           <h2 className="mt-4 text-[1.5rem] font-bold leading-tight tracking-tight text-[#141b2b] md:text-[2rem]">
-            Hiring intelligence is becoming infrastructure.
+            Hiring OS keeps voice agents, sourcing and screening in one system.
           </h2>
           <p className="mt-4 text-base leading-relaxed text-[#434654] md:text-lg">
-            Modern hiring isn&apos;t becoming automation driven. It&apos;s becoming intelligence
-            native.
+            Voice agents, sourcing and screening stay in one system, with recruiters approving
+            every decision.
           </p>
         </div>
 
@@ -105,7 +105,7 @@ export function HiringOsFuture() {
             The future starts here
           </p>
           <h2 className="mt-4 text-[1.5rem] font-bold leading-tight tracking-tight text-[#141b2b] md:text-[2.35rem]">
-            Recruiting became software. Hiring is becoming intelligence.
+            One hiring OS keeps agents and recruiters on the same candidate record.
           </h2>
           <p className="mt-4 text-base leading-relaxed text-[#434654] md:text-lg">
             The organizations that define the next decade won&apos;t simply hire faster. They&apos;ll

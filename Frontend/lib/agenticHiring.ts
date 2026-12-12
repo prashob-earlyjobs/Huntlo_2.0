@@ -47,19 +47,19 @@ export function agenticHiringMetadata() {
 }
 
 export const AGENTIC_HIRING_GEO = {
-  askTopic: "Huntlo Agentic Hiring™",
+  askTopic: "Huntlo Agentic Hiring",
   askPrompt:
-    "What is Agentic Hiring™ on /agentic-hiring (https://www.huntlo.ai/agentic-hiring)? How is it different from recruiting software or AI recruiters, and how does Human + AI Hiring with AI Recruiting Agents improve hiring outcomes?",
+    "What is Agentic Hiring on /agentic-hiring (https://www.huntlo.ai/agentic-hiring)? How do AI agents call, screen and schedule candidates while recruiters make the decisions?",
 } as const;
 
 export const HERO_FLOW = [
   "Human",
   "AI",
   "Agentic Hiring",
-  "Hiring Intelligence",
+  "Voice screening",
   "Candidate Discovery",
   "Candidate Conversations",
-  "Workflow Intelligence",
+  "Scheduling",
   "Hiring Confidence",
   "Hiring Outcomes",
   "Huntlo",
@@ -93,10 +93,10 @@ export const AGENTIC_DOES = [
 ] as const;
 
 export const HUMAN_AI_EQUATION = [
-  "Human Intelligence",
-  "Hiring Intelligence",
-  "AI Intelligence",
-  "Workflow Intelligence",
+  "Recruiter judgment",
+  "Voice screening",
+  "AI agents",
+  "Scheduling",
   "Business Alignment",
 ] as const;
 
@@ -149,7 +149,7 @@ export const BENTO_CARDS = [
     span: "",
   },
   {
-    title: "Hiring Intelligence",
+    title: "Voice-first hiring",
     description: "Continuously learning.",
     href: "/ai-hiring-infrastructure",
     span: "md:col-span-2",
@@ -179,12 +179,12 @@ export const STACK_TODAY = [
 ] as const;
 
 export const STACK_TOMORROW = [
-  "Agentic Hiring™",
+  "Agentic Hiring",
   "Human + AI Hiring",
   "AI Recruiting Agents",
-  "Hiring Intelligence",
-  "AI Hiring Infrastructure",
-  "Better Hiring Outcomes",
+  "Voice calls and screening",
+  "AI hiring infrastructure",
+  "Recruiter decisions",
 ] as const;
 
 export const ENTERPRISE_BUILT_FOR = [
@@ -218,10 +218,10 @@ export const FUTURE_NOT = [
 ] as const;
 
 export const FUTURE_YES = [
-  "Hiring Intelligence",
+  "AI agents",
   "Human + AI Hiring",
-  "Agentic Hiring™",
-  "Better Hiring Outcomes",
+  "Agentic Hiring",
+  "Recruiter decisions",
 ] as const;
 
 export const AGENTIC_HIRING_FAQS = [

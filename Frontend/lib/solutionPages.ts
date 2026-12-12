@@ -121,59 +121,59 @@ const SOLUTION_PAGES: Record<string, SolutionPageData> = {
       icon: "groups",
       title: "Acme Corp · Senior React roles",
       items: [
-        { icon: "travel_explore", text: "42 candidates sourced for 3 open mandates today" },
-        { icon: "mark_email_read", text: "18 replies across email and WhatsApp follow-ups" },
-        { icon: "visibility", text: "Manager view: activity and pipeline per client req" },
+        { icon: "call", text: "Voice screens running for 3 open client requirements" },
+        { icon: "mark_email_read", text: "Follow-ups queued for candidates awaiting a next step" },
+        { icon: "visibility", text: "Manager view: transcripts and pipeline per client req" },
       ],
       activeCampaigns: "12 open",
     },
-    overviewTitle: "Agentic AI Hiring Infrastructure for high-volume staffing desks",
+    overviewTitle: "Voice AI hiring for high-volume staffing desks",
     intro:
-      "Staffing agencies juggle dozens of open roles, client SLAs, and recruiter bandwidth at once. Huntlo's Agentic AI Hiring Infrastructure gives your team one workspace to source across mandates, run outbound campaigns, and keep every client pipeline moving—without replacing your ATS or Recruitment CRM.",
+      "Staffing agencies juggle dozens of client requirements, SLAs and recruiter bandwidth at once. Huntlo AI voice agents screen and follow up with candidates for every client requirement, beside your ATS, so agencies fill more roles per recruiter — with full transcripts and recruiters in charge of every placement decision.",
     highlights: [
-      "Spin up sourcing for a new client req in minutes with natural-language search",
-      "Run Email and WhatsApp sequences with automated no-reply follow-ups",
-      "Reveal contacts and enrich profiles without switching tools",
-      "Complement existing ATS and recruitment CRM stacks used by staffing desks",
+      "Screen candidates by AI voice call for each client requirement",
+      "Follow up with candidates in Hindi, English and regional languages",
+      "Review transcripts, scores and shortlists before anyone advances",
+      "Keep your ATS as the system of record for staffing workflows",
     ],
     metrics: [
-      { value: "72%", label: "Avg. reply rate" },
-      { value: "3x", label: "Faster req turnaround" },
-      { value: "50+", label: "Mandates per team" },
+      { value: "Voice", label: "Screening per client req" },
+      { value: "Review", label: "Recruiter approval first" },
+      { value: "ATS", label: "Works beside your system" },
     ],
     workflowSteps: [
       {
-        title: "Describe the client role",
-        description: "Use AI search to build a qualified shortlist for each open mandate.",
+        title: "Set the client requirement",
+        description: "Define role criteria, screening questions and follow-up rules for the mandate.",
       },
       {
-        title: "Launch multi-channel outreach",
-        description: "Enroll candidates into campaigns with role-specific messaging and follow-ups.",
+        title: "Screen and follow up by voice",
+        description: "AI voice agents call candidates, capture answers and follow up across open requirements.",
       },
       {
-        title: "Track pipeline and placements",
-        description: "Monitor replies, move talent forward, and report progress to clients.",
+        title: "Review and place",
+        description: "Recruiters review transcripts and scores, then move qualified candidates toward placement.",
       },
     ],
     challenges: [
-      "Switching between client reqs slows sourcing and outreach",
-      "Recruiters spend hours on manual LinkedIn search and list building",
+      "Switching between client requirements slows screening and follow-up",
+      "Recruiters spend hours dialing applicants for every open mandate",
       "Follow-ups slip when teams manage high candidate volume across roles",
-      "Hard to show clients consistent pipeline activity and response rates",
+      "Hard to show clients consistent screening activity and candidate status",
     ],
     capabilities: [
       "AI voice agents that screen candidates for every client requirement",
-      "Campaign-based outreach across Email and WhatsApp with follow-up sequences",
+      "Follow-up calls and messages that keep candidates moving",
       "Full transcripts, scores and shortlists for recruiter review",
-      "Contact reveal and enrichment to reach candidates faster",
-      "Shared candidate pools and session history across your recruiting team",
+      "Hindi, English and regional language voice conversations",
+      "Shared candidate context across your recruiting team",
       "Works beside your ATS and complements staffing desk workflows",
     ],
     outcomes: [
-      "Fill more reqs per recruiter without expanding the team",
-      "Respond to new client mandates in hours, not days",
-      "Keep candidates warm with automated voice and message follow-ups",
-      "Present a modern, proactive recruiting motion to clients",
+      "Fill more roles per recruiter without expanding the team",
+      "Screen new client requirements without adding first-call load",
+      "Keep candidates warm with automated voice follow-ups",
+      "Give clients a consistent, reviewable screening process",
     ],
   },
   "recruitment-firms": {
@@ -529,24 +529,24 @@ const SOLUTION_PAGES: Record<string, SolutionPageData> = {
       "What is Huntlo Enterprise Voice AI for High-Volume Hiring (https://www.huntlo.ai/solutions/enterprise-hiring)? Explain how enterprise-grade AI voice agents support screening, scheduling and onboarding calls with governed workflows and ATS-friendly sync.",
     faq: [
       {
-        question: "What is Huntlo AI for enterprise hiring?",
+        question: "What is Huntlo Enterprise Voice AI for high-volume hiring?",
         answer:
-          "Huntlo AI is an Agentic AI Hiring Infrastructure built for enterprise talent acquisition teams. It automates candidate sourcing, outreach, AI voice screening, AI video interviews, cross-departmental recruiter collaboration and high-volume hiring workflows while keeping talent teams in control.",
+          "Huntlo provides enterprise-grade AI voice agents for high-volume hiring: multilingual screening, scheduling and onboarding calls with governed workflows, activity logging and ATS-friendly sync, while talent teams stay in control of decisions.",
       },
       {
-        question: "Is Huntlo AI recruitment software or an enterprise ATS?",
+        question: "How does Huntlo handle security and audit trails?",
         answer:
-          "Huntlo AI goes beyond traditional recruitment software and enterprise ATS platforms. It acts as an Agentic AI Hiring Infrastructure where AI agents automate repetitive, high-volume recruiting tasks while talent teams focus on hiring manager alignment and candidate experience.",
+          "Voice and recruiting activity can be logged with transcripts and outcomes so TA leaders have an audit trail. Customers remain responsible for notices, consents and compliance obligations under applicable law. Huntlo does not publish a SOC 2 certification claim on this page.",
       },
       {
-        question: "How does Huntlo AI help enterprises hire at scale?",
+        question: "How does Huntlo help enterprises hire at scale?",
         answer:
-          "Huntlo AI automates candidate sourcing, multichannel outreach, AI screening, interview scheduling and cross-team recruiter coordination, helping enterprise talent acquisition teams manage high requisition volume without proportionally increasing headcount.",
+          "AI voice agents run screening, interview scheduling and onboarding follow-up calls at volume, alongside governed sourcing and outreach, so enterprise TA teams manage high requisition load without proportional headcount growth.",
       },
       {
-        question: "Can Huntlo AI integrate with existing enterprise ATS and HRIS systems?",
+        question: "Can Huntlo integrate with existing enterprise ATS and HRIS systems?",
         answer:
-          "Yes. Huntlo AI complements existing enterprise ATS, HRIS and recruitment CRM systems by adding AI-powered automation and agentic workflows without replacing established hiring processes or compliance requirements.",
+          "Yes. Huntlo complements existing enterprise ATS, HRIS and recruitment CRM systems by syncing outcomes into the tools recruiters already use, without replacing the system of record.",
       },
     ],
     heroAccent: "Scale TA across departments without losing control.",
@@ -555,10 +555,10 @@ const SOLUTION_PAGES: Record<string, SolutionPageData> = {
     heroSupport:
       "Standardize cross-departmental coordination, enforce approved messaging, integrate with your systems of record, and give TA leadership visibility into pipeline health and compliance posture at scale.",
     heroPills: [
-      "Cross-department TA workflows",
+      "Multilingual AI voice agents",
+      "Audit trails & activity logs",
       "ATS / HRIS complementary",
-      "AI voice & video screening",
-      "Governed outreach at scale",
+      "Recruiter-governed workflows",
     ],
     heroPreview: {
       label: "Enterprise TA",
@@ -571,13 +571,13 @@ const SOLUTION_PAGES: Record<string, SolutionPageData> = {
       ],
       activeCampaigns: "47 open",
     },
-    overviewTitle: "Enterprise-grade Agentic AI Hiring Infrastructure",
+    overviewTitle: "Enterprise voice AI with governance built in",
     intro:
-      "Enterprise TA teams coordinate across business units, regions, and hiring managers—while pressure to reduce time-to-fill never lets up. Huntlo's Agentic AI Hiring Infrastructure centralizes AI sourcing, governed outreach, AI interviews, and campaign execution so talent acquisition scales with organizational complexity—without replacing your Enterprise ATS or HRIS.",
+      "Enterprise TA teams coordinate across business units, regions, and hiring managers—while pressure to reduce time-to-fill never lets up. Huntlo deploys multilingual AI voice agents for screening, scheduling and onboarding calls with activity logging, recruiter approvals and ATS-friendly sync—so talent acquisition scales without replacing your enterprise ATS or HRIS.",
     highlights: [
-      "Give distributed recruiters a consistent sourcing and outreach playbook",
-      "Enforce approved WhatsApp and email templates across regions",
-      "Manage high-volume reqs with bulk contact and reveal workflows",
+      "Run multilingual screening, scheduling and onboarding calls at volume",
+      "Keep audit trails with transcripts, outcomes and activity logs",
+      "Enforce approved messaging and role-based access across regions",
       "Complement existing ATS, HRIS, and recruitment CRM stacks",
     ],
     metrics: [

@@ -23,14 +23,14 @@ export function AiRecruitingAgentSystems({ reduceMotion }: AiRecruitingAgentSyst
         <div className="mx-auto max-w-6xl">
           <div className="max-w-3xl">
             <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#0050cb]">
-              Continuously learning
+              From application to handoff
             </p>
             <h2 className="mt-4 text-[1.75rem] font-bold leading-tight tracking-tight text-[#141b2b] md:text-[2.5rem]">
-              Agentic Hiring Never Stops Learning.
+              How the AI recruiting agent moves a candidate forward.
             </h2>
             <p className="mt-5 text-base leading-relaxed text-[#434654] md:text-lg">
-              Everything continuously improving. No recruiter micromanagement. No operational
-              complexity. Everything intelligently connected.
+              Each step stays reviewable: the call, the screening answers, the interview booking,
+              the follow-up, and the recruiter decision.
             </p>
           </div>
 
@@ -43,7 +43,7 @@ export function AiRecruitingAgentSystems({ reduceMotion }: AiRecruitingAgentSyst
                 viewport={{ once: true, margin: "-10%" }}
                 transition={{ duration: 0.3, delay: reduceMotion ? 0 : index * 0.035 }}
                 className={`flex items-center gap-4 rounded-2xl border px-5 py-4 ${
-                  item === "Huntlo"
+                  item === "Recruiter decides"
                     ? "border-[#0050cb]/35 bg-[#0050cb]/8"
                     : "border-[#c3c6d6]/35 bg-[#f7f8fc]"
                 }`}
@@ -53,7 +53,7 @@ export function AiRecruitingAgentSystems({ reduceMotion }: AiRecruitingAgentSyst
                 </span>
                 <span
                   className={`text-sm font-semibold sm:text-base ${
-                    item === "Huntlo" ? "text-[#0050cb]" : "text-[#141b2b]"
+                    item === "Recruiter decides" ? "text-[#0050cb]" : "text-[#141b2b]"
                   }`}
                 >
                   {item}
@@ -68,14 +68,14 @@ export function AiRecruitingAgentSystems({ reduceMotion }: AiRecruitingAgentSyst
         <div className="mx-auto max-w-6xl">
           <div className="max-w-3xl">
             <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#8eb0ff]">
-              Always on
+              Voice workflow coverage
             </p>
             <h2 className="mt-4 text-[1.75rem] font-bold leading-tight tracking-tight md:text-[2.5rem]">
-              AI Hiring Intelligence Agents Never Sleep.
+              Screening does not wait for a free recruiter slot.
             </h2>
             <p className="mt-5 text-base leading-relaxed text-white/65 md:text-lg">
-              Continuously understanding — 24/7 across hiring workflows, conversations, candidate
-              experiences, talent discovery, and enterprise hiring operations.
+              The agent calls applicants, captures screening answers and follows up, then leaves
+              transcripts ready for recruiter review.
             </p>
           </div>
 
@@ -111,11 +111,11 @@ export function AiRecruitingAgentSystems({ reduceMotion }: AiRecruitingAgentSyst
         <div className="mx-auto max-w-6xl">
           <div className="max-w-3xl">
             <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#0050cb]">
-              One intelligence layer
+              Connected voice steps
             </p>
             <h2 className="mt-4 text-[1.75rem] font-bold leading-tight tracking-tight text-[#141b2b] md:text-[2.5rem]">
-              One Intelligence Layer.
-              <span className="mt-2 block text-[#0050cb]">Infinite Hiring Possibilities.</span>
+              One agent for the first hiring conversations.
+              <span className="mt-2 block text-[#0050cb]">Recruiters stay in charge of the outcome.</span>
             </h2>
           </div>
 
@@ -159,10 +159,10 @@ export function AiRecruitingAgentSystems({ reduceMotion }: AiRecruitingAgentSyst
         <div className="relative mx-auto max-w-6xl">
           <div className="max-w-3xl">
             <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#8eb0ff]">
-              The future hiring stack
+              First-contact workflow
             </p>
             <h2 className="mt-4 text-[1.75rem] font-bold leading-tight tracking-tight md:text-[2.5rem]">
-              The Future Hiring Stack.
+              From manual first calls to a voice recruiting agent.
             </h2>
           </div>
 
@@ -175,7 +175,7 @@ export function AiRecruitingAgentSystems({ reduceMotion }: AiRecruitingAgentSyst
               transition={{ duration: 0.55 }}
             >
               <h3 className="text-sm font-semibold uppercase tracking-[0.18em] text-white/45">
-                Today
+                Manual first contact
               </h3>
               <ol className="mt-6 space-y-3">
                 {STACK_TODAY.map((item, index) => (
@@ -197,7 +197,7 @@ export function AiRecruitingAgentSystems({ reduceMotion }: AiRecruitingAgentSyst
               transition={{ duration: 0.55, delay: reduceMotion ? 0 : 0.08 }}
             >
               <h3 className="text-sm font-semibold uppercase tracking-[0.18em] text-[#8eb0ff]">
-                Tomorrow
+                With the AI recruiting agent
               </h3>
               <ol className="mt-6 space-y-3">
                 {STACK_TOMORROW.map((item, index) => (

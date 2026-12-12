@@ -3,9 +3,7 @@ import Link from "next/link";
 import { MaterialIcon } from "@/components/landing/MaterialIcon";
 import { COMPARISON_HUB_ENTRIES } from "@/lib/comparisons";
 
-const sortedEntries = [...COMPARISON_HUB_ENTRIES].sort((a, b) =>
-  a.name.localeCompare(b.name)
-);
+const sortedEntries = COMPARISON_HUB_ENTRIES;
 
 export function ComparisonHubPage() {
   return (
@@ -20,14 +18,14 @@ export function ComparisonHubPage() {
         </nav>
 
         <h1 className="landing-compare-hero-title">
-          Compare Huntlo Voice AI with recruiting platforms
+          Huntlo vs Voice AI & AI Recruiting Platforms (2026)
         </h1>
 
         <div className="landing-compare-hero-intro">
           <p>
-            See how Huntlo AI voice agents stack up for screening calls, transcripts, Hindi and
-            English support, and recruiter-in-charge workflows. Each guide covers features, hiring
-            workflows, and best-fit use cases for modern teams.
+            See how Huntlo AI voice agents stack up for screening calls, transcripts, Hindi, English
+            and regional language support, and recruiter-in-charge workflows. Each guide covers
+            features, hiring workflows, and best-fit use cases for modern teams.
           </p>
         </div>
       </div>

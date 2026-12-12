@@ -17,7 +17,8 @@ export function multilingualRecruitmentMetadata() {
     description: MULTILINGUAL_RECRUITMENT_SEO.description,
     ogTitle: MULTILINGUAL_RECRUITMENT_SEO.ogTitle,
     ogDescription: MULTILINGUAL_RECRUITMENT_SEO.ogDescription,
-    ogImage: OG_IMAGES.platform,
+    ogImage: OG_IMAGES.multilingualRecruitment,
+    ogImageAlt: "Multilingual AI Candidate Engagement — Huntlo",
     path: MULTILINGUAL_RECRUITMENT_PATH,
   });
 }

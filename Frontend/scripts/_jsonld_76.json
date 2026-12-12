@@ -1,0 +1,51 @@
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebPage",
+   "@id": "https://www.huntlo.ai/solutions/it-staffing#webpage",
+   "url": "https://www.huntlo.ai/solutions/it-staffing",
+   "name": "AI Platform for IT Staffing Agencies",
+   "description": "Source developers by skill depth, check availability and rates with AI voice calls, and submit reviewed shortlists to clients faster.",
+   "isPartOf": {
+    "@id": "https://www.huntlo.ai/#website"
+   },
+   "publisher": {
+    "@id": "https://www.huntlo.ai/#organization"
+   }
+  },
+  {
+   "@type": "Service",
+   "name": "AI Platform for IT Staffing Agencies",
+   "serviceType": "IT staffing software",
+   "description": "Source developers by skill depth, check availability and rates with AI voice calls, and submit reviewed shortlists to clients faster.",
+   "provider": {
+    "@id": "https://www.huntlo.ai/#organization"
+   },
+   "url": "https://www.huntlo.ai/solutions/it-staffing"
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://www.huntlo.ai/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Solutions",
+     "item": "https://www.huntlo.ai/solutions"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "AI Platform for IT Staffing Agencies",
+     "item": "https://www.huntlo.ai/solutions/it-staffing"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,285 @@
+﻿=== FIRST 20 P2 ROWS (of 64) ===
+
+Priority col: Priority
+Changes col: Recommended Action
+
+--- #1 ---
+Page Name: Capabilities
+URL: https://www.huntlo.ai/capabilities
+Changes Required / Action: Retitle, lead with voice
+Best Title: AI Hiring Capabilities: Voice, Sourcing, Screening | Huntlo
+Best Meta: 13 connected hiring capabilities led by AI voice screening and calling, plus sourcing, matching, outreach, scheduling, CRM and analytics on one record.
+Current Title: AI Hiring Capabilities Across the Recruiting Workflow | Huntlo
+Current Meta: Explore thirteen connected Huntlo capabilities for sourcing, matching, outreach, engagement, screening, assessments, scheduling, candidate management, analytics and workflow automation.
+Current H1: AI hiring capabilities across the entire recruiting workflow
+Audit Comments: Title ~62 chars (truncates >60); Description over 160 chars (truncates); OG title differs from title (slogan); Generic shared OG image (Platform.jpg); No JSON-LD detected; No voice AI mention in title/desc/H1
+Positioning Notes: Good hub, but voice is buried. Reorder cards so AI Voice Interviews is first and add ItemList schema linking all 13 capability URLs.
+Schema Rec: CollectionPage + ItemList + BreadcrumbList
+Best OG: Page-specific 1200×630 image, e.g. /og_image/capabilities.jpg, with page headline + voice waveform; add og:image:alt and twitter:image
+
+--- #2 ---
+Page Name: Sourcing
+URL: https://www.huntlo.ai/sourcing
+Changes Required / Action: Keep as sourcing pillar; trim desc
+Best Title: AI Candidate Sourcing in Plain Language | Huntlo
+Best Meta: Describe the role in plain language and Huntlo searches 50+ platforms, ranks matches and hands them straight to AI voice calls for screening. No Boolean needed.
+Current Title: Agentic AI Candidate Sourcing — Find Talent Faster | Huntlo
+Current Meta: Huntlo's agentic AI sourcing searches 50+ platforms using natural language — no Boolean filters. (truncated, over 160 chars)
+Current H1: Agentic AI Candidate Sourcing — Describe the Role, Get Matched Talent Instantly
+Audit Comments: Description over 160 chars (truncates); Generic shared OG image (Platform.jpg); No JSON-LD detected; No voice AI mention in title/desc/H1; Read from cached copy 2026-09-23 – recheck live
+Positioning Notes: One of 7 sourcing URLs (/sourcing, /candidate-sourcing, /platform/ai-sourcing, /solutions/candidate-sourcing, /capabilities/ai-candidate-sourcing, /ai-sourcing-agent, /talent-discovery). Make this the sourcing pillar and link the others to it. Tie sourcing to voice: 'source → call → shortlist' is the differentiator vs voice-only tools like Bolna and Hunar.
+Schema Rec: WebPage + SoftwareApplication + BreadcrumbList + FAQPage if Q&As on page
+Best OG: Page-specific 1200×630 image, e.g. /og_image/sourcing.jpg, with page headline + voice waveform; add og:image:alt and twitter:image
+
+--- #3 ---
+Page Name: Candidate Outreach
+URL: https://www.huntlo.ai/candidate-outreach
+Changes Required / Action: Add voice channel to copy and meta
+Best Title: AI Candidate Outreach: Voice, WhatsApp & Email | Huntlo
+Best Meta: Reach candidates on the channel they answer: AI voice calls, WhatsApp and email sequences with timed follow-ups, reply tracking and recruiter handoff.
+Current Title: AI Candidate Outreach & Engagement Platform | Huntlo
+Current Meta: Automate recruiting outreach with Huntlo: personalized email and WhatsApp sequences, timed follow-ups, and reply tracking in one recruiter-led engagement workflow.
+Current H1: Automated, AI-Powered Candidate Outreach
+Audit Comments: Generic shared OG image (Platform.jpg); No JSON-LD detected; No voice AI mention in title/desc/H1
+Positioning Notes: Meta mentions only email + WhatsApp. Voice calls are Huntlo's core channel now and the answer to Hunar's voice+WhatsApp bundle; add it.
+Schema Rec: WebPage + SoftwareApplication + BreadcrumbList + FAQPage if Q&As on page
+Best OG: Page-specific 1200×630 image, e.g. /og_image/candidate-outreach.jpg, with page headline + voice waveform; add og:image:alt and twitter:image
+
+--- #4 ---
+Page Name: Integrations
+URL: https://www.huntlo.ai/integrations
+Changes Required / Action: Add ATS + telephony integrations
+Best Title: Integrations: ATS, WhatsApp, Calendars & Telephony | Huntlo
+Best Meta: Connect Huntlo's AI voice agents to your ATS, WhatsApp, Gmail, Calendly and phone numbers so calls, transcripts and outcomes sync where recruiters work.
+Current Title: Integrations | Huntlo
+Current Meta: Connect Gmail, WhatsApp, Calendly, and more to run candidate outreach and scheduling from one recruiting workspace.
+Current H1: Connect Your Hiring Stack.
+Audit Comments: Generic shared OG image (Platform.jpg); No JSON-LD detected; No voice AI mention in title/desc/H1; Read from cached copy 2026-10-22 – recheck live
+Positioning Notes: Enterprise voice buyers (Blue Machines' market) evaluate telephony/ATS/API depth first. Page lists only Gmail, WhatsApp, Calendly. Add ATS names, telephony (Exotel/Twilio etc. if supported), webhooks/API. Use ItemList schema.
+Schema Rec: WebPage + SoftwareApplication + BreadcrumbList + FAQPage if Q&As on page
+Best OG: Page-specific 1200×630 image, e.g. /og_image/integrations.jpg, with page headline + voice waveform; add og:image:alt and twitter:image
+
+--- #5 ---
+Page Name: AI Sourcing
+URL: https://www.huntlo.ai/platform/ai-sourcing
+Changes Required / Action: Differentiate from /solutions/candidate-sourcing
+Best Title: AI Sourcing That Starts the Conversation | Huntlo
+Best Meta: Find relevant profiles, build shortlists and trigger AI voice or WhatsApp outreach in the same flow, so sourced candidates get a call, not just a save.
+Current Title: AI Candidate Sourcing Platform | Huntlo
+Current Meta: Discover relevant profiles, build shortlists and connect candidate sourcing to engagement with Huntlo.
+Current H1: Find relevant candidates. Keep the hiring conversation moving.
+Audit Comments: Description short (~102 chars); Generic shared OG image (Platform.jpg); No JSON-LD detected; No voice AI mention in title/desc/H1; Read from cached copy 2026-12-02 – recheck live
+Positioning Notes: Exact duplicate title, description and H1 as /solutions/candidate-sourcing. Google will pick one at random. Keep this as the master and set the canonical on /solutions/candidate-sourcing to here (keeps both live).
+Schema Rec: WebPage + SoftwareApplication + BreadcrumbList + FAQPage if Q&As on page
+Best OG: Page-specific 1200×630 image, e.g. /og_image/platform-ai-sourcing.jpg, with page headline + voice waveform; add og:image:alt and twitter:image
+
+--- #6 ---
+Page Name: AI Engagement
+URL: https://www.huntlo.ai/platform/ai-engagement
+Changes Required / Action: Add voice to meta
+Best Title: AI Candidate Engagement & Follow-Up Calls | Huntlo
+Best Meta: Keep every candidate moving with AI voice calls, WhatsApp and email follow-ups, reply handling and clean recruiter handoffs, all logged on one timeline.
+Current Title: AI Candidate Engagement & Outreach | Huntlo
+Current Meta: See how Huntlo connects candidate outreach, follow-ups, replies and recruiter handoffs.
+Current H1: A candidate found is not a conversation started.
+Audit Comments: Description short (~87 chars); Generic shared OG image (Platform.jpg); No JSON-LD detected; No voice AI mention in title/desc/H1; Read from cached copy 2026-12-02 – recheck live
+Positioning Notes: One of 6 engagement/follow-up URLs. Make it the engagement pillar and cross-link /candidate-engagement, /follow-up-automation, /automated-candidate-follow-up, /in/ai-voice-candidate-follow-up.
+Schema Rec: WebPage + SoftwareApplication + BreadcrumbList + FAQPage if Q&As on page
+Best OG: Page-specific 1200×630 image, e.g. /og_image/platform-ai-engagement.jpg, with page headline + voice waveform; add og:image:alt and twitter:image
+
+--- #7 ---
+Page Name: Hiring Os
+URL: https://www.huntlo.ai/hiring-os
+Changes Required / Action: Keep; canonical decision with /huntlo360
+Best Title: Hiring OS: One System for Human + AI Hiring | Huntlo
+Best Meta: Huntlo's hiring OS connects AI voice agents, sourcing, screening and workflows with recruiters approving every decision. Replace tool sprawl with one system.
+Current Title: AI Native Hiring Operating System | Huntlo
+Current Meta: Hiring doesn't need another platform — it needs an operating system. Huntlo is the AI Native Hiring OS connecting AI… (truncated)
+Current H1: Hiring doesn't need another platform. It needs an operating system.
+Audit Comments: Description over 160 chars (truncates); OG title differs from title (slogan); Generic shared OG image (Platform.jpg); No JSON-LD detected; No voice AI mention in title/desc/H1; Read from cached copy 2026-11-04 – recheck live
+Positioning Notes: Overlaps /huntlo360 (also 'Hiring Operating System'). Decide which owns 'hiring OS' — recommend /huntlo360 as the product and this as the category explainer linking to it.
+Schema Rec: WebPage + SoftwareApplication + BreadcrumbList + FAQPage if Q&As on page
+Best OG: Page-specific 1200×630 image, e.g. /og_image/hiring-os.jpg, with page headline + voice waveform; add og:image:alt and twitter:image
+
+--- #8 ---
+Page Name: Agentic Hiring
+URL: https://www.huntlo.ai/agentic-hiring
+Changes Required / Action: Keep as category explainer
+Best Title: Agentic Hiring: AI Agents + Recruiters Together | Huntlo
+Best Meta: Agentic hiring lets AI agents call, screen and schedule candidates while recruiters make the decisions. See how Huntlo puts it to work in voice-first hiring.
+Current Title: Agentic Hiring™ — The Future of Human + AI Hiring | Huntlo
+Current Meta: Hiring isn't becoming automated — it's becoming Agentic. Agentic Hiring™ is where Human Intelligence and AI continuously… (truncated)
+Current H1: Hiring isn't becoming automated. It's becoming Agentic.
+Audit Comments: ™ in title; Description over 160 chars (truncates); OG title differs from title (slogan); Generic shared OG image (Platform.jpg); No JSON-LD detected; No voice AI mention in title/desc/H1; Read from cached copy 2026-10-22 – recheck live
+Positioning Notes: Title uses ™ which wastes characters and can look odd in SERPs; drop it from meta. /ai-recruiting-agent has the same OG title and H1 — de-duplicate.
+Schema Rec: WebPage + SoftwareApplication + BreadcrumbList + FAQPage if Q&As on page
+Best OG: Page-specific 1200×630 image, e.g. /og_image/agentic-hiring.jpg, with page headline + voice waveform; add og:image:alt and twitter:image
+
+--- #9 ---
+Page Name: Agentic AI Platform
+URL: https://www.huntlo.ai/agentic-ai-platform
+Changes Required / Action: Retitle; reduce overlap
+Best Title: Agentic AI Recruiting Platform with Voice Agents | Huntlo
+Best Meta: An agentic AI recruiting platform where voice agents screen and follow up, sourcing agents find talent and recruiters approve every step. Built for scale.
+Current Title: Agentic AI Recruiting Platform | Huntlo
+Current Meta: Huntlo's Agentic AI Recruiting Platform orchestrates candidate discovery, engagement, screening, and hiring workflows… (truncated)
+Current H1: Hiring doesn't need better automation.It needs agentic intelligence.
+Audit Comments: Description over 160 chars (truncates); OG title differs from title (slogan); Generic shared OG image (Platform.jpg); No JSON-LD detected; No voice AI mention in title/desc/H1
+Positioning Notes: Overlaps /us/agentic-ai-recruiting-software and /agentic-hiring. Differentiate by making this the global product page and the /us page the US buyer version.
+Schema Rec: WebPage + SoftwareApplication + BreadcrumbList + FAQPage if Q&As on page
+Best OG: Page-specific 1200×630 image, e.g. /og_image/agentic-ai-platform.jpg, with page headline + voice waveform; add og:image:alt and twitter:image
+
+--- #10 ---
+Page Name: Talent Operations
+URL: https://www.huntlo.ai/talent-operations
+Changes Required / Action: Fix title (generic 'Huntlo')
+Best Title: Talent Operations Automation for HR Teams | Huntlo
+Best Meta: Scale talent operations without adding headcount: AI voice agents handle screening, scheduling and follow-up calls while TA ops keeps visibility and control.
+Current Title: Huntlo
+Current Meta: Great organizations don't scale hiring teams — they scale hiring intelligence… (truncated)
+Current H1: Hiring doesn't scale through more processes.It scales through better intelligence.
+Audit Comments: Title missing/generic; Description over 160 chars (truncates); OG title differs from title (slogan); Generic shared OG image (Platform.jpg); No JSON-LD detected; No voice AI mention in title/desc/H1
+Positioning Notes: Page title appears to be just 'Huntlo' — effectively no title. Fix first.
+Schema Rec: WebPage + SoftwareApplication + BreadcrumbList + FAQPage if Q&As on page
+Best OG: Page-specific 1200×630 image, e.g. /og_image/talent-operations.jpg, with page headline + voice waveform; add og:image:alt and twitter:image
+
+--- #11 ---
+Page Name: Recruitment Operations
+URL: https://www.huntlo.ai/recruitment-operations
+Changes Required / Action: Add missing description; retitle
+Best Title: Recruitment Operations Automation | Huntlo
+Best Meta: Run recruitment operations on autopilot: AI voice calls, scheduling, reminders and status updates across every requisition, with reports for TA leaders.
+Current Title: Recruiting Excellence Intelligence™ | Huntlo
+Current Meta: not detected
+Current H1: Great hiring teams don't need more processes.They need better intelligence.
+Audit Comments: ™ in title; Meta description missing; OG title differs from title (slogan); Generic shared OG image (Platform.jpg); No JSON-LD detected; No voice AI mention in title/desc/H1
+Positioning Notes: No meta description detected. Title 'Recruiting Excellence Intelligence™' has no search demand. Overlaps /us/ai-recruiting-operations-automation.
+Schema Rec: WebPage + SoftwareApplication + BreadcrumbList + FAQPage if Q&As on page
+Best OG: Page-specific 1200×630 image, e.g. /og_image/recruitment-operations.jpg, with page headline + voice waveform; add og:image:alt and twitter:image
+
+--- #12 ---
+Page Name: Whatsapp Recruiting
+URL: https://www.huntlo.ai/whatsapp-recruiting
+Changes Required / Action: Add description; retitle
+Best Title: WhatsApp Recruiting Automation for India | Huntlo
+Best Meta: Screen, schedule and follow up with candidates on WhatsApp, and switch to an AI voice call when they don't reply. Built for high-volume hiring in India.
+Current Title: Real-Time Hiring Intelligence™ | WhatsApp Recruiting | Huntlo
+Current Meta: not detected
+Current H1: Great Hiring Doesn't Wait.It Happens In Real Time.
+Audit Comments: Title ~61 chars (truncates >60); ™ in title; Meta description missing; Canonical not confirmed – verify; OG title differs from title (slogan); Generic shared OG image (Platform.jpg); No JSON-LD detected; No voice AI mention in title/desc/H1
+Positioning Notes: No description and no canonical detected. 'WhatsApp recruiting' is a real India query where Hunar is strong (Hunar Connect). Pair WhatsApp with voice fallback as the differentiator.
+Schema Rec: WebPage + SoftwareApplication + BreadcrumbList + FAQPage if Q&As on page
+Best OG: Page-specific 1200×630 image, e.g. /og_image/whatsapp-recruiting.jpg, with page headline + voice waveform; add og:image:alt and twitter:image
+
+--- #13 ---
+Page Name: Interview Scheduling
+URL: https://www.huntlo.ai/interview-scheduling
+Changes Required / Action: Retitle with voice
+Best Title: AI Interview Scheduling by Voice Call | Huntlo
+Best Meta: Huntlo's AI calls candidates to confirm slots, books interviews in your calendar, sends reminders and reschedules no-shows automatically.
+Current Title: Scheduling Intelligence & Interview Scheduling | Huntlo
+Current Meta: Huntlo Scheduling Intelligence helps recruiting teams create seamless candidate experiences — combining workflow intelligence, hiring readiness, and interview intelligence for faster hiring velocity.
+Current H1: Candidates shouldn't experience scheduling.They should experience great hiring.
+Audit Comments: Description over 160 chars (truncates); OG title differs from title (slogan); Generic shared OG image (Platform.jpg); No JSON-LD detected; No voice AI mention in title/desc/H1
+Positioning Notes: Description is jargon ('workflow intelligence, hiring readiness…'). 5 scheduling URLs compete; this top-level one should own the head term.
+Schema Rec: WebPage + SoftwareApplication + BreadcrumbList + FAQPage if Q&As on page
+Best OG: Page-specific 1200×630 image, e.g. /og_image/interview-scheduling.jpg, with page headline + voice waveform; add og:image:alt and twitter:image
+
+--- #14 ---
+Page Name: Follow Up Automation
+URL: https://www.huntlo.ai/follow-up-automation
+Changes Required / Action: Retitle; canonical decision
+Best Title: Candidate Follow-Up Automation with AI Calls | Huntlo
+Best Meta: Automate candidate follow-ups with AI voice calls, WhatsApp and email so no applicant goes quiet between screening, interview and joining.
+Current Title: Hiring Momentum Intelligence & Follow-up Automation | Huntlo
+Current Meta: Huntlo Hiring Momentum Intelligence helps recruiting teams keep hiring moving — combining conversation intelligence, … (truncated)
+Current H1: Hiring doesn't break because of talent.It breaks because momentum is lost.
+Audit Comments: Description over 160 chars (truncates); OG title differs from title (slogan); Generic shared OG image (Platform.jpg); No JSON-LD detected; No voice AI mention in title/desc/H1
+Positioning Notes: Near-duplicate of /automated-candidate-follow-up (same intent). Pick one as master; set the other's canonical to it.
+Schema Rec: WebPage + SoftwareApplication + BreadcrumbList + FAQPage if Q&As on page
+Best OG: Page-specific 1200×630 image, e.g. /og_image/follow-up-automation.jpg, with page headline + voice waveform; add og:image:alt and twitter:image
+
+--- #15 ---
+Page Name: AI Screening Agent
+URL: https://www.huntlo.ai/ai-screening-agent
+Changes Required / Action: Retitle with voice
+Best Title: AI Screening Agent: Voice Interviews at Scale | Huntlo
+Best Meta: Huntlo's AI screening agent runs voice interviews with every applicant, asks role-specific questions, scores answers and flags who to advance.
+Current Title: AI Screening Agent & Hiring Decision Intelligence | Huntlo
+Current Meta: Huntlo helps recruiters make better hiring decisions by combining candidate context, hiring confidence, and business alignment… (truncated)
+Current H1: Great candidates shouldn't be filtered faster. They should be better understood.
+Audit Comments: Description over 160 chars (truncates); Canonical not confirmed – verify; OG title differs from title (slogan); Generic shared OG image (Platform.jpg); No JSON-LD detected; No voice AI mention in title/desc/H1
+Positioning Notes: Canonical not confirmed in fetch — verify. 'AI screening agent' is a growing query; voice is the concrete proof.
+Schema Rec: WebPage + SoftwareApplication + BreadcrumbList + FAQPage if Q&As on page
+Best OG: Page-specific 1200×630 image, e.g. /og_image/ai-screening-agent.jpg, with page headline + voice waveform; add og:image:alt and twitter:image
+
+--- #16 ---
+Page Name: AI Interview Agent
+URL: https://www.huntlo.ai/ai-interview-agent
+Changes Required / Action: Retitle with voice
+Best Title: AI Interview Agent for First-Round Voice Interviews | Huntlo
+Best Meta: Run first-round interviews with an AI voice agent that asks structured questions, follows up naturally and delivers scores and transcripts to recruiters.
+Current Title: AI Interview Agent & Hiring Conversation Intelligence | Huntlo
+Current Meta: Huntlo Hiring Conversation Intelligence helps recruiting teams create better hiring conversations… (truncated)
+Current H1: Great hiring decisions begin with better conversations.
+Audit Comments: Title ~62 chars (truncates >60); Description over 160 chars (truncates); OG title differs from title (slogan); Generic shared OG image (Platform.jpg); No JSON-LD detected; No voice AI mention in title/desc/H1
+Positioning Notes: Title ~68 chars, truncates. Bolna markets 'Voice AI Interviewers' — this page should compete directly.
+Schema Rec: WebPage + SoftwareApplication + BreadcrumbList + FAQPage if Q&As on page
+Best OG: Page-specific 1200×630 image, e.g. /og_image/ai-interview-agent.jpg, with page headline + voice waveform; add og:image:alt and twitter:image
+
+--- #17 ---
+Page Name: AI Scheduling Agent
+URL: https://www.huntlo.ai/ai-scheduling-agent
+Changes Required / Action: Fix copy mismatch; add description
+Best Title: AI Scheduling Agent for Interviews | Huntlo
+Best Meta: An AI scheduling agent that calls or messages candidates, confirms availability, books interviews, sends reminders and reschedules no-shows.
+Current Title: AI Scheduling Agent & AI Workflow Intelligence | Huntlo
+Current Meta: not detected
+Current H1: Hiring should never wait for workflows.Workflows should move hiring forward automatically.
+Audit Comments: Meta description missing; OG title differs from title (slogan); Generic shared OG image (Platform.jpg); No JSON-LD detected; No voice AI mention in title/desc/H1
+Positioning Notes: No description detected; title says 'AI Workflow Intelligence' and H1 is about workflows, not scheduling. Content doesn't match the URL.
+Schema Rec: WebPage + SoftwareApplication + BreadcrumbList + FAQPage if Q&As on page
+Best OG: Page-specific 1200×630 image, e.g. /og_image/ai-scheduling-agent.jpg, with page headline + voice waveform; add og:image:alt and twitter:image
+
+--- #18 ---
+Page Name: Recruiting Agents
+URL: https://www.huntlo.ai/recruiting-agents
+Changes Required / Action: Retitle; hub for agents
+Best Title: AI Recruiting Agents: Voice, Sourcing, Scheduling | Huntlo
+Best Meta: Meet Huntlo's AI recruiting agents for sourcing, voice screening, interviews, scheduling and follow-ups, each working under recruiter-set rules.
+Current Title: AI Recruiting Agents & Agentic Hiring | Huntlo
+Current Meta: The future of hiring is Human + AI. Huntlo AI Recruiting Agents power Agentic Hiring… (truncated)
+Current H1: Hiring is about to change more in the next 5 years than it has in the last 50.
+Audit Comments: Description over 160 chars (truncates); OG title differs from title (slogan); Generic shared OG image (Platform.jpg); No JSON-LD detected; No voice AI mention in title/desc/H1
+Positioning Notes: Make this the hub linking all /ai-*-agent pages with ItemList schema. Overlaps /us/ai-recruiting-agents and /solutions/ai-hiring-agents.
+Schema Rec: WebPage + SoftwareApplication + BreadcrumbList + FAQPage if Q&As on page
+Best OG: Page-specific 1200×630 image, e.g. /og_image/recruiting-agents.jpg, with page headline + voice waveform; add og:image:alt and twitter:image
+
+--- #19 ---
+Page Name: Agentic AI Recruiting Software
+URL: https://www.huntlo.ai/us/agentic-ai-recruiting-software
+Changes Required / Action: Add US voice angle
+Best Title: Agentic AI Recruiting Software for US Teams | Huntlo
+Best Meta: Agentic AI recruiting software for US talent teams: AI voice screening, outreach and follow-ups run between your ATS and recruiters, with approvals built in.
+Current Title: Agentic AI Recruiting Software | Huntlo
+Current Meta: Agentic AI recruiting software that connects sourcing, outreach, screening, and follow-ups—so workflows move between tools… (truncated)
+Current H1: Recruiting needs more than another AI tool.It needs a workflow that moves.
+Audit Comments: Description over 160 chars (truncates); OG title differs from title (slogan); Generic shared OG image (Platform.jpg); No JSON-LD detected; No voice AI mention in title/desc/H1
+Positioning Notes: In the US, voice-AI competitors are HeyMilo, ConverzAI, Classet, Tenzo, Paradox — name them on comparison pages, not Indian vendors. Add areaServed US in schema.
+Schema Rec: WebPage + Service (areaServed US) + BreadcrumbList + FAQPage if Q&As on page
+Best OG: Page-specific 1200×630 image, e.g. /og_image/us-agentic-ai-recruiting-software.jpg, with page headline + voice waveform; add og:image:alt and twitter:image
+
+--- #20 ---
+Page Name: AI Interview Scheduling Automation
+URL: https://www.huntlo.ai/us/ai-interview-scheduling-automation
+Changes Required / Action: Retitle; verify canonical
+Best Title: AI Interview Scheduling Automation for US Teams | Huntlo
+Best Meta: Automate interview scheduling with AI calls and texts: self-booking, panel coordination, reminders and rescheduling, with recruiter oversight.
+Current Title: AI Interview Scheduling Automation Software | Huntlo
+Current Meta: Automate interview scheduling: candidate self-booking, panel coordination, reminders, and rescheduling—with recruiter… (truncated)
+Current H1: The Interview Is Important. The Scheduling Work Shouldn't Take Over the Day.
+Audit Comments: Description over 160 chars (truncates); Canonical not confirmed – verify; OG title differs from title (slogan); Generic shared OG image (Platform.jpg); No JSON-LD detected; No voice AI mention in title/desc/H1
+Positioning Notes: Canonical not confirmed — verify.
+Schema Rec: WebPage + Service (areaServed US) + BreadcrumbList + FAQPage if Q&As on page
+Best OG: Page-specific 1200×630 image, e.g. /og_image/us-ai-interview-scheduling-automation.jpg, with page headline + voice waveform; add og:image:alt and twitter:image
+

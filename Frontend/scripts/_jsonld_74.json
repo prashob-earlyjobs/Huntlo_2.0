@@ -1,0 +1,51 @@
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebPage",
+   "@id": "https://www.huntlo.ai/solutions/rpo#webpage",
+   "url": "https://www.huntlo.ai/solutions/rpo",
+   "name": "AI Platform for RPO Providers",
+   "description": "Run sourcing, AI voice screening, outreach and scheduling for every RPO client program from one workspace, with per-client reporting.",
+   "isPartOf": {
+    "@id": "https://www.huntlo.ai/#website"
+   },
+   "publisher": {
+    "@id": "https://www.huntlo.ai/#organization"
+   }
+  },
+  {
+   "@type": "Service",
+   "name": "AI Platform for RPO Providers",
+   "serviceType": "RPO software",
+   "description": "Run sourcing, AI voice screening, outreach and scheduling for every RPO client program from one workspace, with per-client reporting.",
+   "provider": {
+    "@id": "https://www.huntlo.ai/#organization"
+   },
+   "url": "https://www.huntlo.ai/solutions/rpo"
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://www.huntlo.ai/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Solutions",
+     "item": "https://www.huntlo.ai/solutions"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "AI Platform for RPO Providers",
+     "item": "https://www.huntlo.ai/solutions/rpo"
+    }
+   ]
+  }
+ ]
+}

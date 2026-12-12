@@ -12,9 +12,9 @@ export const STAFFING_AGENCY_SCREENING_CAPABILITY_STATUS: CapabilityStatus =
   "planned";
 
 export const STAFFING_AGENCY_SCREENING_SEO = {
-  title: "Staffing Agency Screening | AI Voice Workflows | Huntlo",
+  title: "Staffing Agency Screening by Voice | Huntlo",
   description:
-    "Explore multi-client staffing with Huntlo AI voice workflows. See practical use cases, human-reviewed outcomes and a clear path from conversation to action.",
+    "AI voice screening for staffing agencies that checks candidate fit across client requirements and returns transcripts for review.",
 } as const;
 
 export function staffingAgencyScreeningMetadata(): Metadata {
@@ -23,7 +23,8 @@ export function staffingAgencyScreeningMetadata(): Metadata {
     description: STAFFING_AGENCY_SCREENING_SEO.description,
     ogTitle: STAFFING_AGENCY_SCREENING_SEO.title,
     ogDescription: STAFFING_AGENCY_SCREENING_SEO.description,
-    ogImage: OG_IMAGES.platform,
+    ogImage: OG_IMAGES.agentsStaffingAgencyScreening,
+    ogImageAlt: "Staffing Agency Screening by Voice — Huntlo",
     path: STAFFING_AGENCY_SCREENING_PATH,
   });
 
@@ -57,7 +58,7 @@ export const STAFFING_AGENCY_SCREENING: ScreeningWorkflowConfig = {
     },
   ],
   hero: {
-    h1: "Staffing Agency Screening That Moves Work Forward",
+    h1: "Staffing Agency Screening by Voice",
     answerFirst:
       "An agency serves clients with different screening rubrics. Huntlo helps teams organise relevant voice conversations, capture structured answers and direct the result to the right person. Move beyond repeated calls toward clear, reviewable actions.",
     primaryCta: { label: "Explore the Workflow", href: "#workflow" },

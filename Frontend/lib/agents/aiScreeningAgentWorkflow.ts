@@ -10,9 +10,9 @@ export const AI_SCREENING_AGENT_WORKFLOW_CAPABILITY_STATUS: CapabilityStatus =
   "live";
 
 export const AI_SCREENING_AGENT_WORKFLOW_SEO = {
-  title: "AI Screening Solutions with Voice Calls | Huntlo",
+  title: "AI Voice Screening Agent for Candidates | Huntlo",
   description:
-    "End-to-end AI screening solutions that call, evaluate and shortlist candidates with transcripts and recruiter review.",
+    "Screen every candidate with an AI voice agent that asks your knockout questions, scores answers and passes qualified people to recruiters with transcripts.",
 } as const;
 
 export function aiScreeningAgentWorkflowMetadata(): Metadata {
@@ -22,7 +22,7 @@ export function aiScreeningAgentWorkflowMetadata(): Metadata {
     ogTitle: AI_SCREENING_AGENT_WORKFLOW_SEO.title,
     ogDescription: AI_SCREENING_AGENT_WORKFLOW_SEO.description,
     ogImage: OG_IMAGES.solutionsAiScreening,
-    ogImageAlt: "AI Screening Solutions with Voice Calls — Huntlo",
+    ogImageAlt: "AI Voice Screening Agent for Candidates — Huntlo",
     path: AI_SCREENING_AGENT_WORKFLOW_PATH,
   });
 
@@ -47,7 +47,7 @@ export const AI_SCREENING_AGENT_WORKFLOW_BREADCRUMBS = [
 ] as const;
 
 export const HERO = {
-  h1: "AI Screening Solutions with Voice Calls",
+  h1: "AI Voice Screening Agent for Candidates",
   /** Answer-first product explanation (~50–70 words). */
   answerFirst:
     "End-to-end AI screening solutions that call candidates in Hindi, English and regional languages, evaluate responses against your criteria and shortlist with transcripts — while recruiters approve every next step. Huntlo organises voice screening conversations, flags items that need human judgment and hands recruiters reviewable outcomes instead of repeated dial-rounds.",
@@ -198,6 +198,7 @@ export const FINAL_CTA = {
 } as const;
 
 export const RELATED_LINKS = [
+  { label: "AI Candidate Screening", href: "/screening" },
   { label: "AI Voice Recruiter", href: "/ai-voice-recruiter" },
   { label: "Huntlo Voice AI", href: "/platform/voice-ai" },
   { label: "AI Hiring Agents", href: "/solutions/ai-hiring-agents" },

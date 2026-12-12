@@ -44,6 +44,8 @@ export type CapabilityPageContent = {
     /** Optional page-specific OG/Twitter image path under /public. */
     ogImage?: string;
     ogImageAlt?: string;
+    /** Absolute canonical when this page should point at a sibling brand URL. */
+    canonical?: string;
   };
   hero: {
     summary: string;
@@ -397,6 +399,12 @@ export const CAPABILITY_PAGES: CapabilityPageContent[] = [
       },
     ],
     related: [
+      {
+        name: "AI Candidate Sourcing",
+        href: "/sourcing",
+        icon: "person_search",
+        description: "Sourcing pillar for source, call and shortlist workflows.",
+      },
       LINKS.vibe,
       LINKS.outreach,
       LINKS.screening,
@@ -432,6 +440,8 @@ export const CAPABILITY_PAGES: CapabilityPageContent[] = [
         "How Vibe Sourcing works: describe the ideal hire in plain language and Huntlo ranks candidates by intent, context and working style.",
       ogImage: "/og_image/capabilities-vibe-sourcing.jpg",
       ogImageAlt: "Vibe Sourcing Feature: How It Works — Huntlo",
+      // Brand story owns the topic; feature page canonicals to /vibe-sourcing
+      canonical: "https://www.huntlo.ai/vibe-sourcing",
     },
     hero: {
       summary:
@@ -650,16 +660,16 @@ export const CAPABILITY_PAGES: CapabilityPageContent[] = [
   {
     slug: "ai-candidate-screening",
     name: "AI Candidate Screening",
-    h1: "AI Candidate Screening by Voice Call",
+    h1: "AI Candidate Screening Software with Voice",
     seo: {
-      title: "AI Candidate Screening by Voice Call | Huntlo",
+      title: "AI Candidate Screening Software with Voice | Huntlo",
       description:
-        "Huntlo's AI voice agent calls every applicant, asks role-specific questions, checks availability and pay, then scores and shortlists with full transcripts.",
-      ogTitle: "AI Candidate Screening by Voice Call | Huntlo",
+        "Screen inbound and sourced candidates with context-aware rubrics and AI voice interviews, so every applicant is assessed the same way.",
+      ogTitle: "AI Candidate Screening Software with Voice | Huntlo",
       ogDescription:
-        "Huntlo's AI voice agent calls every applicant, asks role-specific questions, checks availability and pay, then scores and shortlists with full transcripts.",
+        "Screen inbound and sourced candidates with context-aware rubrics and AI voice interviews, so every applicant is assessed the same way.",
       ogImage: "/og_image/capabilities-ai-candidate-screening.jpg",
-      ogImageAlt: "AI Candidate Screening by Voice Call — Huntlo",
+      ogImageAlt: "AI Candidate Screening Software with Voice — Huntlo",
     },
     hero: {
       summary:
@@ -849,6 +859,12 @@ export const CAPABILITY_PAGES: CapabilityPageContent[] = [
     ],
     related: [
       {
+        name: "AI Candidate Screening",
+        href: "/screening",
+        icon: "fact_check",
+        description: "Screening pillar for AI candidate screening by phone call.",
+      },
+      {
         name: "AI Voice Recruiter",
         href: "/ai-voice-recruiter",
         icon: "record_voice_over",
@@ -860,8 +876,8 @@ export const CAPABILITY_PAGES: CapabilityPageContent[] = [
         icon: "hub",
         description: "Platform depth: languages, latency, APIs and HR workflows.",
       },
-      LINKS.matching,
       LINKS.voice,
+      LINKS.matching,
     ],
     cta: {
       title: "Screen every candidate by voice call",
@@ -877,7 +893,7 @@ export const CAPABILITY_PAGES: CapabilityPageContent[] = [
       title: "AI Candidate Matching Software | Huntlo",
       description:
         "Rank candidates by real fit: AI compares career paths, skills and screening-call answers with each requisition and surfaces the best matches first.",
-      ogTitle: "AI Candidate Matching Software",
+      ogTitle: "AI Candidate Matching Software | Huntlo",
       ogDescription:
         "Rank candidates by real fit: AI compares career paths, skills and screening-call answers with each requisition and surfaces the best matches first.",
       ogImage: "/og_image/capabilities-ai-candidate-matching.jpg",
@@ -1100,20 +1116,20 @@ export const CAPABILITY_PAGES: CapabilityPageContent[] = [
   {
     slug: "ai-candidate-outreach",
     name: "AI Candidate Outreach",
-    h1: "AI Candidate Outreach: Voice, WhatsApp & Email",
+    h1: "AI Candidate Outreach Automation Software",
     seo: {
-      title: "AI Candidate Outreach: Voice, WhatsApp & Email | Huntlo",
+      title: "AI Candidate Outreach Automation Software | Huntlo",
       description:
-        "Reach candidates on the channel they answer: AI voice calls, WhatsApp and email sequences with timed follow-ups, reply tracking and recruiter handoff.",
-      ogTitle: "AI Candidate Outreach: Voice, WhatsApp & Email | Huntlo",
+        "How Huntlo outreach works: personalised multi-touch sequences across AI voice, WhatsApp and email, built from each profile and stopped on reply.",
+      ogTitle: "AI Candidate Outreach Automation Software | Huntlo",
       ogDescription:
-        "Reach candidates on the channel they answer: AI voice calls, WhatsApp and email sequences with timed follow-ups, reply tracking and recruiter handoff.",
+        "How Huntlo outreach works: personalised multi-touch sequences across AI voice, WhatsApp and email, built from each profile and stopped on reply.",
       ogImage: "/og_image/capabilities-ai-candidate-outreach.jpg",
-      ogImageAlt: "AI Candidate Outreach: Voice, WhatsApp & Email — Huntlo",
+      ogImageAlt: "AI Candidate Outreach Automation Software — Huntlo",
     },
     hero: {
       summary:
-        "Reach candidates on the channel they answer: AI voice calls, WhatsApp and email sequences with timed follow-ups, reply tracking and recruiter handoff.",
+        "How Huntlo outreach works: personalised multi-touch sequences across AI voice, WhatsApp and email, built from each profile and stopped on reply.",
       chips: ["AI voice calls", "WhatsApp", "Email sequences", "Recruiter handoff"],
     },
     visual: {
@@ -1326,11 +1342,12 @@ export const CAPABILITY_PAGES: CapabilityPageContent[] = [
       title: "AI Candidate Engagement Software | Huntlo",
       description:
         "Keep candidates informed between first interest and interview with AI follow-up calls, answers to role questions and timely updates.",
-      ogTitle: "AI Candidate Engagement Software",
+      ogTitle: "AI Candidate Engagement Software | Huntlo",
       ogDescription:
         "Keep candidates informed between first interest and interview with AI follow-up calls, answers to role questions and timely updates.",
       ogImage: "/og_image/capabilities-ai-candidate-engagement.jpg",
       ogImageAlt: "AI Candidate Engagement Software — Huntlo",
+      canonical: "https://www.huntlo.ai/capabilities/ai-candidate-engagement",
     },
     hero: {
       summary:
@@ -1554,7 +1571,7 @@ export const CAPABILITY_PAGES: CapabilityPageContent[] = [
       title: "AI Interview Scheduling Software | Huntlo",
       description:
         "Self-scheduling, panel availability, time zones and AI confirmation calls in one flow, so interviews get booked and attended without back-and-forth.",
-      ogTitle: "AI Interview Scheduling Software",
+      ogTitle: "AI Interview Scheduling Software | Huntlo",
       ogDescription:
         "Self-scheduling, panel availability, time zones and AI confirmation calls in one flow, so interviews get booked and attended without back-and-forth.",
       ogImage: "/og_image/capabilities-ai-interview-scheduling.jpg",
@@ -1563,7 +1580,12 @@ export const CAPABILITY_PAGES: CapabilityPageContent[] = [
     hero: {
       summary:
         "Self-scheduling, panel availability, time zones and AI confirmation calls in one flow, so interviews get booked and attended without back-and-forth.",
-      chips: ["Candidate self-booking", "Panel calendar sync", "Time zone handling", "Automated reminders"],
+      chips: [
+        "Candidate self-booking",
+        "Panel calendar sync",
+        "AI voice confirmation calls",
+        "Automated reminders",
+      ],
     },
     visual: {
       input: {
@@ -1576,7 +1598,7 @@ export const CAPABILITY_PAGES: CapabilityPageContent[] = [
           { icon: "groups", label: "Panel availability" },
           { icon: "public", label: "Time zones" },
           { icon: "event", label: "Calendar holds" },
-          { icon: "timer", label: "Interviewer buffers" },
+          { icon: "call", label: "AI voice confirmations" },
         ],
       },
       output: {
@@ -1590,7 +1612,7 @@ export const CAPABILITY_PAGES: CapabilityPageContent[] = [
     overview: {
       paragraphs: [
         "**AI Interview Scheduling Software** combines **self-scheduling, panel availability, time zones and AI confirmation calls** in one flow, so interviews get **booked and attended without back-and-forth**.",
-        "Once a candidate qualifies or replies, scheduling is **triggered without manual handoffs**: candidates choose a slot through **panel calendar sync**, receive **AI confirmation calls** and **automated reminders** before the interview.",
+        "Once a candidate qualifies or replies, scheduling is **triggered without manual handoffs**: candidates choose a slot through **panel calendar sync**, receive **AI voice confirmation calls** and **automated reminders** before the interview.",
         "Recruiters still manage interview logistics and prepare interviewers with evaluation guides, while Huntlo handles the coordination that usually slows hiring down.",
       ],
       concepts: [
@@ -1610,9 +1632,9 @@ export const CAPABILITY_PAGES: CapabilityPageContent[] = [
           body: "Slots are converted for candidates in other regions.",
         },
         {
-          icon: "notifications_active",
-          title: "Automated reminders",
-          body: "Confirmations and reminders before each interview.",
+          icon: "record_voice_over",
+          title: "AI voice confirmation calls",
+          body: "AI voice agents confirm attendance and reduce no-shows before the interview.",
         },
         {
           icon: "bolt",
@@ -2007,7 +2029,7 @@ export const CAPABILITY_PAGES: CapabilityPageContent[] = [
       title: "AI Recruitment Assessments | Huntlo",
       description:
         "Role-based skill assessments between screening and interviews, scored automatically and attached to each candidate's profile.",
-      ogTitle: "AI Recruitment Assessments",
+      ogTitle: "AI Recruitment Assessments | Huntlo",
       ogDescription:
         "Role-based skill assessments between screening and interviews, scored automatically and attached to each candidate's profile.",
       ogImage: "/og_image/capabilities-ai-recruitment-assessments.jpg",
@@ -2230,21 +2252,21 @@ export const CAPABILITY_PAGES: CapabilityPageContent[] = [
   {
     slug: "ai-recruitment-crm",
     name: "AI Recruitment CRM",
-    h1: "AI Recruitment CRM Software",
+    h1: "AI Recruitment CRM: One Record per Candidate",
     seo: {
-      title: "AI Recruitment CRM Software | Huntlo",
+      title: "AI Recruitment CRM: One Record per Candidate | Huntlo",
       description:
-        "Keep every candidate relationship in one place: history, calls, messages and follow-ups, with AI helping recruiters re-engage the right people.",
-      ogTitle: "AI Recruitment CRM Software",
+        "Every call, transcript, message and stage in one living candidate record, searchable across requisitions and ready for re-engagement.",
+      ogTitle: "AI Recruitment CRM: One Record per Candidate | Huntlo",
       ogDescription:
-        "Keep every candidate relationship in one place: history, calls, messages and follow-ups, with AI helping recruiters re-engage the right people.",
+        "Every call, transcript, message and stage in one living candidate record, searchable across requisitions and ready for re-engagement.",
       ogImage: "/og_image/capabilities-ai-recruitment-crm.jpg",
-      ogImageAlt: "AI Recruitment CRM Software — Huntlo",
+      ogImageAlt: "AI Recruitment CRM: One Record per Candidate — Huntlo",
     },
     hero: {
       summary:
-        "Keep every candidate relationship in one place: history, calls, messages and follow-ups, with AI helping recruiters re-engage the right people.",
-      chips: ["Unified candidate records", "Conversation history", "Campaign workspaces", "Works alongside your ATS"],
+        "Every call, transcript, message and stage in one living candidate record, searchable across requisitions and ready for re-engagement.",
+      chips: ["One searchable record", "Calls & transcripts", "Messages & stages", "Works alongside your ATS"],
     },
     visual: {
       input: {
@@ -2270,25 +2292,25 @@ export const CAPABILITY_PAGES: CapabilityPageContent[] = [
     },
     overview: {
       paragraphs: [
-        "**AI Recruitment CRM Software** keeps **every candidate relationship in one place** — **history, calls, messages and follow-ups** — with **AI helping recruiters re-engage the right people**.",
-        "As candidates move through Huntlo, **screening transcripts, assessment results and preferences flow into their record**. Replies across Email and WhatsApp are tracked in **unified campaign workspaces**, and every AI screening action is logged with an audit trail.",
-        "The CRM is designed to **complement your existing ATS**, not replace it: Huntlo handles sourcing, outreach and screening context, while qualified candidates continue into the systems your team already uses.",
+        "**AI Recruitment CRM: One Record per Candidate** keeps **every call, transcript, message and hiring stage in one living candidate record**, **searchable across requisitions** and ready for re-engagement.",
+        "As candidates move through Huntlo, **screening transcripts, messages, assessment results and stage history flow into that single record**. Replies across Email and WhatsApp stay attached to the same profile, and every AI screening action is logged with an audit trail.",
+        "The CRM is designed to **complement your existing ATS**, not replace it: Huntlo holds the searchable conversation and stage memory, while qualified candidates continue into the systems your team already uses.",
       ],
       concepts: [
         {
           icon: "contacts",
-          title: "Unified candidate records",
-          body: "One record per candidate across every stage.",
+          title: "One searchable candidate record",
+          body: "Calls, transcripts, messages and stages stay on one living record.",
         },
         {
           icon: "forum",
-          title: "Conversation history",
-          body: "Email and WhatsApp replies tracked in one place.",
+          title: "Calls and transcripts",
+          body: "AI voice screens and conversation transcripts attach to the same profile.",
         },
         {
-          icon: "folder_shared",
-          title: "Campaign workspaces",
-          body: "Each requisition gets its own workspace and pipeline view.",
+          icon: "mail",
+          title: "Messages and stages",
+          body: "Email, WhatsApp and hiring-stage history stay searchable across requisitions.",
         },
         {
           icon: "manage_history",
@@ -2458,21 +2480,21 @@ export const CAPABILITY_PAGES: CapabilityPageContent[] = [
   {
     slug: "ai-talent-pool-management",
     name: "AI Talent Pool Management",
-    h1: "AI Talent Pool Management Software",
+    h1: "AI Talent Pool Management",
     seo: {
-      title: "AI Talent Pool Management Software | Huntlo",
+      title: "AI Talent Pool Management | Huntlo",
       description:
-        "Build and manage a living talent pool. AI voice and WhatsApp outreach keeps candidates warm until the right role opens.",
-      ogTitle: "AI Talent Pool Management Software",
+        "Organise saved candidates into reusable pools by role, skills and status, and refresh availability with AI voice check-ins before you search again.",
+      ogTitle: "AI Talent Pool Management | Huntlo",
       ogDescription:
-        "Build and manage a living talent pool. AI voice and WhatsApp outreach keeps candidates warm until the right role opens.",
+        "Organise saved candidates into reusable pools by role, skills and status, and refresh availability with AI voice check-ins before you search again.",
       ogImage: "/og_image/capabilities-ai-talent-pool-management.jpg",
-      ogImageAlt: "AI Talent Pool Management Software — Huntlo",
+      ogImageAlt: "AI Talent Pool Management — Huntlo",
     },
     hero: {
       summary:
-        "Build and manage a living talent pool. AI voice and WhatsApp outreach keeps candidates warm until the right role opens.",
-      chips: ["Saved candidates", "Tags & smart filters", "Shared team pools", "Campaign-ready"],
+        "Organise saved candidates into reusable pools by role, skills and status, and refresh availability with AI voice check-ins before you search again.",
+      chips: ["Pools by role & skills", "Status tags", "AI voice check-ins", "Campaign-ready"],
     },
     visual: {
       input: {
@@ -2498,14 +2520,14 @@ export const CAPABILITY_PAGES: CapabilityPageContent[] = [
     },
     overview: {
       paragraphs: [
-        "**AI Talent Pool Management Software** helps teams **build and manage a living talent pool** — **AI voice and WhatsApp outreach** keeps candidates **warm until the right role opens**.",
-        "Recruiters **save candidates from search sessions, organize them across roles and hiring priorities**, and use **tags and smart filters** by skills, location and status. **Search history** lets teams revisit and reuse earlier sourcing sessions.",
-        "Pools are **shared across the recruiting team** and **campaign-ready**: pooled candidates can be added to outreach in one step and connect to matching and the recruitment CRM.",
+        "**AI Talent Pool Management** helps teams **organise saved candidates into reusable pools by role, skills and status**, then **refresh availability with AI voice check-ins** before you search again.",
+        "Recruiters **save candidates from search sessions**, group them by **role, skills and status**, and use **tags and smart filters** so pools stay usable across requisitions. **Search history** lets teams revisit and reuse earlier sourcing sessions.",
+        "Pools are **shared across the recruiting team** and **campaign-ready**: AI voice check-ins confirm who is still open, then pooled candidates can be added to outreach in one step and connect to matching and the recruitment CRM.",
       ],
       concepts: [
         {
           icon: "bookmark",
-          title: "Saved candidates",
+          title: "Reusable pools by role",
           body: "Keep promising profiles from every sourcing session.",
         },
         {
@@ -2686,75 +2708,80 @@ export const CAPABILITY_PAGES: CapabilityPageContent[] = [
   {
     slug: "ai-recruitment-analytics",
     name: "AI Recruitment Analytics",
-    h1: "AI Recruitment Analytics & Reporting",
+    h1: "AI Recruitment Analytics & Call Insights",
     seo: {
-      title: "AI Recruitment Analytics & Reporting | Huntlo",
+      title: "AI Recruitment Analytics & Call Insights | Huntlo",
       description:
-        "See hiring performance clearly: call volumes, response rates, stage conversion and time-to-hire across every requisition.",
-      ogTitle: "AI Recruitment Analytics & Reporting",
+        "See outreach volume, call connect rates, screening outcomes, pipeline speed and recruiter productivity in one recruitment analytics view.",
+      ogTitle: "AI Recruitment Analytics & Call Insights | Huntlo",
       ogDescription:
-        "See hiring performance clearly: call volumes, response rates, stage conversion and time-to-hire across every requisition.",
+        "See outreach volume, call connect rates, screening outcomes, pipeline speed and recruiter productivity in one recruitment analytics view.",
       ogImage: "/og_image/capabilities-ai-recruitment-analytics.jpg",
-      ogImageAlt: "AI Recruitment Analytics & Reporting — Huntlo",
+      ogImageAlt: "AI Recruitment Analytics & Call Insights — Huntlo",
     },
     hero: {
       summary:
-        "See hiring performance clearly: call volumes, response rates, stage conversion and time-to-hire across every requisition.",
-      chips: ["Pipeline visibility", "Outreach & reply tracking", "Recruiter activity", "Leadership oversight"],
+        "See outreach volume, call connect rates, screening outcomes, pipeline speed and recruiter productivity in one recruitment analytics view.",
+      chips: [
+        "Call connect rates",
+        "Completion rate",
+        "Avg call duration",
+        "Pipeline speed",
+      ],
     },
     visual: {
       input: {
         label: "Workflow activity",
-        text: "Outreach, replies, screening and interviews",
+        text: "Outreach, AI voice calls, screening and interviews",
       },
       middle: {
-        label: "Pipeline signals",
+        label: "Voice & pipeline signals",
         items: [
           { icon: "send", label: "Outreach volume" },
-          { icon: "forum", label: "Replies" },
-          { icon: "conversion_path", label: "Stage progression" },
-          { icon: "person", label: "Recruiter activity" },
+          { icon: "call", label: "Call connect rate" },
+          { icon: "task_alt", label: "Completion rate" },
+          { icon: "timer", label: "Avg call duration" },
         ],
       },
       output: {
         label: "Hiring visibility",
         liveLabel: "Team & leadership view",
-        pills: ["Bottlenecks", "Pipeline health"],
-        note: "Activity captured from connected workflows",
+        pills: ["Call insights", "Pipeline health"],
+        note: "Voice KPIs captured from AI screening calls",
       },
       flow: ["Planning", "Sourcing", "Outreach", "Automation"],
     },
     overview: {
       paragraphs: [
-        "**AI Recruitment Analytics & Reporting** helps you **see hiring performance clearly**: **call volumes, response rates, stage conversion and time-to-hire** across **every requisition**.",
-        "Because sourcing, outreach, screening and scheduling share one operational state, activity is **captured as work happens** rather than compiled by hand. Managers gain **visibility into team activity and pipeline health** without waiting for month-end reports.",
+        "**AI Recruitment Analytics & Call Insights** puts **outreach volume, call connect rates, screening outcomes, pipeline speed and recruiter productivity** in **one recruitment analytics view**.",
+        "Voice buyers look for **connect rate, completion rate and average call duration** alongside funnel metrics. Because sourcing, outreach, AI voice screening and scheduling share one operational state, those KPIs are **captured as work happens** rather than compiled by hand.",
         "The goal is to move recruitment leadership from **backward-looking retrospective reports** toward **proactive, data-informed pipeline governance**, while recruiters keep their focus on candidates.",
       ],
       concepts: [
         {
-          icon: "query_stats",
-          title: "Funnel visibility",
-          body: "See how candidates progress through each stage.",
+          icon: "call",
+          title: "Call connect rate",
+          body: "See how often AI voice screening calls reach candidates.",
         },
         {
-          icon: "forum",
-          title: "Outreach and reply tracking",
-          body: "Outreach volume and replies across campaigns.",
+          icon: "task_alt",
+          title: "Completion rate",
+          body: "Track how many started screens finish with usable answers.",
+        },
+        {
+          icon: "timer",
+          title: "Average call duration",
+          body: "Monitor typical AI voice screen length across roles and campaigns.",
         },
         {
           icon: "conversion_path",
-          title: "Stage progression",
+          title: "Pipeline speed",
           body: "Where candidates move forward and where they stall.",
         },
         {
           icon: "person",
-          title: "Recruiter activity",
-          body: "Team outreach activity and productivity in one view.",
-        },
-        {
-          icon: "insights",
-          title: "Data-informed governance",
-          body: "Pipeline decisions based on live workflow data.",
+          title: "Recruiter productivity",
+          body: "Team outreach activity and screening throughput in one view.",
         },
       ],
     },
@@ -2781,22 +2808,22 @@ export const CAPABILITY_PAGES: CapabilityPageContent[] = [
       ],
     },
     workflow: {
-      intro: "Analytics draws on the activity already flowing through Huntlo workflows.",
+      intro: "Analytics draws on outreach, AI voice calls and pipeline activity already flowing through Huntlo workflows.",
       steps: [
         {
           icon: "input",
           title: "Capture activity as work happens",
-          body: "Outreach, replies, screening outcomes and stage changes are recorded as candidates move through connected workflows.",
+          body: "Outreach, AI voice screens, call outcomes and stage changes are recorded as candidates move through connected workflows.",
         },
         {
           icon: "query_stats",
-          title: "Track the funnel",
-          body: "Outreach volume, replies and pipeline progression are tracked by campaign and role.",
+          title: "Track voice and funnel KPIs",
+          body: "Outreach volume, call connect rates, completion rate, average call duration and pipeline progression are tracked by campaign and role.",
         },
         {
           icon: "groups",
           title: "Review team activity",
-          body: "Managers review recruiter outreach activity, reply rates and pipeline health across the team.",
+          body: "Managers review recruiter outreach activity, screening outcomes and pipeline health across the team.",
         },
         {
           icon: "insights",
@@ -2808,26 +2835,26 @@ export const CAPABILITY_PAGES: CapabilityPageContent[] = [
     useCases: {
       featured: {
         icon: "query_stats",
-        title: "Funnel and Pipeline Visibility",
-        body: "Tracks outreach volume, replies and pipeline progression across connected hiring workflows, from first contact to interview.",
+        title: "Voice Call Insights and Pipeline Visibility",
+        body: "Tracks outreach volume, call connect rates, screening outcomes and pipeline speed across connected hiring workflows, from first contact to interview.",
         tiles: [
           { icon: "send", label: "Outreach volume" },
-          { icon: "forum", label: "Replies" },
-          { icon: "conversion_path", label: "Stage progression" },
-          { icon: "monitor_heart", label: "Pipeline health" },
+          { icon: "call", label: "Call connect rate" },
+          { icon: "task_alt", label: "Completion rate" },
+          { icon: "timer", label: "Avg call duration" },
         ],
       },
       secondary: [
         {
           icon: "groups",
           title: "Team and Leadership Oversight",
-          body: "Gives managers visibility into team outreach activity, reply rates and pipeline health on supported plans.",
+          body: "Gives managers visibility into team outreach activity, voice screening outcomes and pipeline health on supported plans.",
           tags: [{ label: "Scattered spreadsheets" }, { label: "Shared team view", highlight: true }],
         },
         {
           icon: "conversion_path",
           title: "Connected Workflow Data",
-          body: "Draws on activity from sourcing, outreach, screening and scheduling so analysis reflects the real pipeline.",
+          body: "Draws on activity from sourcing, outreach, AI voice screening and scheduling so analysis reflects the real pipeline.",
           tags: [
             { icon: "person_search", label: "AI Candidate Sourcing" },
             { icon: "send", label: "AI Candidate Outreach" },
@@ -2839,10 +2866,10 @@ export const CAPABILITY_PAGES: CapabilityPageContent[] = [
     },
     verified: {
       intro:
-        "AI recruitment analytics helps talent teams understand outreach, replies and pipeline progression using the activity captured in their Huntlo workflows.",
+        "AI recruitment analytics helps talent teams understand outreach, AI voice call KPIs and pipeline progression using the activity captured in their Huntlo workflows.",
       points: [
-        "Outreach volume, replies and pipeline progression are tracked across campaigns.",
-        "Managers can see team outreach activity, reply rates and pipeline health on supported plans.",
+        "Outreach volume, call connect rates, completion rate and average call duration are tracked across campaigns.",
+        "Managers can see team outreach activity, screening outcomes and pipeline health on supported plans.",
         "Activity is captured from connected workflows rather than compiled manually.",
       ],
       qualification:
@@ -2857,24 +2884,28 @@ export const CAPABILITY_PAGES: CapabilityPageContent[] = [
       huntlo: {
         title: "Huntlo AI recruitment analytics",
         summary: "Visibility built from activity captured across connected workflows",
-        items: ["Outreach and reply tracking", "Pipeline progression visibility", "Team activity oversight"],
+        items: [
+          "Call connect, completion and duration KPIs",
+          "Outreach and pipeline progression",
+          "Team activity oversight",
+        ],
       },
     },
     faqs: [
       {
         question: "What is AI recruitment analytics?",
         answer:
-          "AI recruitment analytics is the measurement of hiring funnel activity using data captured from recruitment workflows. In Huntlo, it covers visibility into outreach volume, replies, pipeline progression and recruiter activity across connected sourcing, outreach and screening workflows.",
+          "AI recruitment analytics is the measurement of hiring funnel activity using data captured from recruitment workflows. In Huntlo, it covers outreach volume, call connect rates, screening outcomes, pipeline speed and recruiter productivity across connected sourcing, outreach and AI voice screening workflows.",
       },
       {
-        question: "What can managers see?",
+        question: "Which voice KPIs can managers see?",
         answer:
-          "On supported plans, managers get visibility into team outreach activity, reply rates and pipeline health, helping them understand where candidates are progressing and where attention is needed.",
+          "On supported plans, managers can review call connect rate, completion rate and average call duration alongside outreach activity and pipeline health — the metrics voice buyers typically ask for.",
       },
       {
         question: "Where does the data come from?",
         answer:
-          "Analytics draws on activity recorded as candidates move through Huntlo — outreach, replies, screening outcomes and stage changes. Activity outside Huntlo and its connected channels is not included.",
+          "Analytics draws on activity recorded as candidates move through Huntlo — outreach, AI voice screens, call outcomes and stage changes. Activity outside Huntlo and its connected channels is not included.",
       },
       {
         question: "Do analytics predict hiring outcomes?",
@@ -2901,29 +2932,31 @@ export const CAPABILITY_PAGES: CapabilityPageContent[] = [
       LINKS.platform,
     ],
     cta: {
-      title: "See your pipeline as it moves",
-      body: "Bring outreach, replies and pipeline progression into one view for recruiters and talent leaders.",
+      title: "See call insights and pipeline speed together",
+      body: "Bring outreach, voice KPIs and pipeline progression into one view for recruiters and talent leaders.",
     },
   },
 
   {
     slug: "recruitment-workflow-automation",
     name: "Recruitment Workflow Automation",
-    h1: "Recruitment Workflow Automation with AI Voice",
+    h1: "Recruitment Workflow Automation: How It Works",
     seo: {
-      title: "Recruitment Workflow Automation with AI Voice | Huntlo",
+      title: "Recruitment Workflow Automation: Features | Huntlo",
       description:
-        "Automate recruiting workflows so AI voice agents handle screening, scheduling and follow-ups while recruiters approve the decisions.",
-      ogTitle: "Recruitment Workflow Automation with AI Voice",
+        "How Huntlo workflow automation works: triggers, stop rules, AI voice steps and recruiter approvals that move candidates between hiring stages.",
+      ogTitle: "Recruitment Workflow Automation: Features | Huntlo",
       ogDescription:
-        "Automate recruiting workflows so AI voice agents handle screening, scheduling and follow-ups while recruiters approve the decisions.",
+        "How Huntlo workflow automation works: triggers, stop rules, AI voice steps and recruiter approvals that move candidates between hiring stages.",
       ogImage: "/og_image/capabilities-recruitment-workflow-automation.jpg",
-      ogImageAlt: "Recruitment Workflow Automation with AI Voice — Huntlo",
+      ogImageAlt: "Recruitment Workflow Automation: Features — Huntlo",
+      // Differentiated feature page; commercial twin remains /recruiting-workflow-automation
+      canonical: "https://www.huntlo.ai/capabilities/recruitment-workflow-automation",
     },
     hero: {
       summary:
-        "Automate recruiting workflows so AI voice agents handle screening, scheduling and follow-ups while recruiters approve the decisions.",
-      chips: ["Cross-stage triggers", "Automated follow-ups", "Status progression", "Reusable playbooks"],
+        "How Huntlo workflow automation works: triggers, stop rules, AI voice steps and recruiter approvals that move candidates between hiring stages.",
+      chips: ["Triggers & stop rules", "AI voice steps", "Recruiter approvals", "Stage transitions"],
     },
     visual: {
       input: {
@@ -2949,9 +2982,9 @@ export const CAPABILITY_PAGES: CapabilityPageContent[] = [
     },
     overview: {
       paragraphs: [
-        "**Recruitment Workflow Automation with AI Voice** automates recruiting workflows so **AI voice agents handle screening, scheduling and follow-ups** while **recruiters approve the decisions**.",
-        "Automation responds to **candidate engagement and response behavior**: follow-ups for non-responders, reply-driven qualification flows and scheduling nudges. After qualification, Huntlo can **send scheduling links, confirm times, send reminders and update pipeline status**.",
-        "Teams standardize execution with **approved templates, reusable playbooks and role-based permissions**, while recruiters keep oversight of every automated step.",
+        "**Recruitment Workflow Automation: How It Works** focuses on the **feature mechanics** — **triggers, stop rules, AI voice steps and recruiter approvals** that move candidates between hiring stages — distinct from the commercial overview on [/recruiting-workflow-automation](/recruiting-workflow-automation).",
+        "Automation responds to **candidate engagement and response behavior**: follow-ups for non-responders, reply-driven qualification flows and scheduling nudges. **Stop rules** halt sequences when a candidate replies, opts out or reaches a decision gate that needs a recruiter.",
+        "Teams standardize execution with **approved templates, reusable playbooks and role-based permissions**, while recruiters keep oversight of every automated AI voice step and stage transition.",
       ],
       concepts: [
         {

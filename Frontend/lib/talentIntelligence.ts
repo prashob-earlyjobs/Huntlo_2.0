@@ -3,9 +3,9 @@ import { buildPageMetadata, OG_IMAGES } from "@/lib/siteMetadata";
 export const TALENT_INTELLIGENCE_PATH = "/talent-intelligence";
 
 export const TALENT_INTELLIGENCE_SEO = {
-  title: "Talent Intelligence for Smarter Hiring Decisions | Huntlo",
+  title: "Talent Intelligence Platform for Hiring | Huntlo",
   description:
-    "Turn candidate data, call transcripts and engagement signals into talent intelligence that helps recruiters decide faster.",
+    "Turn candidate data, call transcripts and pipeline signals into talent intelligence your recruiters can act on, from shortlist to joining.",
 } as const;
 
 export function talentIntelligenceMetadata() {
@@ -13,7 +13,7 @@ export function talentIntelligenceMetadata() {
     title: TALENT_INTELLIGENCE_SEO.title,
     description: TALENT_INTELLIGENCE_SEO.description,
     ogImage: OG_IMAGES.talentIntelligence,
-    ogImageAlt: "Talent Intelligence for Smarter Hiring Decisions — Huntlo",
+    ogImageAlt: "Talent Intelligence Platform for Hiring — Huntlo",
     path: TALENT_INTELLIGENCE_PATH,
   });
 }

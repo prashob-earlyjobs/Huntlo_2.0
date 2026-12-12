@@ -1,0 +1,64 @@
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebPage",
+   "@id": "https://www.huntlo.ai/learn/what-is-ai-hiring-intelligence#webpage",
+   "url": "https://www.huntlo.ai/learn/what-is-ai-hiring-intelligence",
+   "name": "What Is AI Hiring Intelligence? Definition",
+   "description": "AI hiring intelligence combines candidate, call and pipeline data so recruiters make better decisions. Definition, examples and how it works.",
+   "isPartOf": {
+    "@id": "https://www.huntlo.ai/#website"
+   },
+   "publisher": {
+    "@id": "https://www.huntlo.ai/#organization"
+   }
+  },
+  {
+   "@type": "Article",
+   "headline": "What Is AI Hiring Intelligence? Definition",
+   "description": "AI hiring intelligence combines candidate, call and pipeline data so recruiters make better decisions. Definition, examples and how it works.",
+   "author": {
+    "@type": "Person",
+    "name": "REPLACE_WITH_AUTHOR"
+   },
+   "publisher": {
+    "@id": "https://www.huntlo.ai/#organization"
+   },
+   "datePublished": "2026-11-13",
+   "dateModified": "2026-11-13",
+   "mainEntityOfPage": {
+    "@id": "https://www.huntlo.ai/learn/what-is-ai-hiring-intelligence#webpage"
+   }
+  },
+  {
+   "@type": "DefinedTerm",
+   "name": "AI hiring intelligence",
+   "description": "AI hiring intelligence combines candidate, call and pipeline data so recruiters make better decisions. Definition, examples and how it works.",
+   "inDefinedTermSet": "https://www.huntlo.ai/learn"
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://www.huntlo.ai/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Learn",
+     "item": "https://www.huntlo.ai/learn"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "What Is AI Hiring Intelligence? Definition",
+     "item": "https://www.huntlo.ai/learn/what-is-ai-hiring-intelligence"
+    }
+   ]
+  }
+ ]
+}

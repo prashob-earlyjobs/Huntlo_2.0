@@ -1,0 +1,59 @@
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebPage",
+   "@id": "https://www.huntlo.ai/capabilities/ai-candidate-engagement#webpage",
+   "url": "https://www.huntlo.ai/capabilities/ai-candidate-engagement",
+   "name": "AI Candidate Engagement Software",
+   "description": "Keep candidates informed between first interest and interview with AI follow-up calls, answers to role questions and timely updates.",
+   "isPartOf": {
+    "@id": "https://www.huntlo.ai/#website"
+   },
+   "publisher": {
+    "@id": "https://www.huntlo.ai/#organization"
+   }
+  },
+  {
+   "@type": "SoftwareApplication",
+   "name": "AI Candidate Engagement Software",
+   "applicationCategory": "BusinessApplication",
+   "operatingSystem": "Web",
+   "description": "Keep candidates informed between first interest and interview with AI follow-up calls, answers to role questions and timely updates.",
+   "url": "https://www.huntlo.ai/capabilities/ai-candidate-engagement",
+   "publisher": {
+    "@id": "https://www.huntlo.ai/#organization"
+   },
+   "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD",
+    "description": "7-day free trial",
+    "url": "https://www.huntlo.ai/pricing"
+   }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://www.huntlo.ai/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Capabilities",
+     "item": "https://www.huntlo.ai/capabilities"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "AI Candidate Engagement Software",
+     "item": "https://www.huntlo.ai/capabilities/ai-candidate-engagement"
+    }
+   ]
+  }
+ ]
+}

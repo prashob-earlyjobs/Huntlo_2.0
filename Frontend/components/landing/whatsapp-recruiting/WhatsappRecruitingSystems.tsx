@@ -105,7 +105,7 @@ export function WhatsappRecruitingSystems({ reduceMotion }: WhatsappRecruitingSy
               Why Huntlo?
             </p>
             <h2 className="mt-4 text-[1.75rem] font-bold leading-tight tracking-tight text-[#141b2b] md:text-[2.5rem]">
-              From WhatsApp automation to Real-Time Hiring Intelligence™.
+              From bulk WhatsApp messages to voice follow-ups and reply tracking.
             </h2>
           </div>
 
@@ -151,7 +151,7 @@ export function WhatsappRecruitingSystems({ reduceMotion }: WhatsappRecruitingSy
               Candidate Relationships Scale Better Hiring.
             </h2>
             <p className="mt-5 text-base leading-relaxed text-[#434654] md:text-lg">
-              Everything begins with Real Time Hiring Intelligence™.
+              WhatsApp conversations stay connected to AI voice follow-ups.
             </p>
           </div>
 

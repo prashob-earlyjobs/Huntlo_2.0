@@ -4,34 +4,28 @@ import { ScreeningWorkflowPage } from "@/components/landing/agents/screening-wor
 import { JsonLd } from "@/components/seo/JsonLd";
 import {
   FRONTLINE_CANDIDATE_SCREENING,
-  FRONTLINE_CANDIDATE_SCREENING_CAPABILITY_STATUS,
   FRONTLINE_CANDIDATE_SCREENING_SEO,
   frontlineCandidateScreeningMetadata,
   frontlineCandidateScreeningPageUrl,
 } from "@/lib/agents/frontlineCandidateScreening";
-import { isIndexableCapability } from "@/lib/agents/types";
-import { breadcrumbJsonLd, faqPageJsonLd, webPageJsonLd } from "@/lib/jsonLd";
+import { breadcrumbJsonLd, faqPageJsonLd, schemaDisplayName, webPageJsonLd } from "@/lib/jsonLd";
 import { OG_IMAGES } from "@/lib/siteMetadata";
 
 export const metadata: Metadata = frontlineCandidateScreeningMetadata();
 
 export default function FrontlineCandidateScreeningPage() {
   const pageUrl = frontlineCandidateScreeningPageUrl();
-  const indexable = isIndexableCapability(
-    FRONTLINE_CANDIDATE_SCREENING_CAPABILITY_STATUS
-  );
   const config = FRONTLINE_CANDIDATE_SCREENING;
 
   return (
     <>
-      {indexable ? (
-        <JsonLd
+      <JsonLd
           data={[
             webPageJsonLd({
-              name: FRONTLINE_CANDIDATE_SCREENING_SEO.title,
+              name: schemaDisplayName(FRONTLINE_CANDIDATE_SCREENING_SEO.title),
               description: FRONTLINE_CANDIDATE_SCREENING_SEO.description,
               url: pageUrl,
-              primaryImageOfPage: OG_IMAGES.platform,
+              primaryImageOfPage: OG_IMAGES.agentsFrontlineCandidateScreening,
               aboutName: "Frontline Candidate Screening",
               mainEntityName: "Huntlo Frontline Candidate Screening",
             }),
@@ -43,8 +37,7 @@ export default function FrontlineCandidateScreeningPage() {
             ),
             faqPageJsonLd([...config.faqs]),
           ]}
-        />
-      ) : null}
+      />
       <ScreeningWorkflowPage config={config} />
     </>
   );

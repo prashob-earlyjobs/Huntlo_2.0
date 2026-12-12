@@ -30,7 +30,7 @@ export function GccHiringPlatformHero({ reduceMotion }: GccHiringPlatformHeroPro
             GCC Hiring Platform
           </p>
           <h1 className="mt-5 max-w-xl text-[2.1rem] font-bold leading-[1.08] tracking-tight sm:text-[2.6rem] md:text-[3.1rem]">
-            One hiring platform for every GCC workflow
+            GCC Hiring Platform with AI Voice Screening
           </h1>
           <p className="mt-6 max-w-lg text-base leading-relaxed text-white/65 md:text-lg">
             Unify sourcing, candidate engagement, interviews, and recruiter productivity — so your

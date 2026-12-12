@@ -31,7 +31,7 @@ export function AiSchedulingAgentStory({ reduceMotion }: AiSchedulingAgentStoryP
               workflows.
             </h2>
             <p className="mt-5 text-base leading-relaxed text-[#434654] md:text-lg">
-              The problem isn&apos;t scheduling. It&apos;s workflow intelligence.
+              Candidates need a confirmed time, a reminder and a way to reschedule.
             </p>
           </div>
 
@@ -120,7 +120,7 @@ export function AiSchedulingAgentStory({ reduceMotion }: AiSchedulingAgentStoryP
         <div className="mx-auto max-w-6xl">
           <div className="max-w-3xl">
             <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#0050cb]">
-              Meet AI Workflow Intelligence
+              Meet the AI scheduling agent
             </p>
             <h2 className="mt-4 text-[1.75rem] font-bold leading-tight tracking-tight text-[#141b2b] md:text-[2.5rem]">
               Understanding before workflows are coordinated.
@@ -201,7 +201,7 @@ export function AiSchedulingAgentStory({ reduceMotion }: AiSchedulingAgentStoryP
               <li
                 key={item}
                 className={`rounded-2xl border px-4 py-5 ${
-                  item === "AI Scheduling Agents" || item === "Workflow Intelligence"
+                  item === "AI Scheduling Agent" || item === "Book interview"
                     ? "border-[#0050cb] bg-[#0050cb] text-white"
                     : "border-[#c3c6d6]/35 bg-[#f7f8fc] text-[#141b2b]"
                 }`}
@@ -228,7 +228,7 @@ export function AiSchedulingAgentStory({ reduceMotion }: AiSchedulingAgentStoryP
               href="/interview-scheduling"
               className="text-sm font-semibold text-[#0050cb] underline-offset-4 hover:underline"
             >
-              Scheduling Intelligence
+              Interview scheduling
             </Link>
             <span className="text-[#c3c6d6]" aria-hidden>
               ·

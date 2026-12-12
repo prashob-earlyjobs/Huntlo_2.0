@@ -3,9 +3,9 @@ import { buildPageMetadata, OG_IMAGES } from "@/lib/siteMetadata";
 export const VIBE_SOURCING_PATH = "/vibe-sourcing";
 
 export const VIBE_SOURCING_SEO = {
-  title: "Vibe Sourcing: AI Talent Matching by Fit | Huntlo",
+  title: "Vibe Sourcing: Intent-Driven Candidate Search | Huntlo",
   description:
-    "Find candidates whose skills, experience and work style match the role using AI signals, then start outreach with voice or WhatsApp.",
+    "Describe who would succeed in the role in plain words. Vibe Sourcing turns hiring intent into ranked candidates, ready for AI voice screening.",
 } as const;
 
 export function vibeSourcingMetadata() {
@@ -13,7 +13,7 @@ export function vibeSourcingMetadata() {
     title: VIBE_SOURCING_SEO.title,
     description: VIBE_SOURCING_SEO.description,
     ogImage: OG_IMAGES.vibeSourcing,
-    ogImageAlt: "Vibe Sourcing: AI Talent Matching by Fit — Huntlo",
+    ogImageAlt: "Vibe Sourcing: Intent-Driven Candidate Search — Huntlo",
     path: VIBE_SOURCING_PATH,
   });
 }

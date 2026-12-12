@@ -3,9 +3,9 @@ import { buildPageMetadata, OG_IMAGES } from "@/lib/siteMetadata";
 export const OUTREACH_ENGINE_PATH = "/outreach-engine";
 
 export const OUTREACH_ENGINE_SEO = {
-  title: "AI Outreach Engine: Voice, WhatsApp & Email | Huntlo",
+  title: "Recruiting Outreach Engine: Voice, WhatsApp, Email | Huntlo",
   description:
-    "Run multi-channel outreach at scale. AI voice, WhatsApp and email sequences with reply handling and recruiter handoff.",
+    "Start more candidate conversations with personalised AI voice calls, WhatsApp and email sequences that adapt to replies and stop when a recruiter takes over.",
 } as const;
 
 export function outreachEngineMetadata() {
@@ -13,7 +13,7 @@ export function outreachEngineMetadata() {
     title: OUTREACH_ENGINE_SEO.title,
     description: OUTREACH_ENGINE_SEO.description,
     ogImage: OG_IMAGES.outreachEngine,
-    ogImageAlt: "AI Outreach Engine: Voice, WhatsApp & Email — Huntlo",
+    ogImageAlt: "Recruiting Outreach Engine: Voice, WhatsApp, Email — Huntlo",
     path: OUTREACH_ENGINE_PATH,
   });
 }

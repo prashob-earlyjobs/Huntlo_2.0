@@ -4,7 +4,7 @@ import { Reveal, Eyebrow } from "./primitives";
 const side = [
   { i: ShieldCheck, t: "Consent-first calling", d: "Clear disclosure and opt-out on every call." },
   { i: Database, t: "Works with your ATS", d: "Outcomes and summaries land where recruiters already work." },
-  { i: Languages, t: "Multilingual by default", d: "Calls in English and Indian languages." },
+  { i: Languages, t: "Multilingual by default", d: "Calls in Hindi, English and regional languages." },
   { i: Webhook, t: "Webhooks & API", d: "Trigger calls and receive results in your own systems." },
 ];
 

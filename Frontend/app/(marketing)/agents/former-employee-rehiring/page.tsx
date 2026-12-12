@@ -9,18 +9,22 @@ import {
   agentsPrimaryCtaClass,
   agentsSecondaryCtaClass,
 } from "@/components/landing/agents/agentsTokens";
+import { JsonLd } from "@/components/seo/JsonLd";
 import { AGENTS_HUB_PATH } from "@/lib/agents/pillarAgents";
+import { breadcrumbJsonLd, schemaDisplayName, webPageJsonLd } from "@/lib/jsonLd";
 import { absoluteUrl, buildPageMetadata, OG_IMAGES } from "@/lib/siteMetadata";
 
 const PATH = "/agents/former-employee-rehiring";
+const TITLE = "Former Employee Rehiring | AI Voice Workflows | Huntlo";
+const DESCRIPTION =
+  "Former Employee Rehiring voice workflow page for Huntlo AI Agents. Capability status is planned pending product approval.";
 
 export const metadata: Metadata = {
   ...buildPageMetadata({
-    title: "Former Employee Rehiring | AI Voice Workflows | Huntlo",
-    description:
-      "Former Employee Rehiring voice workflow page for Huntlo AI Agents. Capability status is planned pending product approval.",
+    title: TITLE,
+    description: DESCRIPTION,
     path: PATH,
-    ogImage: OG_IMAGES.platform,
+    ogImage: OG_IMAGES.agentsFormerEmployeeRehiring,
   }),
   robots: { index: false, follow: false },
 };
@@ -30,8 +34,27 @@ export const metadata: Metadata = {
  * Full page content ships after product capability approval.
  */
 export default function FormerEmployeeRehiringPlannedPage() {
+  const pageUrl = absoluteUrl(PATH);
+
   return (
     <AgentsShell>
+      <JsonLd
+        data={[
+          webPageJsonLd({
+            name: schemaDisplayName(TITLE),
+            description: DESCRIPTION,
+            url: pageUrl,
+            primaryImageOfPage: OG_IMAGES.agentsFormerEmployeeRehiring,
+            aboutName: "Former Employee Rehiring",
+            mainEntityName: "Huntlo Former Employee Rehiring",
+          }),
+          breadcrumbJsonLd([
+            { name: "Home", href: "/" },
+            { name: "AI Agents", href: AGENTS_HUB_PATH },
+            { name: "Former Employee Rehiring", href: PATH },
+          ]),
+        ]}
+      />
       <section className="border-b border-border bg-background">
         <div className={`${agentsContentWidth} py-16 md:py-24`}>
           <AgentsBreadcrumb

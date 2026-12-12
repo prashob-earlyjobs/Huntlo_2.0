@@ -43,7 +43,7 @@ export function ConversationSignalVisual({ reduceMotion }: ConversationSignalVis
           transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
         >
           <p className="text-[0.55rem] font-semibold uppercase tracking-[0.18em] text-[#8eb0ff]">
-            Real-Time Hiring Intelligence™
+            WhatsApp recruiting
           </p>
           <p className="mt-1 text-sm font-bold uppercase tracking-[0.12em] text-white sm:text-base">
             {core}

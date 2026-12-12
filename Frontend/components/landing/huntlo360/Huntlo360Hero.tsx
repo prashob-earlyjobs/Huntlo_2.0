@@ -31,8 +31,7 @@ export function Huntlo360Hero({ reduceMotion }: Huntlo360HeroProps) {
             Huntlo360
           </p>
           <h1 className="mt-5 max-w-xl text-[2rem] font-bold leading-[1.1] tracking-tight sm:text-[2.5rem] md:text-[3.15rem] lg:text-[3.35rem]">
-            Huntlo360: AI Native Hiring
-            <span className="mt-2 block text-white/75">Operating System</span>
+            Huntlo360: Voice-First Hiring Operating System
           </h1>
           <p className="mt-6 max-w-xl text-base leading-relaxed text-white/70 md:text-lg">
             Huntlo360 is the AI native hiring OS that connects voice agents, sourcing, screening and

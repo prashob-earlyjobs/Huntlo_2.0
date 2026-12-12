@@ -1,0 +1,869 @@
+﻿HEADERS: Page Name | URL | Section | Priority | Recommended Action | Current Title | Current Title Length | Current Meta Description | Current H1 | Canonical | OG Title | OG Image | Twitter Card | Schema Found | Audit Comments | Best Page Title | New Title Length | Best Meta Description | New Desc Length | Primary Keyword | Secondary Keywords | Competitor / Alternative Keywords | Positioning & Content Notes | Recommended Schema Types | Best Schema (JSON-LD, ready to paste) | Best OG / Twitter Image | Data Read
+
+=== P3 ROWS 61-82 (of 82) ===
+
+Priority col: Priority
+Changes col: Recommended Action
+
+--- #61 ---
+Page Name: AI Candidate Engagement
+URL: https://www.huntlo.ai/capabilities/ai-candidate-engagement
+Changes Required / Action: Verify canonical
+Best Title: AI Candidate Engagement Software | Huntlo
+Best Meta: Keep candidates informed between first interest and interview with AI follow-up calls, answers to role questions and timely updates.
+Current Title: AI Candidate Engagement Software | Huntlo
+Current Meta: AI candidate engagement keeps candidates informed between first interest and interviews with smart follow-ups, role-inquiry… (truncated)
+Current H1: AI Candidate Engagement
+Audit Comments: Description over 160 chars (truncates); Canonical not confirmed – verify; OG title differs from title (slogan); Generic shared OG image (Platform.jpg); No JSON-LD detected; No voice AI mention in title/desc/H1
+Positioning Notes: Canonical not confirmed.
+Schema Rec: WebPage + SoftwareApplication + BreadcrumbList + FAQPage if Q&As on page
+Best OG: Page-specific 1200×630 image, e.g. /og_image/capabilities-ai-candidate-engagement.jpg, with page headline + voice waveform; add og:image:alt and twitter:image
+Other columns:
+  [Section]: capabilities
+  [Current Title Length]: 41
+  [Canonical]: unclear
+  [OG Title]: AI Candidate Engagement That Keeps Hiring Momentum
+  [OG Image]: Platform.jpg
+  [Twitter Card]: summary_large_image
+  [Schema Found]: Not detected
+  [New Title Length]: 41
+  [New Desc Length]: 132
+  [Primary Keyword]: AI candidate engagement
+  [Secondary Keywords]: candidate engagement automation
+  [Best Schema (JSON-LD, ready to paste)]: <script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebPage",
+   "@id": "https://www.huntlo.ai/capabilities/ai-candidate-engagement#webpage",
+   "url": "https://www.huntlo.ai/capabilities/ai-candidate-engagement",
+   "name": "AI Candidate Engagement Software",
+   "description": "Keep candidates informed between first interest and interview with AI follow-up calls, answers to role questions and timely updates.",
+   "isPartOf": {
+    "@id": "https
+  [Data Read]: Live
+
+--- #62 ---
+Page Name: AI Interview Scheduling
+URL: https://www.huntlo.ai/capabilities/ai-interview-scheduling
+Changes Required / Action: Add voice
+Best Title: AI Interview Scheduling Software | Huntlo
+Best Meta: Self-scheduling, panel availability, time zones and AI confirmation calls in one flow, so interviews get booked and attended without back-and-forth.
+Current Title: AI Interview Scheduling Software | Huntlo
+Current Meta: AI interview scheduling coordinates panel availability, candidate time zones and calendar holds into self-scheduling workflows,… (truncated)
+Current H1: AI Interview Scheduling
+Audit Comments: Description over 160 chars (truncates); OG title differs from title (slogan); Generic shared OG image (Platform.jpg); No JSON-LD detected; No voice AI mention in title/desc/H1
+Positioning Notes: 
+Schema Rec: WebPage + SoftwareApplication + BreadcrumbList + FAQPage if Q&As on page
+Best OG: Page-specific 1200×630 image, e.g. /og_image/capabilities-ai-interview-scheduling.jpg, with page headline + voice waveform; add og:image:alt and twitter:image
+Other columns:
+  [Section]: capabilities
+  [Current Title Length]: 41
+  [Canonical]: Self (OK)
+  [OG Title]: AI Interview Scheduling With Candidate Self-Booking
+  [OG Image]: Platform.jpg
+  [Twitter Card]: summary_large_image
+  [Schema Found]: Not detected
+  [New Title Length]: 41
+  [New Desc Length]: 148
+  [Primary Keyword]: AI interview scheduling software
+  [Secondary Keywords]: interview self-scheduling; panel scheduling
+  [Best Schema (JSON-LD, ready to paste)]: <script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebPage",
+   "@id": "https://www.huntlo.ai/capabilities/ai-interview-scheduling#webpage",
+   "url": "https://www.huntlo.ai/capabilities/ai-interview-scheduling",
+   "name": "AI Interview Scheduling Software",
+   "description": "Self-scheduling, panel availability, time zones and AI confirmation calls in one flow, so interviews get booked and attended without back-and-forth.",
+   "isPartOf": {
+ 
+  [Data Read]: Live
+
+--- #63 ---
+Page Name: AI Recruitment Assessments
+URL: https://www.huntlo.ai/capabilities/ai-recruitment-assessments
+Changes Required / Action: OK
+Best Title: AI Recruitment Assessments | Huntlo
+Best Meta: Role-based skill assessments between screening and interviews, scored automatically and attached to each candidate's profile.
+Current Title: AI Recruitment Assessments | Huntlo
+Current Meta: AI recruitment assessments deliver role-based skill evaluations between screening and interviews, with automated scoring… (truncated)
+Current H1: AI Recruitment Assessments
+Audit Comments: Description over 160 chars (truncates); OG title differs from title (slogan); Generic shared OG image (Platform.jpg); No JSON-LD detected; No voice AI mention in title/desc/H1
+Positioning Notes: 
+Schema Rec: WebPage + SoftwareApplication + BreadcrumbList + FAQPage if Q&As on page
+Best OG: Page-specific 1200×630 image, e.g. /og_image/capabilities-ai-recruitment-assessments.jpg, with page headline + voice waveform; add og:image:alt and twitter:image
+Other columns:
+  [Section]: capabilities
+  [Current Title Length]: 35
+  [Canonical]: Self (OK)
+  [OG Title]: AI Recruitment Assessments for Role-Based Skill Signals
+  [OG Image]: Platform.jpg
+  [Twitter Card]: summary_large_image
+  [Schema Found]: Not detected
+  [New Title Length]: 35
+  [New Desc Length]: 125
+  [Primary Keyword]: AI recruitment assessments
+  [Secondary Keywords]: pre-hire assessment; automated skill test
+  [Best Schema (JSON-LD, ready to paste)]: <script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebPage",
+   "@id": "https://www.huntlo.ai/capabilities/ai-recruitment-assessments#webpage",
+   "url": "https://www.huntlo.ai/capabilities/ai-recruitment-assessments",
+   "name": "AI Recruitment Assessments",
+   "description": "Role-based skill assessments between screening and interviews, scored automatically and attached to each candidate's profile.",
+   "isPartOf": {
+    "@id": "https://www.
+  [Data Read]: Live
+
+--- #64 ---
+Page Name: AI Recruitment CRM
+URL: https://www.huntlo.ai/capabilities/ai-recruitment-crm
+Changes Required / Action: OK
+Best Title: AI Recruitment CRM: One Record per Candidate | Huntlo
+Best Meta: Every call, transcript, message and stage in one living candidate record, searchable across requisitions and ready for re-engagement.
+Current Title: AI Recruitment CRM | Huntlo
+Current Meta: Huntlo's AI recruitment CRM centralizes candidate conversations, outreach history, screening transcripts and timelines… (truncated)
+Current H1: AI Recruitment CRM
+Audit Comments: Description over 160 chars (truncates); OG title differs from title (slogan); Generic shared OG image (Platform.jpg); No JSON-LD detected; No voice AI mention in title/desc/H1
+Positioning Notes: 
+Schema Rec: WebPage + SoftwareApplication + BreadcrumbList + FAQPage if Q&As on page
+Best OG: Page-specific 1200×630 image, e.g. /og_image/capabilities-ai-recruitment-crm.jpg, with page headline + voice waveform; add og:image:alt and twitter:image
+Other columns:
+  [Section]: capabilities
+  [Current Title Length]: 27
+  [Canonical]: Self (OK)
+  [OG Title]: AI Recruitment CRM: One Living Record for Every Candidate
+  [OG Image]: Platform.jpg
+  [Twitter Card]: unclear
+  [Schema Found]: Not detected
+  [New Title Length]: 53
+  [New Desc Length]: 133
+  [Primary Keyword]: AI recruitment CRM
+  [Secondary Keywords]: recruiting CRM software; candidate CRM
+  [Competitor / Alternative Keywords]: Gem alternative
+  [Best Schema (JSON-LD, ready to paste)]: <script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebPage",
+   "@id": "https://www.huntlo.ai/capabilities/ai-recruitment-crm#webpage",
+   "url": "https://www.huntlo.ai/capabilities/ai-recruitment-crm",
+   "name": "AI Recruitment CRM: One Record per Candidate",
+   "description": "Every call, transcript, message and stage in one living candidate record, searchable across requisitions and ready for re-engagement.",
+   "isPartOf": {
+    "@id": "ht
+  [Data Read]: Live
+
+--- #65 ---
+Page Name: AI Talent Pool Management
+URL: https://www.huntlo.ai/capabilities/ai-talent-pool-management
+Changes Required / Action: OK
+Best Title: AI Talent Pool Management | Huntlo
+Best Meta: Organise saved candidates into reusable pools by role, skills and status, and refresh availability with AI voice check-ins before you search again.
+Current Title: AI Talent Pool Management | Huntlo
+Current Meta: AI talent pool management organizes saved candidates into reusable pools by role, skills and status, so teams can revisit… (truncated)
+Current H1: AI Talent Pool Management
+Audit Comments: Description over 160 chars (truncates); OG title differs from title (slogan); Generic shared OG image (Platform.jpg); No JSON-LD detected; No voice AI mention in title/desc/H1
+Positioning Notes: 
+Schema Rec: WebPage + SoftwareApplication + BreadcrumbList + FAQPage if Q&As on page
+Best OG: Page-specific 1200×630 image, e.g. /og_image/capabilities-ai-talent-pool-management.jpg, with page headline + voice waveform; add og:image:alt and twitter:image
+Other columns:
+  [Section]: capabilities
+  [Current Title Length]: 34
+  [Canonical]: Self (OK)
+  [OG Title]: AI Talent Pool Management: Start Every Search Warm
+  [OG Image]: Platform.jpg
+  [Twitter Card]: summary_large_image
+  [Schema Found]: Not detected
+  [New Title Length]: 34
+  [New Desc Length]: 147
+  [Primary Keyword]: talent pool management
+  [Secondary Keywords]: talent pool software; candidate pool management
+  [Best Schema (JSON-LD, ready to paste)]: <script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebPage",
+   "@id": "https://www.huntlo.ai/capabilities/ai-talent-pool-management#webpage",
+   "url": "https://www.huntlo.ai/capabilities/ai-talent-pool-management",
+   "name": "AI Talent Pool Management",
+   "description": "Organise saved candidates into reusable pools by role, skills and status, and refresh availability with AI voice check-ins before you search again.",
+   "isPartOf": {
+    "
+  [Data Read]: Live
+
+--- #66 ---
+Page Name: AI Recruitment Analytics
+URL: https://www.huntlo.ai/capabilities/ai-recruitment-analytics
+Changes Required / Action: Add voice metrics
+Best Title: AI Recruitment Analytics & Call Insights | Huntlo
+Best Meta: See outreach volume, call connect rates, screening outcomes, pipeline speed and recruiter productivity in one recruitment analytics view.
+Current Title: AI Recruitment Analytics Software | Huntlo
+Current Meta: AI recruitment analytics gives talent leaders visibility into outreach volume, replies, pipeline progression… (truncated)
+Current H1: AI Recruitment Analytics
+Audit Comments: Description over 160 chars (truncates); OG title differs from title (slogan); Generic shared OG image (Platform.jpg); No JSON-LD detected; No voice AI mention in title/desc/H1
+Positioning Notes: Add voice KPIs (connect rate, completion rate, avg call duration) — these are what voice buyers ask for.
+Schema Rec: WebPage + SoftwareApplication + BreadcrumbList + FAQPage if Q&As on page
+Best OG: Page-specific 1200×630 image, e.g. /og_image/capabilities-ai-recruitment-analytics.jpg, with page headline + voice waveform; add og:image:alt and twitter:image
+Other columns:
+  [Section]: capabilities
+  [Current Title Length]: 42
+  [Canonical]: Self (OK)
+  [OG Title]: AI Recruitment Analytics for Pipeline Visibility
+  [OG Image]: Platform.jpg
+  [Twitter Card]: summary_large_image
+  [Schema Found]: Not detected
+  [New Title Length]: 49
+  [New Desc Length]: 137
+  [Primary Keyword]: AI recruitment analytics
+  [Secondary Keywords]: recruiting analytics software; hiring funnel metrics
+  [Best Schema (JSON-LD, ready to paste)]: <script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebPage",
+   "@id": "https://www.huntlo.ai/capabilities/ai-recruitment-analytics#webpage",
+   "url": "https://www.huntlo.ai/capabilities/ai-recruitment-analytics",
+   "name": "AI Recruitment Analytics & Call Insights",
+   "description": "See outreach volume, call connect rates, screening outcomes, pipeline speed and recruiter productivity in one recruitment analytics view.",
+   "isPartOf": {
+  
+  [Data Read]: Live
+
+--- #67 ---
+Page Name: Recruitment Workflow Automation
+URL: https://www.huntlo.ai/capabilities/recruitment-workflow-automation
+Changes Required / Action: Canonical decision
+Best Title: Recruitment Workflow Automation | Huntlo
+Best Meta: Connect sourcing, voice screening, outreach and scheduling with engagement-based triggers so candidates move through the pipeline automatically.
+Current Title: Recruitment Workflow Automation | Huntlo
+Current Meta: Recruitment workflow automation connects sourcing, outreach, screening and scheduling with engagement-based triggers,… (truncated)
+Current H1: Recruitment Workflow Automation
+Audit Comments: Description over 160 chars (truncates); OG title differs from title (slogan); Generic shared OG image (Platform.jpg); No JSON-LD detected; No voice AI mention in title/desc/H1
+Positioning Notes: Near-duplicate of /recruiting-workflow-automation.
+Schema Rec: WebPage + SoftwareApplication + BreadcrumbList + FAQPage if Q&As on page
+Best OG: Page-specific 1200×630 image, e.g. /og_image/capabilities-recruitment-workflow-automation.jpg, with page headline + voice waveform; add og:image:alt and twitter:image
+Other columns:
+  [Section]: capabilities
+  [Current Title Length]: 40
+  [Canonical]: Self (OK)
+  [OG Title]: Recruitment Workflow Automation Across the Hiring Pipeline
+  [OG Image]: Platform.jpg
+  [Twitter Card]: summary_large_image
+  [Schema Found]: Not detected
+  [New Title Length]: 40
+  [New Desc Length]: 144
+  [Primary Keyword]: recruitment workflow automation
+  [Secondary Keywords]: recruitment automation; hiring automation
+  [Best Schema (JSON-LD, ready to paste)]: <script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebPage",
+   "@id": "https://www.huntlo.ai/capabilities/recruitment-workflow-automation#webpage",
+   "url": "https://www.huntlo.ai/capabilities/recruitment-workflow-automation",
+   "name": "Recruitment Workflow Automation",
+   "description": "Connect sourcing, voice screening, outreach and scheduling with engagement-based triggers so candidates move through the pipeline automatically.",
+   "isP
+  [Data Read]: Live
+
+--- #68 ---
+Page Name: What is AI Hiring Intelligence
+URL: https://www.huntlo.ai/learn/what-is-ai-hiring-intelligence
+Changes Required / Action: Add author
+Best Title: What Is AI Hiring Intelligence? Definition | Huntlo
+Best Meta: AI hiring intelligence combines candidate, call and pipeline data so recruiters make better decisions. Definition, examples and how it works.
+Current Title: What Is AI Hiring Intelligence? Definition & Examples | Huntlo
+Current Meta: Learn what AI hiring intelligence is, how it combines candidate, conversation and pipeline data, and how recruiters use it to make better decisions.
+Current H1: What Is AI Hiring Intelligence?
+Audit Comments: Title ~62 chars (truncates >60); OG title differs from title (slogan); Generic shared OG image (Resources.jpg); No JSON-LD detected
+Positioning Notes: No named author. Add Person author + reviewer for E-E-A-T.
+Schema Rec: Article (named author, dates) + DefinedTerm + BreadcrumbList + FAQPage if Q&As on page
+Best OG: Page-specific 1200×630 image, e.g. /og_image/learn-what-is-ai-hiring-intelligence.jpg, with page headline + voice waveform; add og:image:alt and twitter:image
+Other columns:
+  [Section]: learn
+  [Current Title Length]: 62
+  [Canonical]: Self (OK)
+  [OG Title]: What Is AI Hiring Intelligence?
+  [OG Image]: Resources.jpg
+  [Twitter Card]: summary_large_image
+  [Schema Found]: Not detected
+  [New Title Length]: 51
+  [New Desc Length]: 141
+  [Primary Keyword]: AI hiring intelligence
+  [Secondary Keywords]: hiring intelligence definition
+  [Best Schema (JSON-LD, ready to paste)]: <script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebPage",
+   "@id": "https://www.huntlo.ai/learn/what-is-ai-hiring-intelligence#webpage",
+   "url": "https://www.huntlo.ai/learn/what-is-ai-hiring-intelligence",
+   "name": "What Is AI Hiring Intelligence? Definition",
+   "description": "AI hiring intelligence combines candidate, call and pipeline data so recruiters make better decisions. Definition, examples and how it works.",
+   "isPartOf": 
+  [Data Read]: Live
+
+--- #69 ---
+Page Name: What is Candidate Intelligence
+URL: https://www.huntlo.ai/learn/what-is-candidate-intelligence
+Changes Required / Action: Add author
+Best Title: What Is Candidate Intelligence in Recruitment? | Huntlo
+Best Meta: Candidate intelligence is an evidence-based view of a candidate's skills, interest, availability and history with your team. How it works.
+Current Title: What Is Candidate Intelligence in Recruitment? | Huntlo
+Current Meta: Candidate intelligence is an evidence-based view of a candidate's skills, experience, interest and history with your team.… (truncated)
+Current H1: What Is Candidate Intelligence?
+Audit Comments: Description over 160 chars (truncates); OG title differs from title (slogan); Generic shared OG image (Resources.jpg); No JSON-LD detected
+Positioning Notes: 
+Schema Rec: Article (named author, dates) + DefinedTerm + BreadcrumbList + FAQPage if Q&As on page
+Best OG: Page-specific 1200×630 image, e.g. /og_image/learn-what-is-candidate-intelligence.jpg, with page headline + voice waveform; add og:image:alt and twitter:image
+Other columns:
+  [Section]: learn
+  [Current Title Length]: 55
+  [Canonical]: Self (OK)
+  [OG Title]: What Is Candidate Intelligence?
+  [OG Image]: Resources.jpg
+  [Twitter Card]: summary_large_image
+  [Schema Found]: Not detected
+  [New Title Length]: 55
+  [New Desc Length]: 138
+  [Primary Keyword]: candidate intelligence
+  [Secondary Keywords]: candidate intelligence definition
+  [Best Schema (JSON-LD, ready to paste)]: <script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebPage",
+   "@id": "https://www.huntlo.ai/learn/what-is-candidate-intelligence#webpage",
+   "url": "https://www.huntlo.ai/learn/what-is-candidate-intelligence",
+   "name": "What Is Candidate Intelligence in Recruitment?",
+   "description": "Candidate intelligence is an evidence-based view of a candidate's skills, interest, availability and history with your team. How it works.",
+   "isPartOf":
+  [Data Read]: Live
+
+--- #70 ---
+Page Name: AI Hiring Orchestration
+URL: https://www.huntlo.ai/learn/ai-hiring-orchestration
+Changes Required / Action: Trim title
+Best Title: What Is AI Hiring Orchestration? | Huntlo
+Best Meta: AI hiring orchestration coordinates AI agents, recruiters and systems so candidates move between stages without manual chasing.
+Current Title: What Is AI Hiring Orchestration? Recruiting Workflows Explained | Huntlo
+Current Meta: AI hiring orchestration coordinates AI agents, recruiters and hiring systems so candidates move between stages… (truncated)
+Current H1: What Is AI Hiring Orchestration?
+Audit Comments: Title ~72 chars (truncates >60); Description over 160 chars (truncates); OG title differs from title (slogan); Generic shared OG image (Resources.jpg); No JSON-LD detected
+Positioning Notes: Title ~70 chars.
+Schema Rec: Article (named author, dates) + DefinedTerm + BreadcrumbList + FAQPage if Q&As on page
+Best OG: Page-specific 1200×630 image, e.g. /og_image/learn-ai-hiring-orchestration.jpg, with page headline + voice waveform; add og:image:alt and twitter:image
+Other columns:
+  [Section]: learn
+  [Current Title Length]: 72
+  [Canonical]: Self (OK)
+  [OG Title]: What Is AI Hiring Orchestration?
+  [OG Image]: Resources.jpg
+  [Twitter Card]: summary_large_image
+  [Schema Found]: Not detected
+  [New Title Length]: 41
+  [New Desc Length]: 127
+  [Primary Keyword]: AI hiring orchestration
+  [Secondary Keywords]: recruiting orchestration explained
+  [Best Schema (JSON-LD, ready to paste)]: <script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebPage",
+   "@id": "https://www.huntlo.ai/learn/ai-hiring-orchestration#webpage",
+   "url": "https://www.huntlo.ai/learn/ai-hiring-orchestration",
+   "name": "What Is AI Hiring Orchestration?",
+   "description": "AI hiring orchestration coordinates AI agents, recruiters and systems so candidates move between stages without manual chasing.",
+   "isPartOf": {
+    "@id": "https://www.huntlo.ai/#w
+  [Data Read]: Live
+
+--- #71 ---
+Page Name: Tools
+URL: https://www.huntlo.ai/tools
+Changes Required / Action: Add brand
+Best Title: Free Recruitment Calculators | Huntlo
+Best Meta: Free recruitment calculators for cost per hire and automation ROI, with every formula and assumption shown so you can check the maths.
+Current Title: Recruitment Tools & Calculators
+Current Meta: Free recruitment calculators for cost per hire and recruitment automation ROI. Every formula and assumption is shown,… (truncated)
+Current H1: Recruitment Tools & Calculators
+Audit Comments: No brand in title; Description over 160 chars (truncates); OG title differs from title (slogan); Generic shared OG image (Resources.jpg); No JSON-LD detected; No voice AI mention in title/desc/H1
+Positioning Notes: Add a 'voice AI screening cost calculator' (cost per screened candidate: AI call vs recruiter call).
+Schema Rec: CollectionPage + ItemList + BreadcrumbList
+Best OG: Page-specific 1200×630 image, e.g. /og_image/tools.jpg, with page headline + voice waveform; add og:image:alt and twitter:image
+Other columns:
+  [Section]: Top-level
+  [Current Title Length]: 31
+  [Canonical]: Self (OK)
+  [OG Title]: Recruitment Tools & Calculators
+  [OG Image]: Resources.jpg
+  [Twitter Card]: summary_large_image
+  [Schema Found]: Not detected
+  [New Title Length]: 37
+  [New Desc Length]: 134
+  [Primary Keyword]: recruitment calculators
+  [Secondary Keywords]: free HR calculators
+  [Best Schema (JSON-LD, ready to paste)]: <script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "CollectionPage",
+   "@id": "https://www.huntlo.ai/tools#webpage",
+   "url": "https://www.huntlo.ai/tools",
+   "name": "Free Recruitment Calculators",
+   "description": "Free recruitment calculators for cost per hire and automation ROI, with every formula and assumption shown so you can check the maths.",
+   "isPartOf": {
+    "@id": "https://www.huntlo.ai/#website"
+   },
+   "publisher": {
+    "@
+  [Data Read]: Live
+
+--- #72 ---
+Page Name: Cost Per Hire Calculator
+URL: https://www.huntlo.ai/tools/cost-per-hire-calculator
+Changes Required / Action: Verify canonical
+Best Title: Cost Per Hire Calculator: Free Formula | Huntlo
+Best Meta: Calculate cost per hire from internal and external recruiting costs using the ANSI/SHRM formula, with a full breakdown you can share.
+Current Title: Cost Per Hire Calculator: Free Formula & Breakdown | Huntlo
+Current Meta: Calculate cost per hire from external and internal recruiting costs using the ANSI/SHRM formula.… (truncated)
+Current H1: Cost Per Hire Calculator
+Audit Comments: Description over 160 chars (truncates); Canonical not confirmed – verify; OG title differs from title (slogan); Generic shared OG image (Resources.jpg); No JSON-LD detected
+Positioning Notes: Canonical not confirmed. WebApplication schema.
+Schema Rec: WebApplication + BreadcrumbList + FAQPage (formula Q&As)
+Best OG: Page-specific 1200×630 image, e.g. /og_image/tools-cost-per-hire-calculator.jpg, with page headline + voice waveform; add og:image:alt and twitter:image
+Other columns:
+  [Section]: tools
+  [Current Title Length]: 59
+  [Canonical]: unclear
+  [OG Title]: Cost Per Hire Calculator
+  [OG Image]: Resources.jpg
+  [Twitter Card]: summary_large_image
+  [Schema Found]: Not detected
+  [New Title Length]: 47
+  [New Desc Length]: 133
+  [Primary Keyword]: cost per hire calculator
+  [Secondary Keywords]: cost per hire formula; recruiting cost calculator
+  [Best Schema (JSON-LD, ready to paste)]: <script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebPage",
+   "@id": "https://www.huntlo.ai/tools/cost-per-hire-calculator#webpage",
+   "url": "https://www.huntlo.ai/tools/cost-per-hire-calculator",
+   "name": "Cost Per Hire Calculator: Free Formula",
+   "description": "Calculate cost per hire from internal and external recruiting costs using the ANSI/SHRM formula, with a full breakdown you can share.",
+   "isPartOf": {
+    "@id": "https://ww
+  [Data Read]: Live
+
+--- #73 ---
+Page Name: Recruitment Automation ROI Calculator
+URL: https://www.huntlo.ai/tools/recruitment-automation-roi-calculator
+Changes Required / Action: OK
+Best Title: Recruitment Automation ROI Calculator | Huntlo
+Best Meta: Estimate hours saved, recruiter time value, ROI and payback from recruitment automation and AI screening calls using your own numbers.
+Current Title: Recruitment Automation ROI Calculator: Time & Cost Savings | Huntlo
+Current Meta: Estimate hours saved, value of recruiter time, ROI and payback from recruitment automation using your own team data.… (truncated)
+Current H1: Recruitment Automation ROI Calculator
+Audit Comments: Title ~67 chars (truncates >60); Description over 160 chars (truncates); OG title differs from title (slogan); Generic shared OG image (Resources.jpg); No JSON-LD detected
+Positioning Notes: 
+Schema Rec: WebApplication + BreadcrumbList + FAQPage (formula Q&As)
+Best OG: Page-specific 1200×630 image, e.g. /og_image/tools-recruitment-automation-roi-calculator.jpg, with page headline + voice waveform; add og:image:alt and twitter:image
+Other columns:
+  [Section]: tools
+  [Current Title Length]: 67
+  [Canonical]: Self (OK)
+  [OG Title]: Recruitment Automation ROI Calculator
+  [OG Image]: Resources.jpg
+  [Twitter Card]: summary_large_image
+  [Schema Found]: Not detected
+  [New Title Length]: 46
+  [New Desc Length]: 134
+  [Primary Keyword]: recruitment automation ROI
+  [Secondary Keywords]: AI recruiting ROI calculator
+  [Best Schema (JSON-LD, ready to paste)]: <script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebPage",
+   "@id": "https://www.huntlo.ai/tools/recruitment-automation-roi-calculator#webpage",
+   "url": "https://www.huntlo.ai/tools/recruitment-automation-roi-calculator",
+   "name": "Recruitment Automation ROI Calculator",
+   "description": "Estimate hours saved, recruiter time value, ROI and payback from recruitment automation and AI screening calls using your own numbers.",
+   "isPartOf"
+  [Data Read]: Live
+
+--- #74 ---
+Page Name: RPO
+URL: https://www.huntlo.ai/solutions/rpo
+Changes Required / Action: Add voice
+Best Title: AI Platform for RPO Providers | Huntlo
+Best Meta: Run sourcing, AI voice screening, outreach and scheduling for every RPO client program from one workspace, with per-client reporting.
+Current Title: AI Platform for RPO Companies | Huntlo
+Current Meta: Run sourcing, outreach, screening and scheduling for every client program from one workspace.… (truncated)
+Current H1: AI Recruiting Platform for RPO Delivery Teams
+Audit Comments: Description over 160 chars (truncates); Generic shared OG image (Solutions.jpg); No JSON-LD detected; No voice AI mention in title/desc/H1
+Positioning Notes: 
+Schema Rec: WebPage + Service + BreadcrumbList + FAQPage if Q&As on page
+Best OG: Page-specific 1200×630 image, e.g. /og_image/solutions-rpo.jpg, with page headline + voice waveform; add og:image:alt and twitter:image
+Other columns:
+  [Section]: solutions
+  [Current Title Length]: 38
+  [Canonical]: Self (OK)
+  [OG Title]: same as title
+  [OG Image]: Solutions.jpg
+  [Twitter Card]: summary_large_image
+  [Schema Found]: Not detected
+  [New Title Length]: 38
+  [New Desc Length]: 133
+  [Primary Keyword]: RPO software
+  [Secondary Keywords]: RPO recruitment technology
+  [Competitor / Alternative Keywords]: Bolna for RPO alternative
+  [Best Schema (JSON-LD, ready to paste)]: <script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebPage",
+   "@id": "https://www.huntlo.ai/solutions/rpo#webpage",
+   "url": "https://www.huntlo.ai/solutions/rpo",
+   "name": "AI Platform for RPO Providers",
+   "description": "Run sourcing, AI voice screening, outreach and scheduling for every RPO client program from one workspace, with per-client reporting.",
+   "isPartOf": {
+    "@id": "https://www.huntlo.ai/#website"
+   },
+   "publisher":
+  [Data Read]: Live
+
+--- #75 ---
+Page Name: Executive Search
+URL: https://www.huntlo.ai/solutions/executive-search
+Changes Required / Action: OK
+Best Title: AI Platform for Executive Search Firms | Huntlo
+Best Meta: Map senior talent, prioritise candidates and coordinate outreach for every search, with research and follow-ups automated.
+Current Title: AI Platform for Executive Search Firms | Huntlo
+Current Meta: Map senior talent, prioritize candidates and coordinate outreach for every search.… (truncated)
+Current H1: AI Platform for Executive Search Firms
+Audit Comments: Description over 160 chars (truncates); Generic shared OG image (Solutions.jpg); No JSON-LD detected; No voice AI mention in title/desc/H1
+Positioning Notes: 
+Schema Rec: WebPage + Service + BreadcrumbList + FAQPage if Q&As on page
+Best OG: Page-specific 1200×630 image, e.g. /og_image/solutions-executive-search.jpg, with page headline + voice waveform; add og:image:alt and twitter:image
+Other columns:
+  [Section]: solutions
+  [Current Title Length]: 47
+  [Canonical]: Self (OK)
+  [OG Title]: same as title
+  [OG Image]: Solutions.jpg
+  [Twitter Card]: summary_large_image
+  [Schema Found]: Not detected
+  [New Title Length]: 47
+  [New Desc Length]: 122
+  [Primary Keyword]: executive search software
+  [Secondary Keywords]: executive recruiter tools
+  [Best Schema (JSON-LD, ready to paste)]: <script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebPage",
+   "@id": "https://www.huntlo.ai/solutions/executive-search#webpage",
+   "url": "https://www.huntlo.ai/solutions/executive-search",
+   "name": "AI Platform for Executive Search Firms",
+   "description": "Map senior talent, prioritise candidates and coordinate outreach for every search, with research and follow-ups automated.",
+   "isPartOf": {
+    "@id": "https://www.huntlo.ai/#websit
+  [Data Read]: Live
+
+--- #76 ---
+Page Name: IT Staffing
+URL: https://www.huntlo.ai/solutions/it-staffing
+Changes Required / Action: OK
+Best Title: AI Platform for IT Staffing Agencies | Huntlo
+Best Meta: Source developers by skill depth, check availability and rates with AI voice calls, and submit reviewed shortlists to clients faster.
+Current Title: AI Platform for IT Staffing Agencies | Huntlo
+Current Meta: Source developers and engineers by skill depth, screen availability and rates by voice, and submit reviewed shortlists.…
+Current H1: AI Recruiting Platform for IT Staffing Agencies
+Audit Comments: Generic shared OG image (Solutions.jpg); No JSON-LD detected
+Positioning Notes: 
+Schema Rec: WebPage + Service + BreadcrumbList + FAQPage if Q&As on page
+Best OG: Page-specific 1200×630 image, e.g. /og_image/solutions-it-staffing.jpg, with page headline + voice waveform; add og:image:alt and twitter:image
+Other columns:
+  [Section]: solutions
+  [Current Title Length]: 45
+  [Canonical]: Self (OK)
+  [OG Title]: same as title
+  [OG Image]: Solutions.jpg
+  [Twitter Card]: summary_large_image
+  [Schema Found]: Not detected
+  [New Title Length]: 45
+  [New Desc Length]: 133
+  [Primary Keyword]: IT staffing software
+  [Secondary Keywords]: IT recruitment automation; tech staffing tools
+  [Best Schema (JSON-LD, ready to paste)]: <script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebPage",
+   "@id": "https://www.huntlo.ai/solutions/it-staffing#webpage",
+   "url": "https://www.huntlo.ai/solutions/it-staffing",
+   "name": "AI Platform for IT Staffing Agencies",
+   "description": "Source developers by skill depth, check availability and rates with AI voice calls, and submit reviewed shortlists to clients faster.",
+   "isPartOf": {
+    "@id": "https://www.huntlo.ai/#website
+  [Data Read]: Live
+
+--- #77 ---
+Page Name: Healthcare Recruitment
+URL: https://www.huntlo.ai/solutions/healthcare-recruitment
+Changes Required / Action: OK
+Best Title: AI Healthcare Recruitment Software | Huntlo
+Best Meta: Reach nurses, allied health and support staff with AI voice screens, WhatsApp and email outreach and self-scheduling for interviews.
+Current Title: AI Healthcare Recruitment Software | Huntlo
+Current Meta: Reach nurses, allied health and support staff with Email and WhatsApp outreach, voice screens and self-scheduling.… (truncated)
+Current H1: AI Recruitment Software for Healthcare Hiring
+Audit Comments: Description over 160 chars (truncates); Generic shared OG image (Solutions.jpg); No JSON-LD detected
+Positioning Notes: 
+Schema Rec: WebPage + Service + BreadcrumbList + FAQPage if Q&As on page
+Best OG: Page-specific 1200×630 image, e.g. /og_image/solutions-healthcare-recruitment.jpg, with page headline + voice waveform; add og:image:alt and twitter:image
+Other columns:
+  [Section]: solutions
+  [Current Title Length]: 43
+  [Canonical]: Self (OK)
+  [OG Title]: same as title
+  [OG Image]: Solutions.jpg
+  [Twitter Card]: summary_large_image
+  [Schema Found]: Not detected
+  [New Title Length]: 43
+  [New Desc Length]: 132
+  [Primary Keyword]: healthcare recruitment software
+  [Secondary Keywords]: nurse recruitment; hospital staff hiring
+  [Best Schema (JSON-LD, ready to paste)]: <script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebPage",
+   "@id": "https://www.huntlo.ai/solutions/healthcare-recruitment#webpage",
+   "url": "https://www.huntlo.ai/solutions/healthcare-recruitment",
+   "name": "AI Healthcare Recruitment Software",
+   "description": "Reach nurses, allied health and support staff with AI voice screens, WhatsApp and email outreach and self-scheduling for interviews.",
+   "isPartOf": {
+    "@id": "https://www
+  [Data Read]: Live
+
+--- #78 ---
+Page Name: Manufacturing Recruitment
+URL: https://www.huntlo.ai/solutions/manufacturing-recruitment
+Changes Required / Action: OK
+Best Title: AI Manufacturing Recruitment Software | Huntlo
+Best Meta: Hire plant, production and engineering talent across sites with AI voice and WhatsApp screening for shift, location and skills.
+Current Title: AI Manufacturing Recruitment Software | Huntlo
+Current Meta: Hire plant, production and engineering talent across sites. Huntlo runs WhatsApp outreach, shift and location screens… (truncated)
+Current H1: AI Recruitment Software for Manufacturing Hiring
+Audit Comments: Description over 160 chars (truncates); Generic shared OG image (Solutions.jpg); No JSON-LD detected; No voice AI mention in title/desc/H1
+Positioning Notes: 
+Schema Rec: WebPage + Service + BreadcrumbList + FAQPage if Q&As on page
+Best OG: Page-specific 1200×630 image, e.g. /og_image/solutions-manufacturing-recruitment.jpg, with page headline + voice waveform; add og:image:alt and twitter:image
+Other columns:
+  [Section]: solutions
+  [Current Title Length]: 46
+  [Canonical]: Self (OK)
+  [OG Title]: same as title
+  [OG Image]: Solutions.jpg
+  [Twitter Card]: summary_large_image
+  [Schema Found]: Not detected
+  [New Title Length]: 46
+  [New Desc Length]: 127
+  [Primary Keyword]: manufacturing recruitment software
+  [Secondary Keywords]: plant hiring software
+  [Best Schema (JSON-LD, ready to paste)]: <script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebPage",
+   "@id": "https://www.huntlo.ai/solutions/manufacturing-recruitment#webpage",
+   "url": "https://www.huntlo.ai/solutions/manufacturing-recruitment",
+   "name": "AI Manufacturing Recruitment Software",
+   "description": "Hire plant, production and engineering talent across sites with AI voice and WhatsApp screening for shift, location and skills.",
+   "isPartOf": {
+    "@id": "https:/
+  [Data Read]: Live
+
+--- #79 ---
+Page Name: BPO Recruitment
+URL: https://www.huntlo.ai/solutions/bpo-recruitment
+Changes Required / Action: Verify canonical
+Best Title: AI BPO Recruitment Software for Volume Hiring | Huntlo
+Best Meta: Screen and schedule large BPO applicant volumes with AI voice calls that check communication, shifts and availability for support roles.
+Current Title: AI BPO Recruitment Software for High-Volume Hiring | Huntlo
+Current Meta: Screen and schedule large applicant volumes for customer support and operations roles.
+Current H1: AI Recruitment Software for High-Volume BPO Hiring
+Audit Comments: Description short (~86 chars); Canonical not confirmed – verify; Generic shared OG image (Solutions.jpg); No JSON-LD detected; No voice AI mention in title/desc/H1
+Positioning Notes: Canonical not confirmed. Title ~62 chars.
+Schema Rec: WebPage + Service + BreadcrumbList + FAQPage if Q&As on page
+Best OG: Page-specific 1200×630 image, e.g. /og_image/solutions-bpo-recruitment.jpg, with page headline + voice waveform; add og:image:alt and twitter:image
+Other columns:
+  [Section]: solutions
+  [Current Title Length]: 59
+  [Canonical]: unclear
+  [OG Title]: same as title
+  [OG Image]: Solutions.jpg
+  [Twitter Card]: summary_large_image
+  [Schema Found]: Not detected
+  [New Title Length]: 54
+  [New Desc Length]: 136
+  [Primary Keyword]: BPO recruitment software
+  [Secondary Keywords]: high volume BPO hiring; call centre recruitment software
+  [Competitor / Alternative Keywords]: Hunar.ai alternative
+  [Best Schema (JSON-LD, ready to paste)]: <script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebPage",
+   "@id": "https://www.huntlo.ai/solutions/bpo-recruitment#webpage",
+   "url": "https://www.huntlo.ai/solutions/bpo-recruitment",
+   "name": "AI BPO Recruitment Software for Volume Hiring",
+   "description": "Screen and schedule large BPO applicant volumes with AI voice calls that check communication, shifts and availability for support roles.",
+   "isPartOf": {
+    "@id": "https://ww
+  [Data Read]: Live
+
+--- #80 ---
+Page Name: Campus Recruitment
+URL: https://www.huntlo.ai/solutions/campus-recruitment
+Changes Required / Action: OK
+Best Title: AI Campus Recruitment Software | Huntlo
+Best Meta: Run campus drives at scale: AI voice calls to students, assessments, screening and interview scheduling for graduate hiring.
+Current Title: AI Campus Recruitment Software | Huntlo
+Current Meta: Manage campus drives and graduate hiring at scale. Huntlo runs student outreach, assessments, voice screens and interview… (truncated)
+Current H1: AI Campus Recruitment Software for Graduate Hiring
+Audit Comments: Description over 160 chars (truncates); Generic shared OG image (Solutions.jpg); No JSON-LD detected
+Positioning Notes: 
+Schema Rec: WebPage + Service + BreadcrumbList + FAQPage if Q&As on page
+Best OG: Page-specific 1200×630 image, e.g. /og_image/solutions-campus-recruitment.jpg, with page headline + voice waveform; add og:image:alt and twitter:image
+Other columns:
+  [Section]: solutions
+  [Current Title Length]: 39
+  [Canonical]: Self (OK)
+  [OG Title]: same as title
+  [OG Image]: Solutions.jpg
+  [Twitter Card]: summary_large_image
+  [Schema Found]: Not detected
+  [New Title Length]: 39
+  [New Desc Length]: 124
+  [Primary Keyword]: campus recruitment software
+  [Secondary Keywords]: campus hiring platform; graduate hiring
+  [Best Schema (JSON-LD, ready to paste)]: <script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebPage",
+   "@id": "https://www.huntlo.ai/solutions/campus-recruitment#webpage",
+   "url": "https://www.huntlo.ai/solutions/campus-recruitment",
+   "name": "AI Campus Recruitment Software",
+   "description": "Run campus drives at scale: AI voice calls to students, assessments, screening and interview scheduling for graduate hiring.",
+   "isPartOf": {
+    "@id": "https://www.huntlo.ai/#website"
+  [Data Read]: Live
+
+--- #81 ---
+Page Name: Recruitment Firms
+URL: https://www.huntlo.ai/solutions/recruitment-firms
+Changes Required / Action: Shorten title
+Best Title: AI Hiring Infrastructure for Recruitment Firms | Huntlo
+Best Meta: Automate sourcing, AI voice screening and follow-ups for recruitment firms, so consultants spend time on clients and closes.
+Current Title: Agentic AI Hiring Infrastructure for Recruitment Firms | Huntlo AI
+Current Meta: Huntlo AI is an Agentic AI Hiring Infrastructure for recruitment firms. Automate candidate sourcing, outreach, AI voice… (truncated)
+Current H1: Agentic AI Hiring Infrastructure for Recruitment Firms
+Audit Comments: Title ~66 chars (truncates >60); Description over 160 chars (truncates); Generic shared OG image (Solutions.jpg); No JSON-LD detected
+Positioning Notes: Title ~67 chars; 'Huntlo AI' suffix inconsistent.
+Schema Rec: WebPage + Service + BreadcrumbList + FAQPage if Q&As on page
+Best OG: Page-specific 1200×630 image, e.g. /og_image/solutions-recruitment-firms.jpg, with page headline + voice waveform; add og:image:alt and twitter:image
+Other columns:
+  [Section]: solutions
+  [Current Title Length]: 66
+  [Canonical]: Self (OK)
+  [OG Title]: same as title
+  [OG Image]: Solutions.jpg
+  [Twitter Card]: summary_large_image
+  [Schema Found]: Not detected
+  [New Title Length]: 55
+  [New Desc Length]: 124
+  [Primary Keyword]: recruitment firm software
+  [Secondary Keywords]: recruitment consultancy tools
+  [Best Schema (JSON-LD, ready to paste)]: <script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebPage",
+   "@id": "https://www.huntlo.ai/solutions/recruitment-firms#webpage",
+   "url": "https://www.huntlo.ai/solutions/recruitment-firms",
+   "name": "AI Hiring Infrastructure for Recruitment Firms",
+   "description": "Automate sourcing, AI voice screening and follow-ups for recruitment firms, so consultants spend time on clients and closes.",
+   "isPartOf": {
+    "@id": "https://www.huntl
+  [Data Read]: Live
+
+--- #82 ---
+Page Name: Startups
+URL: https://www.huntlo.ai/solutions/startups
+Changes Required / Action: Trim description
+Best Title: AI Hiring for Startups Without a Recruiting Team | Huntlo
+Best Meta: Hire fast without a recruiting team: Huntlo sources, screens by AI voice call and schedules interviews so founders only meet the best candidates.
+Current Title: Agentic AI Hiring Infrastructure for Startups | Huntlo AI
+Current Meta: Huntlo AI is an Agentic AI Hiring Infrastructure for startups. Automate candidate sourcing, outreach, AI voice screening, AI video interviews, and founder-led hiring workflows so lean teams can hire f
+Current H1: Agentic AI Hiring Infrastructure for Startups
+Audit Comments: Description over 160 chars (truncates); Generic shared OG image (Solutions.jpg); No JSON-LD detected
+Positioning Notes: Description ~230 chars, title ~60. Mentions 'AI video interviews' — verify that is still offered.
+Schema Rec: WebPage + Service + BreadcrumbList + FAQPage if Q&As on page
+Best OG: Page-specific 1200×630 image, e.g. /og_image/solutions-startups.jpg, with page headline + voice waveform; add og:image:alt and twitter:image
+Other columns:
+  [Section]: solutions
+  [Current Title Length]: 57
+  [Canonical]: Self (OK)
+  [OG Title]: same as title
+  [OG Image]: Solutions.jpg
+  [Twitter Card]: summary_large_image
+  [Schema Found]: Not detected
+  [New Title Length]: 57
+  [New Desc Length]: 145
+  [Primary Keyword]: startup hiring
+  [Secondary Keywords]: hiring for startups; founder-led hiring
+  [Best Schema (JSON-LD, ready to paste)]: <script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebPage",
+   "@id": "https://www.huntlo.ai/solutions/startups#webpage",
+   "url": "https://www.huntlo.ai/solutions/startups",
+   "name": "AI Hiring for Startups Without a Recruiting Team",
+   "description": "Hire fast without a recruiting team: Huntlo sources, screens by AI voice call and schedules interviews so founders only meet the best candidates.",
+   "isPartOf": {
+    "@id": "https://www.
+  [Data Read]: Live
+

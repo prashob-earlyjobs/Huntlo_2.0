@@ -29,10 +29,10 @@ export default function AiVoiceCandidateAvailabilityScreeningRoutePage() {
             description: AI_VOICE_CANDIDATE_AVAILABILITY_SCREENING_SEO.description,
             serviceType: "AI voice candidate availability screening",
             areaServed: "India",
-            availableLanguage: ["en", "hi"],
+            availableLanguage: ["en", "hi", "regional languages"],
             breadcrumbs: [
               { name: "Home", item: absoluteUrl("/") },
-              { name: "India", item: absoluteUrl("/in") },
+              { name: "India", item: absoluteUrl("/in/ai-recruiting-agent") },
               { name: schemaName, item: pageUrl },
             ],
           }),

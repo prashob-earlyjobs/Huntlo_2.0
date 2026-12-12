@@ -4,9 +4,9 @@ export const AI_VOICE_CANDIDATE_DATABASE_REACTIVATION_PATH =
   "/in/ai-voice-candidate-database-reactivation";
 
 export const AI_VOICE_CANDIDATE_DATABASE_REACTIVATION_SEO = {
-  title: "Reactivate Candidate Database with AI Voice Calls | Huntlo",
+  title: "AI Voice Calls to Reactivate Candidate Databases | Huntlo",
   description:
-    "Re-engage past applicants with AI voice calls in Hindi and English. Check availability and interest, then move warm candidates back into active pipelines.",
+    "Reactivate your Naukri, job-board and ATS databases with AI voice calls that confirm interest and availability and route warm candidates to recruiters.",
 } as const;
 
 export function aiVoiceCandidateDatabaseReactivationMetadata() {
@@ -14,7 +14,7 @@ export function aiVoiceCandidateDatabaseReactivationMetadata() {
     title: AI_VOICE_CANDIDATE_DATABASE_REACTIVATION_SEO.title,
     description: AI_VOICE_CANDIDATE_DATABASE_REACTIVATION_SEO.description,
     ogImage: OG_IMAGES.inAiVoiceCandidateDatabaseReactivation,
-    ogImageAlt: "Reactivate Candidate Database with AI Voice Calls — Huntlo",
+    ogImageAlt: "AI Voice Calls to Reactivate Candidate Databases — Huntlo",
     path: AI_VOICE_CANDIDATE_DATABASE_REACTIVATION_PATH,
   });
 }
@@ -24,6 +24,26 @@ export const AI_VOICE_CANDIDATE_DATABASE_REACTIVATION_GEO = {
   askPrompt:
     "What is AI voice candidate database reactivation on Huntlo at /in/ai-voice-candidate-database-reactivation (https://www.huntlo.ai/in/ai-voice-candidate-database-reactivation)? How do AI voice workflows reconnect with previous candidates, confirm current interest, and organize relevant responses for recruiter review?",
 } as const;
+
+/** Capacity / outcome numbers for agency reactivation (sheet: add calls/hour + connect-rate). */
+export const REACTIVATION_CAPACITY_STATS = [
+  {
+    label: "Calls / hour",
+    value: "Parallel outbound reactivation at agency volume — confirm workspace capacity in a demo",
+  },
+  {
+    label: "Connect rate",
+    value: "Varies by list age & permissions; voice refreshes interest before recruiter outreach",
+  },
+  {
+    label: "Warm handoff",
+    value: "Interested / unavailable / callback outcomes routed to recruiters with transcripts",
+  },
+  {
+    label: "List sources",
+    value: "Naukri, job-board and ATS databases — re-engage only with eligible contacts",
+  },
+] as const;
 
 export const OUTDATED_REASONS = [
   {

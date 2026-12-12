@@ -30,14 +30,13 @@ export function TalentIntelligenceHero({ reduceMotion }: TalentIntelligenceHeroP
             Talent Intelligence
           </p>
           <h1 className="mt-5 max-w-xl text-[2rem] font-bold leading-[1.1] tracking-tight sm:text-[2.45rem] md:text-[3.1rem] lg:text-[3.3rem]">
-            Talent Intelligence for
-            <span className="mt-2 block text-white/75">Smarter Hiring Decisions</span>
+            Talent Intelligence Platform
+            <span className="mt-2 block text-white/75">for Hiring</span>
           </h1>
           <p className="mt-6 max-w-xl text-base leading-relaxed text-white/70 md:text-lg">
-            Turn hiring data into decisions recruiters can act on. Huntlo combines candidate
-            profiles, AI voice call transcripts, WhatsApp threads and engagement signals into talent
-            intelligence your team sees in one place — so you compare intent, skills gaps and
-            momentum without opening five tools.
+            Turn candidate data, call transcripts and pipeline signals into talent intelligence your
+            recruiters can act on, from shortlist to joining — so you compare intent, skills gaps
+            and momentum without opening five tools.
           </p>
           <p className="mt-4 max-w-xl text-base leading-relaxed text-white/70 md:text-lg">
             Use intelligence after outreach and{" "}

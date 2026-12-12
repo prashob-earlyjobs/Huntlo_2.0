@@ -37,7 +37,14 @@ export function AiRecruitmentAutomationRpoHero({
             program with AI voice agents and per-client workflows.
           </p>
           <p className="mt-4 max-w-xl text-base leading-relaxed text-[#434654] md:text-lg">
-            AI voice agents run on{" "}
+            Pair this page with our{" "}
+            <Link
+              href="/solutions/rpo"
+              className="font-semibold text-[#0050cb] underline-offset-2 hover:underline"
+            >
+              RPO solutions
+            </Link>{" "}
+            overview. AI voice agents run on{" "}
             <Link
               href="/ai-voice-recruiter"
               className="font-semibold text-[#0050cb] underline-offset-2 hover:underline"

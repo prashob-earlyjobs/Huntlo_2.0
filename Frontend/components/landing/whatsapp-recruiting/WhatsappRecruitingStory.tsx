@@ -77,7 +77,7 @@ export function WhatsappRecruitingStory({ reduceMotion }: WhatsappRecruitingStor
               Introducing
             </p>
             <h2 className="mt-4 text-[1.75rem] font-bold leading-tight tracking-tight md:text-[2.5rem]">
-              Introducing Real Time Hiring Intelligence™
+              WhatsApp recruiting with AI voice follow-ups
             </h2>
             <p className="mt-5 text-base leading-relaxed text-white/65 md:text-lg">
               Continuously understanding intent, readiness, priorities, experiences, momentum, and

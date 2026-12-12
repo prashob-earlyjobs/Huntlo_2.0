@@ -11,9 +11,9 @@ export const AI_REHIRING_AGENT_PATH = "/agents/ai-rehiring-agent";
 export const AI_REHIRING_AGENT_CAPABILITY_STATUS: CapabilityStatus = "planned";
 
 export const AI_REHIRING_AGENT_SEO = {
-  title: "AI Rehiring Agent | AI Voice Workflows | Huntlo",
+  title: "AI Rehiring Agent for Former Employees | Huntlo",
   description:
-    "Explore alumni talent re-engagement with Huntlo AI voice workflows. See practical use cases, human-reviewed outcomes and a clear path from conversation to action.",
+    "AI voice rehiring agent that contacts former employees, confirms interest and availability, and routes warm alumni to recruiters.",
 } as const;
 
 export function aiRehiringAgentMetadata(): Metadata {
@@ -22,7 +22,8 @@ export function aiRehiringAgentMetadata(): Metadata {
     description: AI_REHIRING_AGENT_SEO.description,
     ogTitle: AI_REHIRING_AGENT_SEO.title,
     ogDescription: AI_REHIRING_AGENT_SEO.description,
-    ogImage: OG_IMAGES.platform,
+    ogImage: OG_IMAGES.agentsAiRehiringAgent,
+    ogImageAlt: "AI Rehiring Agent for Former Employees — Huntlo",
     path: AI_REHIRING_AGENT_PATH,
   });
 
@@ -51,7 +52,7 @@ export const AI_REHIRING_AGENT: ScreeningWorkflowConfig = {
     { name: "AI Rehiring Agent", href: AI_REHIRING_AGENT_PATH },
   ],
   hero: {
-    h1: "AI Rehiring Agent That Moves Work Forward",
+    h1: "AI Rehiring Agent for Former Employees",
     answerFirst:
       "An employer has vacancies and previously known workers. Huntlo helps teams organise relevant voice conversations, capture structured answers and direct the result to the right person. Move beyond repeated calls toward clear, reviewable actions.",
     primaryCta: { label: "Explore the Workflow", href: "#workflow" },

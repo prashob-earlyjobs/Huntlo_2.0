@@ -81,7 +81,7 @@ export function InfrastructureConstellation({ reduceMotion }: InfrastructureCons
             <motion.div
               key={step}
               className={`w-full rounded-2xl border px-3.5 py-2 text-center ${
-                step === "Hiring Intelligence"
+                step === "Voice agents"
                   ? "border-[#0050cb]/55 bg-[#0050cb]/25 shadow-[0_0_28px_rgba(0,80,203,0.35)]"
                   : "border-white/10 bg-[#0b1528]/80"
               }`}
@@ -122,7 +122,7 @@ export function InfrastructureConstellation({ reduceMotion }: InfrastructureCons
           transition={{ delay: reduceMotion ? 0 : 0.7, duration: 0.45 }}
         >
           <p className="text-[0.55rem] font-semibold uppercase tracking-[0.2em] text-[#8eb0ff]">
-            AI Hiring Intelligence Infrastructure
+            AI Hiring Infrastructure
           </p>
           <p className="mt-1 text-base font-bold text-white sm:text-lg">{core}</p>
         </motion.div>

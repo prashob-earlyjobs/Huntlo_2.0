@@ -96,6 +96,11 @@ export const AI_VOICE_FIELD_SALES_HIRING_FAQS = [
       "A role-specific conversation can gather candidate location preferences and availability, subject to verified platform capabilities.",
   },
   {
+    question: "What screening questions can AI voice ask for field sales roles?",
+    answer:
+      "Teams can configure screening questions the product supports—for example territory coverage, two-wheeler availability, language preference and joining availability—before scheduling interviews with sales managers.",
+  },
+  {
     question: "Is AI voice suitable for multi-city field sales hiring?",
     answer:
       "It may be useful when each territory has clearly defined requirements and candidate communication is appropriately managed.",

@@ -94,11 +94,6 @@ export const PLATFORM_AI_SOURCING: PlatformModuleConfig = {
         "Find relevant profiles, build shortlists and trigger AI voice or WhatsApp outreach in the same flow, so sourced candidates get a call — not just a save — with recruiters approving every advance.",
     },
     {
-      question: "Does the website include a live voice demo?",
-      answer:
-        "No. The website shows visual workflows and offers a way to request a product demonstration.",
-    },
-    {
       question: "Can this replace a human recruiter or HR team?",
       answer:
         "Huntlo is positioned to support routine workflows and information organisation; consequential decisions and sensitive follow-ups require appropriate human oversight.",

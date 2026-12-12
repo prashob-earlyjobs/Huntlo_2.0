@@ -4,33 +4,19 @@ import { AiVoiceCandidateScreeningPage } from "@/components/landing/ai-voice-can
 import { JsonLd } from "@/components/seo/JsonLd";
 import {
   AI_VOICE_CANDIDATE_SCREENING_FAQS,
-  AI_VOICE_CANDIDATE_SCREENING_SEO,
   aiVoiceCandidateScreeningMetadata,
 } from "@/lib/aiVoiceCandidateScreening";
-import { faqPageJsonLd, schemaDisplayName, voiceProductGraphJsonLd } from "@/lib/jsonLd";
+import { faqPageJsonLd } from "@/lib/jsonLd";
+import { IN_AI_VOICE_CANDIDATE_SCREENING_JSON_LD } from "@/lib/voiceAiAuditJsonLd";
 
 export const metadata: Metadata = aiVoiceCandidateScreeningMetadata();
-
-const schemaName = schemaDisplayName(AI_VOICE_CANDIDATE_SCREENING_SEO.title);
 
 export default function AiVoiceCandidateScreeningRoutePage() {
   return (
     <>
       <JsonLd
         data={[
-          voiceProductGraphJsonLd({
-            pageId: "https://www.huntlo.ai/in/ai-voice-candidate-screening#webpage",
-            url: "https://www.huntlo.ai/in/ai-voice-candidate-screening",
-            name: schemaName,
-            description: AI_VOICE_CANDIDATE_SCREENING_SEO.description,
-            breadcrumbs: [
-              { name: "Home", item: "https://www.huntlo.ai/" },
-              {
-                name: schemaName,
-                item: "https://www.huntlo.ai/in/ai-voice-candidate-screening",
-              },
-            ],
-          }),
+          IN_AI_VOICE_CANDIDATE_SCREENING_JSON_LD as unknown as Record<string, unknown>,
           faqPageJsonLd([...AI_VOICE_CANDIDATE_SCREENING_FAQS]),
         ]}
       />

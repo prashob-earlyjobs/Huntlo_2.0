@@ -4,32 +4,28 @@ import { ScreeningWorkflowPage } from "@/components/landing/agents/screening-wor
 import { JsonLd } from "@/components/seo/JsonLd";
 import {
   BPO_VOICE_SCREENING,
-  BPO_VOICE_SCREENING_CAPABILITY_STATUS,
   BPO_VOICE_SCREENING_SEO,
   bpoVoiceScreeningMetadata,
   bpoVoiceScreeningPageUrl,
 } from "@/lib/agents/bpoVoiceScreening";
-import { isIndexableCapability } from "@/lib/agents/types";
-import { breadcrumbJsonLd, faqPageJsonLd, webPageJsonLd } from "@/lib/jsonLd";
+import { breadcrumbJsonLd, faqPageJsonLd, schemaDisplayName, webPageJsonLd } from "@/lib/jsonLd";
 import { OG_IMAGES } from "@/lib/siteMetadata";
 
 export const metadata: Metadata = bpoVoiceScreeningMetadata();
 
 export default function BpoVoiceScreeningPage() {
   const pageUrl = bpoVoiceScreeningPageUrl();
-  const indexable = isIndexableCapability(BPO_VOICE_SCREENING_CAPABILITY_STATUS);
   const config = BPO_VOICE_SCREENING;
 
   return (
     <>
-      {indexable ? (
-        <JsonLd
+      <JsonLd
           data={[
             webPageJsonLd({
-              name: BPO_VOICE_SCREENING_SEO.title,
+              name: schemaDisplayName(BPO_VOICE_SCREENING_SEO.title),
               description: BPO_VOICE_SCREENING_SEO.description,
               url: pageUrl,
-              primaryImageOfPage: OG_IMAGES.platform,
+              primaryImageOfPage: OG_IMAGES.agentsBpoVoiceScreening,
               aboutName: "BPO Voice Screening",
               mainEntityName: "Huntlo BPO Voice Screening",
             }),
@@ -41,8 +37,7 @@ export default function BpoVoiceScreeningPage() {
             ),
             faqPageJsonLd([...config.faqs]),
           ]}
-        />
-      ) : null}
+      />
       <ScreeningWorkflowPage config={config} />
     </>
   );

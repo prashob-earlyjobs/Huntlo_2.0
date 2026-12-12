@@ -14,7 +14,7 @@ const VOICE_LINKS = [
   {
     href: "/ai-voice-recruiter",
     title: "AI Voice Recruiter",
-    body: "Hindi and English phone screens that sync with your stack.",
+    body: "Hindi, English and regional language phone screens that sync with your stack.",
   },
   {
     href: "/platform/voice-ai",

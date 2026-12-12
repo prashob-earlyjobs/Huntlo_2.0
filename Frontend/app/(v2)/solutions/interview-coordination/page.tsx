@@ -10,7 +10,7 @@ import {
   interviewSchedulingAgentPageUrl,
 } from "@/lib/agents/interviewSchedulingAgent";
 import { isIndexableCapability } from "@/lib/agents/types";
-import { faqPageJsonLd, voiceServiceGraphJsonLd } from "@/lib/jsonLd";
+import { faqPageJsonLd, schemaDisplayName, voiceServiceGraphJsonLd } from "@/lib/jsonLd";
 import { absoluteUrl } from "@/lib/siteMetadata";
 
 export const metadata: Metadata = interviewSchedulingAgentMetadata();
@@ -30,7 +30,7 @@ export default function SolutionsInterviewCoordinationPage() {
             voiceServiceGraphJsonLd({
               pageId: `${pageUrl}#webpage`,
               url: pageUrl,
-              name: INTERVIEW_SCHEDULING_AGENT_SEO.title,
+              name: schemaDisplayName(INTERVIEW_SCHEDULING_AGENT_SEO.title),
               description: INTERVIEW_SCHEDULING_AGENT_SEO.description,
               serviceType: "AI Interview Coordination & Voice Reminders",
               breadcrumbs: config.breadcrumbs.map((item) => ({

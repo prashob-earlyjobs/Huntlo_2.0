@@ -96,7 +96,7 @@ export function FaqsPageContent() {
               Support
             </p>
             <h1 className="mt-3 text-3xl font-bold tracking-tight text-[#141b2b] md:text-5xl">
-              Frequently asked questions.
+              Huntlo FAQs: AI Voice Agents for Hiring
             </h1>
             <p className="mx-auto mt-5 max-w-3xl text-base leading-relaxed text-[#434654] md:text-lg">
               Answers about Huntlo AI voice agents, languages, pricing, ATS integration, transcripts

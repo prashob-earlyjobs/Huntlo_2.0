@@ -25,7 +25,7 @@ export function TalentOperationsStory({ reduceMotion }: TalentOperationsStoryPro
               Hiring operations have become increasingly complex.
             </h2>
             <p className="mt-5 text-base leading-relaxed text-[#434654] md:text-lg">
-              Modern hiring requires intelligence — not operational overhead.
+              HR teams can scale screening, scheduling and follow-up calls without adding headcount.
             </p>
           </div>
 
@@ -73,7 +73,7 @@ export function TalentOperationsStory({ reduceMotion }: TalentOperationsStoryPro
               Introducing
             </p>
             <h2 className="mt-4 text-[1.75rem] font-bold leading-tight tracking-tight md:text-[2.5rem]">
-              Introducing Hiring Operations Intelligence™
+              Talent operations automation for HR teams
             </h2>
             <p className="mt-5 text-base leading-relaxed text-white/65 md:text-lg">
               Everything continuously improving — without organizations continuously managing

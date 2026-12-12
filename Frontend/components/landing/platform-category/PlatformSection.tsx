@@ -52,7 +52,25 @@ function Hero() {
         <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
           <BookDemoLink className={primaryCtaClass}>{CTA.demo}</BookDemoLink>
           <Link href="/platform/voice-ai" className={secondaryCtaClass}>
-            Explore Voice AI
+            Voice AI Infrastructure for Hiring & HR Teams
+          </Link>
+          <Link
+            href="/platform/ai-sourcing"
+            className="inline-flex min-h-11 items-center justify-center px-2 text-sm font-semibold text-[#8eb0ff] underline-offset-4 hover:underline"
+          >
+            AI Sourcing That Starts the Conversation
+          </Link>
+          <Link
+            href="/platform/ai-engagement"
+            className="inline-flex min-h-11 items-center justify-center px-2 text-sm font-semibold text-[#8eb0ff] underline-offset-4 hover:underline"
+          >
+            AI Candidate Engagement & Follow-Up Calls
+          </Link>
+          <Link
+            href="/platform/conversation-intelligence"
+            className="inline-flex min-h-11 items-center justify-center px-2 text-sm font-semibold text-[#8eb0ff] underline-offset-4 hover:underline"
+          >
+            Conversation Intelligence for Recruiting Calls
           </Link>
           <Link
             href="/ai-voice-recruiter"

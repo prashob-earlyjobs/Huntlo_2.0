@@ -1,0 +1,51 @@
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebPage",
+   "@id": "https://www.huntlo.ai/industries/staffing-recruitment#webpage",
+   "url": "https://www.huntlo.ai/industries/staffing-recruitment",
+   "name": "AI Voice Recruiting for Staffing Agencies",
+   "description": "Turn candidate databases into live hiring conversations: AI voice calls source, qualify and follow up for every client requirement.",
+   "isPartOf": {
+    "@id": "https://www.huntlo.ai/#website"
+   },
+   "publisher": {
+    "@id": "https://www.huntlo.ai/#organization"
+   }
+  },
+  {
+   "@type": "Service",
+   "name": "AI Voice Recruiting for Staffing Agencies",
+   "serviceType": "staffing recruitment",
+   "description": "Turn candidate databases into live hiring conversations: AI voice calls source, qualify and follow up for every client requirement.",
+   "provider": {
+    "@id": "https://www.huntlo.ai/#organization"
+   },
+   "url": "https://www.huntlo.ai/industries/staffing-recruitment"
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://www.huntlo.ai/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Industries",
+     "item": "https://www.huntlo.ai/industries"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "AI Voice Recruiting for Staffing Agencies",
+     "item": "https://www.huntlo.ai/industries/staffing-recruitment"
+    }
+   ]
+  }
+ ]
+}

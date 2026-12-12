@@ -22,10 +22,10 @@ export function AiSchedulingAgentSystems({ reduceMotion }: AiSchedulingAgentSyst
         <div className="mx-auto max-w-6xl">
           <div className="max-w-3xl">
             <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#0050cb]">
-              Velocity from intelligence
+              Interview booking
             </p>
             <h2 className="mt-4 text-[1.75rem] font-bold leading-tight tracking-tight text-[#141b2b] md:text-[2.5rem]">
-              Workflow intelligence creates hiring velocity.
+              The scheduling agent confirms availability, books interviews and sends reminders.
             </h2>
             <p className="mt-5 text-base leading-relaxed text-[#434654] md:text-lg">
               Future recruiting teams won&apos;t optimize hiring workflows. They&apos;ll optimize
@@ -135,7 +135,7 @@ export function AiSchedulingAgentSystems({ reduceMotion }: AiSchedulingAgentSyst
             Infrastructure shift
           </p>
           <h2 className="mt-4 text-[1.5rem] font-bold leading-tight tracking-tight text-[#141b2b] md:text-[1.85rem]">
-            Workflow intelligence is becoming infrastructure.
+            Scheduling, reminders and reschedules stay on one candidate record.
           </h2>
           <p className="mt-4 text-base leading-relaxed text-[#434654]">
             Modern organizations won&apos;t ask which scheduling software to use. They&apos;ll ask

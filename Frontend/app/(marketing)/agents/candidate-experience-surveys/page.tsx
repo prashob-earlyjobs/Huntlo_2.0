@@ -4,34 +4,28 @@ import { ScreeningWorkflowPage } from "@/components/landing/agents/screening-wor
 import { JsonLd } from "@/components/seo/JsonLd";
 import {
   CANDIDATE_EXPERIENCE_SURVEYS,
-  CANDIDATE_EXPERIENCE_SURVEYS_CAPABILITY_STATUS,
   CANDIDATE_EXPERIENCE_SURVEYS_SEO,
   candidateExperienceSurveysMetadata,
   candidateExperienceSurveysPageUrl,
 } from "@/lib/agents/candidateExperienceSurveys";
-import { isIndexableCapability } from "@/lib/agents/types";
-import { breadcrumbJsonLd, faqPageJsonLd, webPageJsonLd } from "@/lib/jsonLd";
+import { breadcrumbJsonLd, faqPageJsonLd, schemaDisplayName, webPageJsonLd } from "@/lib/jsonLd";
 import { OG_IMAGES } from "@/lib/siteMetadata";
 
 export const metadata: Metadata = candidateExperienceSurveysMetadata();
 
 export default function CandidateExperienceSurveysPage() {
   const pageUrl = candidateExperienceSurveysPageUrl();
-  const indexable = isIndexableCapability(
-    CANDIDATE_EXPERIENCE_SURVEYS_CAPABILITY_STATUS
-  );
   const config = CANDIDATE_EXPERIENCE_SURVEYS;
 
   return (
     <>
-      {indexable ? (
-        <JsonLd
+      <JsonLd
           data={[
             webPageJsonLd({
-              name: CANDIDATE_EXPERIENCE_SURVEYS_SEO.title,
+              name: schemaDisplayName(CANDIDATE_EXPERIENCE_SURVEYS_SEO.title),
               description: CANDIDATE_EXPERIENCE_SURVEYS_SEO.description,
               url: pageUrl,
-              primaryImageOfPage: OG_IMAGES.platform,
+              primaryImageOfPage: OG_IMAGES.agentsCandidateExperienceSurveys,
               aboutName: "Candidate Experience Surveys",
               mainEntityName: "Huntlo Candidate Experience Surveys",
             }),
@@ -43,8 +37,7 @@ export default function CandidateExperienceSurveysPage() {
             ),
             faqPageJsonLd([...config.faqs]),
           ]}
-        />
-      ) : null}
+      />
       <ScreeningWorkflowPage config={config} />
     </>
   );

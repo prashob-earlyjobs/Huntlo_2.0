@@ -30,14 +30,14 @@ export function CandidateSourcingHero({ reduceMotion }: CandidateSourcingHeroPro
             AI Candidate Sourcing
           </p>
           <h1 className="mt-5 max-w-xl text-[2rem] font-bold leading-[1.1] tracking-tight sm:text-[2.45rem] md:text-[3.1rem] lg:text-[3.3rem]">
-            AI Candidate Sourcing with
-            <span className="mt-2 block text-white/75">Instant Voice Outreach</span>
+            Candidate sourcing software
+            <span className="mt-2 block text-white/75">with AI outreach</span>
           </h1>
           <p className="mt-6 max-w-xl text-base leading-relaxed text-white/70 md:text-lg">
-            Source candidates across job boards, databases and your own lists — then trigger AI voice
-            or WhatsApp outreach the moment a profile fits. Huntlo confirms interest, availability
-            and basic fit before a recruiter dials or drafts a message, so your team spends time on
-            candidates who are ready to talk.
+            Source candidates across job boards, databases and the web, then let AI voice and
+            WhatsApp outreach confirm interest before a recruiter steps in. Huntlo confirms
+            availability and basic fit before a recruiter dials or drafts a message, so your team
+            spends time on candidates who are ready to talk.
           </p>
           <p className="mt-4 max-w-xl text-base leading-relaxed text-white/70 md:text-lg">
             Voice screens run in Hindi, English and regional languages with transcripts on every

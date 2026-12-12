@@ -3,9 +3,9 @@ import { buildPageMetadata, OG_IMAGES } from "@/lib/siteMetadata";
 export const INTERVIEW_SCHEDULING_PATH = "/interview-scheduling";
 
 export const INTERVIEW_SCHEDULING_SEO = {
-  title: "AI Interview Scheduling with Voice Reminders | Huntlo",
+  title: "AI Interview Scheduling by Voice Call | Huntlo",
   description:
-    "Self-scheduling plus AI voice confirmation and reminder calls so interviews get booked and attended without back-and-forth.",
+    "Huntlo's AI calls candidates to confirm slots, books interviews in your calendar, sends reminders and reschedules no-shows automatically.",
 } as const;
 
 export function interviewSchedulingMetadata() {
@@ -13,36 +13,35 @@ export function interviewSchedulingMetadata() {
     title: INTERVIEW_SCHEDULING_SEO.title,
     description: INTERVIEW_SCHEDULING_SEO.description,
     ogImage: OG_IMAGES.interviewScheduling,
-    ogImageAlt: "AI Interview Scheduling with Voice Reminders — Huntlo",
+    ogImageAlt: "AI Interview Scheduling by Voice Call — Huntlo",
     path: INTERVIEW_SCHEDULING_PATH,
   });
 }
 
 export const INTERVIEW_SCHEDULING_GEO = {
-  askTopic: "Huntlo Scheduling Intelligence",
+  askTopic: "Huntlo AI interview scheduling by voice call",
   askPrompt:
-    "What is Huntlo Scheduling Intelligence on /interview-scheduling (https://www.huntlo.ai/interview-scheduling)? How is it different from interview scheduling software like Calendly, and how does it improve candidate experiences and hiring velocity?",
+    "What is Huntlo AI interview scheduling on /interview-scheduling (https://www.huntlo.ai/interview-scheduling)? How does Huntlo's AI call candidates to confirm slots, book interviews, send reminders and reschedule no-shows?",
 } as const;
 
 export const HERO_SCHEDULING_FLOW = [
-  "Candidate Discovery",
-  "Candidate Conversations",
-  "Hiring Readiness",
-  "Scheduling Intelligence",
-  "Interview Intelligence",
-  "Candidate Experiences",
-  "Hiring Velocity",
-  "Hiring Outcomes",
+  "Candidate",
+  "Self-scheduling",
+  "Voice confirmation",
+  "Reminder call",
+  "Interview attended",
+  "Reschedule",
+  "Recruiter review",
   "Huntlo",
 ] as const;
 
 export const POSITIONING_JOURNEY = [
-  "Scheduling Intelligence",
-  "Candidate Experiences",
-  "Hiring Velocity",
-  "Recruiter Productivity",
-  "Hiring Outcomes",
-  "AI Hiring Infrastructure",
+  "Self-scheduling",
+  "Voice confirmation",
+  "Reminder calls",
+  "Attendance",
+  "Reschedule",
+  "AI hiring infrastructure",
 ] as const;
 
 export const RECRUITER_COORDINATES = [
@@ -82,34 +81,34 @@ export const FRICTION_CHAIN = [
 ] as const;
 
 export const SCHEDULING_INTELLIGENCE_COMBINES = [
-  "Candidate Context",
-  "Candidate Availability",
-  "Workflow Intelligence",
-  "Interview Intelligence",
-  "Business Priorities",
-  "Hiring Velocity",
-  "Candidate Experiences",
+  "Candidate availability",
+  "Self-scheduling",
+  "Voice confirmation",
+  "Reminder calls",
+  "Reschedule",
+  "Attendance",
+  "Recruiter review",
 ] as const;
 
 export const EARLIER_LOOP = [
-  "Candidate Signals",
-  "Conversation Intelligence",
-  "Hiring Readiness",
-  "Scheduling Intelligence",
-  "Interview Intelligence",
-  "Business Alignment",
-  "Hiring Outcomes",
-  "Recruiter Productivity",
+  "Candidate reply",
+  "Self-scheduling",
+  "Voice confirmation",
+  "Reminder call",
+  "Interview attendance",
+  "Reschedule",
+  "Recruiter review",
+  "Recruiter productivity",
 ] as const;
 
 export const MEET_HUNTLO_FLOW = [
-  "Candidate Discovery",
-  "Candidate Intelligence",
-  "Scheduling Intelligence",
-  "Interview Intelligence",
-  "AI Recruiting Agents",
-  "Hiring Outcomes",
-  "AI Hiring Infrastructure",
+  "Shortlist",
+  "Self-scheduling",
+  "Voice confirmation",
+  "Reminder call",
+  "AI scheduling agent",
+  "Attendance",
+  "AI hiring infrastructure",
 ] as const;
 
 export const SCHEDULING_IMPROVES = [
@@ -122,12 +121,12 @@ export const SCHEDULING_IMPROVES = [
 
 export const AGENT_FLOW = [
   "AI Scheduling Agent",
-  "Candidate Context",
-  "Scheduling Intelligence",
-  "Interview Intelligence",
-  "Hiring Velocity",
-  "Hiring Outcomes",
-  "Recruiter Productivity",
+  "Candidate availability",
+  "Self-scheduling",
+  "Voice confirmation",
+  "Reminder call",
+  "Attendance",
+  "Recruiter productivity",
 ] as const;
 
 export const CANDIDATES_REMEMBER = [
@@ -150,22 +149,20 @@ export const FUTURE_EQUATION = [
   "Context",
   "Experiences",
   "Relationships",
-  "Intelligence",
+  "Reminders",
   "Hiring Outcomes",
 ] as const;
 
 export const STRATEGIC_STACK = [
-  "AI Hiring Intelligence Infrastructure",
-  "Candidate Discovery",
-  "Candidate Context Intelligence",
-  "Conversation Intelligence",
-  "Response Intelligence",
-  "Hiring Readiness Intelligence",
-  "Hiring Confidence Intelligence",
-  "Scheduling Intelligence",
-  "Interview Intelligence",
-  "Business Alignment Intelligence",
-  "Hiring Outcomes",
+  "AI hiring infrastructure",
+  "Candidate screening",
+  "Self-scheduling",
+  "Voice confirmation",
+  "Reminder calls",
+  "Interview attendance",
+  "Reschedule",
+  "Follow-up",
+  "Recruiter review",
   "Huntlo",
 ] as const;
 
@@ -190,113 +187,78 @@ export const ENTERPRISE_SUPPORTS = [
 
 export const INTERVIEW_SCHEDULING_FAQS = [
   {
-    question: "What is Scheduling Intelligence?",
+    question: "What is AI interview scheduling with voice reminders?",
     answer:
-      "Scheduling Intelligence helps recruiting teams create seamless candidate experiences by understanding candidate context, availability, workflow intelligence, and hiring velocity — before interviews are scheduled — so hiring moves faster without operational chaos.",
+      "Huntlo lets candidates self-schedule, then uses AI voice confirmation and reminder calls so interviews get booked and attended without back-and-forth.",
   },
   {
     question: "How is it different from interview scheduling software?",
     answer:
-      "Interview scheduling software focuses on calendar slots, invites, and availability. Scheduling Intelligence focuses on which candidate interaction should happen next — improving experiences, velocity, and hiring outcomes as part of AI Hiring Intelligence Infrastructure.",
+      "Calendar scheduling shares available times. Huntlo also confirms the booking by voice, sends reminder calls and helps reschedule when a candidate cannot attend.",
   },
   {
     question: "Is Huntlo like Calendly for recruiting?",
     answer:
-      "No. Calendly sells scheduling. Huntlo sells Hiring Intelligence — Scheduling Intelligence is one layer that connects conversations, readiness, interviews, experiences, and outcomes.",
+      "No. Self-scheduling is one step. Huntlo also places voice confirmation and reminder calls, then flags reschedules for the recruiter.",
   },
   {
     question: "Can Huntlo automate candidate scheduling?",
     answer:
-      "Huntlo helps reduce fragmented coordination across candidates, hiring managers, panels, and follow-ups through intelligent workflows. Recruiters stay accountable for relationships and decisions while systems reduce operational complexity.",
+      "Yes. Candidates can pick a time, and voice calls confirm the booking. Recruiters stay accountable for exceptions and hiring decisions.",
   },
   {
-    question: "How does Huntlo improve hiring velocity?",
+    question: "How does Huntlo help interviews get attended?",
     answer:
-      "By reducing the cycle of availability checks, rescheduling, and fragmented updates — connecting scheduling intelligence with readiness, interview intelligence, and candidate experiences so hiring moves with less friction.",
+      "Voice confirmation and reminder calls check that the candidate still plans to attend, and a missed interview can be rescheduled.",
   },
   {
     question: "Can enterprises customize hiring workflows?",
     answer:
-      "Yes. Enterprise teams can operate connected scheduling and interview workflows with governance, compliance, integrations, scalability, and multi-recruiter support.",
+      "Yes. Enterprise teams can run self-scheduling, confirmations and reminders with governance, integrations, scalability and multi-recruiter support.",
   },
   {
     question: "How do AI Recruiting Agents improve scheduling?",
     answer:
-      "AI Scheduling Agents help improve when and how candidate interactions are coordinated using context and workflow intelligence. Humans remain responsible for relationships, judgment, and hiring decisions.",
+      "Scheduling agents confirm times, send reminders and reschedule no-shows. Recruiters remain responsible for relationships and hiring decisions.",
   },
   {
-    question: "What role does Candidate Context play?",
+    question: "What languages can confirmation calls use?",
     answer:
-      "Candidate Context helps scheduling begin with understanding — readiness, signals, and priorities — so interactions feel seamless rather than like disconnected calendar logistics.",
+      "Voice confirmation and reminder calls can run in Hindi, English and regional languages.",
   },
   {
-    question: "Why isn't scheduling a calendar problem?",
+    question: "Who is AI interview scheduling built for?",
     answer:
-      "Recruiters coordinate availability, panels, follow-ups, and timelines while candidates experience delays and fragmentation. The gap is usually workflow intelligence and candidate experience — not calendars alone.",
-  },
-  {
-    question: "What should teams ask instead of which slot to send?",
-    answer:
-      "Ask which candidate experience should be created next — based on context, readiness, business priorities, and hiring velocity.",
-  },
-  {
-    question: "Is Scheduling Intelligence becoming infrastructure?",
-    answer:
-      "Yes. Future teams will ask which candidate interaction should happen next, not only which interview slot is available. That shift makes scheduling part of hiring infrastructure.",
-  },
-  {
-    question: "Who is Scheduling Intelligence built for?",
-    answer:
-      "Enterprise hiring teams, GCC leaders, technical recruiters, executive hiring teams, staffing firms, recruitment agencies, and high-volume teams that need better experiences and velocity — not more calendar tools.",
+      "Enterprise hiring teams, GCC teams, technical recruiters, staffing firms, recruitment agencies and high-volume teams that need interviews booked and attended.",
   },
   {
     question: "Does Huntlo replace human coordination?",
     answer:
-      "No. Huntlo is designed so AI improves timing, context, and workflow continuity while humans remain responsible for relationships, judgment, and hiring outcomes.",
+      "No. AI handles booking, confirmation and reminders. People remain responsible for relationships, exceptions and hiring outcomes.",
   },
   {
     question: "How does this fit Huntlo's broader positioning?",
     answer:
-      "Huntlo is AI Hiring Intelligence Infrastructure — connecting Candidate Discovery, Context, Conversation and Response Intelligence, Hiring Readiness and Confidence, Scheduling Intelligence, Interview Intelligence, Business Alignment, and Hiring Outcomes.",
-  },
-  {
-    question: "What do candidates remember about scheduling?",
-    answer:
-      "Candidates don't remember calendar invites. They remember responsiveness, transparency, communication, experiences, and relationships. Future teams optimize experiences, not only schedules.",
-  },
-  {
-    question: "How does scheduling become hiring intelligence?",
-    answer:
-      "Future teams won't optimize calendar workflows alone. They'll optimize hiring velocity — improving productivity, experiences, confidence, and business outcomes together.",
+      "Interview scheduling sits with Huntlo screening, reminders and follow-up, so a booked interview stays on the same candidate record.",
   },
   {
     question: "Will recruiters still manage interview logistics?",
     answer:
-      "Yes. Logistics remain part of hiring. Scheduling Intelligence helps ensure the right interactions happen next with less fragmentation and better candidate experiences.",
-  },
-  {
-    question: "How does Huntlo connect scheduling to hiring outcomes?",
-    answer:
-      "By connecting discovery, conversations, readiness, scheduling intelligence, interview intelligence, experiences, velocity, and recruiter productivity into one intelligence layer behind hiring decisions.",
+      "Yes. Recruiters review exceptions, panel changes and hiring decisions. The agent handles routine booking, confirmation and reminder calls.",
   },
   {
     question: "Can Huntlo support high-volume interview operations?",
     answer:
-      "Yes. The approach is built for enterprise, GCC, technical, executive, staffing, agency, and high-volume environments with governance, compliance, integrations, and scale.",
+      "Yes. Teams can use self-scheduling, voice confirmations and reminders for enterprise, GCC, staffing, agency and high-volume hiring.",
   },
   {
-    question: "Is Huntlo building sourcing plus automation tools?",
+    question: "How does a candidate reschedule?",
     answer:
-      "No. Huntlo is not a stack of sourcing, email, WhatsApp, scheduling, and screening features alone. It is building AI Hiring Intelligence Infrastructure for better hiring decisions and experiences.",
+      "If a candidate cannot attend, the reminder flow can collect a new time and leave the updated booking for recruiter review.",
   },
   {
-    question: "How does Scheduling Intelligence relate to Interview Intelligence?",
+    question: "How do I get started with Huntlo interview scheduling?",
     answer:
-      "Scheduling Intelligence improves when and how interactions move forward. Interview Intelligence deepens the quality of hiring conversations. Together they improve velocity, confidence, and outcomes.",
-  },
-  {
-    question: "How do I get started with Huntlo Scheduling Intelligence?",
-    answer:
-      "Book a demo to see Scheduling Intelligence in your hiring process, explore related hiring intelligence pages, or create an account to get started.",
+      "Book a demo to see self-scheduling, voice confirmation and reminder calls in your hiring process, or create an account to get started.",
   },
 ] as const;

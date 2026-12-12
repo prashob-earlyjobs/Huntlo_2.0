@@ -6,13 +6,13 @@ export const TOOLS_PATH = "/tools";
 export const TOOLS_OG_IMAGE = OG_IMAGES.toolsHub;
 
 export const TOOLS_SEO = {
-  title: "Free AI Hiring Calculators & Tools | Huntlo",
+  title: "Free Recruitment Calculators | Huntlo",
   description:
-    "Free tools for recruiters: cost-per-hire calculator, recruitment automation ROI calculator and more.",
-  ogTitle: "Free AI Hiring Calculators & Tools",
+    "Free recruitment calculators for cost per hire and automation ROI, with every formula and assumption shown so you can check the maths.",
+  ogTitle: "Free Recruitment Calculators | Huntlo",
   ogDescription:
-    "Free tools for recruiters: cost-per-hire calculator, recruitment automation ROI calculator and more.",
-  ogImageAlt: "Free AI Hiring Calculators & Tools — Huntlo",
+    "Free recruitment calculators for cost per hire and automation ROI, with every formula and assumption shown so you can check the maths.",
+  ogImageAlt: "Free Recruitment Calculators — Huntlo",
 } as const;
 
 export function toolsMetadata() {
@@ -27,7 +27,10 @@ export function toolsMetadata() {
   });
 }
 
-export type ToolSlug = "cost-per-hire-calculator" | "recruitment-automation-roi-calculator";
+export type ToolSlug =
+  | "cost-per-hire-calculator"
+  | "recruitment-automation-roi-calculator"
+  | "voice-screening-cost-calculator";
 
 export type ToolPage = {
   slug: ToolSlug;
@@ -221,10 +224,10 @@ export const TOOL_PAGES: ToolPage[] = [
     seo: {
       title: "Recruitment Automation ROI Calculator | Huntlo",
       description:
-        "Estimate the ROI of AI voice agents for screening and follow-ups. See time and cost savings before you start a trial.",
+        "Estimate hours saved, recruiter time value, ROI and payback from recruitment automation and AI screening calls using your own numbers.",
       ogTitle: "Recruitment Automation ROI Calculator",
       ogDescription:
-        "Estimate the ROI of AI voice agents for screening and follow-ups. See time and cost savings before you start a trial.",
+        "Estimate hours saved, recruiter time value, ROI and payback from recruitment automation and AI screening calls using your own numbers.",
       ogImage: OG_IMAGES.toolsRecruitmentAutomationRoiCalculator,
       ogImageAlt: "Recruitment Automation ROI Calculator — Huntlo",
     },
@@ -365,6 +368,128 @@ export const TOOL_PAGES: ToolPage[] = [
     sources: [],
     published: "2026-11-13",
     lastUpdated: "2026-11-13",
+  },
+  {
+    slug: "voice-screening-cost-calculator",
+    name: "Voice Screening Cost Calculator",
+    title: "Voice Screening Cost Calculator",
+    icon: "call",
+    summary:
+      "Compare the cost of recruiter phone screens with AI voice screens using your own volumes, times and rates. No published cost benchmarks are included.",
+    seo: {
+      title: "Voice Screening Cost Calculator | Huntlo",
+      description:
+        "Estimate cost per screened candidate for recruiter calls versus AI voice screens using your own volumes, minutes and rates.",
+      ogTitle: "Voice Screening Cost Calculator",
+      ogDescription:
+        "Estimate cost per screened candidate for recruiter calls versus AI voice screens using your own volumes, minutes and rates.",
+      ogImage: OG_IMAGES.toolsVoiceScreeningCostCalculator,
+      ogImageAlt: "Voice Screening Cost Calculator — Huntlo",
+    },
+    answer:
+      "Estimate cost per screened candidate by comparing recruiter phone screens with AI voice screens. Enter candidate volume, recruiter minutes per screen, recruiter hourly cost, and the AI voice cost per screen from your own quote or internal figure. The calculator does not include industry benchmarks or Huntlo list prices.",
+    atAGlance: [
+      { label: "Estimates", value: "Cost per screened candidate for recruiter and AI voice screens" },
+      { label: "Formula basis", value: "Your volume, time and rates" },
+      { label: "Inputs", value: "Candidates, minutes, hourly cost and AI cost per screen" },
+      { label: "Data handling", value: "Runs in your browser; inputs are not submitted" },
+      { label: "Stored by Huntlo", value: "No; nothing you enter is saved" },
+    ],
+    keyLimitation: "Uses only the figures you enter. It does not publish market rates or Huntlo pricing.",
+    whoFor: [
+      {
+        icon: "groups",
+        title: "Talent acquisition teams",
+        body: "Compare recruiter screening time cost with an AI voice screening cost you supply.",
+      },
+      {
+        icon: "apartment",
+        title: "Staffing agency leads",
+        body: "See how screening volume changes cost per screened candidate under your own assumptions.",
+      },
+      {
+        icon: "calculate",
+        title: "Recruiting operations",
+        body: "Check the arithmetic by hand from the formulas shown on this page.",
+      },
+    ],
+    estimates: [
+      "Recruiter screening cost for the candidate volume you enter.",
+      "AI voice screening cost for the same volume, using the per-screen cost you enter.",
+      "Cost per screened candidate for each method, and the difference between them.",
+    ],
+    formulas: [
+      { label: "Recruiter hours", formula: "(Candidates to screen × Recruiter minutes per screen) ÷ 60" },
+      { label: "Recruiter screening cost", formula: "Recruiter hours × Recruiter hourly cost" },
+      { label: "AI voice screening cost", formula: "Candidates to screen × AI voice cost per screen" },
+      { label: "Recruiter cost per screened candidate", formula: "Recruiter screening cost ÷ Candidates to screen" },
+      { label: "AI cost per screened candidate", formula: "AI voice screening cost ÷ Candidates to screen" },
+      { label: "Difference", formula: "Recruiter screening cost − AI voice screening cost" },
+    ],
+    assumptions: [
+      "Every candidate in the entered volume receives one screen.",
+      "Recruiter minutes per screen include only the time you choose to count for that screen.",
+      "Recruiter hourly cost is the fully loaded figure you choose to use.",
+      "AI voice cost per screen is a figure you enter from a quote or internal estimate. This page does not supply a Huntlo price.",
+      "The currency selector changes the symbol only. No exchange-rate conversion is applied.",
+    ],
+    limitations: [
+      "The result excludes costs you do not enter, such as telephony extras, manager review time or software not included in your AI cost figure.",
+      "It does not measure screening quality, candidate experience or time to fill.",
+      "A lower estimated cost is not a guaranteed saving.",
+      "This calculator includes no industry benchmarks.",
+    ],
+    faqs: [
+      {
+        question: "What does the voice screening cost calculator estimate?",
+        answer:
+          "It estimates recruiter screening cost and AI voice screening cost for the same candidate volume, then shows cost per screened candidate for each method.",
+      },
+      {
+        question: "Does this calculator include Huntlo pricing?",
+        answer:
+          "No. Enter the AI voice cost per screen from your own quote or internal figure. Huntlo pricing is discussed on the [pricing page](/pricing) or in a demo.",
+      },
+      {
+        question: "Why are there no benchmark costs?",
+        answer:
+          "This calculator uses only the numbers you enter. It does not publish industry cost benchmarks.",
+      },
+      {
+        question: "Are the results guaranteed savings?",
+        answer:
+          "No. Results are estimates based on your inputs and assumptions. Check the formulas on this page if you want to reproduce the arithmetic.",
+      },
+    ],
+    related: [
+      {
+        name: "Cost Per Hire Calculator",
+        href: "/tools/cost-per-hire-calculator",
+        icon: "payments",
+        description: "Estimate cost per hire from internal and external recruiting costs.",
+      },
+      {
+        name: "Recruitment Automation ROI Calculator",
+        href: "/tools/recruitment-automation-roi-calculator",
+        icon: "calculate",
+        description: "Estimate recruiter time and cost that automation could change.",
+      },
+      {
+        name: "AI Voice Recruiter",
+        href: "/ai-voice-recruiter",
+        icon: "record_voice_over",
+        description: "AI voice screening calls with transcripts and recruiter review.",
+      },
+      {
+        name: "Huntlo Pricing",
+        href: "/pricing",
+        icon: "sell",
+        description: "Pricing for Huntlo AI voice agents, including the free trial.",
+      },
+    ],
+    sources: [],
+    published: "2026-12-11",
+    lastUpdated: "2026-12-11",
   },
 ];
 

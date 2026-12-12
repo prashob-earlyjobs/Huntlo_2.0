@@ -36,9 +36,9 @@ export function HeroSection() {
             transition={{ duration: 0.5, delay: 0.1 }}
             className="text-4xl sm:text-5xl md:text-[56px] lg:text-[72px] leading-[1.1] font-black text-slate-900 tracking-tight"
           >
-            Lead with
+            AI Candidate Screening{" "}
             <br />
-            <span className="text-blue-600">voice screening.</span>
+            <span className="text-blue-600">by Phone Call</span>
           </motion.h1>
 
           <motion.p

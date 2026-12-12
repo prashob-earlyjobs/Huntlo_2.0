@@ -3,9 +3,9 @@ import { buildPageMetadata, OG_IMAGES } from "@/lib/siteMetadata";
 export const AI_TALENT_POOL_ENGAGEMENT_PATH = "/us/ai-talent-pool-engagement";
 
 export const AI_TALENT_POOL_ENGAGEMENT_SEO = {
-  title: "AI Talent Pool Engagement Software | Huntlo",
+  title: "AI Talent Pool Engagement Automation | Huntlo",
   description:
-    "Keep your talent pool warm with AI voice and WhatsApp outreach that re-engages passive candidates when roles open.",
+    "Keep talent pools warm with AI voice check-ins, texts and emails that update availability and interest, so the next search starts with ready candidates.",
 } as const;
 
 export function aiTalentPoolEngagementMetadata() {
@@ -13,7 +13,7 @@ export function aiTalentPoolEngagementMetadata() {
     title: AI_TALENT_POOL_ENGAGEMENT_SEO.title,
     description: AI_TALENT_POOL_ENGAGEMENT_SEO.description,
     ogImage: OG_IMAGES.usAiTalentPoolEngagement,
-    ogImageAlt: "AI Talent Pool Engagement Software — Huntlo",
+    ogImageAlt: "AI Talent Pool Engagement Automation — Huntlo",
     path: AI_TALENT_POOL_ENGAGEMENT_PATH,
   });
 }

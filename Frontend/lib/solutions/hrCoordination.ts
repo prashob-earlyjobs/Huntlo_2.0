@@ -6,9 +6,9 @@ import { V2_HOME_PATH } from "@/lib/v2Nav";
 export const HR_COORDINATION_PATH = "/solutions/hr-coordination";
 
 export const HR_COORDINATION_SEO = {
-  title: "AI HR Coordination with Voice Agents | Huntlo",
+  title: "AI HR Coordination Calls & Workflows | Huntlo",
   description:
-    "Coordinate hiring, onboarding and check-ins with AI voice agents that keep every candidate and employee moving.",
+    "Let AI voice agents handle routine HR coordination: confirmations, reminders, document chases and updates, with outcomes logged for HR.",
 } as const;
 
 export const HR_COORDINATION: PlatformModuleConfig = {
@@ -16,11 +16,11 @@ export const HR_COORDINATION: PlatformModuleConfig = {
   seo: HR_COORDINATION_SEO,
   breadcrumbs: [
     { name: "Home", href: V2_HOME_PATH },
-    { name: "Solutions", href: "/solutions" },
+    { name: "Solutions", href: "/solutions/ai-hiring-agents" },
     { name: "HR Coordination", href: HR_COORDINATION_PATH },
   ],
   eyebrow: "Huntlo · AI HR Coordination",
-  h1: "AI HR Coordination with Voice Agents",
+  h1: "AI HR Coordination Calls & Workflows",
   heroBody:
     "Coordinate hiring, onboarding and check-ins with AI voice agents in Hindi, English and regional languages that keep every candidate and employee moving — while HR stays in charge. Huntlo connects voice outreach, joining confirmations and employee follow-ups in one workflow, captures responses with transcripts and routes exceptions to the right teammate before Day 1 friction builds.",
   heroPills: [

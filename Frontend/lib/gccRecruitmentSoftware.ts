@@ -5,7 +5,7 @@ export const GCC_RECRUITMENT_SOFTWARE_PATH = "/gcc-recruitment-software";
 export const GCC_RECRUITMENT_SOFTWARE_SEO = {
   title: "GCC Recruitment Software with AI Voice Screening | Huntlo",
   description:
-    "Build GCC teams faster with AI sourcing, voice screening and governed workflows for engineering, data and operations roles.",
+    "Recruitment software for Global Capability Centers: AI sourcing, voice screening and interview coordination to build engineering teams in India fast.",
 } as const;
 
 export function gccRecruitmentSoftwareMetadata() {

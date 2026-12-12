@@ -6,7 +6,7 @@ export const AI_RECRUITER_HANDOFF_AUTOMATION_PATH =
 export const AI_RECRUITER_HANDOFF_AUTOMATION_SEO = {
   title: "AI Recruiter Handoff Automation | Huntlo",
   description:
-    "Automate clean handoffs from AI voice agents to recruiters with full context, transcripts and next-step recommendations.",
+    "Hand candidates between AI agents and recruiters without losing context: call history, answers and next actions travel with every handoff.",
 } as const;
 
 export function aiRecruiterHandoffAutomationMetadata() {

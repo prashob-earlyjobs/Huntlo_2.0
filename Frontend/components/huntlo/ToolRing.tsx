@@ -1,4 +1,4 @@
-import { siGooglecalendar, siGmail, siWhatsapp, siCalendly, siGreenhouse, siZoho } from "simple-icons";
+import { siGooglecalendar, siWhatsapp, siCalendly, siGreenhouse, siZoho } from "simple-icons";
 import { AudioLines, Check, FileText, Network } from "lucide-react";
 import { Reveal } from "./primitives";
 import logo from "@/assets/huntlo-logo.png.asset.json";
@@ -21,7 +21,7 @@ const OUTLOOK_PATH =
 
 const nodes: Node[] = [
   { label: "Google Calendar", ring: 300, angle: 235, path: siGooglecalendar.path, tone: "tool-calendar" },
-  { label: "Gmail", ring: 300, angle: 195, path: siGmail.path, tone: "tool-mail" },
+  { label: "Gmail", ring: 300, angle: 195, image: "/logos/communicationVendor/gmail.svg" },
   { label: "WhatsApp", ring: 300, angle: 345, path: siWhatsapp.path, tone: "tool-messaging" },
   { label: "Calendly", ring: 230, angle: 270, path: siCalendly.path, tone: "tool-calendar" },
   { label: "Outlook", ring: 300, angle: 305, path: OUTLOOK_PATH, tone: "tool-outlook" },

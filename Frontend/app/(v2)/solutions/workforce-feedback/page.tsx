@@ -36,7 +36,7 @@ export default function SolutionsWorkforceFeedbackPage() {
               serviceType: "employee pulse survey",
               breadcrumbs: [
                 { name: "Home", item: absoluteUrl("/") },
-                { name: "Solutions", item: absoluteUrl("/solutions") },
+                { name: "Solutions", item: absoluteUrl("/solutions/ai-hiring-agents") },
                 { name: schemaName, item: pageUrl },
               ],
             }),

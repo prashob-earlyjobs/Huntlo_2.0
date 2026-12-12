@@ -32,12 +32,12 @@ export function InterviewSchedulingHero({ reduceMotion }: InterviewSchedulingHer
               AI Interview Scheduling
             </p>
             <h1 className="mt-5 max-w-xl text-[2rem] font-bold leading-[1.12] tracking-tight sm:text-[2.35rem] md:text-[3rem] lg:text-[3.25rem]">
-              AI Interview Scheduling with
-              <span className="mt-2 block text-white/75">Voice Reminders</span>
+              AI Interview Scheduling
+              <span className="mt-2 block text-white/75">by Voice Call</span>
             </h1>
             <p className="mt-6 max-w-xl text-base leading-relaxed text-white/70 md:text-lg">
-              Self-scheduling plus AI voice confirmation and reminder calls so interviews get booked
-              and attended without back-and-forth.
+              Huntlo&apos;s AI calls candidates to confirm slots, books interviews in your calendar,
+              sends reminders and reschedules no-shows automatically.
             </p>
             <p className="mt-4 max-w-xl text-base leading-relaxed text-white/70 md:text-lg">
               Candidates pick times in their zone; Huntlo confirms by phone in Hindi, English and
@@ -71,14 +71,14 @@ export function InterviewSchedulingHero({ reduceMotion }: InterviewSchedulingHer
             Category shift
           </p>
           <h2 className="mt-3 max-w-3xl text-[1.35rem] font-bold tracking-tight text-[#141b2b] md:text-[1.75rem]">
-            Calendly sells scheduling. Huntlo sells Hiring Intelligence.
+            Calendar tools share times. Huntlo confirms interviews with voice reminders.
           </h2>
           <div className="mt-6 flex flex-wrap items-center gap-2">
             {POSITIONING_JOURNEY.map((item, index) => (
               <div key={item} className="flex items-center gap-2">
                 <span
                   className={`rounded-full border px-3.5 py-2 text-sm font-medium ${
-                    item === "Scheduling Intelligence"
+                    item === "Voice confirmation"
                       ? "border-[#0050cb]/40 bg-[#0050cb]/10 text-[#0050cb]"
                       : "border-[#c3c6d6]/40 bg-[#f7f8fc] text-[#141b2b]"
                   }`}

@@ -5,9 +5,9 @@ import { V2_HOME_PATH } from "@/lib/v2Nav";
 export const RESOURCES_HUB_PATH = "/resources";
 
 export const RESOURCES_HUB_SEO = {
-  title: "AI Hiring Resources & Guides | Huntlo",
+  title: "Resources: Voice AI Hiring Guides & Tools | Huntlo",
   description:
-    "Guides, research and resources on AI voice agents, agentic hiring and building modern recruitment operations.",
+    "Guides, research, calculators and comparisons on voice AI in hiring, recruiting automation and HR workflows, for TA and HR leaders.",
 } as const;
 
 export const RESOURCES_HUB: PlatformModuleConfig = {
@@ -30,7 +30,7 @@ export const RESOURCES_HUB: PlatformModuleConfig = {
     "When playbooks, FAQs, capability notes and comparison pages sit in different places, hiring teams spend more time reconstructing where to start than moving evaluation forward. A clearer resources hub keeps the purpose of each guide, what it covers and the next responsible action visible — without inventing performance metrics.",
   answerH2: "What is Resources Hub?",
   answerBody:
-    "Resources Hub is presented here as a navigation hub for relevant Huntlo workflows. Exact operational capabilities must match the live product and be confirmed before publishing.",
+    "The resources hub collects Huntlo guides, FAQs and capability pages so hiring teams can find voice AI workflows, comparisons and product information in one place.",
   answerNote:
     "Featured links point to existing first-party pages. Case studies appear only when verified; this hub does not invent customer stories.",
   howStages: [
@@ -98,11 +98,6 @@ export const RESOURCES_HUB: PlatformModuleConfig = {
       question: "What is Resources Hub?",
       answer:
         "Explore guides on sourcing, outreach, screening, onboarding and workforce intelligence.",
-    },
-    {
-      question: "Does the website include a live voice demo?",
-      answer:
-        "No. The website shows visual workflows and offers a way to request a product demonstration.",
     },
     {
       question: "Can this replace a human recruiter or HR team?",

@@ -88,7 +88,7 @@ export function AiScreeningAgentSystems({ reduceMotion }: AiScreeningAgentSystem
             Infrastructure shift
           </p>
           <h2 className="mt-4 text-[1.5rem] font-bold leading-tight tracking-tight text-[#141b2b] md:text-[1.85rem]">
-            Hiring intelligence is becoming infrastructure.
+            Phone screens stay connected to transcripts and shortlists.
           </h2>
           <p className="mt-4 text-base leading-relaxed text-[#434654]">
             Future enterprises won&apos;t ask which screening software to purchase. They&apos;ll ask
@@ -109,7 +109,7 @@ export function AiScreeningAgentSystems({ reduceMotion }: AiScreeningAgentSystem
               href="/talent-intelligence"
               className="text-sm font-semibold text-[#0050cb] underline-offset-4 hover:underline"
             >
-              Talent Intelligence
+              Candidate sourcing
             </Link>
             <span className="text-[#c3c6d6]" aria-hidden>
               ·

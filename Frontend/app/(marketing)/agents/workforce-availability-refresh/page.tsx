@@ -4,34 +4,28 @@ import { ScreeningWorkflowPage } from "@/components/landing/agents/screening-wor
 import { JsonLd } from "@/components/seo/JsonLd";
 import {
   WORKFORCE_AVAILABILITY_REFRESH,
-  WORKFORCE_AVAILABILITY_REFRESH_CAPABILITY_STATUS,
   WORKFORCE_AVAILABILITY_REFRESH_SEO,
   workforceAvailabilityRefreshMetadata,
   workforceAvailabilityRefreshPageUrl,
 } from "@/lib/agents/workforceAvailabilityRefresh";
-import { isIndexableCapability } from "@/lib/agents/types";
-import { breadcrumbJsonLd, faqPageJsonLd, webPageJsonLd } from "@/lib/jsonLd";
+import { breadcrumbJsonLd, faqPageJsonLd, schemaDisplayName, webPageJsonLd } from "@/lib/jsonLd";
 import { OG_IMAGES } from "@/lib/siteMetadata";
 
 export const metadata: Metadata = workforceAvailabilityRefreshMetadata();
 
 export default function WorkforceAvailabilityRefreshPage() {
   const pageUrl = workforceAvailabilityRefreshPageUrl();
-  const indexable = isIndexableCapability(
-    WORKFORCE_AVAILABILITY_REFRESH_CAPABILITY_STATUS
-  );
   const config = WORKFORCE_AVAILABILITY_REFRESH;
 
   return (
     <>
-      {indexable ? (
-        <JsonLd
+      <JsonLd
           data={[
             webPageJsonLd({
-              name: WORKFORCE_AVAILABILITY_REFRESH_SEO.title,
+              name: schemaDisplayName(WORKFORCE_AVAILABILITY_REFRESH_SEO.title),
               description: WORKFORCE_AVAILABILITY_REFRESH_SEO.description,
               url: pageUrl,
-              primaryImageOfPage: OG_IMAGES.platform,
+              primaryImageOfPage: OG_IMAGES.agentsWorkforceAvailabilityRefresh,
               aboutName: "Workforce Availability Refresh",
               mainEntityName: "Huntlo Workforce Availability Refresh",
             }),
@@ -43,8 +37,7 @@ export default function WorkforceAvailabilityRefreshPage() {
             ),
             faqPageJsonLd([...config.faqs]),
           ]}
-        />
-      ) : null}
+      />
       <ScreeningWorkflowPage config={config} />
     </>
   );

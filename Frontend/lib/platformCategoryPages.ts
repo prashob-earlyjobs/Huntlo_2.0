@@ -208,14 +208,14 @@ export const HUMAN_AI_HIRING: PlatformCategoryPageContent = {
   path: "/human-ai-hiring",
   name: "Human + AI Hiring",
   seo: {
-    title: "Human + AI Hiring: Recruiters Stay in Control | Huntlo",
+    title: "Human + AI Hiring: AI Calls, Recruiters Decide | Huntlo",
     description:
-      "Huntlo combines AI voice agents with recruiter oversight so hiring scales without losing human judgment.",
-    ogTitle: "Human + AI Hiring: Recruiters Stay in Control",
+      "Human + AI hiring is Huntlo's model: AI voice agents do the repetitive calls and screening, recruiters make every hiring decision.",
+    ogTitle: "Human + AI Hiring: AI Calls, Recruiters Decide",
     ogDescription:
-      "Huntlo combines AI voice agents with recruiter oversight so hiring scales without losing human judgment.",
+      "Human + AI hiring is Huntlo's model: AI voice agents do the repetitive calls and screening, recruiters make every hiring decision.",
     ogImage: OG_IMAGES.humanAiHiring,
-    ogImageAlt: "Human + AI Hiring: Recruiters Stay in Control — Huntlo",
+    ogImageAlt: "Human + AI Hiring: AI Calls, Recruiters Decide — Huntlo",
   },
   geo: {
     askTopic: "Huntlo Human + AI Hiring",
@@ -425,14 +425,14 @@ export const AUTONOMOUS_RECRUITING: PlatformCategoryPageContent = {
   path: "/autonomous-recruiting",
   name: "Autonomous Recruiting",
   seo: {
-    title: "Autonomous Recruiting with Recruiter Guardrails | Huntlo",
+    title: "Autonomous Recruiting with Human Oversight | Huntlo",
     description:
-      "Autonomous recruiting where AI agents handle multi-step tasks within the guardrails your recruiters set and review.",
-    ogTitle: "Autonomous Recruiting with Recruiter Guardrails",
+      "AI agents run repetitive recruiting steps such as screening calls, follow-ups and scheduling, inside guardrails your recruiters set and review.",
+    ogTitle: "Autonomous Recruiting with Human Oversight",
     ogDescription:
-      "Autonomous recruiting where AI agents handle multi-step tasks within the guardrails your recruiters set and review.",
+      "AI agents run repetitive recruiting steps such as screening calls, follow-ups and scheduling, inside guardrails your recruiters set and review.",
     ogImage: OG_IMAGES.autonomousRecruiting,
-    ogImageAlt: "Autonomous Recruiting with Recruiter Guardrails — Huntlo",
+    ogImageAlt: "Autonomous Recruiting with Human Oversight — Huntlo",
   },
   geo: {
     askTopic: "Huntlo Autonomous Recruiting",
@@ -881,5 +881,7 @@ export function platformCategoryMetadata(page: PlatformCategoryPageContent) {
     ogImage: page.seo.ogImage ?? OG_IMAGES.platform,
     ogImageAlt: page.seo.ogImageAlt,
     path: page.path,
+    // Explicit self-canonical (e.g. /autonomous-recruiting audit: verify canonical).
+    canonical: `https://www.huntlo.ai${page.path}`,
   });
 }

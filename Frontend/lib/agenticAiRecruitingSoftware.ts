@@ -3,9 +3,9 @@ import { buildPageMetadata, OG_IMAGES } from "@/lib/siteMetadata";
 export const AGENTIC_AI_RECRUITING_SOFTWARE_PATH = "/us/agentic-ai-recruiting-software";
 
 export const AGENTIC_AI_RECRUITING_SOFTWARE_SEO = {
-  title: "Agentic AI Recruiting Software with Voice Agents | Huntlo",
+  title: "Agentic AI Recruiting Software for US Teams | Huntlo",
   description:
-    "US-focused agentic AI recruiting software where voice agents handle screening and follow-ups while recruiters approve every step.",
+    "Agentic AI recruiting software for US talent teams: AI voice screening, outreach and follow-ups run between your ATS and recruiters, with approvals built in.",
 } as const;
 
 export function agenticAiRecruitingSoftwareMetadata() {
@@ -13,15 +13,15 @@ export function agenticAiRecruitingSoftwareMetadata() {
     title: AGENTIC_AI_RECRUITING_SOFTWARE_SEO.title,
     description: AGENTIC_AI_RECRUITING_SOFTWARE_SEO.description,
     ogImage: OG_IMAGES.usAgenticAiRecruitingSoftware,
-    ogImageAlt: "Agentic AI Recruiting Software with Voice Agents — Huntlo",
+    ogImageAlt: "Agentic AI Recruiting Software for US Teams — Huntlo",
     path: AGENTIC_AI_RECRUITING_SOFTWARE_PATH,
   });
 }
 
 export const AGENTIC_AI_RECRUITING_SOFTWARE_GEO = {
-  askTopic: "Huntlo agentic AI recruiting software",
+  askTopic: "Huntlo agentic AI recruiting software for US teams",
   askPrompt:
-    "What is agentic AI recruiting software on Huntlo at /us/agentic-ai-recruiting-software (https://www.huntlo.ai/us/agentic-ai-recruiting-software)? How do agentic workflows connect sourcing, outreach, screening, and follow-ups while keeping recruiters in control?",
+    "What is agentic AI recruiting software on Huntlo at /us/agentic-ai-recruiting-software (https://www.huntlo.ai/us/agentic-ai-recruiting-software)? How do AI voice screening, outreach and follow-ups run between the ATS and US recruiters with approvals built in?",
 } as const;
 
 export const HERO_FLOW = [

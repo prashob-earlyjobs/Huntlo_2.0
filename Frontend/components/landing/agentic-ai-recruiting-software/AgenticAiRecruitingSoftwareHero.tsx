@@ -30,13 +30,12 @@ export function AgenticAiRecruitingSoftwareHero({ reduceMotion }: AgenticAiRecru
             US Market
           </p>
           <h1 className="mt-5 max-w-xl text-[2rem] font-bold leading-[1.1] tracking-tight text-[#141b2b] sm:text-[2.45rem] md:text-[3.1rem] lg:text-[3.3rem]">
-            Agentic AI recruiting software with voice agents
+            Agentic AI Recruiting Software for US Teams
           </h1>
           <p className="mt-6 max-w-xl text-base leading-relaxed text-[#434654] md:text-lg">
-            Huntlo&apos;s US-focused agentic AI recruiting software puts voice agents on
-            screening and follow-up calls while recruiters approve every step. Transcripts
-            and outcomes stay on one timeline, so talent teams connect sourcing, outreach,
-            and interviews without losing control.
+            Agentic AI recruiting software for US talent teams: AI voice screening, outreach and
+            follow-ups run between your ATS and recruiters, with approvals built in. Transcripts
+            and outcomes stay on one timeline so talent teams keep control.
           </p>
           <p className="mt-4 max-w-xl text-base leading-relaxed text-[#434654] md:text-lg">
             Agentic workflows respond to candidate replies, carry out permitted actions, and

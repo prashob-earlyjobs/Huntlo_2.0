@@ -14,23 +14,17 @@ import {
   SolutionBreadcrumb,
 } from "@/components/landing/solutions/SolutionSections";
 import { JsonLd } from "@/components/seo/JsonLd";
+import { marketingPageJsonLd } from "@/lib/jsonLd";
 import {
   CAPABILITIES_GEO,
   CAPABILITIES_HUB_FAQS,
   CAPABILITIES_HUB_HERO,
   CAPABILITIES_PATH,
-  CAPABILITIES_SEO,
   capabilitiesMetadata,
 } from "@/lib/capabilities";
 import { CAPABILITY_EVIDENCE, CAPABILITY_STAGES } from "@/lib/capabilityEvidence";
 import { capabilityPath, getCapabilityLink, getCapabilityPage } from "@/lib/capabilityPages";
 import { CTA } from "@/lib/ctaLabels";
-import {
-  collectionPageGraphJsonLd,
-  faqPageJsonLd,
-  schemaDisplayName,
-} from "@/lib/jsonLd";
-import { absoluteUrl } from "@/lib/siteMetadata";
 
 export const metadata: Metadata = capabilitiesMetadata();
 
@@ -44,33 +38,9 @@ const STAGES = CAPABILITY_STAGES.map((stage) => ({
 }));
 
 export default function CapabilitiesPage() {
-  const pageUrl = absoluteUrl(CAPABILITIES_PATH);
-  const schemaName = schemaDisplayName(CAPABILITIES_SEO.title);
-  const childItems = STAGES.flatMap((stage) =>
-    stage.capabilities.map((capability) => ({
-      name: capability.name,
-      url: absoluteUrl(capabilityPath(capability.slug)),
-    })),
-  );
-
   return (
     <div className="landing-page min-h-screen bg-[#faf9ff] text-[#141b2b] selection:bg-[#0050cb] selection:text-[#c1cfff]">
-      <JsonLd
-        data={[
-          collectionPageGraphJsonLd({
-            pageId: `${pageUrl}#webpage`,
-            url: pageUrl,
-            name: schemaName,
-            description: CAPABILITIES_SEO.description,
-            items: childItems,
-            breadcrumbs: [
-              { name: "Home", item: absoluteUrl("/") },
-              { name: schemaName, item: pageUrl },
-            ],
-          }),
-          faqPageJsonLd([...CAPABILITIES_HUB_FAQS]),
-        ]}
-      />
+      <JsonLd data={marketingPageJsonLd(CAPABILITIES_PATH)} />
       <LandingNav />
       <main>
         <section aria-labelledby="capabilities-hero-title" className="relative overflow-hidden bg-[#02050c] text-white">
@@ -78,7 +48,7 @@ export default function CapabilitiesPage() {
           <div className="relative mx-auto max-w-6xl px-4 pt-10 pb-14 md:px-8 md:pt-12 md:pb-16 lg:px-12 lg:pt-14">
             <SolutionBreadcrumb items={[{ label: "Home", href: "/" }, { label: "Capabilities" }]} />
             <p className="mt-8 text-xs font-semibold uppercase tracking-[0.2em] text-[#8eb0ff]">
-              Capabilities · AI Hiring Intelligence Infrastructure
+              Capabilities · Voice AI for hiring and HR
             </p>
             <h1
               id="capabilities-hero-title"
@@ -189,7 +159,7 @@ export default function CapabilitiesPage() {
             </div>
             <ul className="mt-8 grid gap-3 sm:grid-cols-3">
               {[
-                { href: "/ai-voice-recruiter", title: "AI Voice Recruiter", body: "Hindi and English phone screens with recruiters in charge." },
+                { href: "/ai-voice-recruiter", title: "AI Voice Recruiter", body: "Hindi, English and regional language phone screens with recruiters in charge." },
                 { href: "/platform/voice-ai", title: "Voice AI Infrastructure", body: "Platform depth for hiring and HR voice agents." },
                 { href: "/capabilities/ai-voice-interviews", title: "AI Voice Interviews", body: "Structured voice screens, transcripts and shortlists." },
               ].map((link) => (

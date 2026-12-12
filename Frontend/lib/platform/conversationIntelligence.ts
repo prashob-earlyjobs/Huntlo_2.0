@@ -94,11 +94,6 @@ export const PLATFORM_CONVERSATION_INTELLIGENCE: PlatformModuleConfig = {
         "A candidate shares availability; a new hire raises a question; an employee reports a concern. Organise relevant statements into reviewable fields, summaries and next actions.",
     },
     {
-      question: "Does the website include a live voice demo?",
-      answer:
-        "No. The website shows visual workflows and offers a way to request a product demonstration.",
-    },
-    {
       question: "Can this replace a human recruiter or HR team?",
       answer:
         "Huntlo is positioned to support routine workflows and information organisation; consequential decisions and sensitive follow-ups require appropriate human oversight.",

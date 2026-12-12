@@ -1,0 +1,178 @@
+[
+  {
+    "n": 61,
+    "url": "/capabilities/ai-candidate-engagement",
+    "status": "OK",
+    "gaps": [],
+    "titleLen": 41,
+    "metaLen": 132
+  },
+  {
+    "n": 62,
+    "url": "/capabilities/ai-interview-scheduling",
+    "status": "OK",
+    "gaps": [],
+    "titleLen": 41,
+    "metaLen": 148
+  },
+  {
+    "n": 63,
+    "url": "/capabilities/ai-recruitment-assessments",
+    "status": "OK",
+    "gaps": [],
+    "titleLen": 35,
+    "metaLen": 125
+  },
+  {
+    "n": 64,
+    "url": "/capabilities/ai-recruitment-crm",
+    "status": "OK",
+    "gaps": [],
+    "titleLen": 53,
+    "metaLen": 133
+  },
+  {
+    "n": 65,
+    "url": "/capabilities/ai-talent-pool-management",
+    "status": "OK",
+    "gaps": [],
+    "titleLen": 34,
+    "metaLen": 147
+  },
+  {
+    "n": 66,
+    "url": "/capabilities/ai-recruitment-analytics",
+    "status": "OK",
+    "gaps": [],
+    "titleLen": 49,
+    "metaLen": 137
+  },
+  {
+    "n": 67,
+    "url": "/capabilities/recruitment-workflow-automation",
+    "status": "OK",
+    "gaps": [],
+    "titleLen": 50,
+    "metaLen": 142
+  },
+  {
+    "n": 68,
+    "url": "/learn/what-is-ai-hiring-intelligence",
+    "status": "OK",
+    "gaps": [],
+    "titleLen": 51,
+    "metaLen": 141
+  },
+  {
+    "n": 69,
+    "url": "/learn/what-is-candidate-intelligence",
+    "status": "OK",
+    "gaps": [],
+    "titleLen": 55,
+    "metaLen": 138
+  },
+  {
+    "n": 70,
+    "url": "/learn/ai-hiring-orchestration",
+    "status": "OK",
+    "gaps": [],
+    "titleLen": 41,
+    "metaLen": 127
+  },
+  {
+    "n": 71,
+    "url": "/tools",
+    "status": "OK",
+    "gaps": [],
+    "titleLen": 37,
+    "metaLen": 134
+  },
+  {
+    "n": 72,
+    "url": "/tools/cost-per-hire-calculator",
+    "status": "OK",
+    "gaps": [],
+    "titleLen": 47,
+    "metaLen": 133
+  },
+  {
+    "n": 73,
+    "url": "/tools/recruitment-automation-roi-calculator",
+    "status": "OK",
+    "gaps": [],
+    "titleLen": 46,
+    "metaLen": 134
+  },
+  {
+    "n": 74,
+    "url": "/solutions/rpo",
+    "status": "OK",
+    "gaps": [],
+    "titleLen": 38,
+    "metaLen": 133
+  },
+  {
+    "n": 75,
+    "url": "/solutions/executive-search",
+    "status": "OK",
+    "gaps": [],
+    "titleLen": 0,
+    "metaLen": 0
+  },
+  {
+    "n": 76,
+    "url": "/solutions/it-staffing",
+    "status": "OK",
+    "gaps": [],
+    "titleLen": 45,
+    "metaLen": 133
+  },
+  {
+    "n": 77,
+    "url": "/solutions/healthcare-recruitment",
+    "status": "OK",
+    "gaps": [],
+    "titleLen": 43,
+    "metaLen": 132
+  },
+  {
+    "n": 78,
+    "url": "/solutions/manufacturing-recruitment",
+    "status": "OK",
+    "gaps": [],
+    "titleLen": 46,
+    "metaLen": 127
+  },
+  {
+    "n": 79,
+    "url": "/solutions/bpo-recruitment",
+    "status": "OK",
+    "gaps": [],
+    "titleLen": 54,
+    "metaLen": 136
+  },
+  {
+    "n": 80,
+    "url": "/solutions/campus-recruitment",
+    "status": "OK",
+    "gaps": [],
+    "titleLen": 39,
+    "metaLen": 124
+  },
+  {
+    "n": 81,
+    "url": "/solutions/recruitment-firms",
+    "status": "OK",
+    "gaps": [],
+    "titleLen": 55,
+    "metaLen": 124
+  },
+  {
+    "n": 82,
+    "url": "/solutions/startups",
+    "status": "OK",
+    "gaps": [],
+    "titleLen": 57,
+    "metaLen": 145
+  }
+]

@@ -26,9 +26,9 @@ export const RECRUITMENT_OPERATIONS_GEO = {
 
 export const HERO_FLOW = [
   "Recruiter Productivity",
-  "Hiring Intelligence",
-  "Conversation Intelligence",
-  "Workflow Intelligence",
+  "Voice calls",
+  "Status updates",
+  "Scheduling",
   "Hiring Momentum",
   "Hiring Confidence",
   "Hiring Outcomes",
@@ -58,8 +58,8 @@ export const EXCELLENCE_FLOW = [
   "Talent Discovery",
   "Candidate Context",
   "Hiring Intent",
-  "Conversation Intelligence",
-  "Workflow Intelligence",
+  "Status updates",
+  "Scheduling",
   "Hiring Confidence",
   "Hiring Outcomes",
   "Recruiting Excellence",
@@ -85,14 +85,14 @@ export const BENTO_CARDS = [
     span: "",
   },
   {
-    title: "Hiring Intelligence",
-    description: "Improve hiring decisions intelligently.",
+    title: "Candidate screening",
+    description: "Review screened candidates before the next step.",
     href: "/talent-intelligence",
     span: "md:col-span-2",
   },
   {
-    title: "Workflow Intelligence",
-    description: "Move hiring forward intelligently.",
+    title: "Scheduling and reminders",
+    description: "Book interviews and send reminders across requisitions.",
     href: "/workflow-orchestration",
     span: "",
   },
@@ -112,6 +112,12 @@ export const BENTO_CARDS = [
     title: "Hiring Outcomes",
     description: "Designed around business success.",
     href: "/huntlo360",
+    span: "md:col-span-2",
+  },
+  {
+    title: "Talent Operations",
+    description: "Screening, scheduling and follow-up calls for HR teams.",
+    href: "/talent-operations",
     span: "md:col-span-2",
   },
 ] as const;
@@ -135,8 +141,8 @@ export const FUTURE_OPTIMIZES = [
 export const HUMAN_AI_EQUATION = [
   "Recruiters",
   "AI Recruiting Agents",
-  "Workflow Intelligence",
-  "Hiring Intelligence",
+  "Scheduling",
+  "Voice calls",
 ] as const;
 
 export const INFRA_CHANGES = [
@@ -156,11 +162,11 @@ export const STACK_TODAY = [
 ] as const;
 
 export const STACK_TOMORROW = [
-  "Recruiting Excellence Intelligence™",
-  "Human + AI Hiring™",
-  "Hiring Intelligence™",
-  "Hiring Outcomes™",
-  "AI Hiring Infrastructure™",
+  "AI voice calls",
+  "Scheduling",
+  "Reminders",
+  "Status updates",
+  "TA reports",
 ] as const;
 
 export const ENTERPRISE_BUILT_FOR = [
@@ -178,7 +184,7 @@ export const ENTERPRISE_SUPPORTS = [
   "AI Native Hiring",
   "Compliance",
   "Scalability",
-  "Workflow Intelligence",
+  "Scheduling",
   "Human + AI Hiring",
 ] as const;
 
@@ -189,131 +195,76 @@ export const FUTURE_NOT = [
 ] as const;
 
 export const FUTURE_YES = [
-  "Recruiting Excellence Intelligence™",
-  "Human + AI Hiring™",
-  "Hiring Intelligence™",
-  "Better Hiring Outcomes™",
+  "AI voice calls",
+  "Scheduling and reminders",
+  "Status updates",
+  "Reports for TA leaders",
 ] as const;
 
 export const RECRUITMENT_OPERATIONS_FAQS = [
   {
-    question: "What is Recruiting Excellence Intelligence™?",
+    question: "What is recruitment operations automation?",
     answer:
-      "It is how recruiting teams continuously improve recruiter productivity, hiring confidence, velocity, candidate experiences, and business outcomes — instead of scaling processes and operational complexity.",
+      "Huntlo runs recruitment operations with AI voice calls, scheduling, reminders and status updates across every requisition, with reports for TA leaders.",
   },
   {
     question: "Is this recruitment operations software?",
     answer:
-      "No. This page sells Recruiting Excellence Intelligence™ — not recruitment operations, hiring process tools, or operational management screens.",
+      "Yes. It automates the operational work across requisitions: voice calls, interview scheduling, reminders and status updates, while recruiters keep hiring decisions.",
   },
   {
-    question: "Why do modern recruiting teams struggle?",
+    question: "Why do recruiting teams struggle across requisitions?",
     answer:
-      "Not because they lack hiring tools — because hiring becomes fragmented across conversations, workflows, systems, and stakeholders.",
+      "Calls, scheduling, reminders and status updates get split across people and tools, so TA leaders lose a clear view of each requisition.",
   },
   {
-    question: "What should great recruiting teams optimize?",
+    question: "What does recruitment operations automation cover?",
     answer:
-      "Recruiter productivity, hiring confidence, hiring velocity, candidate experiences, and business outcomes — not processes, tools, and operational complexity alone.",
-  },
-  {
-    question: "What does modern recruiting require?",
-    answer:
-      "Intelligence — not operational complexity from managing more sourcing, engagement, coordination, and priorities without a unifying layer.",
-  },
-  {
-    question: "How does Recruiting Excellence Intelligence™ work?",
-    answer:
-      "Talent discovery flows into candidate context, hiring intent, conversation intelligence, workflow intelligence, confidence, outcomes, and recruiting excellence — continuously improving without leaders managing operational complexity.",
-  },
-  {
-    question: "How is recruiter productivity becoming intelligence?",
-    answer:
-      "Traditional recruiting optimizes emails, interviews, outreach volume, and utilization. Future recruiting optimizes confidence, experiences, productivity, outcomes, alignment, and talent quality.",
+      "AI voice calls for screening and follow-up, interview scheduling, reminders and status updates, with reports TA leaders can review.",
   },
   {
     question: "Does AI replace recruiters?",
     answer:
-      "No. AI amplifies recruiting excellence. Recruiters + AI Recruiting Agents + Workflow Intelligence + Hiring Intelligence create hiring outcomes.",
-  },
-  {
-    question: "Is recruiting excellence becoming infrastructure?",
-    answer:
-      "Yes. Future recruiting leaders will ask how intelligently their hiring organization can continuously improve itself — not which recruitment operations software to buy.",
-  },
-  {
-    question: "What does tomorrow's recruiting organization look like?",
-    answer:
-      "Recruiting Excellence Intelligence™ → Human + AI Hiring™ → Hiring Intelligence™ → Hiring Outcomes™ → AI Hiring Infrastructure™.",
+      "No. Agents handle calls, scheduling, reminders and status updates. Recruiters remain responsible for relationships and hiring decisions.",
   },
   {
     question: "Who is this built for?",
     answer:
-      "Talent acquisition teams, recruiting leaders, enterprises, GCCs, staffing firms, executive hiring teams, and global hiring teams.",
-  },
-  {
-    question: "What changes when excellence becomes infrastructure?",
-    answer:
-      "Hiring velocity, recruiter productivity, candidate experiences, hiring outcomes, and business success — everything intelligently connected.",
+      "Talent acquisition teams, recruiting leaders, enterprises, GCCs, staffing firms, executive hiring teams and global hiring teams.",
   },
   {
     question: "How does this relate to Huntlo?",
     answer:
-      "Huntlo builds Recruiting Excellence Intelligence™ for Human + AI Hiring — amplifying recruiters through intelligence, workflows, and outcomes.",
+      "Huntlo connects voice calls, scheduling, reminders and status updates so recruitment operations stay on one candidate record, with recruiter approval.",
   },
   {
     question: "How does this relate to Talent Operations?",
     answer:
-      "Talent Operations positions Hiring Operations Intelligence™ for the enterprise. Recruitment Operations positions Recruiting Excellence Intelligence™ for recruiting leaders and teams.",
+      "Talent operations focuses on HR teams scaling screening, scheduling and follow-up calls. Recruitment operations focuses on calls, scheduling, reminders and status updates across requisitions.",
   },
   {
     question: "How does this relate to Agentic Hiring?",
     answer:
-      "Agentic Hiring™ is the category of Human + AI Hiring. Recruiting Excellence Intelligence™ is how recruiting organizations scale excellence inside that future.",
+      "Agentic hiring uses AI agents for coordination. Recruitment operations applies that coordination to voice calls, scheduling, reminders and status updates.",
   },
   {
-    question: "Did recruiting become operational?",
+    question: "Can enterprises scale recruitment operations automation?",
     answer:
-      "Yes. Recruiting became operational. Hiring is becoming intelligence.",
+      "Yes. Enterprise teams can run calls, scheduling and status updates with governance, compliance, scalability and multi-recruiter review.",
   },
   {
-    question: "What will the next generation optimize?",
+    question: "What reports do TA leaders get?",
     answer:
-      "Recruiting Excellence Intelligence™, Human + AI Hiring™, Hiring Intelligence™, and Better Hiring Outcomes™ — not recruiting processes or workflow management alone.",
+      "TA leaders can review status updates and reports across requisitions after voice calls, scheduling and reminders have run.",
+  },
+  {
+    question: "What languages can operations calls use?",
+    answer:
+      "AI voice calls can run in Hindi, English and regional languages, with transcripts for recruiter review.",
   },
   {
     question: "How do I get started?",
     answer:
-      "Book an enterprise demo, explore Recruiting Excellence, see Huntlo in action, or continue into Agentic Hiring™.",
-  },
-  {
-    question: "Is this an ATS or KPI dashboard page?",
-    answer:
-      "No. This page strictly avoids ATS dashboards, recruiter KPI charts, operational management screens, kanban boards, and stock recruiter imagery.",
-  },
-  {
-    question: "Can enterprises scale Recruiting Excellence Intelligence™?",
-    answer:
-      "Yes. Supporting enterprise governance, AI Native Hiring, compliance, scalability, Workflow Intelligence, and Human + AI Hiring.",
-  },
-  {
-    question: "What should visitors believe after this page?",
-    answer:
-      "That great recruiting teams scale intelligence — and Huntlo owns Recruiting Excellence Intelligence™ for the future of Human + AI Hiring.",
-  },
-  {
-    question: "What is the difference between processes and excellence?",
-    answer:
-      "Processes scale operational complexity. Excellence continuously improves recruiter productivity, confidence, experiences, and outcomes.",
-  },
-  {
-    question: "Everything begins with Hiring Intelligence — why?",
-    answer:
-      "Because future recruiting measures confidence, experiences, productivity, outcomes, alignment, and talent quality — all grounded in Hiring Intelligence.",
-  },
-  {
-    question: "Welcome to the future of recruiting excellence — what does that mean?",
-    answer:
-      "Organizations stop optimizing recruitment operations and start scaling Recruiting Excellence Intelligence™ for Human + AI Hiring.",
+      "Book a demo to see voice calls, scheduling, reminders and status updates across requisitions, or create an account to get started.",
   },
 ] as const;

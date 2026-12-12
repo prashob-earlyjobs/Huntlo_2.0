@@ -34,14 +34,14 @@ export function AiCandidatePipelineAutomationHero({
             US Market
           </p>
           <h1 className="mt-5 max-w-xl text-[2rem] font-bold leading-[1.1] tracking-tight text-[#141b2b] sm:text-[2.45rem] md:text-[3.1rem] lg:text-[3.3rem]">
-            AI candidate pipeline automation
+            AI candidate pipeline automation software
           </h1>
           <p className="mt-6 max-w-xl text-base leading-relaxed text-[#434654] md:text-lg">
-            Move candidates through the pipeline automatically with AI voice calls,
-            follow-ups and clear recruiter handoffs at every stage. Huntlo
-            coordinates what happens between stage labels—screening complete,
-            interview scheduled, feedback pending—so recruiters spend less time
-            chasing and more time on judgment calls.
+            Keep candidates moving through your pipeline with stage triggers, AI
+            follow-up calls, reminders and recruiter handoffs that fire
+            automatically. Huntlo coordinates what happens between stage
+            labels—screening complete, interview scheduled, feedback pending—so
+            recruiters spend less time chasing and more time on judgment calls.
           </p>
           <p className="mt-4 max-w-xl text-base leading-relaxed text-[#434654] md:text-lg">
             Stage progression starts with{" "}

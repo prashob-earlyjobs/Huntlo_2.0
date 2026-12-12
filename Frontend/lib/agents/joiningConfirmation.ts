@@ -10,9 +10,9 @@ export const JOINING_CONFIRMATION_PATH = "/solutions/joining-confirmation";
 export const JOINING_CONFIRMATION_CAPABILITY_STATUS: CapabilityStatus = "live";
 
 export const JOINING_CONFIRMATION_SEO = {
-  title: "AI Voice Joining Confirmation Calls | Huntlo",
+  title: "AI Joining Confirmation Calls for New Hires | Huntlo",
   description:
-    "Huntlo's AI voice agents call new hires to confirm joining dates, documents and readiness, flag drop-off risk early and keep HR in charge of every follow-up.",
+    "AI voice calls confirm whether selected candidates will join, capture reasons for hesitation and alert HR early, cutting offer-to-joining drop-offs.",
 } as const;
 
 export function joiningConfirmationMetadata(): Metadata {
@@ -20,7 +20,7 @@ export function joiningConfirmationMetadata(): Metadata {
     title: JOINING_CONFIRMATION_SEO.title,
     description: JOINING_CONFIRMATION_SEO.description,
     ogImage: OG_IMAGES.joiningConfirmation,
-    ogImageAlt: "AI Voice Calls for Joining Confirmation — Huntlo",
+    ogImageAlt: "AI Joining Confirmation Calls for New Hires — Huntlo",
     path: JOINING_CONFIRMATION_PATH,
   });
 
@@ -51,7 +51,7 @@ export const JOINING_CONFIRMATION: ScreeningWorkflowConfig = {
   hero: {
     h1: "AI Voice Calls for Joining Confirmation",
     answerFirst:
-      "Huntlo's AI voice agents call candidates to confirm joining dates, documents and readiness — reducing no-shows and last-minute drop-offs with transcripts and follow-ups, while recruiters and HR stay in charge.",
+      "AI voice calls confirm whether selected candidates will join, capture reasons for hesitation and alert HR early, cutting offer-to-joining drop-offs.",
     primaryCta: { label: "Explore the Voice Workflow", href: "#workflow" },
     secondaryCta: { label: "Book a Demo" },
     capabilityLabel: "AI voice joining confirmation",
@@ -205,6 +205,7 @@ export const JOINING_CONFIRMATION: ScreeningWorkflowConfig = {
     subhead: "Book a Huntlo workflow discussion.",
   },
   relatedLinks: [
+    { label: "AI Voice Recruiter", href: "/ai-voice-recruiter" },
     { label: "AI Onboarding Agents", href: "/solutions/ai-onboarding-agents" },
     {
       label: "Pre-Joining Follow-ups",

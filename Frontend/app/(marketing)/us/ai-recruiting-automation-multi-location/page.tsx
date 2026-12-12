@@ -8,39 +8,31 @@ import {
   AI_RECRUITING_AUTOMATION_MULTI_LOCATION_SEO,
   aiRecruitingAutomationMultiLocationMetadata,
 } from "@/lib/aiRecruitingAutomationMultiLocation";
-import { breadcrumbJsonLd, faqPageJsonLd, featureSoftwareApplicationJsonLd, webPageJsonLd } from "@/lib/jsonLd";
-import { absoluteUrl, OG_IMAGES } from "@/lib/siteMetadata";
+import { faqPageJsonLd, schemaDisplayName, voiceServiceGraphJsonLd } from "@/lib/jsonLd";
+import { absoluteUrl } from "@/lib/siteMetadata";
 
 export const metadata: Metadata = aiRecruitingAutomationMultiLocationMetadata();
 
 export default function AiRecruitingAutomationMultiLocationRoutePage() {
   const pageUrl = absoluteUrl(AI_RECRUITING_AUTOMATION_MULTI_LOCATION_PATH);
+  const schemaName = schemaDisplayName(AI_RECRUITING_AUTOMATION_MULTI_LOCATION_SEO.title);
 
   return (
     <>
       <JsonLd
         data={[
-          webPageJsonLd({
-            name: AI_RECRUITING_AUTOMATION_MULTI_LOCATION_SEO.title,
-            description:
-              AI_RECRUITING_AUTOMATION_MULTI_LOCATION_SEO.description,
+          voiceServiceGraphJsonLd({
+            pageId: `${pageUrl}#webpage`,
             url: pageUrl,
-            primaryImageOfPage: OG_IMAGES.platform,
-            aboutName: "AI recruiting automation for multi-location hiring",
-            mainEntityName: "Huntlo AI Recruiting Automation for Multi-Location Hiring",
-            aboutSoftware: true,
-          }),
-          breadcrumbJsonLd([
-            { name: "Home", href: "/" },
-            {
-              name: "AI Recruiting Automation for Multi-Location Hiring",
-              href: AI_RECRUITING_AUTOMATION_MULTI_LOCATION_PATH,
-            },
-          ]),
-          featureSoftwareApplicationJsonLd({
-            name: "Huntlo AI Recruiting Automation for Multi-Location Hiring",
+            name: schemaName,
             description: AI_RECRUITING_AUTOMATION_MULTI_LOCATION_SEO.description,
-            url: pageUrl,
+            serviceType: "recruiting automation for multi-location hiring",
+            areaServed: "United States",
+            breadcrumbs: [
+              { name: "Home", item: absoluteUrl("/") },
+              { name: "United States", item: absoluteUrl("/") },
+              { name: schemaName, item: pageUrl },
+            ],
           }),
           faqPageJsonLd([...AI_RECRUITING_AUTOMATION_MULTI_LOCATION_FAQS]),
         ]}

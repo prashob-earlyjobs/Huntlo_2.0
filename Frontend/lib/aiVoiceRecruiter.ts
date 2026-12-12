@@ -240,8 +240,47 @@ export const AI_VOICE_INTERNAL_LINKS = [
 export const AI_VOICE_RELATED = [
   { href: "/platform/voice-ai", label: "Voice AI Infrastructure", note: "Languages, latency, APIs & workflows" },
   { href: "/capabilities/ai-voice-interviews", label: "AI Voice Interviews", note: "Screening criteria & transcripts" },
+  {
+    href: "/in/ai-voice-candidate-screening",
+    label: "AI Voice Candidate Screening for India",
+    note: "Screen thousands of applicants by AI phone call in Hindi, English and regional languages: fit, availability and pay checks with transcripts and scores.",
+  },
+  {
+    href: "/in/ai-voice-interview-reminder-calls",
+    label: "AI Interview Reminder Calls",
+    note: "Confirm attendance and flag interview drop-offs",
+  },
+  {
+    href: "/in/ai-voice-security-facility-staffing",
+    label: "Security & Facility Staffing",
+    note: "Voice screens for shifts, location and experience",
+  },
+  {
+    href: "/in/ai-voice-campus-fresher-hiring",
+    label: "Campus & Fresher Hiring",
+    note: "Voice screens for students and freshers",
+  },
+  {
+    href: "/talent-operations",
+    label: "Talent Operations Automation",
+    note: "Screening, scheduling and follow-up calls for HR teams",
+  },
+  {
+    href: "/us/ai-contract-staffing-automation",
+    label: "US Contract Staffing Automation",
+    note: "Availability checks and follow-up for contract roles",
+  },
+  {
+    href: "/us/recruitment-agency-automation",
+    label: "US Recruitment Agency Automation",
+    note: "Screening and follow-up across client mandates",
+  },
   { href: "/ai-voice-screening-high-volume-hiring", label: "AI Voice Screening for High Volume", note: "Volume-focused screening" },
   { href: "/bulk-ai-calling-recruitment", label: "Bulk AI Calling for Recruitment", note: "Mass outreach campaigns" },
+  { href: "/compare/bolna", label: "Bolna vs Huntlo", note: "Voice toolkit vs hiring system" },
+  { href: "/compare/blue-machines", label: "Blue Machines vs Huntlo", note: "Horizontal voice platform vs HR workflows" },
+  { href: "/compare/jivika", label: "Jivika vs Huntlo", note: "Frontline hiring AI India" },
+  { href: "/compare/huntlo-vs-hunar-ai", label: "Hunar.ai vs Huntlo", note: "Voice AI hiring comparison" },
 ] as const;
 
 /** Explicit capacity / language proof points for the commercial pillar page. */
@@ -252,11 +291,11 @@ export const AI_VOICE_SPECS = [
   },
   {
     label: "Latency",
-    value: "Sub-second turn-taking on live calls",
+    value: "Confirm live-call latency for your telephony setup in a demo",
   },
   {
-    label: "Typical volume",
-    value: "Hundreds of structured calls/day per workspace",
+    label: "Calls/day",
+    value: "Daily call volume depends on workspace setup; confirm capacity in a demo",
   },
   {
     label: "Control",
@@ -280,27 +319,36 @@ export const AI_VOICE_COMPARISON = [
     name: "Hunar.ai",
     highlight: false,
     points: [
-      "Voice AI for recruitment conversations",
-      "Stronger as a general voice layer than HR-owned workflows",
-      "Less emphasis on recruiter-reviewed hiring outcomes",
+      "Voice AI + WhatsApp agents for India frontline hiring and HR",
+      "Positioned around frontline and blue-collar India hiring",
+      "Public materials describe 20+ languages and high daily call volume",
     ],
   },
   {
     name: "Bolna",
     highlight: false,
     points: [
-      "Developer-centric voice agent platform",
-      "Flexible telephony building blocks",
-      "Requires more custom work for hiring-specific screens",
+      "No-code voice AI agent platform with a recruitment vertical",
+      "Screening, scheduling and fluency tests; markets to agencies and RPOs",
+      "Bolna is a voice toolkit; Huntlo is a hiring system",
     ],
   },
   {
     name: "Blue Machines",
     highlight: false,
     points: [
-      "Voice automation for business calls",
-      "Broader ops use cases beyond recruiting",
-      "Not positioned as an AI voice recruiter for TA teams",
+      "Enterprise voice AI platform from the Apna group",
+      "Horizontal use across support, sales and ops, not HR-specific",
+      "Public materials cite multilingual Indian-language voice agents",
+    ],
+  },
+  {
+    name: "Jivika",
+    highlight: false,
+    points: [
+      "Early-stage AI-native hiring platform for India's frontline workforce",
+      "Frontline focus with an early-mover narrative",
+      "Public site describes AI matching for blue-collar roles",
     ],
   },
 ] as const;

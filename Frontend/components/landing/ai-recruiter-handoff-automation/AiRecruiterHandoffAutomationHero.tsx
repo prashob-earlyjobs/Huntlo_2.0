@@ -34,8 +34,9 @@ export function AiRecruiterHandoffAutomationHero({
             AI recruiter handoff automation
           </h1>
           <p className="mt-6 max-w-xl text-base leading-relaxed text-[#5b6478] md:text-lg">
-            Automate clean handoffs from AI voice agents to recruiters with full
-            context, transcripts and next-step recommendations. When ownership
+            Hand candidates between AI agents and recruiters without losing
+            context: call history, answers and next actions travel with every
+            handoff. When ownership
             changes between sourcers, recruiters and coordinators, the next
             person sees what was promised—not a blank thread or a partial ATS
             note.

@@ -3,9 +3,9 @@ import { buildPageMetadata, OG_IMAGES } from "@/lib/siteMetadata";
 export const HIRING_WORKFLOWS_PATH = "/hiring-workflows";
 
 export const HIRING_WORKFLOWS_SEO = {
-  title: "Hiring Workflows Powered by AI Voice Agents | Huntlo",
+  title: "Hiring Workflow Automation with Voice Agents | Huntlo",
   description:
-    "Design hiring workflows where AI voice agents handle screening, scheduling and follow-ups while recruiters approve the decisions.",
+    "Automate hiring workflows end to end: AI voice screening, scheduling, reminders and follow-ups trigger each other so no candidate stalls between steps.",
 } as const;
 
 export function hiringWorkflowsMetadata() {
@@ -13,7 +13,7 @@ export function hiringWorkflowsMetadata() {
     title: HIRING_WORKFLOWS_SEO.title,
     description: HIRING_WORKFLOWS_SEO.description,
     ogImage: OG_IMAGES.hiringWorkflows,
-    ogImageAlt: "Hiring Workflows Powered by AI Voice Agents — Huntlo",
+    ogImageAlt: "Hiring Workflow Automation with Voice Agents — Huntlo",
     path: HIRING_WORKFLOWS_PATH,
   });
 }

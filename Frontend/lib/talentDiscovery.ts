@@ -3,9 +3,9 @@ import { buildPageMetadata, OG_IMAGES } from "@/lib/siteMetadata";
 export const TALENT_DISCOVERY_PATH = "/talent-discovery";
 
 export const TALENT_DISCOVERY_SEO = {
-  title: "AI Talent Discovery for Passive Candidates | Huntlo",
+  title: "AI Talent Discovery for Recruiters | Huntlo",
   description:
-    "Discover passive talent before they apply. Huntlo surfaces signals and queues the best matches for AI voice outreach.",
+    "Discover candidates by skills, intent and career signals, not just keywords, then queue them for AI voice screening in one step.",
 } as const;
 
 export function talentDiscoveryMetadata() {
@@ -13,7 +13,7 @@ export function talentDiscoveryMetadata() {
     title: TALENT_DISCOVERY_SEO.title,
     description: TALENT_DISCOVERY_SEO.description,
     ogImage: OG_IMAGES.talentDiscovery,
-    ogImageAlt: "AI Talent Discovery for Passive Candidates — Huntlo",
+    ogImageAlt: "AI Talent Discovery for Recruiters — Huntlo",
     path: TALENT_DISCOVERY_PATH,
   });
 }
@@ -139,6 +139,8 @@ export const OUTCOME_IMPROVES = [
 ] as const;
 
 export const ENTERPRISE_BUILT_FOR = [
+  { label: "AI Candidate Sourcing", href: "/sourcing" },
+  { label: "People Scout", href: "/people-scout" },
   { label: "Enterprises", href: "/solutions/enterprise-hiring" },
   { label: "GCCs", href: "/solutions/global-capability-centers" },
   { label: "Recruitment agencies", href: "/solutions/recruitment-firms" },
