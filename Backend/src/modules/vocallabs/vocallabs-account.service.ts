@@ -420,19 +420,23 @@ export async function attachUnassignedCampaigns(
   };
 }
 
-export async function removeVocallabsAccount(id: string): Promise<{ email: string }> {
+/**
+ * Removes the account but keeps its campaigns and call results. They are detached
+ * first, which makes them view-only and lets `attachUnassignedCampaigns` bring
+ * them back if the same account is added again.
+ */
+export async function removeVocallabsAccount(
+  id: string
+): Promise<{ email: string; campaignsDetached: number }> {
   const account = await requireAccount(id);
-  const campaigns = await VocallabsCampaignModel.countDocuments({
-    accountId: account._id.toHexString(),
-  });
-  if (campaigns) {
-    throw AppError.conflict(
-      `This account has ${campaigns} campaign${campaigns === 1 ? '' : 's'} in Huntlo and cannot be removed. Update its keys instead.`
-    );
-  }
+  const accountId = account._id.toHexString();
+  const detached = await VocallabsCampaignModel.updateMany(
+    { accountId },
+    { $set: { accountId: '' } }
+  );
   await account.deleteOne();
-  agentCache.delete(account._id.toHexString());
-  return { email: account.email };
+  agentCache.delete(accountId);
+  return { email: account.email, campaignsDetached: detached.modifiedCount };
 }
 
 export type VocallabsAccountView = {

@@ -775,7 +775,7 @@ export interface AdminApi {
     id: string,
     input: { organizationId: string; email?: string }
   ): Promise<VocallabsAccountRow>;
-  removeVocallabsAccount(id: string): Promise<{ removed: boolean }>;
+  removeVocallabsAccount(id: string): Promise<{ removed: boolean; campaignsDetached: number }>;
   getVocallabsAccountBalance(id: string): Promise<{ balance: number | null }>;
   setUpVocallabsAccountCallbacks(id: string): Promise<VocallabsCallbackSetup>;
   attachVocallabsAccountCampaigns(id: string): Promise<{ attached: number; skipped: number }>;
@@ -1350,7 +1350,7 @@ const liveAdminApi: AdminApi = {
     return result.data;
   },
   async removeVocallabsAccount(id) {
-    const result = await apiClient.delete<{ removed: boolean }>(
+    const result = await apiClient.delete<{ removed: boolean; campaignsDetached: number }>(
       `/admin/vocallabs/accounts/${encodeURIComponent(id)}`
     );
     return result.data;
@@ -2626,7 +2626,7 @@ const mockAdminApi: AdminApi = {
   },
   async removeVocallabsAccount() {
     await simulateMockLatency();
-    return { removed: true };
+    return { removed: true, campaignsDetached: 0 };
   },
   async getVocallabsAccountBalance() {
     await simulateMockLatency();

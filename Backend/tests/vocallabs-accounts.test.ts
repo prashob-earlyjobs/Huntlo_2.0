@@ -524,21 +524,42 @@ describe('Client calling accounts', () => {
       .expect(200);
   });
 
-  it('keeps an account that has campaigns', async () => {
-    const created = await addAccount('a@client.test', 'client-a');
+  it('removes an account and keeps its campaigns view-only until it is added again', async () => {
+    const owner = await register('owner@client.test', { verified: true });
+    const created = await addAccount('owner@client.test', 'client-a');
     const id = created.body.data.id as string;
     await VocallabsCampaignModel.create({
-      organizationId: 'org-1',
-      userId: (await UserModel.findOne())?._id,
+      organizationId: owner.organizationId,
+      userId: owner.userId,
       campaignId: 'campaign-1',
       name: 'Kept',
+      agentId: 'agent-1',
       accountId: id,
     });
-    const remove = () =>
-      request(app).delete(`${BASE}/${id}`).set('Authorization', `Bearer ${adminToken}`);
 
-    expect((await remove()).status).toBe(409);
-    await VocallabsCampaignModel.deleteMany({});
-    expect((await remove()).status).toBe(200);
+    const removed = await request(app)
+      .delete(`${BASE}/${id}`)
+      .set('Authorization', `Bearer ${adminToken}`);
+    expect(removed.status).toBe(200);
+    expect(removed.body.data).toEqual({ removed: true, campaignsDetached: 1 });
+    expect(await VocallabsAccountModel.countDocuments()).toBe(0);
+
+    const list = await request(app)
+      .get('/api/v1/vocallabs/campaigns')
+      .set('Authorization', `Bearer ${owner.token}`);
+    expect(list.status).toBe(200);
+    expect(list.body.data.items).toMatchObject([{ id: 'campaign-1', readOnly: true }]);
+    const start = await request(app)
+      .post('/api/v1/vocallabs/campaigns/campaign-1/launch/start')
+      .set('Authorization', `Bearer ${owner.token}`);
+    expect(start.status).toBe(409);
+
+    remoteCampaigns = [{ id: 'campaign-1', name: 'Kept', agent_id: 'agent-1' }];
+    const again = await addAccount('owner@client.test', 'client-a');
+    expect(again.status).toBe(201);
+    const attached = await request(app)
+      .post(`${BASE}/${again.body.data.id as string}/campaigns`)
+      .set('Authorization', `Bearer ${adminToken}`);
+    expect(attached.body.data).toEqual({ attached: 1, skipped: 0 });
   });
 });
