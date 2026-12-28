@@ -127,12 +127,16 @@ adminVocallabsAccountsRouter.delete(
   ...adminAuth,
   asyncHandler(async (req, res) => {
     const id = String(req.params.id || '').trim();
-    const removed = await removeVocallabsAccount(id);
+    const { email, campaignsDetached } = await removeVocallabsAccount(id);
     await recordAdminMutation(req, {
       action: 'admin.vocallabs_account.removed',
-      metadata: { id, email: removed.email },
+      metadata: { id, email, campaignsDetached },
     });
-    successResponse(res, { removed: true }, { meta: { requestId: getRequestId(req) } });
+    successResponse(
+      res,
+      { removed: true, campaignsDetached },
+      { meta: { requestId: getRequestId(req) } }
+    );
   })
 );
 

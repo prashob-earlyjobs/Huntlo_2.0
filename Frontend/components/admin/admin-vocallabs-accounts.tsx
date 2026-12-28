@@ -236,9 +236,20 @@ export function AdminVocallabsAccounts() {
   }
 
   function handleRemove(row: VocallabsAccountRow) {
-    if (!window.confirm(`Remove the calling account for ${row.email}?`)) return;
+    if (
+      !window.confirm(
+        `Remove the calling account for ${row.email}? ${row.organisation || "The client"} can no longer place calls. Existing campaigns and results stay in Huntlo as view-only. Campaigns already running are not stopped, and their new results will not reach Huntlo.`
+      )
+    ) {
+      return;
+    }
     void runFor(row.id, "Unable to remove the account.", async () => {
-      await adminApi.removeVocallabsAccount(row.id);
+      const { campaignsDetached } = await adminApi.removeVocallabsAccount(row.id);
+      setMessage(
+        campaignsDetached
+          ? `Account removed for ${row.email}. ${campaignsDetached} campaign${campaignsDetached === 1 ? " is" : "s are"} now view-only.`
+          : `Account removed for ${row.email}.`
+      );
       if (editing?.id === row.id) resetForm();
       await load();
     });
