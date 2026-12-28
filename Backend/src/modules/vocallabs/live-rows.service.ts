@@ -4,6 +4,7 @@ import { emitAiCallUpdated } from '../../realtime/events.js';
 import { AppError } from '../../shared/errors/app-error.js';
 import { phoneDigits, phonesMatch } from './live-phone.js';
 import { VocallabsLiveRowModel } from './vocallabs-live-row.model.js';
+import { huntloRecordingUrl } from './client-recording.js';
 
 export type LiveCallAnswer = { key: string; value: string };
 export type LiveCallMessage = { role: string; content: string; createdAt: string };
@@ -107,7 +108,10 @@ function toLiveRow(doc: {
     callSummary: doc.callSummary || '',
     callDurationSeconds:
       typeof doc.callDurationSeconds === 'number' ? doc.callDurationSeconds : null,
-    callRecordingUrl: doc.callRecordingUrl || '',
+    callRecordingUrl:
+      doc.callId && doc.callRecordingUrl
+        ? huntloRecordingUrl(doc.callId, doc.callRecordingUrl)
+        : doc.callRecordingUrl || '',
     callStartedAt: doc.callStartedAt ? new Date(doc.callStartedAt).toISOString() : null,
     dialSkippedReason: doc.dialSkippedReason || '',
     callAnswers: Array.isArray(doc.callAnswers) ? doc.callAnswers : [],
@@ -363,10 +367,12 @@ export async function setLiveRowCallStatus(input: {
   recordingUrl?: string;
   answers?: LiveCallAnswer[];
   messages?: LiveCallMessage[];
+  /** When false, only a row already stored with this call id is updated. */
+  allowPhoneMatch?: boolean;
 }): Promise<{ organizationId: string; sheetId: string; rowId: string; callStatus: string } | null> {
   const status = input.status.trim().slice(0, 40);
   const digits = phoneDigits(input.phone);
-  if (!status || digits.length < 8) return null;
+  if (!status || (digits.length < 8 && !input.callId.trim())) return null;
 
   const callId = input.callId.trim();
   const organizationId = input.organizationId?.trim() || '';
@@ -377,7 +383,7 @@ export async function setLiveRowCallStatus(input: {
       }).sort({ updatedAt: -1 })
     : null;
 
-  if (!match) {
+  if (!match && input.allowPhoneMatch !== false && digits.length >= 8) {
     // Phone fallback is org-scoped when known, and only touches in-flight dials
     // so a completed/failed row in another org cannot be overwritten.
     const suffix = digits.slice(-10);
@@ -388,12 +394,12 @@ export async function setLiveRowCallStatus(input: {
     })
       .sort({ callStartedAt: -1, updatedAt: -1 })
       .limit(40);
-    match =
-      candidates.find((doc) => {
-        if (!phonesMatch(doc.phone, input.phone)) return false;
-        const existingCallId = String(doc.callId || '').trim();
-        return !existingCallId || !callId || existingCallId === callId;
-      }) || null;
+    const matches = candidates.filter((doc) => {
+      if (!phonesMatch(doc.phone, input.phone)) return false;
+      const existingCallId = String(doc.callId || '').trim();
+      return !existingCallId || !callId || existingCallId === callId;
+    });
+    if (matches.length === 1) match = matches[0] ?? null;
   }
   if (!match) return null;
 
@@ -402,22 +408,31 @@ export async function setLiveRowCallStatus(input: {
     value: answer.value.slice(0, 500),
   }));
   match.callStatus = status;
-  match.callId = input.callId.trim().slice(0, 80);
-  match.queueId = input.queueId.trim().slice(0, 80);
-  match.callSummary = (input.summary || '').slice(0, 8000);
-  match.callDurationSeconds =
-    typeof input.durationSeconds === 'number' ? input.durationSeconds : null;
-  match.callRecordingUrl = (input.recordingUrl || '').slice(0, 500);
-  match.callOutcome = deriveOutcome(status, answers);
-  match.set('callAnswers', answers);
-  match.set(
-    'callMessages',
-    (input.messages ?? []).slice(0, 200).map((message) => ({
-      role: message.role.slice(0, 40),
-      content: message.content.slice(0, 4000),
-      createdAt: message.createdAt.slice(0, 40),
-    }))
-  );
+  if (callId) match.callId = callId.slice(0, 80);
+  if (input.queueId.trim()) match.queueId = input.queueId.trim().slice(0, 80);
+  if ((input.summary || '').trim()) match.callSummary = (input.summary || '').slice(0, 8000);
+  if (typeof input.durationSeconds === 'number') match.callDurationSeconds = input.durationSeconds;
+  if ((input.recordingUrl || '').trim()) {
+    match.callRecordingUrl = (input.recordingUrl || '').trim().slice(0, 2000);
+  }
+  const storedAnswers = Array.isArray(match.callAnswers)
+    ? match.callAnswers.map((answer) => ({
+        key: String(answer.key || ''),
+        value: String(answer.value || ''),
+      }))
+    : [];
+  match.callOutcome = deriveOutcome(status, answers.length ? answers : storedAnswers);
+  if (answers.length > 0) match.set('callAnswers', answers);
+  if ((input.messages ?? []).length > 0) {
+    match.set(
+      'callMessages',
+      (input.messages ?? []).slice(0, 200).map((message) => ({
+        role: message.role.slice(0, 40),
+        content: message.content.slice(0, 4000),
+        createdAt: message.createdAt.slice(0, 40),
+      }))
+    );
+  }
   await match.save();
 
   return {

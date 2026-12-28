@@ -66,19 +66,21 @@ export const flowSupportService = {
       $set.candidateListId = asObjectId(input.candidateListId);
     }
 
+    const addsCandidates = Boolean(input.candidateIds?.length);
     const update: Record<string, unknown> = {
       $set,
       $setOnInsert: {
-        candidateIds: [],
+        // MongoDB rejects the same path in both $setOnInsert and $addToSet.
+        ...(addsCandidates ? {} : { candidateIds: [] }),
         enrollmentIds: [],
         screeningIds: [],
         assessmentCandidateIds: [],
         scheduleCandidateIds: [],
       },
     };
-    if (input.candidateIds?.length) {
+    if (addsCandidates) {
       update.$addToSet = {
-        candidateIds: { $each: toObjectIdList(input.candidateIds) },
+        candidateIds: { $each: toObjectIdList(input.candidateIds ?? []) },
       };
     }
 

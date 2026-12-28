@@ -196,18 +196,28 @@ function asReads(value: unknown): RyloCallReads {
 /** Pulls the campaign, phone, summary, answers, and transcript off the call reads. */
 export function readRyloCallLink(
   reads: RyloCallReads | unknown,
-  fallback: { callId: string; queueId: string; status: string }
+  fallback: {
+    callId: string;
+    queueId: string;
+    status: string;
+    phone?: string;
+    campaignId?: string;
+  }
 ): RyloCallLink | null {
   const callReads = asReads(reads);
   const records = collectRecords(callReads.details);
   const call =
-    records.find((record) => readText(record, ['campaign_id']) && (readText(record, ['phone_to', 'phone']) || asRecord(record.prospect).phone)) ||
-    records.find((record) => readText(record, ['call_status', 'status']) && readText(record, ['phone_to', 'phone']));
+    records.find((record) => readText(record, ['campaign_id', 'campaignId']) && (readText(record, ['phone_to', 'phone', 'phone_number']) || asRecord(record.prospect).phone)) ||
+    records.find((record) => readText(record, ['call_status', 'status']) && (readText(record, ['phone_to', 'phone', 'phone_number']) || asRecord(record.prospect).phone));
   if (!call && !fallback.callId) return null;
 
   const prospect = asRecord(call?.prospect);
-  const phone = readText(prospect, ['phone']) || readText(call ?? {}, ['phone_to', 'phone']);
-  const campaignId = readText(call ?? {}, ['campaign_id']);
+  const phone =
+    readText(prospect, ['phone']) ||
+    readText(call ?? {}, ['phone_to', 'phone', 'phone_number']) ||
+    String(fallback.phone || '').trim();
+  const campaignId =
+    readText(call ?? {}, ['campaign_id', 'campaignId']) || String(fallback.campaignId || '').trim();
   const statusRecord = collectRecords(callReads.status).find((record) => readText(record, ['call_status', 'status']));
   const summaryRecord = collectRecords(callReads.summary).find((record) => readText(record, ['summary']));
   const status =

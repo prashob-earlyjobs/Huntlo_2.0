@@ -14,6 +14,7 @@ import {
   ryloGetAiAgentUrl,
   ryloListContactGroupsUrl,
 } from '../src/providers/rylo/rylo.config.js';
+import { stubRyloFetch, withTestAccount } from './helpers/rylo-account.js';
 
 function agentResponse(
   agentId: string,
@@ -49,11 +50,9 @@ describe('testRyloAiAgent', () => {
     clearStoredVocallabsAuthToken();
     clearStoredTestContactGroup();
     vi.unstubAllGlobals();
-    delete process.env.VOCALLABS_AUTH_TOKEN;
   });
 
   it('creates a test contact and starts a call for the agent', async () => {
-    process.env.VOCALLABS_AUTH_TOKEN = 'env-token';
     const fetchMock = vi
       .fn()
       .mockResolvedValueOnce(
@@ -80,9 +79,11 @@ describe('testRyloAiAgent', () => {
           },
         })
       );
-    vi.stubGlobal('fetch', fetchMock);
+    stubRyloFetch((url, init) => fetchMock(url, init));
 
-    const result = await testRyloAiAgent({ agentId: 'agent-1', phone: '+91 98000 00000' });
+    const result = await withTestAccount(() =>
+      testRyloAiAgent({ agentId: 'agent-1', phone: '+91 98000 00000' })
+    );
 
     expect(result).toEqual({
       agentId: 'agent-1',
@@ -134,7 +135,6 @@ describe('testRyloAiAgent', () => {
   });
 
   it('reports when Vocallabs starts a call that fails immediately', async () => {
-    process.env.VOCALLABS_AUTH_TOKEN = 'env-token';
     const fetchMock = vi
       .fn()
       .mockResolvedValueOnce(agentResponse('agent-5', null))
@@ -158,15 +158,16 @@ describe('testRyloAiAgent', () => {
           },
         })
       );
-    vi.stubGlobal('fetch', fetchMock);
+    stubRyloFetch((url, init) => fetchMock(url, init));
 
-    await expect(testRyloAiAgent({ agentId: 'agent-5', phone: '9800000000' })).rejects.toThrow(
+    await expect(
+      withTestAccount(() => testRyloAiAgent({ agentId: 'agent-5', phone: '9800000000' }))
+    ).rejects.toThrow(
       /could not connect this call/
     );
   });
 
   it('ignores older failed calls for the same number', async () => {
-    process.env.VOCALLABS_AUTH_TOKEN = 'env-token';
     const fetchMock = vi
       .fn()
       .mockResolvedValueOnce(agentResponse('agent-6', null))
@@ -190,16 +191,17 @@ describe('testRyloAiAgent', () => {
           },
         })
       );
-    vi.stubGlobal('fetch', fetchMock);
+    stubRyloFetch((url, init) => fetchMock(url, init));
 
-    await expect(testRyloAiAgent({ agentId: 'agent-6', phone: '9800000000' })).resolves.toMatchObject({
+    await expect(
+      withTestAccount(() => testRyloAiAgent({ agentId: 'agent-6', phone: '9800000000' }))
+    ).resolves.toMatchObject({
       agentId: 'agent-6',
       prospectId: 'prospect-6',
     });
   });
 
   it('reuses an existing Huntlo tests group', async () => {
-    process.env.VOCALLABS_AUTH_TOKEN = 'env-token';
     const fetchMock = vi
       .fn()
       .mockResolvedValueOnce(agentResponse('agent-2', null))
@@ -223,9 +225,9 @@ describe('testRyloAiAgent', () => {
           },
         })
       );
-    vi.stubGlobal('fetch', fetchMock);
+    stubRyloFetch((url, init) => fetchMock(url, init));
 
-    await testRyloAiAgent({ agentId: 'agent-2', phone: '9800000000' });
+    await withTestAccount(() => testRyloAiAgent({ agentId: 'agent-2', phone: '9800000000' }));
 
     expect(fetchMock).toHaveBeenCalledTimes(5);
     expect(fetchMock.mock.calls[4][0]).toBe(ryloCallTimelineUrl('+919800000000'));
@@ -234,7 +236,6 @@ describe('testRyloAiAgent', () => {
   });
 
   it('refuses to dial when the agent has no call token', async () => {
-    process.env.VOCALLABS_AUTH_TOKEN = 'env-token';
     const fetchMock = vi.fn().mockResolvedValueOnce(
       jsonResponse(200, {
         data: {
@@ -249,16 +250,17 @@ describe('testRyloAiAgent', () => {
         },
       })
     );
-    vi.stubGlobal('fetch', fetchMock);
+    stubRyloFetch((url, init) => fetchMock(url, init));
 
-    await expect(testRyloAiAgent({ agentId: 'agent-4', phone: '9800000000' })).rejects.toThrow(
+    await expect(
+      withTestAccount(() => testRyloAiAgent({ agentId: 'agent-4', phone: '9800000000' }))
+    ).rejects.toThrow(
       /no phone line/
     );
     expect(fetchMock).toHaveBeenCalledTimes(1);
   });
 
   it('fills prompt placeholders missing from the capped inputs map', async () => {
-    process.env.VOCALLABS_AUTH_TOKEN = 'env-token';
     const fetchMock = vi
       .fn()
       .mockResolvedValueOnce(
@@ -289,9 +291,9 @@ describe('testRyloAiAgent', () => {
           },
         })
       );
-    vi.stubGlobal('fetch', fetchMock);
+    stubRyloFetch((url, init) => fetchMock(url, init));
 
-    await testRyloAiAgent({ agentId: 'agent-3', phone: '9800000000' });
+    await withTestAccount(() => testRyloAiAgent({ agentId: 'agent-3', phone: '9800000000' }));
 
     expect(fetchMock).toHaveBeenNthCalledWith(
       4,

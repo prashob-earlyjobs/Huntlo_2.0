@@ -584,6 +584,7 @@ export const interviewsService = {
               ? `Interview invitation${title ? ` — ${title}` : ''}`
               : null,
           body: renderedMessage,
+          useDefaultMailbox: true,
         });
       } catch (error) {
         if (error instanceof AppError) throw error;

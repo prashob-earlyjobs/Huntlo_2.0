@@ -14,7 +14,8 @@ export function getRyloCredentialOverride(): RyloCredentialOverride | undefined 
 
 export function runWithRyloCredentials<T>(
   credentials: RyloCredentialOverride,
-  fn: () => Promise<T>
-): Promise<T> {
+  fn: () => T
+): T {
   return store.run(credentials, fn);
 }
+

@@ -1831,7 +1831,7 @@ export function LiveAiCallPage() {
             <DialogDescription>
               {isEditingAgent
                 ? "Update the agent name, ID, or required call fields."
-                : "Enter the Vocallabs agent name and ID, then choose required call fields."}
+                : "Enter the agent name and ID, then choose required call fields."}
             </DialogDescription>
           </DialogHeader>
 

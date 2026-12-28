@@ -2,8 +2,9 @@
 
 import { FormEvent, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import { Bot, ChevronLeft, ChevronRight, Copy, MoreVertical, Pencil, Phone, Plus, Trash2, Users } from "lucide-react";
+import { Bot, ChevronLeft, ChevronRight, Copy, MoreVertical, Pencil, Phone, Plus, Search, Trash2 } from "lucide-react";
 
+import { parseJsonObject } from "@/components/ai-calls/agent-record-view";
 import { Button } from "@/components/ui/button";
 import {
   DropdownMenu,
@@ -23,7 +24,14 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Textarea } from "@/components/ui/textarea";
-import { adminApi, getApiErrorMessage, type AdminUser, type VocallabsAgentAssignment } from "@/lib/api";
+import {
+  adminApi,
+  getApiErrorMessage,
+  type AdminUser,
+  vocallabsWaitingLabel,
+  type VocallabsAccountRow,
+  type VocallabsAgentAssignment,
+} from "@/lib/api";
 import {
   DEFAULT_AGENT_LANGUAGE,
   DEFAULT_AGENT_PROMPT,
@@ -134,7 +142,8 @@ function blankDetails(id: string, name: string): AgentDetails {
   };
 }
 
-const PAGE_SIZE = 50;
+const PAGE_SIZE = 100;
+const MAX_AGENTS = 5000;
 const ASSIGN_PAGE_SIZE = 8;
 const VOICE_RESULT_LIMIT = 40;
 
@@ -387,17 +396,8 @@ function DetailValue({
     return <p className="text-sm">{formatCreatedAt(value)}</p>;
   }
   if (typeof value === "string") {
-    const trimmed = value.trim();
-    if (trimmed.startsWith("{") || trimmed.startsWith("[")) {
-      try {
-        const parsed: unknown = JSON.parse(trimmed);
-        if (parsed && typeof parsed === "object") {
-          return <DetailValue fieldKey={fieldKey} value={parsed} voices={voices} />;
-        }
-      } catch {
-        // Keep the original text when it is not JSON.
-      }
-    }
+    const parsed = parseJsonObject(value);
+    if (parsed) return <DetailValue fieldKey={fieldKey} value={parsed} voices={voices} />;
     return (
       <p
         className={
@@ -496,7 +496,8 @@ export function AdminVocallabsAgents() {
   const [error, setError] = useState<string | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
   const [agents, setAgents] = useState<VocallabsAgent[]>([]);
-  const [total, setTotal] = useState(0);
+  const [agentQuery, setAgentQuery] = useState("");
+  const agentsRequest = useRef(0);
   const [loading, setLoading] = useState(true);
   const [listError, setListError] = useState<string | null>(null);
   const [duplicatingId, setDuplicatingId] = useState<string | null>(null);
@@ -541,56 +542,107 @@ export function AdminVocallabsAgents() {
   const [callTokensLoading, setCallTokensLoading] = useState(false);
   const [callTokensError, setCallTokensError] = useState<string | null>(null);
   const callTokensRequestStarted = useRef(false);
+  const [accounts, setAccounts] = useState<VocallabsAccountRow[]>([]);
+  const [accountId, setAccountId] = useState("");
+  const [accountsError, setAccountsError] = useState<string | null>(null);
 
+  useEffect(() => {
+    let cancelled = false;
+    adminApi
+      .listVocallabsAccounts()
+      .then((result) => {
+        if (cancelled) return;
+        setAccounts(result.items);
+        setAccountId((current) => current || result.items[0]?.id || "");
+        setAccountsError(null);
+      })
+      .catch((err) => {
+        if (!cancelled) setAccountsError(getApiErrorMessage(err, "Could not load calling accounts."));
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
+  // Loads every page so the name search covers all agents in the account.
   const loadAgents = useCallback(async () => {
+    const requestId = agentsRequest.current + 1;
+    agentsRequest.current = requestId;
+    if (!accountId) {
+      setAgents([]);
+      setLoading(false);
+      return [];
+    }
     setLoading(true);
     setListError(null);
     try {
-      const page = await adminApi.listVocallabsAgents({ limit: PAGE_SIZE, offset: 0 });
-      setAgents(page.items);
-      setTotal(page.total);
-      return page.items;
+      const items: VocallabsAgent[] = [];
+      for (let offset = 0; offset < MAX_AGENTS; offset += PAGE_SIZE) {
+        const page = await adminApi.listVocallabsAgents(accountId, { limit: PAGE_SIZE, offset });
+        items.push(...page.items);
+        if (page.items.length < PAGE_SIZE) break;
+      }
+      if (agentsRequest.current === requestId) setAgents(items);
+      return items;
     } catch (err) {
-      setListError(getApiErrorMessage(err, "Could not load voice agents."));
+      if (agentsRequest.current === requestId) {
+        setListError(getApiErrorMessage(err, "Could not load voice agents."));
+      }
       return [];
     } finally {
-      setLoading(false);
+      if (agentsRequest.current === requestId) setLoading(false);
     }
-  }, []);
+  }, [accountId]);
+
+  const agentNeedle = agentQuery.trim().toLowerCase();
+  const visibleAgents = useMemo(
+    () =>
+      agentNeedle
+        ? agents.filter((agent) => agent.name.toLowerCase().includes(agentNeedle))
+        : agents,
+    [agents, agentNeedle]
+  );
 
   useEffect(() => {
     void loadAgents();
   }, [loadAgents]);
 
   useEffect(() => {
-    if ((!detailsOpen && !viewOpen) || voicesRequestStarted.current) return;
+    voicesRequestStarted.current = false;
+    callTokensRequestStarted.current = false;
+    setVoices([]);
+    setCallTokens([]);
+  }, [accountId]);
+
+  useEffect(() => {
+    if (!accountId || (!detailsOpen && !viewOpen) || voicesRequestStarted.current) return;
     voicesRequestStarted.current = true;
     setVoicesLoading(true);
     setVoicesError(null);
     adminApi
-      .listVocallabsVoices()
+      .listVocallabsVoices(accountId)
       .then((page) => setVoices(page.items))
       .catch((err) => {
         voicesRequestStarted.current = false;
         setVoicesError(getApiErrorMessage(err, "Could not load voices."));
       })
       .finally(() => setVoicesLoading(false));
-  }, [detailsOpen, viewOpen]);
+  }, [accountId, detailsOpen, viewOpen]);
 
   useEffect(() => {
-    if (!detailsOpen || callTokensRequestStarted.current) return;
+    if (!accountId || !detailsOpen || callTokensRequestStarted.current) return;
     callTokensRequestStarted.current = true;
     setCallTokensLoading(true);
     setCallTokensError(null);
     adminApi
-      .listVocallabsCallTokens()
+      .listVocallabsCallTokens(accountId)
       .then((page) => setCallTokens(page.items))
       .catch((err) => {
         callTokensRequestStarted.current = false;
         setCallTokensError(getApiErrorMessage(err, "Could not load call tokens."));
       })
       .finally(() => setCallTokensLoading(false));
-  }, [detailsOpen]);
+  }, [accountId, detailsOpen]);
 
   useEffect(() => {
     const id = window.setTimeout(() => setAssignDebouncedQuery(assignQuery.trim()), 300);
@@ -673,7 +725,7 @@ export function AdminVocallabsAgents() {
     setSaving(true);
     setError(null);
     try {
-      const created = await adminApi.createVocallabsAgent({ name: trimmed });
+      const created = await adminApi.createVocallabsAgent(accountId, { name: trimmed });
       setOpen(false);
       const items = await loadAgents();
       const match = created.id
@@ -706,7 +758,7 @@ export function AdminVocallabsAgents() {
     setViewLoading(true);
     setViewOpen(true);
     adminApi
-      .getVocallabsAgent(agent.id)
+      .getVocallabsAgent(accountId, agent.id)
       .then((remote) => {
         if (viewRequest.current !== requestId) return;
         const record =
@@ -837,7 +889,7 @@ function assignedUsersFor(agentId: string): AdminUser[] {
     setTestError(null);
     setTestResponse(null);
     try {
-      const result = await adminApi.testVocallabsAgent(testAgent.id, { phone });
+      const result = await adminApi.testVocallabsAgent(accountId, testAgent.id, { phone });
       setTestResponse(JSON.stringify(result.call, null, 2));
       setNotice(`Test call started for “${testAgent.name}”.`);
     } catch (err) {
@@ -863,9 +915,9 @@ function assignedUsersFor(agentId: string): AdminUser[] {
     setDuplicatingId(agent.id);
     setListError(null);
     try {
-      const remote = await adminApi.getVocallabsAgent(agent.id);
+      const remote = await adminApi.getVocallabsAgent(accountId, agent.id);
       const copyName = nextCopyName(remote.name || agent.name, agents.map((item) => item.name));
-      const created = await adminApi.createVocallabsAgent({ name: copyName });
+      const created = await adminApi.createVocallabsAgent(accountId, { name: copyName });
       const items = await loadAgents();
       const agentId =
         created.id || items.find((item) => item.name === copyName)?.id || "";
@@ -874,7 +926,7 @@ function assignedUsersFor(agentId: string): AdminUser[] {
         return;
       }
       const inputRows = readInputRows(remote.record?.inputs_needed) ?? [];
-      await adminApi.updateVocallabsAgent(agentId, {
+      await adminApi.updateVocallabsAgent(accountId, agentId, {
         name: copyName,
         welcomeMessage: remote.welcomeMessage,
         agentPrompt: remote.agentPrompt,
@@ -902,7 +954,7 @@ function assignedUsersFor(agentId: string): AdminUser[] {
     setDetailsLoading(true);
     setDetailsOpen(true);
     adminApi
-      .getVocallabsAgent(agent.id)
+      .getVocallabsAgent(accountId, agent.id)
       .then((remote) => {
         if (detailsRequest.current !== requestId) return;
         const template = blankDetails(agent.id, agent.name);
@@ -986,7 +1038,7 @@ function assignedUsersFor(agentId: string): AdminUser[] {
     setDetailsSaving(true);
     setDetailsError(null);
     try {
-      const saved = await adminApi.updateVocallabsAgent(details.id, {
+      const saved = await adminApi.updateVocallabsAgent(accountId, details.id, {
         name: trimmedName,
         welcomeMessage: details.welcomeMessage,
         agentPrompt: details.agentPrompt,
@@ -1009,12 +1061,58 @@ function assignedUsersFor(agentId: string): AdminUser[] {
 
   return (
     <div className="space-y-4">
-      <div className="flex justify-end">
-        <Button size="sm" type="button" onClick={openModal}>
+      <div className="flex flex-wrap items-end justify-between gap-3">
+        <div className="flex flex-1 flex-wrap items-end gap-3">
+          <label className="grid gap-1 text-sm">
+            <span className="text-muted-foreground">Calling account</span>
+            <select
+              className="h-9 min-w-64 rounded-md border border-border bg-background px-2 text-sm"
+              value={accountId}
+              onChange={(event) => setAccountId(event.target.value)}
+            >
+              {accounts.length === 0 ? <option value="">No calling accounts</option> : null}
+              {accounts.map((account) => (
+                <option key={account.id} value={account.id}>
+                  {account.organisation || account.email}
+                  {account.status === "waiting"
+                    ? ` (${vocallabsWaitingLabel(account).toLowerCase()})`
+                    : ""}
+                </option>
+              ))}
+            </select>
+          </label>
+          <div className="relative w-full sm:w-72">
+            <Search
+              aria-hidden
+              className="pointer-events-none absolute top-1/2 left-2.5 size-4 -translate-y-1/2 text-muted-foreground"
+            />
+            <Input
+              type="search"
+              value={agentQuery}
+              onChange={(event) => setAgentQuery(event.target.value)}
+              placeholder="Search agents by name…"
+              aria-label="Search agents by name"
+              autoComplete="off"
+              disabled={!accountId}
+              className="h-9 pl-8"
+            />
+          </div>
+        </div>
+        <Button size="sm" type="button" onClick={openModal} disabled={!accountId}>
           <Plus aria-hidden />
           Create voice agent
         </Button>
       </div>
+      {accountsError ? (
+        <p role="alert" className="text-sm text-destructive">
+          {accountsError}
+        </p>
+      ) : null}
+      {!accountId && !accountsError ? (
+        <p className="text-sm text-muted-foreground">
+          Add a calling account before creating or editing agents.
+        </p>
+      ) : null}
 
       {notice ? (
         <p role="status" className="text-sm text-muted-foreground">
@@ -1056,9 +1154,14 @@ function assignedUsersFor(agentId: string): AdminUser[] {
           No voice agents yet.
         </p>
       ) : null}
-      {!loading && agents.length > 0 ? (
+      {!loading && agents.length > 0 && visibleAgents.length === 0 ? (
+        <p className="rounded-lg border border-dashed border-border px-4 py-8 text-center text-sm text-muted-foreground">
+          No agents match “{agentQuery.trim()}”.
+        </p>
+      ) : null}
+      {!loading && visibleAgents.length > 0 ? (
         <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-          {agents.map((agent) => (
+          {visibleAgents.map((agent) => (
             <li
               key={agent.id || agent.name}
               className="relative rounded-lg border border-border bg-card pr-12 hover:bg-muted/40"
@@ -1111,10 +1214,6 @@ function assignedUsersFor(agentId: string): AdminUser[] {
                     <Copy aria-hidden />
                     {duplicatingId === agent.id ? "Duplicating…" : "Duplicate"}
                   </DropdownMenuItem>
-                  <DropdownMenuItem onClick={() => openAssign(agent)} disabled={duplicatingId === agent.id}>
-                    <Users aria-hidden />
-                    User assignment
-                  </DropdownMenuItem>
                 </DropdownMenuContent>
               </DropdownMenu>
             </li>
@@ -1122,9 +1221,9 @@ function assignedUsersFor(agentId: string): AdminUser[] {
         </ul>
       ) : null}
 
-      {!loading && total > agents.length ? (
-        <p className="text-xs text-muted-foreground">
-          Showing {agents.length} of {total}
+      {!loading && agentNeedle && visibleAgents.length > 0 ? (
+        <p role="status" className="text-xs text-muted-foreground">
+          Showing {visibleAgents.length} of {agents.length}
         </p>
       ) : null}
 
@@ -1613,7 +1712,7 @@ function assignedUsersFor(agentId: string): AdminUser[] {
                 Cancel
               </Button>
               <Button type="submit" disabled={detailsSaving || !details?.name.trim()}>
-                {detailsSaving ? "Creating…" : "Create agent"}
+                {detailsSaving ? "Saving…" : "Save changes"}
               </Button>
             </DialogFooter>
           </form>

@@ -37,6 +37,8 @@ export type VocallabsCampaign = {
   pendingCount: number;
   contactCount: number;
   createdAt: string | null;
+  /** Campaigns from before this organisation had its own calling account. */
+  readOnly?: boolean;
 };
 
 export type CampaignContactCall = {
@@ -126,7 +128,13 @@ export type VocallabsApi = {
   listCampaignContacts(
     campaignId: string,
     params?: { page?: number; limit?: number; all?: boolean }
-  ): Promise<{ items: CampaignContact[]; answerColumns: string[]; pagination: PaginationMeta }>;
+  ): Promise<{
+    items: CampaignContact[];
+    /** False when every number was imported from the calling dashboard. */
+    launchable: boolean;
+    answerColumns: string[];
+    pagination: PaginationMeta;
+  }>;
   uploadCampaignContacts(campaignId: string, file: File): Promise<{ items: CampaignContact[] }>;
   downloadCampaignContactSample(campaignId: string): Promise<{ blob: Blob; filename: string | null }>;
   createCampaignGroup(campaignId: string): Promise<{
@@ -194,16 +202,16 @@ export type VocallabsApi = {
 
 const liveVocallabsApi: VocallabsApi = {
   async listAssignedAgents() {
-    const result = await apiClient.get<{ items: AssignedVocallabsAgent[] }>("/vocallabs/agents");
+    const result = await apiClient.get<{ items: AssignedVocallabsAgent[] }>("/ai-calls/agents");
     return result.data;
   },
   async listCampaigns() {
-    const result = await apiClient.get<{ items: VocallabsCampaign[] }>("/vocallabs/campaigns");
+    const result = await apiClient.get<{ items: VocallabsCampaign[] }>("/ai-calls/campaigns");
     return result.data;
   },
   async createCampaign(input) {
     const result = await apiClient.post<{ id: string; name: string; agentId: string }>(
-      "/vocallabs/campaigns",
+      "/ai-calls/campaigns",
       input
     );
     return result.data;
@@ -214,10 +222,11 @@ const liveVocallabsApi: VocallabsApi = {
       : { page: params?.page, limit: params?.limit };
     const result = await apiClient.get<{
       items: CampaignContact[];
+      launchable?: boolean;
       answerColumns?: string[];
       pagination?: PaginationMeta;
     }>(
-      `/vocallabs/campaigns/${encodeURIComponent(campaignId)}/contacts${buildQueryString(query)}`
+      `/ai-calls/campaigns/${encodeURIComponent(campaignId)}/contacts${buildQueryString(query)}`
     );
     const pagination = result.data.pagination ?? {
       page: params?.page ?? 1,
@@ -227,6 +236,7 @@ const liveVocallabsApi: VocallabsApi = {
     };
     return {
       items: result.data.items,
+      launchable: result.data.launchable ?? true,
       answerColumns: result.data.answerColumns ?? [],
       pagination,
     };
@@ -235,14 +245,14 @@ const liveVocallabsApi: VocallabsApi = {
     const body = new FormData();
     body.append("file", file);
     const result = await apiClient.post<{ items: CampaignContact[] }>(
-      `/vocallabs/campaigns/${encodeURIComponent(campaignId)}/contacts`,
+      `/ai-calls/campaigns/${encodeURIComponent(campaignId)}/contacts`,
       body
     );
     return result.data;
   },
   async downloadCampaignContactSample(campaignId) {
     return apiClient.download(
-      `/vocallabs/campaigns/${encodeURIComponent(campaignId)}/contact-sample`
+      `/ai-calls/campaigns/${encodeURIComponent(campaignId)}/contact-sample`
     );
   },
   async createCampaignGroup(campaignId) {
@@ -250,81 +260,81 @@ const liveVocallabsApi: VocallabsApi = {
       groupId: string;
       groupName: string;
       contactCount: number;
-    }>(`/vocallabs/campaigns/${encodeURIComponent(campaignId)}/launch/group`, undefined, {
+    }>(`/ai-calls/campaigns/${encodeURIComponent(campaignId)}/launch/group`, undefined, {
       timeoutMs: 120_000,
     });
     return result.data;
   },
   async attachCampaignGroup(campaignId) {
     await apiClient.post(
-      `/vocallabs/campaigns/${encodeURIComponent(campaignId)}/launch/attach`,
+      `/ai-calls/campaigns/${encodeURIComponent(campaignId)}/launch/attach`,
       undefined,
       { timeoutMs: 120_000 }
     );
   },
   async startCampaign(campaignId) {
     await apiClient.post(
-      `/vocallabs/campaigns/${encodeURIComponent(campaignId)}/launch/start`,
+      `/ai-calls/campaigns/${encodeURIComponent(campaignId)}/launch/start`,
       undefined,
       { timeoutMs: 60_000 }
     );
   },
   async getAssignedAgent(id) {
     const result = await apiClient.get<VocallabsAgentDetails>(
-      `/vocallabs/agents/${encodeURIComponent(id)}`
+      `/ai-calls/agents/${encodeURIComponent(id)}`
     );
     return result.data;
   },
   async updateAssignedAgent(id, input) {
     const result = await apiClient.patch<VocallabsAgentDetails>(
-      `/vocallabs/agents/${encodeURIComponent(id)}`,
+      `/ai-calls/agents/${encodeURIComponent(id)}`,
       input
     );
     return result.data;
   },
   async testAssignedAgent(id, input) {
     const result = await apiClient.post<{ prospectId: string }>(
-      `/vocallabs/agents/${encodeURIComponent(id)}/test`,
+      `/ai-calls/agents/${encodeURIComponent(id)}/test`,
       input
     );
     return result.data;
   },
   async listLiveAgents() {
     const result = await apiClient.get<{ agents: VocallabsLiveAgent[] }>(
-      "/vocallabs/live/agents"
+      "/ai-calls/live/agents"
     );
     return result.data;
   },
   async createLiveAgent(input) {
     const result = await apiClient.post<{ agent: VocallabsLiveAgent }>(
-      "/vocallabs/live/agents",
+      "/ai-calls/live/agents",
       input
     );
     return result.data;
   },
   async updateLiveAgent(agentId, input) {
     const result = await apiClient.patch<{ agent: VocallabsLiveAgent }>(
-      `/vocallabs/live/agents/${encodeURIComponent(agentId)}`,
+      `/ai-calls/live/agents/${encodeURIComponent(agentId)}`,
       input
     );
     return result.data;
   },
   async setLiveAgentEnabled(agentId, enabledForLive) {
     const result = await apiClient.patch<{ agent: VocallabsLiveAgent }>(
-      `/vocallabs/live/agents/${encodeURIComponent(agentId)}`,
+      `/ai-calls/live/agents/${encodeURIComponent(agentId)}`,
       { enabledForLive }
     );
     return result.data;
   },
   async deleteLiveAgent(agentId) {
     const result = await apiClient.delete<{ deleted: true; deactivatedSheets: number }>(
-      `/vocallabs/live/agents/${encodeURIComponent(agentId)}`
+      `/ai-calls/live/agents/${encodeURIComponent(agentId)}`
     );
     return result.data;
   },
   async listLiveSheets() {
     const result = await apiClient.get<{ sheets: VocallabsLiveSheet[] }>(
-      "/vocallabs/live/sheets"
+      "/ai-calls/live/sheets"
     );
     return result.data;
   },
@@ -332,19 +342,19 @@ const liveVocallabsApi: VocallabsApi = {
     const result = await apiClient.post<{
       sheet: VocallabsLiveSheet;
       sync: VocallabsLiveSheetSync;
-    }>("/vocallabs/live/sheets", input, { timeoutMs: 120_000 });
+    }>("/ai-calls/live/sheets", input, { timeoutMs: 120_000 });
     return result.data;
   },
   async updateLiveSheet(sheetId, input) {
     const result = await apiClient.patch<{ sheet: VocallabsLiveSheet }>(
-      `/vocallabs/live/sheets/${encodeURIComponent(sheetId)}`,
+      `/ai-calls/live/sheets/${encodeURIComponent(sheetId)}`,
       input
     );
     return result.data;
   },
   async syncLiveSheet(sheetId) {
     const result = await apiClient.post<{ sync: VocallabsLiveSheetSync }>(
-      `/vocallabs/live/sheets/${encodeURIComponent(sheetId)}/sync`,
+      `/ai-calls/live/sheets/${encodeURIComponent(sheetId)}/sync`,
       undefined,
       { timeoutMs: 120_000 }
     );
@@ -352,7 +362,7 @@ const liveVocallabsApi: VocallabsApi = {
   },
   async listLiveCalls(params) {
     const result = await apiClient.get<{ calls: VocallabsLiveCall[] }>(
-      `/vocallabs/live/calls${buildQueryString({
+      `/ai-calls/live/calls${buildQueryString({
         sheetId: params?.sheetId,
         outcome: params?.outcome,
       })}`
@@ -361,7 +371,7 @@ const liveVocallabsApi: VocallabsApi = {
   },
   async retryLiveCall(rowId) {
     const result = await apiClient.post<{ row: VocallabsLiveCall; dialed: boolean }>(
-      `/vocallabs/live/calls/${encodeURIComponent(rowId)}/retry`,
+      `/ai-calls/live/calls/${encodeURIComponent(rowId)}/retry`,
       undefined,
       { timeoutMs: 60_000 }
     );
@@ -389,6 +399,7 @@ const mockVocallabsApi: VocallabsApi = {
     await simulateMockLatency();
     return {
       items: [],
+      launchable: false,
       answerColumns: [],
       pagination: {
         page: params?.page ?? 1,

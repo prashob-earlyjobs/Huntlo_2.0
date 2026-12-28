@@ -254,7 +254,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       setSessionState("unauthenticated");
       setAuthSessionCookie(false);
     }
-  }, [me?.user?.email, me?.user?.id]);
+  }, [me]);
+
   const refresh = useCallback(async () => {
     await bootstrap();
   }, [bootstrap]);

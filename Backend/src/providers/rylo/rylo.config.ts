@@ -76,27 +76,3 @@ export function ryloListAiAgentsUrl(limit: number, offset: number): string {
   return `${RYLO_API_BASE_URL}/b2b/v1/getAIAgents?${params.toString()}`;
 }
 
-function readEnv(names: string[]): string {
-  for (const name of names) {
-    const value = String(process.env[name] || '').trim();
-    if (value) return value;
-  }
-  return '';
-}
-
-export function getRyloClientId(): string {
-  return readEnv(['RYLO_CLIENT_ID', 'VOCALLABS_CLIENT_ID']);
-}
-
-export function getRyloClientSecret(): string {
-  return readEnv(['RYLO_CLIENT_SECRET', 'VOCALLABS_CLIENT_SECRET']);
-}
-
-export function isRyloConfigured(): boolean {
-  return Boolean(getRyloClientId() && getRyloClientSecret());
-}
-
-/** Saved bearer token. A 401 refresh must not write a replacement back here. */
-export function getVocallabsAuthToken(): string {
-  return String(process.env.VOCALLABS_AUTH_TOKEN || '').trim();
-}

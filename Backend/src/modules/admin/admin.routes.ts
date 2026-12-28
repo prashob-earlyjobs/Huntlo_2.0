@@ -66,7 +66,15 @@ import {
   RyloRequestError,
   updateRyloAiAgent,
 } from '../../providers/rylo/rylo.agents.js';
-import { testRyloAiAgent } from '../../providers/rylo/rylo.calls.js';
+import { readRyloCallId, testRyloAiAgent } from '../../providers/rylo/rylo.calls.js';
+import { saveAgentTestCall } from '../vocallabs/agent-test-call.service.js';
+import {
+  ensureAgentCallback,
+  getAccountById,
+  getAccountForOrganization,
+  listAccountAgents,
+  runInAccount,
+} from '../vocallabs/vocallabs-account.service.js';
 const adminAuth = [requireAuth, requireAdmin];
 
 export const adminConsoleRouter = Router();
@@ -905,17 +913,29 @@ function rethrowRylo(error: unknown): never {
   throw error;
 }
 
+/** Admin agent tools run against the calling account chosen on the Agents page. */
+async function withAdminAccount<T>(
+  req: { query: Record<string, unknown> },
+  task: () => Promise<T>
+): Promise<T> {
+  const accountId = String(req.query.accountId || '').trim();
+  if (!accountId) throw AppError.validation('Choose a calling account.');
+  const account = await getAccountById(accountId);
+  if (!account) throw AppError.notFound('Calling account not found');
+  try {
+    return await runInAccount(account, task);
+  } catch (error) {
+    rethrowRylo(error);
+  }
+}
+
 adminConsoleRouter.get(
   '/vocallabs/call-tokens',
   ...adminAuth,
   requireAdminPermission('admin:settings:write'),
   asyncHandler(async (req, res) => {
-    try {
-      const items = await listRyloCallTokens();
-      successResponse(res, { items }, { meta: { requestId: getRequestId(req) } });
-    } catch (error) {
-      rethrowRylo(error);
-    }
+    const items = await withAdminAccount(req, () => listRyloCallTokens());
+    successResponse(res, { items }, { meta: { requestId: getRequestId(req) } });
   })
 );
 adminConsoleRouter.get(
@@ -923,12 +943,8 @@ adminConsoleRouter.get(
   ...adminAuth,
   requireAdminPermission('admin:settings:write'),
   asyncHandler(async (req, res) => {
-    try {
-      const items = await listRyloVoices();
-      successResponse(res, { items }, { meta: { requestId: getRequestId(req) } });
-    } catch (error) {
-      rethrowRylo(error);
-    }
+    const items = await withAdminAccount(req, () => listRyloVoices());
+    successResponse(res, { items }, { meta: { requestId: getRequestId(req) } });
   })
 );
 adminConsoleRouter.get(
@@ -937,12 +953,23 @@ adminConsoleRouter.get(
   requireAdminPermission('admin:settings:write'),
   asyncHandler(async (req, res) => {
     const query = listVocallabsAgentsQuerySchema.parse(req.query);
-    try {
-      const data = await listRyloAiAgents(query);
-      successResponse(res, data, { meta: { requestId: getRequestId(req) } });
-    } catch (error) {
-      rethrowRylo(error);
-    }
+    const data = await withAdminAccount(req, () => listRyloAiAgents(query));
+    successResponse(res, data, { meta: { requestId: getRequestId(req) } });
+  })
+);
+adminConsoleRouter.get(
+  '/vocallabs/organizations/:organizationId/assigned-agents',
+  ...adminAuth,
+  requireAdminPermission('admin:settings:write'),
+  asyncHandler(async (req, res) => {
+    const organizationId = String(req.params.organizationId || '').trim();
+    const account = await getAccountForOrganization(organizationId);
+    const own = account ? await listAccountAgents(account).catch(() => []) : [];
+    successResponse(
+      res,
+      { items: own.map((agent) => ({ id: agent.id, name: agent.name })) },
+      { meta: { requestId: getRequestId(req) } }
+    );
   })
 );
 adminConsoleRouter.get(
@@ -951,12 +978,8 @@ adminConsoleRouter.get(
   requireAdminPermission('admin:settings:write'),
   asyncHandler(async (req, res) => {
     const id = String(req.params.id || '').trim();
-    try {
-      const data = await getRyloAiAgent(id);
-      successResponse(res, data, { meta: { requestId: getRequestId(req) } });
-    } catch (error) {
-      rethrowRylo(error);
-    }
+    const data = await withAdminAccount(req, () => getRyloAiAgent(id));
+    successResponse(res, data, { meta: { requestId: getRequestId(req) } });
   })
 );
 adminConsoleRouter.post(
@@ -965,16 +988,14 @@ adminConsoleRouter.post(
   requireAdminPermission('admin:settings:write'),
   asyncHandler(async (req, res) => {
     const body = createVocallabsAgentSchema.parse(req.body ?? {});
-    try {
-      const data = await createRyloAiAgent(body.name);
-      await recordAdminMutation(req, {
-        action: 'admin.vocallabs_agent.created',
-        metadata: { name: data.name, id: data.id },
-      });
-      successResponse(res, data, { statusCode: 201, meta: { requestId: getRequestId(req) } });
-    } catch (error) {
-      rethrowRylo(error);
-    }
+    const data = await withAdminAccount(req, () => createRyloAiAgent(body.name));
+    const account = await getAccountById(String(req.query.accountId || '').trim());
+    if (account && data.id) await ensureAgentCallback(account, data.id);
+    await recordAdminMutation(req, {
+      action: 'admin.vocallabs_agent.created',
+      metadata: { name: data.name, id: data.id, accountId: String(req.query.accountId || '') },
+    });
+    successResponse(res, data, { statusCode: 201, meta: { requestId: getRequestId(req) } });
   })
 );
 adminConsoleRouter.get(
@@ -994,16 +1015,22 @@ adminConsoleRouter.post(
   asyncHandler(async (req, res) => {
     const id = String(req.params.id || '').trim();
     const body = testVocallabsAgentSchema.parse(req.body ?? {});
-    try {
-      const data = await testRyloAiAgent({ agentId: id, phone: body.phone });
-      await recordAdminMutation(req, {
-        action: 'admin.vocallabs_agent.tested',
-        metadata: { id },
-      });
-      successResponse(res, data, { meta: { requestId: getRequestId(req) } });
-    } catch (error) {
-      rethrowRylo(error);
-    }
+    const accountId = String(req.query.accountId || '').trim();
+    const account = accountId ? await getAccountById(accountId) : null;
+    const data = await withAdminAccount(req, () => testRyloAiAgent({ agentId: id, phone: body.phone }));
+    await saveAgentTestCall({
+      organizationId: account?.organizationId || null,
+      agentId: id,
+      phone: body.phone,
+      callId: readRyloCallId(data.call),
+      prospectId: data.prospectId,
+      source: 'admin',
+    });
+    await recordAdminMutation(req, {
+      action: 'admin.vocallabs_agent.tested',
+      metadata: { id, accountId },
+    });
+    successResponse(res, data, { meta: { requestId: getRequestId(req) } });
   })
 );
 adminConsoleRouter.put(
@@ -1033,8 +1060,8 @@ adminConsoleRouter.patch(
   asyncHandler(async (req, res) => {
     const id = String(req.params.id || '').trim();
     const body = updateVocallabsAgentSchema.parse(req.body ?? {});
-    try {
-      const data = await updateRyloAiAgent({
+    const data = await withAdminAccount(req, () =>
+      updateRyloAiAgent({
         agentId: id,
         name: body.name,
         contactId: body.contactId,
@@ -1045,14 +1072,12 @@ adminConsoleRouter.patch(
         callTokenId: body.callTokenId,
         voiceId: body.voiceId,
         inputsNeeded: body.inputsNeeded,
-      });
-      await recordAdminMutation(req, {
-        action: 'admin.vocallabs_agent.updated',
-        metadata: { name: data.name, id: data.id },
-      });
-      successResponse(res, data, { meta: { requestId: getRequestId(req) } });
-    } catch (error) {
-      rethrowRylo(error);
-    }
+      })
+    );
+    await recordAdminMutation(req, {
+      action: 'admin.vocallabs_agent.updated',
+      metadata: { name: data.name, id: data.id, accountId: String(req.query.accountId || '') },
+    });
+    successResponse(res, data, { meta: { requestId: getRequestId(req) } });
   })
 );

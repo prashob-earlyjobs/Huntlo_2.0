@@ -33,6 +33,7 @@ import {
   candidateSourceType,
   resolveAudienceCandidateIds,
 } from "@/components/outreach/audience-resolve";
+import { WorkflowMailboxField } from "@/components/huntlo-360/workflow-mailbox-field";
 import { builderStateFromWorkflow } from "@/components/huntlo-360/workflow-builder-hydrate";
 import {
   initialWorkflowBuilderState,
@@ -162,6 +163,9 @@ function outreachErrors(state: WorkflowBuilderState): string[] {
   const errors: string[] = [];
   if (!state.emailEnabled && !state.whatsappEnabled && !state.aiVoiceEnabled) {
     errors.push("Enable at least one outreach channel.");
+  }
+  if (state.emailEnabled && !state.emailIntegrationId) {
+    errors.push("Select the email mailbox this workflow should send from.");
   }
   const openingIsWhatsApp = messageChannelAt(state, "opening") === "whatsapp";
   if (openingIsWhatsApp) {
@@ -701,6 +705,13 @@ function OutreachStep({
             onChange={(checked) => setChannel("voice", checked)}
           />
         </div>
+
+        {state.emailEnabled ? (
+          <WorkflowMailboxField
+            value={state.emailIntegrationId}
+            onChange={(id) => update("emailIntegrationId", id)}
+          />
+        ) : null}
 
         {!singleChannel ? (
           <Field
@@ -1923,6 +1934,7 @@ function toCreateInput(
       campaignType:
         state.campaignType === "Single Channel" ? "single_channel" : "multi_channel",
       emailEnabled: state.emailEnabled,
+      emailIntegrationId: state.emailIntegrationId,
       whatsappEnabled: state.whatsappEnabled,
       aiVoiceEnabled: state.aiVoiceEnabled,
       channelOrder:

@@ -1309,6 +1309,8 @@ export async function sendAdHocMessage(input: {
   body: string;
   senderEmail?: string | null;
   integrationId?: string | null;
+  /** For email outside any campaign (interviews): send from the user's default mailbox. */
+  useDefaultMailbox?: boolean;
   /** Keep follow-ups in the same Gmail/provider conversation. */
   providerThreadId?: string | null;
   inReplyTo?: string | null;
@@ -1319,11 +1321,20 @@ export async function sendAdHocMessage(input: {
   providerThreadId?: string;
   provider: string;
 }> {
+  let integrationId = input.integrationId;
+  if (!integrationId && input.channel === 'email' && input.useDefaultMailbox) {
+    const mailbox = await integrationsService.getDefaultForCategory(
+      input.organizationId,
+      input.userId,
+      'email'
+    );
+    integrationId = mailbox?.id;
+  }
   const integration = await resolveIntegration(
     input.organizationId,
     input.userId,
     input.channel === 'email' ? 'email' : 'whatsapp',
-    input.integrationId
+    integrationId
   );
   if (!integration) {
     throw Object.assign(

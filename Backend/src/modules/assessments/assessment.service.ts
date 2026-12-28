@@ -5,6 +5,7 @@ import { getAssessmentProvider } from '../../providers/assessments/registry.js';
 import type { AssessmentInviteChannel } from '../../providers/assessments/types.js';
 import { emitRealtime } from '../../realtime/events.js';
 import { AppError } from '../../shared/errors/app-error.js';
+import { escapeRegex } from '../../shared/validation/regex.js';
 import { quotaService } from '../../shared/usage/index.js';
 import { UserModel } from '../auth/user.model.js';
 import { CandidateActivityModel } from '../candidates/candidate-activity.model.js';
@@ -263,8 +264,8 @@ export const assessmentsService = {
     if (query.jobId) filter.jobId = query.jobId;
     if (query.q) {
       filter.$or = [
-        { name: { $regex: query.q, $options: 'i' } },
-        { title: { $regex: query.q, $options: 'i' } },
+        { name: { $regex: escapeRegex(query.q), $options: 'i' } },
+        { title: { $regex: escapeRegex(query.q), $options: 'i' } },
       ];
     }
     const skip = (query.page - 1) * query.limit;
@@ -371,7 +372,7 @@ export const assessmentsService = {
     if (query.status) filter.status = query.status;
     if (query.templateId) filter.templateId = query.templateId;
     if (query.jobId) filter.jobId = query.jobId;
-    if (query.q) filter.name = { $regex: query.q, $options: 'i' };
+    if (query.q) filter.name = { $regex: escapeRegex(query.q), $options: 'i' };
 
     const skip = (query.page - 1) * query.limit;
     const [rows, total] = await Promise.all([

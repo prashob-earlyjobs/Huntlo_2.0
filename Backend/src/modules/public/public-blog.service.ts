@@ -5,6 +5,7 @@ import {
   type BlogArticleDocument,
 } from '../admin/blog.model.js';
 import { AppError } from '../../shared/errors/app-error.js';
+import { escapeRegex } from '../../shared/validation/regex.js';
 
 function buildListFilter(input: {
   category?: string;
@@ -21,7 +22,7 @@ function buildListFilter(input: {
   if (input.tag?.trim()) {
     filter.tags = input.tag.trim().toLowerCase();
   }
-  const query = input.q?.trim();
+  const query = escapeRegex(input.q?.trim() ?? '');
   if (query) {
     filter.$or = [
       { title: { $regex: query, $options: 'i' } },

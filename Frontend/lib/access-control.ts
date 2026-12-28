@@ -276,9 +276,9 @@ export function canAccessPath(
   if (required.length === 0) return true;
   if (!hasAnyPermission(permissions, required)) return false;
   if (allowedModules === null) return true;
-  const module = moduleForPath(pathname);
-  if (module === null) return true;
-  return (allowedModules as PermissionModule[]).includes(module);
+  const pathModule = moduleForPath(pathname);
+  if (pathModule === null) return true;
+  return (allowedModules as PermissionModule[]).includes(pathModule);
 }
 
 /**

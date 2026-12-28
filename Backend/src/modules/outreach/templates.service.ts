@@ -1,6 +1,7 @@
 import mongoose from 'mongoose';
 
 import { AppError } from '../../shared/errors/app-error.js';
+import { escapeRegex } from '../../shared/validation/regex.js';
 import { UserModel } from '../auth/user.model.js';
 import {
   type OutreachTemplateDocument,
@@ -128,8 +129,8 @@ export const outreachTemplatesService = {
     }
     if (query.q) {
       filter.$or = [
-        { name: { $regex: query.q, $options: 'i' } },
-        { body: { $regex: query.q, $options: 'i' } },
+        { name: { $regex: escapeRegex(query.q), $options: 'i' } },
+        { body: { $regex: escapeRegex(query.q), $options: 'i' } },
       ];
     }
 

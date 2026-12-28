@@ -1,4 +1,10 @@
-import { getRyloAiAgent, RyloRequestError, withVocallabsAuth } from './rylo.agents.js';
+import {
+  getRyloAiAgent,
+  ryloCredentialKey,
+  RyloRequestError,
+  withVocallabsAuth,
+} from './rylo.agents.js';
+import { getRyloCredentialOverride } from './rylo.auth-context.js';
 import {
   RYLO_CREATE_CONTACT_GROUP_URL,
   RYLO_CREATE_CONTACT_URL,
@@ -23,10 +29,11 @@ export function testContactCreateBody(input: { name: string; phone: string }): {
   };
 }
 
-let testGroupId: string | null = null;
+/** Test contact group per account; a group id only exists inside the account that made it. */
+const testGroupIds = new Map<string, string>();
 
 export function clearStoredTestContactGroup(): void {
-  testGroupId = null;
+  testGroupIds.clear();
 }
 
 function asRecord(value: unknown): Record<string, unknown> {
@@ -215,7 +222,10 @@ async function ryloJson(response: Response, action: string): Promise<unknown> {
 }
 
 async function ensureTestGroup(): Promise<string> {
-  if (testGroupId) return testGroupId;
+  const override = getRyloCredentialOverride();
+  const accountKey = override ? ryloCredentialKey(override) : '';
+  const cachedId = testGroupIds.get(accountKey);
+  if (cachedId) return cachedId;
 
   const listed = await withVocallabsAuth((token) =>
     fetch(ryloListContactGroupsUrl(50, 0), {
@@ -229,7 +239,7 @@ async function ensureTestGroup(): Promise<string> {
   );
   const existingId = readText(existing ?? {}, ['id', 'prospect_group_id']);
   if (existingId) {
-    testGroupId = existingId;
+    testGroupIds.set(accountKey, existingId);
     return existingId;
   }
 
@@ -249,7 +259,7 @@ async function ensureTestGroup(): Promise<string> {
   if (!createdId) {
     throw new RyloRequestError('Vocallabs did not return a contact group id', 502, 'RYLO_ERROR');
   }
-  testGroupId = createdId;
+  testGroupIds.set(accountKey, createdId);
   return createdId;
 }
 

@@ -458,6 +458,96 @@ export type AdminVoiceDemoLead = {
   createdAt: string | null;
 };
 
+export type ClientApiKeyRow = {
+  id: string;
+  organizationId: string;
+  organisation?: string;
+  maskedKey: string;
+  label: string;
+  revokedAt: string | null;
+  lastUsedAt: string | null;
+  createdAt: string | null;
+  active: boolean;
+};
+
+export type VocallabsAccountWaitingReason =
+  | "no_user"
+  | "unverified"
+  | "inactive"
+  | "organisation_taken"
+  | "not_owner";
+
+export type VocallabsAccountRow = {
+  id: string;
+  /** huntlo.ai login. Equals `voiceEmail` until the account is matched. */
+  email: string;
+  /** voice.huntlo.ai login; empty on accounts added before it was stored. */
+  voiceEmail: string;
+  organizationId: string;
+  organisation: string;
+  status: "linked" | "waiting";
+  waitingReason: VocallabsAccountWaitingReason | null;
+  /** Set when an admin can link the account by hand. */
+  linkTarget: { organizationId: string; organisation: string } | null;
+  linkedAt: string | null;
+  clientIdHint: string;
+  providerAccountId: string;
+  callbackUrl: string;
+  callbackApplied: boolean;
+  lastSyncedAt: string | null;
+  lastSyncError: string;
+  createdAt: string | null;
+};
+
+const WAITING_LABELS: Record<VocallabsAccountWaitingReason, string> = {
+  no_user: "Waiting for signup",
+  unverified: "Email not verified",
+  inactive: "User is not active",
+  organisation_taken: "Organisation already has an account",
+  not_owner: "Needs approval",
+};
+
+/** Why a calling account is not linked to an organisation yet. */
+export function vocallabsWaitingLabel(row: VocallabsAccountRow): string {
+  if (row.waitingReason === "no_user" && row.voiceEmail === row.email) return "Not matched";
+  return row.waitingReason ? WAITING_LABELS[row.waitingReason] : "Not linked";
+}
+
+export type VocallabsCallbackSetup = {
+  callbackUrl: string;
+  updated: number;
+  alreadySet: number;
+  keptOwnUrl: string[];
+  failed: string[];
+};
+
+export type ClientWebhookRow = {
+  id: string;
+  organizationId: string;
+  organisation?: string;
+  url: string;
+  enabled: boolean;
+  lastDeliveryStatus: string;
+  lastDeliveryAt: string | null;
+  lastDeliveryHttpStatus: number | null;
+  lastDeliveryError: string;
+  updatedAt: string | null;
+};
+
+export type ClientWebhookDeliveryRow = {
+  id: string;
+  organizationId: string;
+  organisation?: string;
+  callId: string;
+  webhookUrl: string;
+  status: string;
+  httpStatus: number | null;
+  error: string;
+  attemptCount: number;
+  payload: Record<string, unknown> | null;
+  deliveredAt: string | null;
+};
+
 export type VocallabsAgentAssignment = {
   id: string;
   userId: string;
@@ -624,8 +714,11 @@ export interface AdminApi {
     id: string,
     organizationIds: string[]
   ): Promise<ApiHiringFlow>;
-  createVocallabsAgent(input: { name: string }): Promise<{ id: string | null; name: string }>;
-  getVocallabsAgent(id: string): Promise<{
+  createVocallabsAgent(
+    accountId: string,
+    input: { name: string }
+  ): Promise<{ id: string | null; name: string }>;
+  getVocallabsAgent(accountId: string, id: string): Promise<{
     id: string;
     name: string;
     contactId: string;
@@ -638,6 +731,7 @@ export interface AdminApi {
     record: Record<string, unknown>;
   }>;
   updateVocallabsAgent(
+    accountId: string,
     id: string,
     input: {
       name: string;
@@ -651,26 +745,136 @@ export interface AdminApi {
       inputsNeeded?: Record<string, unknown>;
     }
   ): Promise<{ id: string | null; name: string }>;
-  listVocallabsAgents(params?: {
-    limit?: number;
-    offset?: number;
-  }): Promise<{
+  listVocallabsAgents(
+    accountId: string,
+    params?: {
+      limit?: number;
+      offset?: number;
+    }
+  ): Promise<{
     items: Array<{ id: string; name: string; createdAt: string | null }>;
     total: number;
     limit: number;
     offset: number;
   }>;
-  listVocallabsVoices(): Promise<{ items: Array<{ id: string; alias: string }> }>;
-  listVocallabsCallTokens(): Promise<{ items: Array<{ id: string; label: string }> }>;
+  listVocallabsVoices(accountId: string): Promise<{ items: Array<{ id: string; alias: string }> }>;
+  listVocallabsAccounts(): Promise<{ items: VocallabsAccountRow[] }>;
+  createVocallabsAccount(input: {
+    email: string;
+    voiceEmail?: string;
+    clientId: string;
+    clientSecret: string;
+    /** Organisation of the picked Huntlo account; links it straight away. */
+    organizationId?: string;
+  }): Promise<VocallabsAccountRow>;
+  updateVocallabsAccountKeys(
+    id: string,
+    input: { clientId: string; clientSecret: string; voiceEmail?: string }
+  ): Promise<VocallabsAccountRow>;
+  linkVocallabsAccount(
+    id: string,
+    input: { organizationId: string; email?: string }
+  ): Promise<VocallabsAccountRow>;
+  removeVocallabsAccount(id: string): Promise<{ removed: boolean }>;
+  getVocallabsAccountBalance(id: string): Promise<{ balance: number | null }>;
+  setUpVocallabsAccountCallbacks(id: string): Promise<VocallabsCallbackSetup>;
+  attachVocallabsAccountCampaigns(id: string): Promise<{ attached: number; skipped: number }>;
+  listVocallabsCallTokens(accountId: string): Promise<{ items: Array<{ id: string; label: string }> }>;
   listVocallabsAgentAssignments(agentId: string): Promise<{ items: VocallabsAgentAssignment[] }>;
+  listVocallabsAgentsAssignedToOrganization(
+    organizationId: string
+  ): Promise<{ items: Array<{ id: string; name: string }> }>;
   assignVocallabsAgentUsers(
     agentId: string,
     input: { agentName: string; userIds: string[] }
   ): Promise<{ items: VocallabsAgentAssignment[] }>;
   testVocallabsAgent(
+    accountId: string,
     agentId: string,
     input: { phone: string }
   ): Promise<{ agentId: string; prospectId: string; call: unknown }>;
+  listClientApiKeys(params?: {
+    limit?: number;
+    offset?: number;
+  }): Promise<{
+    items: ClientApiKeyRow[];
+    total: number;
+    limit: number;
+    offset: number;
+  }>;
+  revokeClientApiKey(id: string): Promise<ClientApiKeyRow>;
+  listClientWebhooks(params?: {
+    limit?: number;
+    offset?: number;
+  }): Promise<{
+    items: ClientWebhookRow[];
+    total: number;
+    limit: number;
+    offset: number;
+  }>;
+  updateClientWebhook(
+    organizationId: string,
+    input: { url?: string; enabled?: boolean }
+  ): Promise<ClientWebhookRow>;
+  listClientWebhookDeliveries(params?: {
+    organizationId?: string;
+    limit?: number;
+    offset?: number;
+  }): Promise<{
+    items: ClientWebhookDeliveryRow[];
+    total: number;
+    limit: number;
+    offset: number;
+  }>;
+  resendClientWebhookDelivery(id: string): Promise<{
+    id: string;
+    status: string;
+    httpStatus: number | null;
+    error: string;
+    attemptCount: number;
+  }>;
+  deleteClientApiTransform(params?: {
+    organizationId?: string;
+    agentId?: string;
+  }): Promise<{ deleted: boolean; organizationId: string; agentId: string }>;
+  getClientApiTransform(params?: {
+    organizationId?: string;
+    agentId?: string;
+  }): Promise<{
+    organizationId: string;
+    agentId: string;
+    fieldMap: Record<string, string>;
+    updatedAt: string | null;
+    resolvedFrom: "agent" | "organization" | "global" | "builtin";
+  }>;
+  updateClientApiTransform(input: {
+    organizationId?: string;
+    agentId?: string;
+    fieldMap: Record<string, string>;
+  }): Promise<{
+    organizationId: string;
+    agentId: string;
+    fieldMap: Record<string, string>;
+    updatedAt: string | null;
+    resolvedFrom: "agent" | "organization" | "global" | "builtin";
+  }>;
+  listClientApiTransforms(params?: {
+    organizationId?: string;
+    limit?: number;
+    offset?: number;
+  }): Promise<{
+    items: Array<{
+      id: string;
+      organizationId: string;
+      agentId: string;
+      fieldMap: Record<string, string>;
+      updatedAt: string | null;
+      resolvedFrom: "agent" | "organization" | "global" | "builtin";
+    }>;
+    total: number;
+    limit: number;
+    offset: number;
+  }>;
 }
 
 const liveAdminApi: AdminApi = {
@@ -1045,14 +1249,14 @@ const liveAdminApi: AdminApi = {
     );
     return result.data;
   },
-  async createVocallabsAgent(input) {
+  async createVocallabsAgent(accountId, input) {
     const result = await apiClient.post<{ id: string | null; name: string }>(
-      "/admin/vocallabs/agents",
+      `/admin/vocallabs/agents${buildQueryString({ accountId })}`,
       input
     );
     return result.data;
   },
-  async getVocallabsAgent(id) {
+  async getVocallabsAgent(accountId, id) {
     const result = await apiClient.get<{
       id: string;
       name: string;
@@ -1064,40 +1268,46 @@ const liveAdminApi: AdminApi = {
       callTokenId: string;
       voiceId: string;
       record: Record<string, unknown>;
-    }>(`/admin/vocallabs/agents/${encodeURIComponent(id)}`);
+    }>(`/admin/vocallabs/agents/${encodeURIComponent(id)}${buildQueryString({ accountId })}`);
     return result.data;
   },
-  async updateVocallabsAgent(id, input) {
+  async updateVocallabsAgent(accountId, id, input) {
     const result = await apiClient.patch<{ id: string | null; name: string }>(
-      `/admin/vocallabs/agents/${encodeURIComponent(id)}`,
+      `/admin/vocallabs/agents/${encodeURIComponent(id)}${buildQueryString({ accountId })}`,
       input
     );
     return result.data;
   },
-  async listVocallabsAgents(params) {
+  async listVocallabsAgents(accountId, params) {
     const result = await apiClient.get<{
       items: Array<{ id: string; name: string; createdAt: string | null }>;
       total: number;
       limit: number;
       offset: number;
-    }>(`/admin/vocallabs/agents${buildQueryString(params)}`);
+    }>(`/admin/vocallabs/agents${buildQueryString({ ...params, accountId })}`);
     return result.data;
   },
-  async listVocallabsVoices() {
+  async listVocallabsVoices(accountId) {
     const result = await apiClient.get<{ items: Array<{ id: string; alias: string }> }>(
-      "/admin/vocallabs/voices"
+      `/admin/vocallabs/voices${buildQueryString({ accountId })}`
     );
     return result.data;
   },
-  async listVocallabsCallTokens() {
+  async listVocallabsCallTokens(accountId) {
     const result = await apiClient.get<{ items: Array<{ id: string; label: string }> }>(
-      "/admin/vocallabs/call-tokens"
+      `/admin/vocallabs/call-tokens${buildQueryString({ accountId })}`
     );
     return result.data;
   },
   async listVocallabsAgentAssignments(agentId) {
     const result = await apiClient.get<{ items: VocallabsAgentAssignment[] }>(
       `/admin/vocallabs/agents/${encodeURIComponent(agentId)}/assignments`
+    );
+    return result.data;
+  },
+  async listVocallabsAgentsAssignedToOrganization(organizationId) {
+    const result = await apiClient.get<{ items: Array<{ id: string; name: string }> }>(
+      `/admin/vocallabs/organizations/${encodeURIComponent(organizationId)}/assigned-agents`
     );
     return result.data;
   },
@@ -1108,11 +1318,153 @@ const liveAdminApi: AdminApi = {
     );
     return result.data;
   },
-  async testVocallabsAgent(agentId, input) {
+  async testVocallabsAgent(accountId, agentId, input) {
     const result = await apiClient.post<{ agentId: string; prospectId: string; call: unknown }>(
-      `/admin/vocallabs/agents/${encodeURIComponent(agentId)}/test`,
+      `/admin/vocallabs/agents/${encodeURIComponent(agentId)}/test${buildQueryString({ accountId })}`,
       input
     );
+    return result.data;
+  },
+  async listVocallabsAccounts() {
+    const result = await apiClient.get<{ items: VocallabsAccountRow[] }>(
+      "/admin/vocallabs/accounts"
+    );
+    return result.data;
+  },
+  async createVocallabsAccount(input) {
+    const result = await apiClient.post<VocallabsAccountRow>("/admin/vocallabs/accounts", input);
+    return result.data;
+  },
+  async updateVocallabsAccountKeys(id, input) {
+    const result = await apiClient.put<VocallabsAccountRow>(
+      `/admin/vocallabs/accounts/${encodeURIComponent(id)}/keys`,
+      input
+    );
+    return result.data;
+  },
+  async linkVocallabsAccount(id, input) {
+    const result = await apiClient.post<VocallabsAccountRow>(
+      `/admin/vocallabs/accounts/${encodeURIComponent(id)}/link`,
+      input
+    );
+    return result.data;
+  },
+  async removeVocallabsAccount(id) {
+    const result = await apiClient.delete<{ removed: boolean }>(
+      `/admin/vocallabs/accounts/${encodeURIComponent(id)}`
+    );
+    return result.data;
+  },
+  async getVocallabsAccountBalance(id) {
+    const result = await apiClient.get<{ balance: number | null }>(
+      `/admin/vocallabs/accounts/${encodeURIComponent(id)}/balance`
+    );
+    return result.data;
+  },
+  async setUpVocallabsAccountCallbacks(id) {
+    const result = await apiClient.post<VocallabsCallbackSetup>(
+      `/admin/vocallabs/accounts/${encodeURIComponent(id)}/callbacks`
+    );
+    return result.data;
+  },
+  async attachVocallabsAccountCampaigns(id) {
+    const result = await apiClient.post<{ attached: number; skipped: number }>(
+      `/admin/vocallabs/accounts/${encodeURIComponent(id)}/campaigns`
+    );
+    return result.data;
+  },
+  async listClientApiKeys(params) {
+    const result = await apiClient.get<{
+      items: ClientApiKeyRow[];
+      total: number;
+      limit: number;
+      offset: number;
+    }>(`/admin/vocallabs/client-api/api-keys${buildQueryString(params)}`);
+    return result.data;
+  },
+  async revokeClientApiKey(id) {
+    const result = await apiClient.post<ClientApiKeyRow>(
+      `/admin/vocallabs/client-api/api-keys/${encodeURIComponent(id)}/revoke`
+    );
+    return result.data;
+  },
+  async listClientWebhooks(params) {
+    const result = await apiClient.get<{
+      items: ClientWebhookRow[];
+      total: number;
+      limit: number;
+      offset: number;
+    }>(`/admin/vocallabs/client-api/webhooks${buildQueryString(params)}`);
+    return result.data;
+  },
+  async updateClientWebhook(organizationId, input) {
+    const result = await apiClient.patch<ClientWebhookRow>(
+      `/admin/vocallabs/client-api/webhooks/${encodeURIComponent(organizationId)}`,
+      input
+    );
+    return result.data;
+  },
+  async listClientWebhookDeliveries(params) {
+    const result = await apiClient.get<{
+      items: ClientWebhookDeliveryRow[];
+      total: number;
+      limit: number;
+      offset: number;
+    }>(`/admin/vocallabs/client-api/deliveries${buildQueryString(params)}`);
+    return result.data;
+  },
+  async getClientApiTransform(params) {
+    const result = await apiClient.get<{
+      organizationId: string;
+      agentId: string;
+      fieldMap: Record<string, string>;
+      updatedAt: string | null;
+      resolvedFrom: "agent" | "organization" | "global" | "builtin";
+    }>(`/admin/vocallabs/client-api/transform${buildQueryString(params)}`);
+    return result.data;
+  },
+  async updateClientApiTransform(input) {
+    const result = await apiClient.put<{
+      organizationId: string;
+      agentId: string;
+      fieldMap: Record<string, string>;
+      updatedAt: string | null;
+      resolvedFrom: "agent" | "organization" | "global" | "builtin";
+    }>("/admin/vocallabs/client-api/transform", input);
+    return result.data;
+  },
+  async listClientApiTransforms(params) {
+    const result = await apiClient.get<{
+      items: Array<{
+        id: string;
+        organizationId: string;
+        agentId: string;
+        fieldMap: Record<string, string>;
+        updatedAt: string | null;
+        resolvedFrom: "agent" | "organization" | "global" | "builtin";
+      }>;
+      total: number;
+      limit: number;
+      offset: number;
+    }>(`/admin/vocallabs/client-api/transforms${buildQueryString(params)}`);
+    return result.data;
+  },
+  async resendClientWebhookDelivery(id) {
+    const result = await apiClient.post<{
+      id: string;
+      status: string;
+      httpStatus: number | null;
+      error: string;
+      attemptCount: number;
+    }>(`/admin/vocallabs/client-api/deliveries/${encodeURIComponent(id)}/resend`);
+    return result.data;
+  },
+  async deleteClientApiTransform(params) {
+    const result = await apiClient.delete<{
+      deleted: boolean;
+      organizationId: string;
+      agentId: string;
+    }>(`/admin/vocallabs/client-api/transform${buildQueryString(params)}`);
     return result.data;
   },
 };
@@ -2184,11 +2536,11 @@ const mockAdminApi: AdminApi = {
     await simulateMockLatency();
     return this.getHiringFlow(id);
   },
-  async createVocallabsAgent(input) {
+  async createVocallabsAgent(_accountId, input) {
     await simulateMockLatency();
     return { id: `agent-mock-${Date.now()}`, name: input.name };
   },
-  async getVocallabsAgent(id) {
+  async getVocallabsAgent(_accountId, id) {
     await simulateMockLatency();
     return {
       id,
@@ -2203,15 +2555,15 @@ const mockAdminApi: AdminApi = {
       record: {},
     };
   },
-  async updateVocallabsAgent(id, input) {
+  async updateVocallabsAgent(_accountId, id, input) {
     await simulateMockLatency();
     return { id, name: input.name };
   },
-  async listVocallabsAgents(params) {
+  async listVocallabsAgents(_accountId, params) {
     await simulateMockLatency();
     return { items: [], total: 0, limit: params?.limit ?? 50, offset: params?.offset ?? 0 };
   },
-  async listVocallabsVoices() {
+  async listVocallabsVoices(_accountId) {
     await simulateMockLatency();
     return {
       items: [
@@ -2220,7 +2572,7 @@ const mockAdminApi: AdminApi = {
       ],
     };
   },
-  async listVocallabsCallTokens() {
+  async listVocallabsCallTokens(_accountId) {
     await simulateMockLatency();
     return {
       items: [{ id: "call-token-main", label: "Main line" }],
@@ -2230,7 +2582,11 @@ const mockAdminApi: AdminApi = {
     await simulateMockLatency();
     return { items: [] };
   },
-  async testVocallabsAgent(agentId) {
+  async listVocallabsAgentsAssignedToOrganization() {
+    await simulateMockLatency();
+    return { items: [] };
+  },
+  async testVocallabsAgent(_accountId, agentId) {
     await simulateMockLatency();
     return { agentId, prospectId: "prospect-test", call: { status: "success" } };
   },
@@ -2250,6 +2606,127 @@ const mockAdminApi: AdminApi = {
         role: "",
         status: "",
       })),
+    };
+  },
+  async listVocallabsAccounts() {
+    await simulateMockLatency();
+    return { items: [] };
+  },
+  async createVocallabsAccount() {
+    await simulateMockLatency();
+    throw new Error("Vocallabs accounts need the live API.");
+  },
+  async updateVocallabsAccountKeys() {
+    await simulateMockLatency();
+    throw new Error("Vocallabs accounts need the live API.");
+  },
+  async linkVocallabsAccount() {
+    await simulateMockLatency();
+    throw new Error("Vocallabs accounts need the live API.");
+  },
+  async removeVocallabsAccount() {
+    await simulateMockLatency();
+    return { removed: true };
+  },
+  async getVocallabsAccountBalance() {
+    await simulateMockLatency();
+    return { balance: null };
+  },
+  async setUpVocallabsAccountCallbacks() {
+    await simulateMockLatency();
+    throw new Error("Vocallabs accounts need the live API.");
+  },
+  async attachVocallabsAccountCampaigns() {
+    await simulateMockLatency();
+    return { attached: 0, skipped: 0 };
+  },
+  async listClientApiKeys(params) {
+    await simulateMockLatency();
+    return { items: [], total: 0, limit: params?.limit ?? 50, offset: params?.offset ?? 0 };
+  },
+  async revokeClientApiKey(id) {
+    await simulateMockLatency();
+    return {
+      id,
+      organizationId: "",
+      maskedKey: "hlk_…xxxx",
+      label: "Default",
+      revokedAt: new Date().toISOString(),
+      lastUsedAt: null,
+      createdAt: null,
+      active: false,
+    };
+  },
+  async listClientWebhooks(params) {
+    await simulateMockLatency();
+    return { items: [], total: 0, limit: params?.limit ?? 50, offset: params?.offset ?? 0 };
+  },
+  async updateClientWebhook(organizationId, input) {
+    await simulateMockLatency();
+    return {
+      id: organizationId,
+      organizationId,
+      url: input.url || "",
+      enabled: input.enabled !== false,
+      lastDeliveryStatus: "",
+      lastDeliveryAt: null,
+      lastDeliveryHttpStatus: null,
+      lastDeliveryError: "",
+      updatedAt: new Date().toISOString(),
+    };
+  },
+  async listClientWebhookDeliveries(params) {
+    await simulateMockLatency();
+    return { items: [], total: 0, limit: params?.limit ?? 50, offset: params?.offset ?? 0 };
+  },
+  async getClientApiTransform(params) {
+    await simulateMockLatency();
+    return {
+      organizationId: params?.organizationId || "",
+      agentId: params?.agentId || "",
+      fieldMap: {
+        callId: "callId",
+        status: "status",
+        phone: "phone",
+        summary: "summary",
+        transcript: "transcript",
+        recordingUrl: "recordingUrl",
+        duration: "duration",
+        endedAt: "endedAt",
+        agentId: "agentId",
+      },
+      updatedAt: null,
+      resolvedFrom: "builtin" as const,
+    };
+  },
+  async updateClientApiTransform(input) {
+    await simulateMockLatency();
+    return {
+      organizationId: input.organizationId || "",
+      agentId: input.agentId || "",
+      fieldMap: input.fieldMap,
+      updatedAt: new Date().toISOString(),
+      resolvedFrom: input.agentId
+        ? ("agent" as const)
+        : input.organizationId
+          ? ("organization" as const)
+          : ("global" as const),
+    };
+  },
+  async listClientApiTransforms(params) {
+    await simulateMockLatency();
+    return { items: [], total: 0, limit: params?.limit ?? 50, offset: params?.offset ?? 0 };
+  },
+  async resendClientWebhookDelivery(id) {
+    await simulateMockLatency();
+    return { id, status: "success", httpStatus: 200, error: "", attemptCount: 1 };
+  },
+  async deleteClientApiTransform(params) {
+    await simulateMockLatency();
+    return {
+      deleted: true,
+      organizationId: params?.organizationId || "",
+      agentId: params?.agentId || "",
     };
   },
 };

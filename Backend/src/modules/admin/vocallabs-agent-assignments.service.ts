@@ -114,6 +114,38 @@ export async function listVocallabsAgentsAssignedToUser(
   return items;
 }
 
+export type VocallabsOrgAssignedAgent = {
+  id: string;
+  name: string;
+};
+
+/**
+ * Unique agents allocated to any user in the given organization.
+ */
+export async function listVocallabsAgentsAssignedToOrganization(
+  organizationId: string
+): Promise<VocallabsOrgAssignedAgent[]> {
+  const orgId = organizationId.trim();
+  if (!orgId) throw AppError.validation('Organization id is required');
+
+  const docs = await VocallabsAgentAssignmentModel.find({ organizationId: orgId })
+    .sort({ agentName: 1, createdAt: -1 })
+    .lean();
+
+  const items: VocallabsOrgAssignedAgent[] = [];
+  const seen = new Set<string>();
+  for (const doc of docs) {
+    const agentId = String(doc.agentId || '').trim();
+    if (!agentId || seen.has(agentId)) continue;
+    seen.add(agentId);
+    items.push({
+      id: agentId,
+      name: String(doc.agentName || '').trim() || 'Untitled agent',
+    });
+  }
+  return items;
+}
+
 export async function vocallabsAgentIsAssignedToUser(
   userId: string,
   agentId: string

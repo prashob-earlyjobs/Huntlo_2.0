@@ -12,6 +12,8 @@ export type StoredVocallabsCampaign = {
   contactGroupName: string;
   active: boolean;
   createdAt: string | null;
+  /** Set only for campaigns in a client's own account. */
+  accountId?: string;
 };
 
 function hexId(value: unknown): string {
@@ -29,6 +31,7 @@ export async function saveVocallabsCampaign(input: {
   campaignId: string;
   name: string;
   agentId: string;
+  accountId?: string;
 }): Promise<StoredVocallabsCampaign> {
   const organizationId = input.organizationId.trim();
   const userId = input.userId.trim();
@@ -50,6 +53,7 @@ export async function saveVocallabsCampaign(input: {
         campaignId,
         name,
         agentId,
+        ...(input.accountId ? { accountId: input.accountId } : {}),
       },
     },
     { upsert: true, new: true, setDefaultsOnInsert: true }
@@ -64,6 +68,28 @@ export async function saveVocallabsCampaign(input: {
     contactGroupName: doc?.contactGroupName || '',
     active: doc?.active === true,
     createdAt: doc?.createdAt ? new Date(doc.createdAt).toISOString() : null,
+    ...(doc?.accountId ? { accountId: doc.accountId } : {}),
+  };
+}
+
+export async function getStoredVocallabsCampaignByProviderId(
+  campaignId: string
+): Promise<(StoredVocallabsCampaign & { organizationId: string }) | null> {
+  const id = campaignId.trim();
+  if (!id) return null;
+  const doc = await VocallabsCampaignModel.findOne({ campaignId: id }).lean();
+  if (!doc) return null;
+  return {
+    id: hexId(doc._id),
+    organizationId: doc.organizationId,
+    campaignId: doc.campaignId,
+    name: doc.name,
+    agentId: doc.agentId,
+    contactGroupId: doc.contactGroupId || '',
+    contactGroupName: doc.contactGroupName || '',
+    active: doc.active === true,
+    createdAt: doc.createdAt ? new Date(doc.createdAt).toISOString() : null,
+    ...(doc.accountId ? { accountId: doc.accountId } : {}),
   };
 }
 
@@ -85,6 +111,7 @@ export async function getStoredVocallabsCampaign(
     contactGroupName: doc.contactGroupName || '',
     active: doc.active === true,
     createdAt: doc.createdAt ? new Date(doc.createdAt).toISOString() : null,
+    ...(doc.accountId ? { accountId: doc.accountId } : {}),
   };
 }
 
@@ -124,5 +151,6 @@ export async function listStoredVocallabsCampaigns(
     contactGroupName: doc.contactGroupName || '',
     active: doc.active === true,
     createdAt: doc.createdAt ? new Date(doc.createdAt).toISOString() : null,
+    ...(doc.accountId ? { accountId: doc.accountId } : {}),
   }));
 }

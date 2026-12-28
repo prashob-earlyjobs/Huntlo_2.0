@@ -11,6 +11,7 @@ import { startHcgOutlookChangeStream } from './realtime/hcg-outlook-change-strea
 import { startHcgWhatsappChangeStream } from './realtime/hcg-whatsapp-change-stream.js';
 import { startHcgHunarChangeStream } from './realtime/hcg-hunar-change-stream.js';
 import { startHcgZyvkaChangeStream } from './realtime/hcg-zyvka-change-stream.js';
+import { startCampaignCallSync } from './modules/vocallabs/campaign-call-sync.service.js';
 import { stopRealtimeRedisBridge } from './realtime/redis-bridge.js';
 import { registerProcessHandlers, shutdownGracefully } from './shared/process/handlers.js';
 
@@ -31,6 +32,7 @@ async function startServer(): Promise<void> {
   const stopHcgWhatsappChangeStream = startHcgWhatsappChangeStream();
   const stopHcgHunarChangeStream = startHcgHunarChangeStream();
   const stopHcgZyvkaChangeStream = startHcgZyvkaChangeStream();
+  startCampaignCallSync();
 
   await new Promise<void>((resolve) => {
     httpServer.listen(env.PORT, () => {

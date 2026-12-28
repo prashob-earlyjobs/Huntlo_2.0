@@ -1,8 +1,12 @@
 import { randomInt } from 'node:crypto';
 
-import { getVocallabsClientId, RyloRequestError, withVocallabsAuth } from './rylo.agents.js';
 import {
-  getRyloClientId,
+  activeRyloClientId,
+  getVocallabsClientId,
+  RyloRequestError,
+  withVocallabsAuth,
+} from './rylo.agents.js';
+import {
   RYLO_ADD_CONTACTS_TO_CAMPAIGN_URL,
   RYLO_ADD_CONTACTS_URL,
   RYLO_UPDATE_CAMPAIGN_STATUS_URL,
@@ -356,7 +360,7 @@ export async function attachRyloCampaignContactGroup(input: {
     throw new RyloRequestError('Add candidates before launching.', 400, 'VALIDATION_ERROR');
   }
   const clientId = await getVocallabsClientId();
-  const userIds = [...new Set([getRyloClientId(), clientId].map((id) => id.trim()).filter(Boolean))];
+  const userIds = [...new Set([activeRyloClientId(), clientId].map((id) => id.trim()).filter(Boolean))];
   let attached = false;
   let lastError: unknown;
   for (let round = 0; round < 2 && !attached; round += 1) {
