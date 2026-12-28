@@ -13,6 +13,7 @@ import {
   buildOrganizationInitials,
 } from '../../shared/auth/crypto.js';
 import { normalizeEmail } from '../../shared/validation/email.js';
+import { escapeRegex } from '../../shared/validation/regex.js';
 import {
   currentPeriodKey,
   isUsageMetric,
@@ -744,8 +745,8 @@ export const adminConsoleService = {
     const filter: Record<string, unknown> = { deletedAt: null };
     if (query.q) {
       filter.$or = [
-        { name: new RegExp(query.q, 'i') },
-        { currentTitle: new RegExp(query.q, 'i') },
+        { name: new RegExp(escapeRegex(query.q), 'i') },
+        { currentTitle: new RegExp(escapeRegex(query.q), 'i') },
       ];
     }
     const result = await paginateQuery<SavedCandidateDocument>(SavedCandidateModel, filter, query.page, query.limit);
@@ -1307,7 +1308,7 @@ export const adminConsoleService = {
   async listBlog(query: { page: number; limit: number; status?: string; q?: string }) {
     const filter: Record<string, unknown> = { deletedAt: null };
     if (query.status) filter.status = query.status;
-    if (query.q) filter.title = new RegExp(query.q, 'i');
+    if (query.q) filter.title = new RegExp(escapeRegex(query.q), 'i');
     const result = await paginateQuery(BlogArticleModel, filter, query.page, query.limit);
     return {
       items: result.items.map((a) => toPublicBlog(a as BlogArticleDocument)),

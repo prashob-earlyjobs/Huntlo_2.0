@@ -220,7 +220,7 @@ export function AgentDetailPageClient({ id }: { id: string }) {
     return (
       <EmptyState
         title="Agent not found"
-        description="This voice agent is not assigned to you, or the link is incorrect."
+        description="This voice agent is not on your organisation's calling account, or the link is incorrect."
         actionLabel="Back to AI Agents"
         actionHref={ROUTES.aiCalls}
       />

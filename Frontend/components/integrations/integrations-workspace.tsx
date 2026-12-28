@@ -852,8 +852,8 @@ function LiveOutboundConfigPanel({
         Live Outbound Voice configuration
       </h3>
       <p className="text-xs text-muted-foreground">
-        Powers Live AI Call dialing for this workspace. Use the Client ID and
-        Client Secret from your outbound voice account.
+        Live calls use the calling account an admin linked to this organisation.
+        These keys are not used for dialing.
       </p>
       <Field label="Client ID" htmlFor="live-outbound-client-id">
         <Input

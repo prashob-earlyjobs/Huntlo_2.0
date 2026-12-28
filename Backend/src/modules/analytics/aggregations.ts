@@ -10,6 +10,7 @@ import { ScreeningCandidateModel } from '../screening/screening-candidate.model.
 import { InterviewModel } from '../scheduling/interview.model.js';
 import { UsageLedgerModel } from '../../shared/usage/usage-ledger.model.js';
 import { AuditLogModel } from '../../shared/audit/audit.service.js';
+import { escapeRegex } from '../../shared/validation/regex.js';
 import { UserModel } from '../auth/user.model.js';
 import {
   createdAtRange,
@@ -51,7 +52,7 @@ function candidateMatch(filters: ResolvedAnalyticsFilters, previous = false) {
   if (filters.jobId) match.jobIds = filters.jobId;
   if (filters.candidateStatus) match.status = filters.candidateStatus;
   if (filters.location) {
-    match.location = { $regex: filters.location, $options: 'i' };
+    match.location = { $regex: escapeRegex(filters.location), $options: 'i' };
   }
   return match;
 }
@@ -274,7 +275,7 @@ export async function aggregateCoreMetrics(
       ...(filters.jobId ? { _id: filters.jobId } : {}),
       ...(filters.recruiterId ? { recruiterIds: filters.recruiterId } : {}),
       ...(filters.location
-        ? { locations: { $elemMatch: { $regex: filters.location, $options: 'i' } } }
+        ? { locations: { $elemMatch: { $regex: escapeRegex(filters.location), $options: 'i' } } }
         : {}),
     }),
     OutreachCampaignModel.countDocuments({
@@ -306,7 +307,7 @@ export async function aggregatePipelineStages(filters: ResolvedAnalyticsFilters)
     ...orgMatch(filters),
     ...(filters.jobId ? { jobIds: filters.jobId } : {}),
     ...(filters.location
-      ? { location: { $regex: filters.location, $options: 'i' } }
+      ? { location: { $regex: escapeRegex(filters.location), $options: 'i' } }
       : {}),
     ...(filters.candidateStatus ? { status: filters.candidateStatus } : {}),
   };
@@ -612,7 +613,7 @@ export async function aggregateJobsTable(filters: ResolvedAnalyticsFilters) {
   if (filters.jobId) match._id = filters.jobId;
   if (filters.recruiterId) match.recruiterIds = filters.recruiterId;
   if (filters.location) {
-    match.locations = { $elemMatch: { $regex: filters.location, $options: 'i' } };
+    match.locations = { $elemMatch: { $regex: escapeRegex(filters.location), $options: 'i' } };
   }
 
   const jobs = await JobModel.find(match)

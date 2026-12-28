@@ -30,6 +30,11 @@ export const openApiSpec = {
       description:
         'Canonical campaign execution under /outreach-campaigns (also aliased at /outreach/campaigns)',
     },
+    {
+      name: 'Call results',
+      description:
+        'Completed call results from assigned agents, available by webhook and by the poll API.',
+    },
   ],
   paths: {
     '/health': {
@@ -336,9 +341,111 @@ export const openApiSpec = {
         responses: { '201': { description: 'Created campaign' } },
       },
     },
+    '/public/calls/{callId}': {
+      get: {
+        tags: ['Call results'],
+        summary: 'Poll a completed call result',
+        description:
+          'Returns the Huntlo call result for a call that belongs to the organisation of the API key. The response body has the same shape as the payload Huntlo posts to the organisation webhook. Authenticate with the `x-api-key` header or `Authorization: Bearer <api key>`. Limited to 50 requests per minute per organisation.',
+        security: [{ ApiKeyAuth: [] }, { BearerAuth: [] }],
+        parameters: [
+          {
+            name: 'callId',
+            in: 'path',
+            required: true,
+            schema: { type: 'string' },
+            description: 'Call id returned when the call was started, or included in the webhook payload.',
+          },
+        ],
+        responses: {
+          '200': {
+            description: 'Huntlo call result',
+            content: {
+              'application/json': {
+                schema: { $ref: '#/components/schemas/HuntloCallResult' },
+              },
+            },
+          },
+          '401': { description: 'API key missing or invalid' },
+          '404': { description: 'Call result not found for this organisation' },
+          '429': { description: 'Rate limit exceeded' },
+        },
+      },
+    },
+    '/public/recordings/{callId}': {
+      get: {
+        tags: ['Call results'],
+        summary: 'Download a call recording through Huntlo',
+        description:
+          'Streams the recording for a call from a signed Huntlo link. The `sig` query parameter is required. The `recordingUrl` field in the call result contains the original recording URL instead.',
+        parameters: [
+          { name: 'callId', in: 'path', required: true, schema: { type: 'string' } },
+          { name: 'sig', in: 'query', required: true, schema: { type: 'string' } },
+        ],
+        responses: {
+          '200': { description: 'Recording audio' },
+          '404': { description: 'Recording not found' },
+        },
+      },
+    },
+  },
+  webhooks: {
+    callCompleted: {
+      post: {
+        tags: ['Call results'],
+        summary: 'Call completed webhook',
+        description:
+          'When a call from an assigned agent finishes, including campaign calls and agent test calls, Huntlo POSTs this payload to the webhook URL configured for the organisation. The body uses the same shape as GET /public/calls/{callId}. Headers: X-Huntlo-Event: call.completed, X-Huntlo-Timestamp, and X-Huntlo-Signature: sha256=<hex HMAC-SHA256 of "<timestamp>.<raw body>" using the webhook signing secret>. Failed deliveries are retried up to 3 times. Webhook URLs on private or local addresses are rejected.',
+        requestBody: {
+          required: true,
+          content: {
+            'application/json': {
+              schema: { $ref: '#/components/schemas/HuntloCallResult' },
+            },
+          },
+        },
+        responses: {
+          '200': { description: 'The receiver accepted the delivery' },
+        },
+      },
+    },
   },
   components: {
+    securitySchemes: {
+      ApiKeyAuth: { type: 'apiKey', in: 'header', name: 'x-api-key' },
+      BearerAuth: { type: 'http', scheme: 'bearer' },
+    },
     schemas: {
+      HuntloCallResult: {
+        type: 'object',
+        description:
+          'Default Huntlo call result. An organisation or agent transform can rename these keys. The poll endpoint and the webhook use this same shape.',
+        properties: {
+          callId: { type: 'string', example: 'call_123' },
+          status: { type: 'string', example: 'completed' },
+          phone: { type: 'string', example: '+919876543210' },
+          summary: { type: 'string', example: 'Candidate confirmed availability.' },
+          transcript: { type: 'string', example: 'assistant: Hello\nuser: Hi' },
+          recordingUrl: {
+            type: 'string',
+            example: 'https://example.com/recording.mp3',
+            description: 'Original URL of the call recording.',
+          },
+          duration: { type: 'number', nullable: true, example: 42 },
+          endedAt: { type: 'string', format: 'date-time', nullable: true },
+          agentId: { type: 'string', example: 'agent_123' },
+          answers: {
+            type: 'array',
+            items: {
+              type: 'object',
+              properties: {
+                key: { type: 'string' },
+                value: { type: 'string' },
+              },
+            },
+          },
+        },
+      },
       SuccessEnvelope: {
         type: 'object',
         properties: {

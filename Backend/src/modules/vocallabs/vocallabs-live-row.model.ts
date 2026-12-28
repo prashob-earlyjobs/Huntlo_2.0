@@ -18,7 +18,7 @@ const vocallabsLiveRowSchema = new mongoose.Schema(
     prospectId: { type: String, default: '', trim: true, maxlength: 80 },
     callSummary: { type: String, default: '', maxlength: 8000 },
     callDurationSeconds: { type: Number, default: null },
-    callRecordingUrl: { type: String, default: '', maxlength: 500 },
+    callRecordingUrl: { type: String, default: '', maxlength: 2000 },
     callStartedAt: { type: Date, default: null },
     dialSkippedReason: { type: String, default: '', trim: true, maxlength: 120 },
     callAnswers: {

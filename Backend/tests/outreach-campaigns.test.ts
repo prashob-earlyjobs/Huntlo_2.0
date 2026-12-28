@@ -16,6 +16,7 @@ import { OrganizationMemberModel } from '../src/modules/organizations/member.mod
 import { OrganizationModel } from '../src/modules/organizations/organization.model.js';
 import { OutreachCampaignModel } from '../src/modules/outreach/campaign.model.js';
 import { OutreachEnrollmentModel } from '../src/modules/outreach/enrollment.model.js';
+import { BullOutreachJobModel } from '../src/bull-outreach/job.model.js';
 import { CampaignJobModel } from '../src/modules/outreach/campaign-job.model.js';
 import { campaignsService } from '../src/modules/outreach/campaigns.service.js';
 import { ScreeningCandidateModel } from '../src/modules/screening/screening-candidate.model.js';
@@ -359,7 +360,7 @@ describe('Outreach campaigns', () => {
 
   it('validates launch blockers and launches after audience + provider are ready', async () => {
     const auth = await registerAndAuth(agent);
-    await connectSmtp(agent, auth.token);
+    const mailboxId = await connectSmtp(agent, auth.token);
 
     const job = await agent
       .post('/api/v1/jobs')
@@ -404,7 +405,7 @@ describe('Outreach campaigns', () => {
           },
         ],
         channelConfig: {
-          email: { enabled: true, senderEmail: 'recruiter@example.com' },
+          email: { enabled: true, integrationId: mailboxId, senderEmail: 'recruiter@example.com' },
           timezone: 'Asia/Kolkata',
           sendWindow: { startHour: 9, endHour: 18, daysOfWeek: [1, 2, 3, 4, 5] },
         },
@@ -448,10 +449,8 @@ describe('Outreach campaigns', () => {
     expect(launch.status).toBe(200);
     expect(launch.body.data.status).toBe('running');
 
-    const jobs = await CampaignJobModel.countDocuments({
-      campaignId: id,
-      status: { $in: ['queued', 'queued_v2'] },
-    });
+    // Launch sends the first step itself, so the job may already be past pending.
+    const jobs = await BullOutreachJobModel.countDocuments({ campaignId: id, kind: 'send' });
     expect(jobs).toBeGreaterThan(0);
 
     const enrollments = await agent
@@ -661,7 +660,7 @@ describe('Outreach campaigns', () => {
 
   it('duplicates a campaign as draft and schedules launch', async () => {
     const auth = await registerAndAuth(agent);
-    await connectSmtp(agent, auth.token);
+    const mailboxId = await connectSmtp(agent, auth.token);
 
     const candidate = await agent
       .post('/api/v1/candidate-pool')
@@ -686,7 +685,7 @@ describe('Outreach campaigns', () => {
           },
         ],
         channelConfig: {
-          email: { enabled: true, senderEmail: 'recruiter@example.com' },
+          email: { enabled: true, integrationId: mailboxId, senderEmail: 'recruiter@example.com' },
           timezone: 'Asia/Kolkata',
         },
       });

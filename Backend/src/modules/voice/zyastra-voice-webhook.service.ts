@@ -60,7 +60,9 @@ export function normalizeZyastraResultVariables(
   const setIfMissing = (key: string, value: unknown) => {
     if (out[key] != null && String(out[key]).trim() !== '') return;
     if (value == null) return;
-    const asText = typeof value === 'string' ? value.trim() : String(value).trim();
+    // Stringifying a boolean here would hide it from the later Yes/No formatting.
+    const asText =
+      typeof value === 'boolean' ? (value ? 'Yes' : 'No') : String(value).trim();
     if (!asText || asText.toLowerCase() === 'null') return;
     out[key] = asText;
   };

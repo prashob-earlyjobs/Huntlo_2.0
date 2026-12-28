@@ -28,6 +28,7 @@ const vocallabsAgentAssignmentSchema = new mongoose.Schema(
 
 vocallabsAgentAssignmentSchema.index({ userId: 1, agentId: 1 }, { unique: true });
 vocallabsAgentAssignmentSchema.index({ agentId: 1, name: 1 });
+vocallabsAgentAssignmentSchema.index({ organizationId: 1, agentId: 1 });
 
 export type VocallabsAgentAssignmentDocument = mongoose.Document &
   mongoose.InferSchemaType<typeof vocallabsAgentAssignmentSchema> & {

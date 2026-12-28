@@ -33,6 +33,7 @@ export const createWorkflowSchema = z.object({
     .object({
       campaignType: z.enum(['single_channel', 'multi_channel']).optional(),
       emailEnabled: z.boolean().optional(),
+      emailIntegrationId: z.string().trim().max(120).nullable().optional(),
       whatsappEnabled: z.boolean().optional(),
       aiVoiceEnabled: z.boolean().optional(),
       channelOrder: z

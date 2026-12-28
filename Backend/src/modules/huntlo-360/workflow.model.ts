@@ -93,6 +93,8 @@ export type Huntlo360WorkflowDocument = Document & {
   outreachConfig: {
     campaignType: 'single_channel' | 'multi_channel';
     emailEnabled: boolean;
+    /** Connected mailbox the outreach emails are sent from. */
+    emailIntegrationId?: string | null;
     whatsappEnabled: boolean;
     aiVoiceEnabled: boolean;
     channelOrder: 'email_first' | 'whatsapp_first' | 'voice_first';
@@ -293,6 +295,7 @@ const huntlo360WorkflowSchema = new Schema<Huntlo360WorkflowDocument>(
             default: 'single_channel',
           },
           emailEnabled: { type: Boolean, default: true },
+          emailIntegrationId: { type: String, default: null },
           whatsappEnabled: { type: Boolean, default: false },
           aiVoiceEnabled: { type: Boolean, default: false },
           channelOrder: {

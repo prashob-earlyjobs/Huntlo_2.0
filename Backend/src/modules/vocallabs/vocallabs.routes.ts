@@ -1,6 +1,6 @@
 import fs from 'node:fs/promises';
 
-import { Router } from 'express';
+import { Router, type Request } from 'express';
 import { z } from 'zod';
 
 import {
@@ -15,15 +15,25 @@ import { AppError } from '../../shared/errors/app-error.js';
 import { asyncHandler } from '../../shared/http/async-handler.js';
 import { successResponse } from '../../shared/http/response.js';
 import {
-  listVocallabsAgentsAssignedToUser,
-  vocallabsAgentIsAssignedToUser,
-} from '../admin/vocallabs-agent-assignments.service.js';
+  refreshAccountCampaignsForView,
+  refreshCampaignCallsForView,
+} from './vocallabs-account-sync.service.js';
+import {
+  callingAccountRequired,
+  ensureAgentCallback,
+  getAccountForCampaign,
+  getAccountForOrganization,
+  listAccountAgents,
+  resolveAgentAccess,
+  runInAccount,
+} from './vocallabs-account.service.js';
 import { assignedAgentSummaryFromRylo } from './assigned-agent-summary.js';
 import { createImportUpload } from '../../middleware/upload.js';
 import {
   addCampaignContactsFromCsv,
   addCampaignContactsFromFile,
   buildSampleContactsCsv,
+  hasLaunchableContacts,
   listCampaignContacts,
   markCampaignContactsCallInitiated,
   requiredSampleColumns,
@@ -46,9 +56,11 @@ import {
   updateRyloAiAgent,
   RyloRequestError,
   createRyloTestContact,
+  type RyloAiAgent,
   type RyloCampaign,
 } from '../../providers/rylo/index.js';
 import { listRyloPostCallDataKeys } from '../../providers/rylo/rylo.post-call-data.js';
+import { saveAgentTestCall } from './agent-test-call.service.js';
 
 const updateAssignedAgentSchema = z.object({
   welcomeMessage: z.string().max(8_000),
@@ -117,7 +129,7 @@ function customerError(error: RyloRequestError): AppError {
   const message =
     error.code === 'RYLO_AUTH_FAILED'
       ? 'Could not reach the calling service. Try again.'
-      : error.message.replace(/\bVocallabs\b/gi, 'Huntlo');
+      : error.message.replace(/\bVocallabs\b/gi, 'Huntlo').replace(/\bRylo\b/gi, 'Huntlo');
   return new AppError(error.statusCode, error.code, message);
 }
 
@@ -133,6 +145,32 @@ function campaignFromStored(row: StoredVocallabsCampaign): RyloCampaign {
     contactCount: 0,
     createdAt: row.createdAt,
   };
+}
+
+function campaignIsReadOnly(campaign: { accountId?: string | null }): boolean {
+  return !String(campaign.accountId || '').trim();
+}
+
+function rejectReadOnlyCampaign(campaign: { accountId?: string | null }): void {
+  if (!campaignIsReadOnly(campaign)) return;
+  throw new AppError(
+    409,
+    'VOCALLABS_CAMPAIGN_READ_ONLY',
+    'This campaign belongs to a previous calling account and can only be viewed.'
+  );
+}
+
+/** The account to use for an agent the caller may access; 404 otherwise. */
+async function requireAgent(req: Request, agentId: string) {
+  const account = await getAccountForOrganization(req.organizationId!);
+  if (!account) throw callingAccountRequired();
+  const access = await resolveAgentAccess({
+    userId: req.userId!,
+    organizationId: req.organizationId!,
+    agentId,
+  });
+  if (!access) throw AppError.notFound('Agent not found');
+  return access;
 }
 
 const orgAuth = [requireAuth, requireOrganization, scopeToOrganizationMiddleware];
@@ -151,30 +189,30 @@ vocallabsRouter.get(
   ...orgAuth,
   readPerm,
   asyncHandler(async (req, res) => {
+    const account = await getAccountForOrganization(req.organizationId!);
+    if (account) await refreshAccountCampaignsForView(account);
     const stored = await listStoredVocallabsCampaigns(req.organizationId!);
-    if (!stored.length) {
-      successResponse(res, { items: [] }, { meta: { requestId: getRequestId(req) } });
-      return;
-    }
-    try {
-      const live = await listRyloCampaigns();
-      const liveById = new Map(live.map((campaign) => [campaign.id, campaign]));
-      const items = stored.map((row) => {
-        const live = liveById.get(row.campaignId) ?? campaignFromStored(row);
-        return { ...live, active: live.active || row.active };
-      });
-      successResponse(res, { items }, { meta: { requestId: getRequestId(req) } });
-    } catch (error) {
-      if (error instanceof RyloRequestError) {
-        successResponse(
-          res,
-          { items: stored.map(campaignFromStored) },
-          { meta: { requestId: getRequestId(req) } }
-        );
-        return;
-      }
-      throw error;
-    }
+
+    // Live details come from whichever account each campaign was created in.
+    const liveById = new Map<string, RyloCampaign>();
+    const accountIds = [...new Set(stored.map((row) => row.accountId ?? '').filter(Boolean))];
+    await Promise.all(
+      accountIds.map(async (accountId) => {
+        try {
+          const owner = await getAccountForCampaign({ accountId });
+          const live = await runInAccount(owner, () => listRyloCampaigns());
+          for (const campaign of live) liveById.set(campaign.id, campaign);
+        } catch (error) {
+          // The stored campaigns are still shown when the provider cannot be read.
+          if (!(error instanceof RyloRequestError) && !(error instanceof AppError)) throw error;
+        }
+      })
+    );
+    const items = stored.map((row) => {
+      const live = liveById.get(row.campaignId) ?? campaignFromStored(row);
+      return { ...live, active: live.active || row.active, readOnly: campaignIsReadOnly(row) };
+    });
+    successResponse(res, { items }, { meta: { requestId: getRequestId(req) } });
   })
 );
 
@@ -184,16 +222,18 @@ vocallabsRouter.post(
   testPerm,
   asyncHandler(async (req, res) => {
     const body = createCampaignSchema.parse(req.body ?? {});
-    const assigned = await vocallabsAgentIsAssignedToUser(req.userId!, body.agentId);
-    if (!assigned) throw AppError.notFound('Agent not found');
+    const { account } = await requireAgent(req, body.agentId);
     try {
-      const data = await createRyloCampaign({ name: body.name, agentId: body.agentId });
+      const data = await runInAccount(account, () =>
+        createRyloCampaign({ name: body.name, agentId: body.agentId })
+      );
       await saveVocallabsCampaign({
         organizationId: req.organizationId!,
         userId: req.userId!,
         campaignId: data.id,
         name: data.name,
         agentId: data.agentId,
+        accountId: account?._id.toHexString(),
       });
       successResponse(res, data, { statusCode: 201, meta: { requestId: getRequestId(req) } });
     } catch (error) {
@@ -209,10 +249,12 @@ const columnCache = new Map<string, { at: number; columns: string[] }>();
 async function columnsForCampaign(organizationId: string, campaignId: string): Promise<string[]> {
   const campaign = await getStoredVocallabsCampaign(organizationId, campaignId);
   if (!campaign) throw AppError.notFound('Campaign not found');
+  if (!campaign.agentId || campaignIsReadOnly(campaign)) return requiredSampleColumns({ texts: [] });
   const cached = columnCache.get(campaign.agentId);
   if (cached && Date.now() - cached.at < COLUMN_TTL_MS) return cached.columns;
   try {
-    const agent = await getRyloAiAgent(campaign.agentId);
+    const account = await getAccountForCampaign(campaign);
+    const agent = await runInAccount(account, () => getRyloAiAgent(campaign.agentId));
     const columns = requiredSampleColumns({
       inputsNeeded: agent.record?.inputs_needed,
       texts: [agent.welcomeMessage, agent.agentPrompt, agent.analyticsPrompt],
@@ -241,9 +283,18 @@ vocallabsRouter.get(
 async function requireLaunchCampaign(organizationId: string, campaignId: string) {
   const campaign = await getStoredVocallabsCampaign(organizationId, campaignId);
   if (!campaign) throw AppError.notFound('Campaign not found');
-  const { items: contacts } = await listCampaignContacts(organizationId, campaignId);
-  if (!contacts.length) throw AppError.validation('Add candidates before launching.');
-  return { campaign, contacts };
+  rejectReadOnlyCampaign(campaign);
+  const { items } = await listCampaignContacts(organizationId, campaignId);
+  // Numbers imported from the calling provider dashboard are already queued or called there.
+  const contacts = items.filter((contact) => !contact.imported);
+  if (!contacts.length) {
+    throw AppError.validation(
+      items.length
+        ? 'These numbers are managed in your calling dashboard. Upload candidates here to launch from Huntlo.'
+        : 'Add candidates before launching.'
+    );
+  }
+  return { campaign, contacts, account: await getAccountForCampaign(campaign) };
 }
 
 const contactsQuerySchema = z
@@ -267,12 +318,14 @@ vocallabsRouter.post(
   testPerm,
   asyncHandler(async (req, res) => {
     const campaignId = String(req.params.id || '');
-    const { campaign, contacts } = await requireLaunchCampaign(req.organizationId!, campaignId);
+    const { campaign, contacts, account } = await requireLaunchCampaign(
+      req.organizationId!,
+      campaignId
+    );
     try {
-      const launched = await createRyloCampaignContactGroup({
-        campaignName: campaign.name,
-        contacts,
-      });
+      const launched = await runInAccount(account, () =>
+        createRyloCampaignContactGroup({ campaignName: campaign.name, contacts })
+      );
       await saveCampaignContactGroup({
         organizationId: req.organizationId!,
         campaignId,
@@ -293,13 +346,18 @@ vocallabsRouter.post(
   testPerm,
   asyncHandler(async (req, res) => {
     const campaignId = String(req.params.id || '');
-    const { campaign, contacts } = await requireLaunchCampaign(req.organizationId!, campaignId);
+    const { campaign, contacts, account } = await requireLaunchCampaign(
+      req.organizationId!,
+      campaignId
+    );
     try {
-      await attachRyloCampaignContactGroup({
-        campaignId: campaign.campaignId,
-        groupId: campaign.contactGroupId,
-        contacts,
-      });
+      await runInAccount(account, () =>
+        attachRyloCampaignContactGroup({
+          campaignId: campaign.campaignId,
+          groupId: campaign.contactGroupId,
+          contacts,
+        })
+      );
       successResponse(res, { attached: true }, { meta: { requestId: getRequestId(req) } });
     } catch (error) {
       if (error instanceof RyloRequestError) throw customerError(error);
@@ -316,8 +374,12 @@ vocallabsRouter.post(
     const campaignId = String(req.params.id || '');
     const campaign = await getStoredVocallabsCampaign(req.organizationId!, campaignId);
     if (!campaign) throw AppError.notFound('Campaign not found');
+    rejectReadOnlyCampaign(campaign);
     try {
-      await activateRyloCampaign(campaign.campaignId);
+      const account = await getAccountForCampaign(campaign);
+      // Covers agents made in the calling provider dashboard; must be set before calls end.
+      if (account) await ensureAgentCallback(account, campaign.agentId);
+      await runInAccount(account, () => activateRyloCampaign(campaign.campaignId));
       await markCampaignActive(req.organizationId!, campaign.campaignId);
       await markCampaignContactsCallInitiated(req.organizationId!, campaignId);
       emitAiCallUpdated({
@@ -341,19 +403,29 @@ vocallabsRouter.get(
   asyncHandler(async (req, res) => {
     const campaignId = String(req.params.id || '');
     const query = contactsQuerySchema.parse(req.query ?? {});
+    const campaign = await getStoredVocallabsCampaign(req.organizationId!, campaignId);
+    // A removed or unattached account still leaves the contacts already stored readable.
+    const account =
+      campaign && !campaignIsReadOnly(campaign)
+        ? await getAccountForCampaign(campaign).catch(() => undefined)
+        : undefined;
+    if (account) await refreshCampaignCallsForView(account, campaignId);
     const page = await listCampaignContacts(
       req.organizationId!,
       campaignId,
       query.all ? undefined : { page: query.page, limit: query.limit }
     );
-    const campaign = await getStoredVocallabsCampaign(req.organizationId!, campaignId);
-    const answerColumns = campaign
-      ? await listRyloPostCallDataKeys(campaign.agentId).catch(() => [])
-      : [];
+    const answerColumns =
+      campaign?.agentId && account
+        ? await runInAccount(account, () => listRyloPostCallDataKeys(campaign.agentId)).catch(
+            () => []
+          )
+        : [];
     successResponse(
       res,
       {
         items: page.items,
+        launchable: await hasLaunchableContacts(req.organizationId!, campaignId),
         answerColumns,
         pagination: {
           page: page.page,
@@ -374,6 +446,9 @@ vocallabsRouter.post(
   contactFileUpload,
   asyncHandler(async (req, res) => {
     const campaignId = String(req.params.id || '');
+    const campaign = await getStoredVocallabsCampaign(req.organizationId!, campaignId);
+    if (!campaign) throw AppError.notFound('Campaign not found');
+    rejectReadOnlyCampaign(campaign);
     const columns = await columnsForCampaign(req.organizationId!, campaignId);
     if (req.file) {
       try {
@@ -407,12 +482,31 @@ vocallabsRouter.get(
   ...orgAuth,
   readPerm,
   asyncHandler(async (req, res) => {
-    const assigned = await listVocallabsAgentsAssignedToUser(req.userId!);
+    const account = await getAccountForOrganization(req.organizationId!);
+    if (!account) throw callingAccountRequired();
+
+    let own: RyloAiAgent[] = [];
+    try {
+      own = await listAccountAgents(account);
+    } catch (error) {
+      if (error instanceof RyloRequestError) throw customerError(error);
+      throw error;
+    }
     const items = await Promise.all(
-      assigned.map(async (item) => {
+      own.map(async (agent) => {
+        const item = {
+          id: agent.id,
+          name: agent.name,
+          assignedAt: agent.createdAt,
+          language: '',
+          createdAt: agent.createdAt,
+          updatedAt: null,
+          status: 'Active',
+          avatarUrl: null,
+        };
         try {
-          const agent = await getRyloAiAgent(item.id);
-          return assignedAgentSummaryFromRylo(item, agent);
+          const details = await runInAccount(account, () => getRyloAiAgent(item.id));
+          return assignedAgentSummaryFromRylo(item, details);
         } catch {
           return item;
         }
@@ -428,10 +522,9 @@ vocallabsRouter.get(
   readPerm,
   asyncHandler(async (req, res) => {
     const id = String(req.params.id || '').trim();
-    const assigned = await vocallabsAgentIsAssignedToUser(req.userId!, id);
-    if (!assigned) throw AppError.notFound('Agent not found');
+    const { account } = await requireAgent(req, id);
     try {
-      const data = await getRyloAiAgent(id);
+      const data = await runInAccount(account, () => getRyloAiAgent(id));
       successResponse(res, data, { meta: { requestId: getRequestId(req) } });
     } catch (error) {
       if (error instanceof RyloRequestError) throw customerError(error);
@@ -446,25 +539,26 @@ vocallabsRouter.patch(
   testPerm,
   asyncHandler(async (req, res) => {
     const id = String(req.params.id || '').trim();
-    const assigned = await vocallabsAgentIsAssignedToUser(req.userId!, id);
-    if (!assigned) throw AppError.notFound('Agent not found');
+    const { account } = await requireAgent(req, id);
     const body = updateAssignedAgentSchema.parse(req.body ?? {});
     try {
-      const agent = await getRyloAiAgent(id);
-      const keys = promptVariableKeys(body.welcomeMessage, body.agentPrompt);
-      await updateRyloAiAgent({
-        agentId: id,
-        name: agent.name,
-        contactId: agent.contactId,
-        welcomeMessage: body.welcomeMessage,
-        agentPrompt: body.agentPrompt,
-        analyticsPrompt: agent.analyticsPrompt,
-        language: agent.language,
-        callTokenId: agent.callTokenId,
-        voiceId: agent.voiceId,
-        inputsNeeded: inputsForScript(agent.record.inputs_needed, agent.contactId, keys),
+      const fresh = await runInAccount(account, async () => {
+        const agent = await getRyloAiAgent(id);
+        const keys = promptVariableKeys(body.welcomeMessage, body.agentPrompt);
+        await updateRyloAiAgent({
+          agentId: id,
+          name: agent.name,
+          contactId: agent.contactId,
+          welcomeMessage: body.welcomeMessage,
+          agentPrompt: body.agentPrompt,
+          analyticsPrompt: agent.analyticsPrompt,
+          language: agent.language,
+          callTokenId: agent.callTokenId,
+          voiceId: agent.voiceId,
+          inputsNeeded: inputsForScript(agent.record.inputs_needed, agent.contactId, keys),
+        });
+        return getRyloAiAgent(id);
       });
-      const fresh = await getRyloAiAgent(id);
       successResponse(
         res,
         {
@@ -487,14 +581,23 @@ vocallabsRouter.post(
   testPerm,
   asyncHandler(async (req, res) => {
     const id = String(req.params.id || '').trim();
-    const assigned = await vocallabsAgentIsAssignedToUser(req.userId!, id);
-    if (!assigned) throw AppError.notFound('Agent not found');
+    const { account } = await requireAgent(req, id);
     const body = testAssignedAgentSchema.parse(req.body ?? {});
     try {
-      const data = await createRyloTestContact({
+      const data = await runInAccount(account, () =>
+        createRyloTestContact({
+          agentId: id,
+          phone: body.phone,
+          values: body.values ?? {},
+        })
+      );
+      await saveAgentTestCall({
+        organizationId: req.organizationId,
         agentId: id,
         phone: body.phone,
-        values: body.values ?? {},
+        callId: data.callId,
+        prospectId: data.prospectId,
+        source: 'user',
       });
       successResponse(res, data, { meta: { requestId: getRequestId(req) } });
     } catch (error) {

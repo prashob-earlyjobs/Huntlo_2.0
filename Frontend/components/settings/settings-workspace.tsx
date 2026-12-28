@@ -29,6 +29,7 @@ import {
   type AuditLogEntry,
   type WorkspaceSettings,
 } from "@/lib/mock-settings";
+import { SettingsDeveloperApi } from "@/components/settings/settings-developer-api";
 import { getApiErrorMessage, settingsApi } from "@/lib/api";
 import { isMockApiEnabled } from "@/lib/api/config";
 import { workEmailDomain } from "@/lib/work-email";
@@ -267,6 +268,8 @@ export function SettingsWorkspace() {
           save.clearStatus();
         }}
       />
+
+      <SettingsDeveloperApi />
 
       <FormSection
         title="Audit Log"

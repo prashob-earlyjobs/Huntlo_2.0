@@ -1,10 +1,6 @@
 export {
   RYLO_API_BASE_URL,
   RYLO_CREATE_AUTH_TOKEN_URL,
-  getRyloClientId,
-  getRyloClientSecret,
-  getVocallabsAuthToken,
-  isRyloConfigured,
   RYLO_CREATE_AI_AGENT_URL,
   RYLO_LIST_CALL_TOKENS_URL,
   RYLO_LIST_VOICES_URL,

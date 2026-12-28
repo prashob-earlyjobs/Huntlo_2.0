@@ -5,10 +5,14 @@ import {
   readGoogleSheetValues,
 } from '../../providers/google-sheets/google-sheets.client.js';
 import { createRyloTestContact, RyloRequestError } from '../../providers/rylo/index.js';
-import { runWithRyloCredentials } from '../../providers/rylo/rylo.auth-context.js';
 import { AppError } from '../../shared/errors/app-error.js';
 import { getLiveAgent } from './live-agents.service.js';
-import { resolveLiveOutboundCredentials } from './live-outbound-credentials.js';
+import {
+  accountHasAgent,
+  callingAccountRequired,
+  getAccountForOrganization,
+  runInAccount,
+} from './vocallabs-account.service.js';
 import { mapSheetValuesToLiveRows } from './live-sheet-mapping.js';
 import {
   getLiveRow,
@@ -26,6 +30,19 @@ import {
 } from './live-sheets.service.js';
 
 const logger = () => getLogger().child({ component: 'vocallabs-live-sheet-sync' });
+
+/** Live calls use only the organisation's calling account. */
+async function liveDialerFor(
+  organizationId: string,
+  agentId: string
+): Promise<<T>(fn: () => Promise<T>) => Promise<T>> {
+  const account = await getAccountForOrganization(organizationId);
+  if (!account) throw callingAccountRequired();
+  if (!(await accountHasAgent(account, agentId))) {
+    throw AppError.validation('This agent is not in your calling account.');
+  }
+  return (fn) => runInAccount(account, fn);
+}
 
 export type LiveSheetSyncResult = {
   sheetId: string;
@@ -74,15 +91,16 @@ export async function dialPendingLiveRows(input: {
   let dialed = 0;
   let dialFailed = 0;
 
-  const orgCredentials = await resolveLiveOutboundCredentials(input.organizationId);
+  let dialer: Awaited<ReturnType<typeof liveDialerFor>> | null = null;
   const dialRow = async (row: (typeof pending)[number]) => {
-    const run = () =>
+    dialer ??= await liveDialerFor(input.organizationId, input.sheet.agentId);
+    return dialer(() =>
       createRyloTestContact({
         agentId: input.sheet.agentId,
         phone: row.phone,
         values: valuesForDial(row, agent.requiredFields),
-      });
-    return orgCredentials ? runWithRyloCredentials(orgCredentials, run) : run();
+      })
+    );
   };
 
   for (const row of pending) {
@@ -139,16 +157,14 @@ export async function retryLiveRowDial(input: {
   }
 
   try {
-    const orgCredentials = await resolveLiveOutboundCredentials(input.organizationId);
-    const run = () =>
+    const dialer = await liveDialerFor(input.organizationId, sheet.agentId);
+    const result = await dialer(() =>
       createRyloTestContact({
         agentId: sheet.agentId,
         phone: row.phone,
         values: valuesForDial(row, agent.requiredFields),
-      });
-    const result = orgCredentials
-      ? await runWithRyloCredentials(orgCredentials, run)
-      : await run();
+      })
+    );
     const updated = await markLiveRowDialInitiated({
       rowId: row.id,
       prospectId: result.prospectId,

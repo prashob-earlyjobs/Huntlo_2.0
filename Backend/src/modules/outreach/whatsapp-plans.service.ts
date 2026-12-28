@@ -1,4 +1,5 @@
 import { AppError } from '../../shared/errors/app-error.js';
+import { escapeRegex } from '../../shared/validation/regex.js';
 import {
   assertTemplateAllowedInSlot,
   getApprovedTemplate,
@@ -214,7 +215,7 @@ export const whatsappPlansService = {
   async list(organizationId: string, query: ListQuery) {
     const filter: Record<string, unknown> = { organizationId };
     if (query.status) filter.status = query.status;
-    if (query.q) filter.name = { $regex: query.q, $options: 'i' };
+    if (query.q) filter.name = { $regex: escapeRegex(query.q), $options: 'i' };
 
     const skip = (query.page - 1) * query.limit;
     const [docs, total] = await Promise.all([

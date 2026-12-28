@@ -1,6 +1,6 @@
 import { createHmac } from 'node:crypto';
 import request from 'supertest';
-import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest';
+import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { createApp } from '../src/app.js';
 import { connectDatabase, disconnectDatabase } from '../src/config/database.js';
@@ -24,6 +24,16 @@ import {
 } from '../src/modules/scheduling/index.js';
 import { AuditLogModel } from '../src/shared/audit/audit.service.js';
 import { startMemoryMongo, stopMemoryMongo } from './helpers/memory-mongo.js';
+
+vi.mock('nodemailer', () => ({
+  default: {
+    createTransport: () => ({
+      verify: async () => true,
+      sendMail: async () => ({ messageId: 'test-message' }),
+      close: () => undefined,
+    }),
+  },
+}));
 
 async function registerAndAuth(agent: ReturnType<typeof request.agent>) {
   const response = await agent.post('/api/v1/auth/register').send({
@@ -143,6 +153,21 @@ describe('Interview scheduling', () => {
       .send({ startAt: newStart, timezone: 'Asia/Kolkata' });
     expect(rescheduled.status).toBe(200);
     expect(rescheduled.body.data.status).toBe('Rescheduled');
+
+    // Reminders go out through the recruiter's own mailbox.
+    const mailbox = await agent
+      .post('/api/v1/integrations/smtp/connect')
+      .set('Authorization', `Bearer ${auth.token}`)
+      .send({
+        fromEmail: 'recruiter@example.com',
+        smtpHost: 'smtp.example.com',
+        smtpPort: 587,
+        security: 'tls',
+        username: 'recruiter@example.com',
+        password: 'smtp-secret',
+        displayName: 'Recruiter',
+      });
+    expect(mailbox.status).toBe(200);
 
     const reminded = await agent
       .post(`/api/v1/interviews/${interviewId}/remind`)

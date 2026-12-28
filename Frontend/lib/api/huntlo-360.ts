@@ -37,6 +37,7 @@ export type WorkflowCreateInput = {
   outreachConfig?: {
     campaignType?: "single_channel" | "multi_channel";
     emailEnabled?: boolean;
+    emailIntegrationId?: string | null;
     whatsappEnabled?: boolean;
     aiVoiceEnabled?: boolean;
     channelOrder?: "email_first" | "whatsapp_first" | "voice_first";

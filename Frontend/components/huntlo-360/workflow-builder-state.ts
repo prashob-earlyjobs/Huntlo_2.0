@@ -37,6 +37,8 @@ export interface WorkflowBuilderState {
   audiencePreview: AudienceStats | null;
   // 3 — outreach
   emailEnabled: boolean;
+  /** Connected mailbox the outreach emails are sent from. */
+  emailIntegrationId: string | null;
   whatsappEnabled: boolean;
   aiVoiceEnabled: boolean;
   /** Matches outreach builder: "Single Channel" | "Multi-Channel". */
@@ -89,6 +91,7 @@ export function initialWorkflowBuilderState(): WorkflowBuilderState {
     poolSearch: "",
     audiencePreview: null,
     emailEnabled: true,
+    emailIntegrationId: null,
     whatsappEnabled: false,
     aiVoiceEnabled: false,
     campaignType: "Single Channel",

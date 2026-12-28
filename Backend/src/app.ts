@@ -1,3 +1,7 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
 import cors from 'cors';
 import cookieParser from 'cookie-parser';
 import express, { type Express } from 'express';
@@ -92,14 +96,31 @@ import { blogLeadRouter } from './modules/blog-leads/index.js';
 import { vocallabsRouter } from './modules/vocallabs/vocallabs.routes.js';
 import { vocallabsLiveRouter } from './modules/vocallabs/vocallabs-live.routes.js';
 import {
+  clientDeveloperRouter,
+  clientPublicCallRouter,
+  clientRecordingRouter,
+} from './modules/vocallabs/client-api.routes.js';
+import {
   vocallabsPostWebhookRouter,
   vocallabsPreWebhookRouter,
   vocallabsWebhookRouter,
 } from './modules/vocallabs/vocallabs-webhook.routes.js';
+import { adminClientApiRouter } from './modules/admin/admin-client-api.routes.js';
+import { adminVocallabsAccountsRouter } from './modules/admin/admin-vocallabs-accounts.routes.js';
+
+/** Backend/public — drop images and other static assets here. Served at /static. */
+export function getStaticDir(): string {
+  return path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', 'public');
+}
 
 export function createApp(): Express {
   const app = express();
   const env = getEnv();
+  const staticDir = getStaticDir();
+
+  if (!fs.existsSync(staticDir)) {
+    fs.mkdirSync(staticDir, { recursive: true });
+  }
 
   app.set('trust proxy', 1);
   app.disable('x-powered-by');
@@ -177,6 +198,8 @@ export function createApp(): Express {
   app.use('/api/v1/admin/jobs', adminJobsRouter);
   app.use('/api/v1/admin/webhooks', adminWebhooksRouter);
   app.use('/api/v1/admin', adminConsoleRouter);
+  app.use('/api/v1/admin/vocallabs/client-api', adminClientApiRouter);
+  app.use('/api/v1/admin/vocallabs/accounts', adminVocallabsAccountsRouter);
   app.use('/api/v1/integrations', integrationsRouter);
   app.use('/api/v1/outreach', outreachRouter);
   // Canonical campaign execution surface — same handlers as /api/v1/outreach/campaigns
@@ -185,8 +208,17 @@ export function createApp(): Express {
   app.use('/api/v1/huntlo-360', huntlo360Router);
   app.use('/api/v1/screenings', screeningRouter);
   app.use('/api/v1/voice', voiceDefaultsRouter);
+  // Client AI Calls use Huntlo-branded paths. Legacy /vocallabs aliases stay mounted.
+  app.use('/api/v1/ai-calls', vocallabsRouter);
+  app.use('/api/v1/ai-calls/live', vocallabsLiveRouter);
   app.use('/api/v1/vocallabs', vocallabsRouter);
   app.use('/api/v1/vocallabs/live', vocallabsLiveRouter);
+  app.use('/api/v1/settings/developer', clientDeveloperRouter);
+  // Huntlo-branded public poll API (clients should use this path).
+  app.use('/api/v1/public/calls', clientPublicCallRouter);
+  app.use('/api/v1/public/recordings', clientRecordingRouter);
+  // Legacy alias — kept for existing integrations; prefer /api/v1/public/calls.
+  app.use('/api/v1/public/vocallabs/calls', clientPublicCallRouter);
   app.use('/api/v1/assessments', assessmentsRouter);
   app.use('/api/v1/interviews', interviewsRouter);
   app.use('/api/v1/availability', availabilityRouter);
@@ -202,6 +234,20 @@ export function createApp(): Express {
   app.use('/api/v1/users', usersMeRouter);
   app.use('/api/v1/settings', settingsRouter);
   app.use('/api/v1/audit-logs', auditLogsRouter);
+
+  // Static assets from Backend/public, e.g. GET /static/logo.png
+  app.use(
+    '/static',
+    express.static(staticDir, {
+      index: false,
+      fallthrough: true,
+      maxAge: env.APP_ENV === 'production' ? '1d' : 0,
+      setHeaders(res) {
+        // Frontend runs on a different origin and needs to load these files.
+        res.setHeader('Cross-Origin-Resource-Policy', 'cross-origin');
+      },
+    })
+  );
 
   app.use(notFoundHandler);
   app.use(errorHandler);

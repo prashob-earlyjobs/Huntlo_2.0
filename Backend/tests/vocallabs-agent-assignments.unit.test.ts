@@ -28,6 +28,7 @@ vi.mock('../src/modules/admin/vocallabs-agent-assignment.model.js', () => ({
 }));
 
 import {
+  listVocallabsAgentsAssignedToOrganization,
   listVocallabsAgentsAssignedToUser,
   replaceVocallabsAgentAssignments,
   vocallabsAgentIsAssignedToUser,
@@ -209,6 +210,31 @@ describe('replaceVocallabsAgentAssignments', () => {
   it('rejects listing agents without a valid user id', async () => {
     await expect(listVocallabsAgentsAssignedToUser('not-an-id')).rejects.toMatchObject({
       message: 'User id is required',
+    });
+    expect(findAssignments).not.toHaveBeenCalled();
+  });
+
+  it('lists unique agents assigned to an organization', async () => {
+    findAssignments.mockReturnValue(
+      queryResult([
+        { agentId: 'agent-1', agentName: 'Screening' },
+        { agentId: 'agent-1', agentName: 'Screening' },
+        { agentId: 'agent-2', agentName: '  ' },
+      ])
+    );
+
+    const items = await listVocallabsAgentsAssignedToOrganization(orgId.toHexString());
+
+    expect(findAssignments).toHaveBeenCalledWith({ organizationId: orgId.toHexString() });
+    expect(items).toEqual([
+      { id: 'agent-1', name: 'Screening' },
+      { id: 'agent-2', name: 'Untitled agent' },
+    ]);
+  });
+
+  it('rejects listing org agents without an organization id', async () => {
+    await expect(listVocallabsAgentsAssignedToOrganization('  ')).rejects.toMatchObject({
+      message: 'Organization id is required',
     });
     expect(findAssignments).not.toHaveBeenCalled();
   });

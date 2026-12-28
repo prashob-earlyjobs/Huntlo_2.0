@@ -86,7 +86,12 @@ async function countOccupiedSeats(organizationId: mongoose.Types.ObjectId) {
   return activeMembers + pendingInvites;
 }
 
-async function assertSeatAvailable(organizationId: mongoose.Types.ObjectId, plan: string) {
+/** `heldSeats` are occupied seats the caller already holds, such as the invitation being accepted. */
+async function assertSeatAvailable(
+  organizationId: mongoose.Types.ObjectId,
+  plan: string,
+  heldSeats = 0
+) {
   void plan;
   const usage = (await quotaService.getUsage(
     organizationId.toHexString(),
@@ -108,7 +113,7 @@ async function assertSeatAvailable(organizationId: mongoose.Types.ObjectId, plan
   }
 
   if (!Number.isFinite(usage.limit)) return;
-  if (occupied >= usage.limit) {
+  if (occupied - heldSeats >= usage.limit) {
     throw AppError.quotaExceeded('No seats remaining on the current plan', {
       metric: 'team_seats',
       limit: usage.limit,
@@ -650,7 +655,8 @@ export class OrganizationService {
     }
 
     const organization = await loadOrganization(invitation.organizationId.toHexString());
-    await assertSeatAvailable(organization._id, organization.plan);
+    // The pending invitation already occupies the seat it is about to fill.
+    await assertSeatAvailable(organization._id, organization.plan, 1);
 
     let user = await UserModel.findOne({ email: invitation.email });
 

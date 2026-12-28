@@ -206,7 +206,8 @@ describe('Sourcing API + poller', () => {
       .expect(201);
 
     const sessionId = created.body.data.id as string;
-    expect(['queued', 'running', 'polling']).toContain(created.body.data.status);
+    // The mock provider can finish before the create response is built.
+    expect(['queued', 'running', 'polling', 'completed']).toContain(created.body.data.status);
     expect(created.body.data.externalSessionId).toBeTruthy();
 
     // Poll until mock yields profiles (empty → ready).

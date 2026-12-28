@@ -67,7 +67,7 @@ export function AgentCard({ agent }: { agent: AssignedVocallabsAgent }) {
     <article className="flex h-full flex-col rounded-xl border border-border bg-card p-4">
       <div className="flex items-start gap-3">
         {agent.avatarUrl ? (
-          // Remote Vocallabs avatars are not in next/image allowlist.
+          // Remote calling provider avatars are not in next/image allowlist.
           // eslint-disable-next-line @next/next/no-img-element
           <img
             src={agent.avatarUrl}

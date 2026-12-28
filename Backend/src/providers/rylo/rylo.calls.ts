@@ -1,4 +1,10 @@
-import { getRyloAiAgent, RyloRequestError, withVocallabsAuth } from './rylo.agents.js';
+import {
+  getRyloAiAgent,
+  ryloCredentialKey,
+  RyloRequestError,
+  withVocallabsAuth,
+} from './rylo.agents.js';
+import { getRyloCredentialOverride } from './rylo.auth-context.js';
 import {
   RYLO_CREATE_CONTACT_GROUP_URL,
   RYLO_CREATE_CONTACT_URL,
@@ -23,10 +29,11 @@ export function testContactCreateBody(input: { name: string; phone: string }): {
   };
 }
 
-let testGroupId: string | null = null;
+/** Test contact group per account; a group id only exists inside the account that made it. */
+const testGroupIds = new Map<string, string>();
 
 export function clearStoredTestContactGroup(): void {
-  testGroupId = null;
+  testGroupIds.clear();
 }
 
 function asRecord(value: unknown): Record<string, unknown> {
@@ -149,7 +156,7 @@ function readPromptKeys(texts: Array<string | undefined>): string[] {
 }
 
 /**
- * Vocallabs keeps a capped, alphabetically sorted inputs_needed map, so prompt
+ * The calling provider keeps a capped, alphabetically sorted inputs_needed map, so prompt
  * placeholders past that cap are absent there and still required on the contact.
  */
 function requiredContactKeys(
@@ -202,7 +209,7 @@ async function ryloJson(response: Response, action: string): Promise<unknown> {
   if (!response.ok) {
     const detail = readVocallabsMessage(body);
     throw new RyloRequestError(
-      detail ? `Vocallabs could not ${action}: ${detail}` : `Vocallabs could not ${action} (${response.status})`,
+      detail ? `The calling provider could not ${action}: ${detail}` : `The calling provider could not ${action} (${response.status})`,
       response.status === 400 || response.status === 404 ? 400 : 502,
       response.status === 401
         ? 'RYLO_UNAUTHORIZED'
@@ -215,7 +222,10 @@ async function ryloJson(response: Response, action: string): Promise<unknown> {
 }
 
 async function ensureTestGroup(): Promise<string> {
-  if (testGroupId) return testGroupId;
+  const override = getRyloCredentialOverride();
+  const accountKey = override ? ryloCredentialKey(override) : '';
+  const cachedId = testGroupIds.get(accountKey);
+  if (cachedId) return cachedId;
 
   const listed = await withVocallabsAuth((token) =>
     fetch(ryloListContactGroupsUrl(50, 0), {
@@ -229,7 +239,7 @@ async function ensureTestGroup(): Promise<string> {
   );
   const existingId = readText(existing ?? {}, ['id', 'prospect_group_id']);
   if (existingId) {
-    testGroupId = existingId;
+    testGroupIds.set(accountKey, existingId);
     return existingId;
   }
 
@@ -247,9 +257,9 @@ async function ensureTestGroup(): Promise<string> {
   const createdBody = await ryloJson(created, 'create the test contact group');
   const createdId = readCreatedId(createdBody, ['name']);
   if (!createdId) {
-    throw new RyloRequestError('Vocallabs did not return a contact group id', 502, 'RYLO_ERROR');
+    throw new RyloRequestError('The calling provider did not return a contact group id', 502, 'RYLO_ERROR');
   }
-  testGroupId = createdId;
+  testGroupIds.set(accountKey, createdId);
   return createdId;
 }
 
@@ -264,7 +274,7 @@ export async function createRyloTestContact(input: {
   const agent = await getRyloAiAgent(agentId);
   if (!agent.callTokenId) {
     throw new RyloRequestError(
-      'Vocallabs has no phone line on this agent. Add a call API token in Vocallabs, set Call token on the agent, then start the test call again.',
+      'The calling provider has no phone line on this agent. Add a call API token in the calling provider dashboard, set Call token on the agent, then start the test call again.',
       400,
       'VALIDATION_ERROR'
     );
@@ -292,9 +302,9 @@ export async function createRyloTestContact(input: {
   const name = values.name.trim();
   if (!name) throw new RyloRequestError('Enter a name.', 400, 'VALIDATION_ERROR');
 
-  // Resolve/create a group owned by the current Vocallabs account.
+  // Resolve/create a group owned by the current calling account.
   // Do not use the hardcoded TEST_PROSPECT_GROUP_ID — prod/org credentials
-  // often belong to a different account and Vocallabs returns
+  // often belong to a different account and the calling provider returns
   // "prospect group not found or not owned by this account".
   const groupId = await ensureTestGroup();
 
@@ -316,7 +326,7 @@ export async function createRyloTestContact(input: {
   const contactBody = await ryloJson(contact, 'create the test contact');
   const prospectId = readContactId(contactBody, groupId);
   if (!prospectId || prospectId === groupId) {
-    throw new RyloRequestError('Vocallabs did not return a contact id', 502, 'RYLO_ERROR');
+    throw new RyloRequestError('The calling provider did not return a contact id', 502, 'RYLO_ERROR');
   }
 
   const updated = await withVocallabsAuth((token) =>
@@ -337,7 +347,7 @@ export async function createRyloTestContact(input: {
   const callStatus = await readLatestCallStatus(phone, startedAt);
   if (callStatus === 'fail') {
     throw new RyloRequestError(
-      'Vocallabs could not connect this call. Set Call token to the owned number (+912269850574), save, turn DND off, then try again.',
+      'The calling provider could not connect this call. Set Call token to the owned number (+912269850574), save, turn DND off, then try again.',
       400,
       'VALIDATION_ERROR'
     );
@@ -345,7 +355,7 @@ export async function createRyloTestContact(input: {
   return { prospectId, callId: readRyloCallId(callBody), call: callBody };
 }
 
-/** Start a Vocallabs call for an existing prospect. */
+/** Start a calling provider call for an existing prospect. */
 export async function initiateRyloCall(input: {
   agentId: string;
   prospectId: string;
@@ -382,7 +392,7 @@ export async function testRyloAiAgent(input: { agentId: string; phone: string })
   const agent = await getRyloAiAgent(agentId);
   if (!agent.callTokenId) {
     throw new RyloRequestError(
-      'Vocallabs has no phone line on this agent. Add a call API token in Vocallabs, set Call token on the agent, then start the test call again.',
+      'The calling provider has no phone line on this agent. Add a call API token in the calling provider dashboard, set Call token on the agent, then start the test call again.',
       400,
       'VALIDATION_ERROR'
     );
@@ -412,7 +422,7 @@ export async function testRyloAiAgent(input: { agentId: string; phone: string })
   const contactBody = await ryloJson(contact, 'create the test contact');
   const prospectId = readContactId(contactBody, groupId);
   if (!prospectId || prospectId === groupId) {
-    throw new RyloRequestError('Vocallabs did not return a contact id', 502, 'RYLO_ERROR');
+    throw new RyloRequestError('The calling provider did not return a contact id', 502, 'RYLO_ERROR');
   }
 
   if (inputKeys.length) {
@@ -438,7 +448,7 @@ export async function testRyloAiAgent(input: { agentId: string; phone: string })
   const callStatus = await readLatestCallStatus(phone, startedAt);
   if (callStatus === 'fail') {
     throw new RyloRequestError(
-      'Vocallabs could not connect this call. Set Call token to the owned number (+912269850574), save, turn DND off, then try again.',
+      'The calling provider could not connect this call. Set Call token to the owned number (+912269850574), save, turn DND off, then try again.',
       400,
       'VALIDATION_ERROR'
     );

@@ -7,7 +7,7 @@ import {
   ryloGetVocallabsCallUrl,
 } from './rylo.config.js';
 
-/** Call reads keyed by the id Vocallabs sends on the post-call webhook. */
+/** Call reads keyed by the id the calling provider sends on the post-call webhook. */
 const CALL_READS: Array<{ label: string; url: (callId: string) => string }> = [
   { label: 'details', url: ryloGetVocallabsCallUrl },
   { label: 'conversation', url: ryloGetCallConversationUrl },
@@ -27,7 +27,7 @@ async function readJson(response: Response): Promise<unknown> {
 }
 
 /**
- * Loads the call Vocallabs already created and prints each documented read.
+ * Loads the call the calling provider already created and prints each documented read.
  * A failed read is logged and does not stop the others.
  */
 export type RyloCallReads = {
@@ -196,25 +196,35 @@ function asReads(value: unknown): RyloCallReads {
 /** Pulls the campaign, phone, summary, answers, and transcript off the call reads. */
 export function readRyloCallLink(
   reads: RyloCallReads | unknown,
-  fallback: { callId: string; queueId: string; status: string }
+  fallback: {
+    callId: string;
+    queueId: string;
+    status: string;
+    phone?: string;
+    campaignId?: string;
+  }
 ): RyloCallLink | null {
   const callReads = asReads(reads);
   const records = collectRecords(callReads.details);
   const call =
-    records.find((record) => readText(record, ['campaign_id']) && (readText(record, ['phone_to', 'phone']) || asRecord(record.prospect).phone)) ||
-    records.find((record) => readText(record, ['call_status', 'status']) && readText(record, ['phone_to', 'phone']));
+    records.find((record) => readText(record, ['campaign_id', 'campaignId']) && (readText(record, ['phone_to', 'phone', 'phone_number']) || asRecord(record.prospect).phone)) ||
+    records.find((record) => readText(record, ['call_status', 'status']) && (readText(record, ['phone_to', 'phone', 'phone_number']) || asRecord(record.prospect).phone));
   if (!call && !fallback.callId) return null;
 
   const prospect = asRecord(call?.prospect);
-  const phone = readText(prospect, ['phone']) || readText(call ?? {}, ['phone_to', 'phone']);
-  const campaignId = readText(call ?? {}, ['campaign_id']);
+  const phone =
+    readText(prospect, ['phone']) ||
+    readText(call ?? {}, ['phone_to', 'phone', 'phone_number']) ||
+    String(fallback.phone || '').trim();
+  const campaignId =
+    readText(call ?? {}, ['campaign_id', 'campaignId']) || String(fallback.campaignId || '').trim();
   const statusRecord = collectRecords(callReads.status).find((record) => readText(record, ['call_status', 'status']));
   const summaryRecord = collectRecords(callReads.summary).find((record) => readText(record, ['summary']));
   const status =
     readText(call ?? {}, ['call_status', 'status']) ||
     readText(statusRecord ?? {}, ['call_status', 'status']) ||
     fallback.status.trim();
-  // Live sheet dials often have no Vocallabs campaign_id; campaigns still send one.
+  // Live sheet dials often have no calling provider campaign_id; campaigns still send one.
   if (!phone || !status) return null;
   if (!campaignId && !fallback.callId.trim() && !readText(call ?? {}, ['id'])) return null;
 

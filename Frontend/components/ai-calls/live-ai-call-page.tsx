@@ -136,7 +136,7 @@ type LiveCallRow = {
 };
 
 type LiveAgent = {
-  /** Vocallabs / live agent id used by the API. */
+  /** Calling provider / live agent id used by the API. */
   id: string;
   name: string;
   status: "Active" | "Inactive";
@@ -1831,7 +1831,7 @@ export function LiveAiCallPage() {
             <DialogDescription>
               {isEditingAgent
                 ? "Update the agent name, ID, or required call fields."
-                : "Enter the Vocallabs agent name and ID, then choose required call fields."}
+                : "Enter the agent name and ID, then choose required call fields."}
             </DialogDescription>
           </DialogHeader>
 

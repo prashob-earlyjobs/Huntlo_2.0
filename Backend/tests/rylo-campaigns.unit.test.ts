@@ -7,9 +7,10 @@ import {
   readCreatedRyloCampaign,
   readRyloCampaigns,
 } from '../src/providers/rylo/rylo.campaigns.js';
+import { stubRyloFetch, withTestAccount } from './helpers/rylo-account.js';
 
 describe('readRyloCampaigns', () => {
-  it('reads Vocallabs campaign rows and ignores other payloads', () => {
+  it('reads calling provider campaign rows and ignores other payloads', () => {
     const campaigns = readRyloCampaigns({
       data: {
         vocallabs_campaigns: [
@@ -65,19 +66,18 @@ describe('createRyloCampaign', () => {
   afterEach(() => {
     clearStoredVocallabsAuthToken();
     vi.unstubAllGlobals();
-    delete process.env.VOCALLABS_AUTH_TOKEN;
   });
 
-  it('posts the name and agent id to Vocallabs', async () => {
-    process.env.VOCALLABS_AUTH_TOKEN = 'env-token';
-    const fetchMock = vi.fn().mockResolvedValue({
+  it('posts the name and agent id to the calling provider', async () => {
+    const fetchMock = stubRyloFetch(() => ({
       ok: true,
       status: 200,
       json: async () => ({ data: { id: 'camp-1', name: 'Hiring', agent_id: 'agent-1' } }),
-    });
-    vi.stubGlobal('fetch', fetchMock);
+    }));
 
-    await expect(createRyloCampaign({ name: ' Hiring ', agentId: 'agent-1' })).resolves.toEqual({
+    await expect(
+      withTestAccount(() => createRyloCampaign({ name: ' Hiring ', agentId: 'agent-1' }))
+    ).resolves.toEqual({
       id: 'camp-1',
       name: 'Hiring',
       agentId: 'agent-1',
@@ -87,7 +87,7 @@ describe('createRyloCampaign', () => {
       headers: {
         'Content-Type': 'application/json',
         Accept: 'application/json',
-        Authorization: 'Bearer env-token',
+        Authorization: 'Bearer account-token',
       },
       body: JSON.stringify({ name: 'Hiring', agent_id: 'agent-1' }),
     });

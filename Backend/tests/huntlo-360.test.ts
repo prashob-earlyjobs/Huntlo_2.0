@@ -11,6 +11,8 @@ import { UserModel } from '../src/modules/auth/user.model.js';
 import { SavedCandidateModel } from '../src/modules/candidates/saved-candidate.model.js';
 import { OrganizationMemberModel } from '../src/modules/organizations/member.model.js';
 import { OrganizationModel } from '../src/modules/organizations/organization.model.js';
+import { PricingPlanModel } from '../src/modules/plans/pricing-plan.model.js';
+import { WorkspaceSubscriptionModel } from '../src/modules/plans/subscription.model.js';
 import { UserIntegrationModel } from '../src/modules/integrations/user-integration.model.js';
 import { OutreachCampaignModel } from '../src/modules/outreach/campaign.model.js';
 import { OutreachEnrollmentModel } from '../src/modules/outreach/enrollment.model.js';
@@ -45,6 +47,12 @@ async function registerAndAuth(agent: ReturnType<typeof request.agent>) {
   expect(response.status).toBe(201);
   const organizationId = response.body.data.organization.id as string;
   await OrganizationModel.findByIdAndUpdate(organizationId, { plan: 'Scale' });
+  // Signup creates a Trial subscription, which takes precedence over organization.plan.
+  const scale = await PricingPlanModel.findOne({ code: 'scale' });
+  await WorkspaceSubscriptionModel.updateMany(
+    { organizationId },
+    { $set: { planId: scale!._id, status: 'active' } }
+  );
   return {
     token: response.body.data.accessToken as string,
     organizationId,
@@ -66,6 +74,7 @@ async function connectSmtp(agent: ReturnType<typeof request.agent>, token: strin
       displayName: 'Recruiter',
     });
   expect(connect.status).toBe(200);
+  return connect.body.data.integration.id as string;
 }
 
 describe('Huntlo 360 orchestration', () => {
@@ -153,7 +162,7 @@ describe('Huntlo 360 orchestration', () => {
 
   it('transitions positive reply → qualification → screening → review → scheduling → completed with idempotency', async () => {
     const auth = await registerAndAuth(agent);
-    await connectSmtp(agent, auth.token);
+    const mailboxId = await connectSmtp(agent, auth.token);
 
     const candidate = await agent
       .post('/api/v1/candidate-pool')
@@ -178,6 +187,7 @@ describe('Huntlo 360 orchestration', () => {
         },
         outreachConfig: {
           emailEnabled: true,
+          emailIntegrationId: mailboxId,
           openingMessage: 'Hi {{first_name}} about {{job_title}}',
         },
         qualificationConfig: { enabled: true, questions: [] },
@@ -331,7 +341,7 @@ describe('Huntlo 360 orchestration', () => {
 
   it('stops on opt-out and supports recruiter stage override', async () => {
     const auth = await registerAndAuth(agent);
-    await connectSmtp(agent, auth.token);
+    const mailboxId = await connectSmtp(agent, auth.token);
 
     const candidate = await agent
       .post('/api/v1/candidate-pool')
@@ -350,6 +360,7 @@ describe('Huntlo 360 orchestration', () => {
         candidateSource: { type: 'manual', candidateIds: [candidate.body.data.id] },
         outreachConfig: {
           emailEnabled: true,
+          emailIntegrationId: mailboxId,
           openingMessage: 'Hi {{first_name}}',
         },
         screeningConfig: { enabled: false },

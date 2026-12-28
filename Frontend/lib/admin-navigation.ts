@@ -12,6 +12,7 @@ import {
   Plug,
   Search,
   Settings,
+  KeyRound,
   Users,
   UsersRound,
   type LucideIcon,
@@ -150,13 +151,25 @@ export const ADMIN_NAV_SECTIONS: AdminNavSection[] = [
     ],
   },
   {
-    label: "Vocallabs",
+    label: "Calling",
     items: [
       {
         title: "Agents",
         href: ADMIN_ROUTES.vocallabsAgents,
         icon: PhoneCall,
         description: "Rylo calling agents",
+      },
+      {
+        title: "API & Webhooks",
+        href: ADMIN_ROUTES.vocallabsApiWebhooks,
+        icon: KeyRound,
+        description: "Client keys, webhooks, transform",
+      },
+      {
+        title: "Client accounts",
+        href: ADMIN_ROUTES.vocallabsAccounts,
+        icon: KeyRound,
+        description: "Per-client calling accounts",
       },
     ],
   },

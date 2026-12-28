@@ -220,6 +220,7 @@ export async function deliverInterviewReminder(input: {
       to: input.channel === 'email' ? email : phone,
       subject,
       body: renderedBody,
+      useDefaultMailbox: true,
     });
     return {
       provider: sent.provider,

@@ -1,4 +1,5 @@
 import { AppError } from '../../shared/errors/app-error.js';
+import { huntloRecordingUrl } from './client-recording.js';
 import { VocallabsCampaignContactModel } from './vocallabs-campaign-contact.model.js';
 import { VocallabsCampaignModel } from './vocallabs-campaign.model.js';
 
@@ -19,6 +20,8 @@ export type CampaignContact = {
   data: Record<string, string>;
   callStatus: string;
   call: CampaignContactCall | null;
+  /** Set for numbers imported from the client's calling provider campaign. */
+  imported?: boolean;
 };
 
 export type ParsedCampaignContact = {
@@ -304,6 +307,7 @@ function mapCampaignContact(doc: {
   phone: string;
   email?: string | null;
   data?: unknown;
+  source?: string | null;
   callStatus?: string | null;
   callId?: string | null;
   callSummary?: string | null;
@@ -333,12 +337,16 @@ function mapCampaignContact(doc: {
     email: doc.email || '',
     data: readStoredData(doc.data),
     callStatus: doc.callStatus || '',
+    ...(doc.source === 'account' ? { imported: true } : {}),
     call: hasCall
       ? {
           status: doc.callStatus || '',
           summary: doc.callSummary || '',
           durationSeconds: typeof doc.callDurationSeconds === 'number' ? doc.callDurationSeconds : null,
-          recordingUrl: doc.callRecordingUrl || '',
+          recordingUrl:
+            doc.callId && doc.callRecordingUrl
+              ? huntloRecordingUrl(doc.callId, doc.callRecordingUrl)
+              : doc.callRecordingUrl || '',
           answers,
           messages,
         }
@@ -378,6 +386,19 @@ export async function listCampaignContacts(
   };
 }
 
+/** Whether the campaign has contacts added in Huntlo. Imported numbers cannot be launched. */
+export async function hasLaunchableContacts(
+  organizationId: string,
+  campaignId: string
+): Promise<boolean> {
+  const found = await VocallabsCampaignContactModel.exists({
+    organizationId: organizationId.trim(),
+    campaignId: campaignId.trim(),
+    source: { $ne: 'account' },
+  });
+  return Boolean(found);
+}
+
 export async function markCampaignContactsCallInitiated(
   organizationId: string,
   campaignId: string
@@ -402,55 +423,135 @@ export type CampaignContactCallUpdate = {
   callStatus: string;
 };
 
+const ACTIVE_CAMPAIGN_CALL_STATUSES = [
+  'call initiated',
+  'initiated',
+  'queued',
+  'ringing',
+  'in progress',
+  'in-progress',
+  'ongoing',
+  'answered',
+];
+
+function phonesMatchDigits(storedPhone: string, incomingDigits: string): boolean {
+  const stored = phoneDigits(storedPhone);
+  if (!stored || !incomingDigits) return false;
+  return stored === incomingDigits || stored.endsWith(incomingDigits) || incomingDigits.endsWith(stored);
+}
+
 export async function setCampaignContactCallStatus(input: {
   campaignId: string;
   phone: string;
   status: string;
   callId: string;
   queueId: string;
+  organizationId?: string;
   summary?: string;
   durationSeconds?: number | null;
   recordingUrl?: string;
   answers?: Array<{ key: string; value: string }>;
   messages?: Array<{ role: string; content: string; createdAt: string }>;
+  /** When false, only a contact already stored with this call id is updated. */
+  allowPhoneMatch?: boolean;
 }): Promise<CampaignContactCallUpdate | null> {
   const campaignId = input.campaignId.trim();
+  const organizationId = input.organizationId?.trim() || '';
   const status = input.status.trim().slice(0, 40);
+  const callId = input.callId.trim();
   const digits = phoneDigits(input.phone);
-  if (!campaignId || !status || digits.length < 8) return null;
+  if (!status || (!campaignId && !organizationId && !callId && digits.length < 8)) return null;
 
-  const docs = await VocallabsCampaignContactModel.find({ campaignId });
-  const match = docs.find((doc) => {
-    const stored = phoneDigits(doc.phone);
-    return stored === digits || stored.endsWith(digits) || digits.endsWith(stored);
-  });
+  // The provider campaign id can differ from the id stored on the contact,
+  // so a call-id match does not require the two campaign ids to be equal.
+  let match = callId
+    ? await VocallabsCampaignContactModel.findOne({
+        callId,
+        ...(organizationId ? { organizationId } : {}),
+      })
+    : null;
+
+  const phoneMatchAllowed = input.allowPhoneMatch !== false;
+
+  if (!match && phoneMatchAllowed && campaignId && digits.length >= 8) {
+    const docs = await VocallabsCampaignContactModel.find({
+      campaignId,
+      ...(organizationId ? { organizationId } : {}),
+    });
+    const matches = docs.filter(
+      (doc) =>
+        phonesMatchDigits(doc.phone, digits) &&
+        (!doc.callId || !callId || doc.callId === callId)
+    );
+    // Only update when the phone identifies exactly one contact.
+    if (matches.length === 1) match = matches[0] ?? null;
+  }
+
+  if (!match && phoneMatchAllowed && digits.length >= 8) {
+    const suffix = digits.slice(-10);
+    const candidates = await VocallabsCampaignContactModel.find({
+      ...(organizationId ? { organizationId } : {}),
+      phone: { $regex: `${suffix}$` },
+      callStatus: { $in: ACTIVE_CAMPAIGN_CALL_STATUSES },
+    })
+      .sort({ updatedAt: -1 })
+      .limit(40);
+    const matches = candidates.filter(
+      (doc) =>
+        phonesMatchDigits(doc.phone, digits) &&
+        (!doc.callId || !callId || doc.callId === callId)
+    );
+    if (matches.length === 1) match = matches[0] ?? null;
+  }
+
+  // A single active contact is used only when the callback has no phone to
+  // compare, and only when that contact has no different call id.
+  if (!match && phoneMatchAllowed && campaignId && digits.length < 8) {
+    const initiated = await VocallabsCampaignContactModel.find({
+      campaignId,
+      ...(organizationId ? { organizationId } : {}),
+      callStatus: { $in: ACTIVE_CAMPAIGN_CALL_STATUSES },
+    })
+      .sort({ updatedAt: -1 })
+      .limit(3);
+    const only = initiated.length === 1 ? initiated[0] : null;
+    if (only && (!only.callId || !callId || only.callId === callId)) match = only;
+  }
   if (!match) return null;
 
   match.callStatus = status;
-  match.callId = input.callId.trim().slice(0, 80);
-  match.queueId = input.queueId.trim().slice(0, 80);
-  match.callSummary = (input.summary || '').slice(0, 8000);
-  match.callDurationSeconds = typeof input.durationSeconds === 'number' ? input.durationSeconds : null;
-  match.callRecordingUrl = (input.recordingUrl || '').slice(0, 500);
-  match.set(
-    'callAnswers',
-    (input.answers ?? []).slice(0, 40).map((answer) => ({
-      key: answer.key.slice(0, 80),
-      value: answer.value.slice(0, 500),
-    }))
-  );
-  match.set(
-    'callMessages',
-    (input.messages ?? []).slice(0, 200).map((message) => ({
-      role: message.role.slice(0, 40),
-      content: message.content.slice(0, 4000),
-      createdAt: message.createdAt.slice(0, 40),
-    }))
-  );
+  // A number imported before it was called is not history once its first call arrives.
+  if (callId && !match.callId) match.historical = false;
+  if (callId) match.callId = callId.slice(0, 80);
+  if (input.queueId.trim()) match.queueId = input.queueId.trim().slice(0, 80);
+  if ((input.summary || '').trim()) match.callSummary = (input.summary || '').slice(0, 8000);
+  if (typeof input.durationSeconds === 'number') match.callDurationSeconds = input.durationSeconds;
+  if ((input.recordingUrl || '').trim()) {
+    match.callRecordingUrl = (input.recordingUrl || '').trim().slice(0, 2000);
+  }
+  if ((input.answers ?? []).length > 0) {
+    match.set(
+      'callAnswers',
+      (input.answers ?? []).slice(0, 40).map((answer) => ({
+        key: answer.key.slice(0, 80),
+        value: answer.value.slice(0, 500),
+      }))
+    );
+  }
+  if ((input.messages ?? []).length > 0) {
+    match.set(
+      'callMessages',
+      (input.messages ?? []).slice(0, 200).map((message) => ({
+        role: message.role.slice(0, 40),
+        content: message.content.slice(0, 4000),
+        createdAt: message.createdAt.slice(0, 40),
+      }))
+    );
+  }
   await match.save();
   return {
     organizationId: match.organizationId,
-    campaignId,
+    campaignId: match.campaignId || campaignId,
     contactId: hexId(match._id),
     callStatus: status,
   };
@@ -473,6 +574,9 @@ async function saveCampaignContacts(
             name: contact.name,
             email: contact.email,
             data: new Map(Object.entries(contact.data)),
+            // Uploading an imported number makes it a Huntlo contact to be launched.
+            source: '',
+            historical: false,
           },
           $setOnInsert: { organizationId, campaignId, phone: contact.phone },
         },

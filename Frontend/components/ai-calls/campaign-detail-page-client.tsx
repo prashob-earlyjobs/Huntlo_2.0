@@ -8,6 +8,7 @@ import { useCallback, useRef, useState, useEffect } from "react";
 import { EmptyState } from "@/components/shared/empty-state";
 import { Snackbar } from "@/components/shared/snackbar";
 import { Button } from "@/components/ui/button";
+import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Skeleton } from "@/components/ui/skeleton";
 import {
   Sheet,
@@ -285,6 +286,8 @@ export function CampaignDetailPageClient({ id }: { id: string }) {
   const [loading, setLoading] = useState(true);
   const [pageLoading, setPageLoading] = useState(false);
   const [exporting, setExporting] = useState(false);
+  const [launchable, setLaunchable] = useState(true);
+  const [addOpen, setAddOpen] = useState(false);
   const [uploading, setUploading] = useState(false);
   const [downloadingSample, setDownloadingSample] = useState(false);
   const [launchPhase, setLaunchPhase] = useState<
@@ -338,6 +341,7 @@ export function CampaignDetailPageClient({ id }: { id: string }) {
   const applyContactPage = useCallback(
     (contactPage: Awaited<ReturnType<typeof vocallabsApi.listCampaignContacts>>) => {
       setContacts(contactPage.items);
+      setLaunchable(contactPage.launchable);
       setAnswerColumns(contactPage.answerColumns);
       setTotal(contactPage.pagination.total);
       setTotalPages(Math.max(1, contactPage.pagination.totalPages));
@@ -413,6 +417,7 @@ export function CampaignDetailPageClient({ id }: { id: string }) {
     setUploadError(null);
     try {
       await vocallabsApi.uploadCampaignContacts(id, file);
+      setAddOpen(false);
       setPage(1);
       const contactPage = await vocallabsApi.listCampaignContacts(id, {
         page: 1,
@@ -447,7 +452,7 @@ export function CampaignDetailPageClient({ id }: { id: string }) {
   }
 
   async function launchCampaign() {
-    if (launchPhase || campaign?.active) return;
+    if (launchPhase || campaign?.active || campaign?.readOnly) return;
     setLaunchPhase("launching");
     setToast(null);
     try {
@@ -516,6 +521,8 @@ export function CampaignDetailPageClient({ id }: { id: string }) {
   const rangeStart = total === 0 ? 0 : (page - 1) * pageSize + 1;
   const rangeEnd = Math.min(page * pageSize, total);
   const showTable = Boolean(campaign) && total > 0;
+  // Contacts are only dialed at launch, so none can be added once the campaign is running.
+  const canAddContacts = Boolean(campaign) && !campaign?.readOnly && !campaign?.active && !launchPhase;
 
   const showInitialSkeleton = loading || (Boolean(campaign) && pageLoading && total === 0);
 
@@ -540,7 +547,20 @@ export function CampaignDetailPageClient({ id }: { id: string }) {
           <h1 className="min-w-0 truncate text-sm font-semibold text-foreground">{campaign.name}</h1>
         ) : null}
         {showTable ? (
-          <div className="ml-auto">
+          <div className="ml-auto flex items-center gap-2">
+            {canAddContacts ? (
+              <Button
+                type="button"
+                variant="secondary"
+                onClick={() => {
+                  setUploadError(null);
+                  setAddOpen(true);
+                }}
+              >
+                <Upload aria-hidden />
+                Add contacts
+              </Button>
+            ) : null}
             <Button type="button" variant="secondary" disabled={exporting} onClick={() => void exportTable()}>
               <Download aria-hidden />
               {exporting ? "Exporting…" : "Export"}
@@ -576,7 +596,13 @@ export function CampaignDetailPageClient({ id }: { id: string }) {
         />
       ) : null}
 
-      {!loading && campaign && !pageLoading && total === 0 ? (
+      {!loading && campaign?.readOnly ? (
+        <p className="text-sm text-muted-foreground">
+          This campaign belongs to a previous calling account. You can view its results, but you cannot add contacts or launch it.
+        </p>
+      ) : null}
+
+      {!loading && campaign && !campaign.readOnly && !pageLoading && total === 0 ? (
         <div className="flex min-h-64 flex-1 items-center justify-center">
           <section className="w-full max-w-lg overflow-hidden rounded-xl border border-border bg-card">
             <div className="border-b border-border px-4 py-4">
@@ -717,7 +743,28 @@ export function CampaignDetailPageClient({ id }: { id: string }) {
         </section>
       ) : null}
 
-      {!loading && campaign && showTable && (!campaign.active || launchPhase) ? (
+      {showTable && canAddContacts && !launchable ? (
+        <p className="shrink-0 text-sm text-muted-foreground">
+          These numbers are managed in your calling dashboard. Add contacts to launch from Huntlo.
+        </p>
+      ) : null}
+
+      <Dialog open={addOpen} onOpenChange={(next) => { if (!uploading) setAddOpen(next); }}>
+        <DialogContent className="gap-0 p-0 sm:max-w-lg">
+          <DialogHeader className="border-b border-border p-4">
+            <DialogTitle>Add contacts</DialogTitle>
+          </DialogHeader>
+          <ImportContactsBody
+            uploading={uploading}
+            downloadingSample={downloadingSample}
+            uploadError={uploadError}
+            onChooseFile={() => fileRef.current?.click()}
+            onDownloadSample={() => void downloadSample()}
+          />
+        </DialogContent>
+      </Dialog>
+
+      {!loading && campaign && !campaign.readOnly && showTable && launchable && (!campaign.active || launchPhase) ? (
         <div className="flex shrink-0 justify-end">
           <Button
             type="button"

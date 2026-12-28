@@ -1,8 +1,9 @@
+import { createHash } from 'node:crypto';
+
+import { getRyloCredentialOverride, type RyloCredentialOverride } from './rylo.auth-context.js';
 import { createRyloAuthToken } from './rylo.auth.js';
 import {
-  getRyloClientId,
-  getVocallabsAuthToken,
-  isRyloConfigured,
+  RYLO_API_BASE_URL,
   RYLO_CREATE_AI_AGENT_URL,
   RYLO_LIST_CALL_TOKENS_URL,
   RYLO_LIST_VOICES_URL,
@@ -52,46 +53,29 @@ async function postCreateAgent(name: string, token: string): Promise<Response> {
   });
 }
 
-/** Minted after a 401. Not written back to VOCALLABS_AUTH_TOKEN. */
-let storedAuthToken = '';
-let storedAuthUserId = '';
-let refreshInFlight: Promise<string> | null = null;
-/** The env bearer was rejected, so later calls mint instead of sending it again. */
-let envTokenRejected = false;
-/** Per Client ID minted tokens when org credentials override the env account. */
+/** Minted tokens and account ids for the calling account in the current request. */
 const overrideTokenCache = new Map<string, string>();
+const overrideUserIdCache = new Map<string, string>();
 const overrideRefreshInFlight = new Map<string, Promise<string>>();
 
+/**
+ * Cache key covers the secret as well as the Client ID, so someone who knows
+ * only another account's Client ID cannot reuse that account's cached token.
+ */
+export function ryloCredentialKey(credentials: RyloCredentialOverride): string {
+  return createHash('sha256')
+    .update(`${credentials.clientId}\0${credentials.clientSecret}`)
+    .digest('hex');
+}
+
 export function clearStoredVocallabsAuthToken(): void {
-  storedAuthToken = '';
-  storedAuthUserId = '';
-  refreshInFlight = null;
-  envTokenRejected = false;
   overrideTokenCache.clear();
+  overrideUserIdCache.clear();
   overrideRefreshInFlight.clear();
 }
 
-async function mintAuthToken(): Promise<string> {
-  if (!refreshInFlight) {
-    refreshInFlight = createRyloAuthToken()
-      .then((result) => {
-        const token = result.authToken.trim();
-        if (!token) {
-          throw new Error('Rylo auth response did not include auth_token');
-        }
-        storedAuthToken = token;
-        if (result.id.trim()) storedAuthUserId = result.id.trim();
-        return token;
-      })
-      .finally(() => {
-        refreshInFlight = null;
-      });
-  }
-  return refreshInFlight;
-}
-
-async function mintOverrideAuthToken(clientId: string): Promise<string> {
-  const existing = overrideRefreshInFlight.get(clientId);
+async function mintOverrideAuthToken(key: string): Promise<string> {
+  const existing = overrideRefreshInFlight.get(key);
   if (existing) return existing;
   const pending = createRyloAuthToken()
     .then((result) => {
@@ -99,107 +83,66 @@ async function mintOverrideAuthToken(clientId: string): Promise<string> {
       if (!token) {
         throw new Error('Rylo auth response did not include auth_token');
       }
-      overrideTokenCache.set(clientId, token);
+      overrideTokenCache.set(key, token);
+      if (result.id.trim()) overrideUserIdCache.set(key, result.id.trim());
       return token;
     })
     .finally(() => {
-      overrideRefreshInFlight.delete(clientId);
+      overrideRefreshInFlight.delete(key);
     });
-  overrideRefreshInFlight.set(clientId, pending);
+  overrideRefreshInFlight.set(key, pending);
   return pending;
+}
+
+/** Client ID of the account the current request is running against. */
+export function activeRyloClientId(): string {
+  return getRyloCredentialOverride()?.clientId || '';
 }
 
 /** Account id sent as client_id when contacts are added to a group. */
 export async function getVocallabsClientId(): Promise<string> {
-  if (storedAuthUserId) return storedAuthUserId;
-  try {
-    const auth = await createRyloAuthToken();
-    if (auth.id.trim()) storedAuthUserId = auth.id.trim();
-    if (!storedAuthToken && !getVocallabsAuthToken() && auth.authToken.trim()) {
-      storedAuthToken = auth.authToken.trim();
-    }
-  } catch (error) {
-    if (!getRyloClientId()) {
-      const message = error instanceof Error ? error.message : 'Could not read the account id';
-      throw new RyloRequestError(message, 502, 'RYLO_AUTH_FAILED');
+  const override = getRyloCredentialOverride();
+  if (!override?.clientId || !override.clientSecret) {
+    throw new RyloRequestError('No calling account is selected', 503, 'RYLO_NOT_CONFIGURED');
+  }
+  const key = ryloCredentialKey(override);
+  if (!overrideUserIdCache.has(key)) {
+    try {
+      await mintOverrideAuthToken(key);
+    } catch (error) {
+      throw authFailure(error);
     }
   }
-  storedAuthUserId = storedAuthUserId || getRyloClientId();
-  if (!storedAuthUserId) {
-    throw new RyloRequestError('Could not read the account id', 502, 'RYLO_AUTH_FAILED');
-  }
-  return storedAuthUserId;
+  return overrideUserIdCache.get(key) || override.clientId;
 }
 
-/**
- * Uses a previously minted token when one is stored, otherwise VOCALLABS_AUTH_TOKEN.
- * A 401 mints a replacement, stores it for later requests, and does not update env.
- */
+/** A 401 mints a replacement for this account and stores it in memory. */
 function authFailure(error: unknown): RyloRequestError {
   if (error instanceof RyloRequestError) return error;
-  const message = error instanceof Error ? error.message : 'Could not create a Vocallabs token';
+  const message = error instanceof Error ? error.message : 'Could not create a calling provider token';
   return new RyloRequestError(message, 502, 'RYLO_AUTH_FAILED');
 }
 
 export async function withVocallabsAuth(run: (token: string) => Promise<Response>): Promise<Response> {
-  const { getRyloCredentialOverride } = await import('./rylo.auth-context.js');
   const override = getRyloCredentialOverride();
-  if (override?.clientId && override.clientSecret) {
-    const key = override.clientId;
-    let starting = overrideTokenCache.get(key) || '';
-    if (!starting) {
-      try {
-        starting = await mintOverrideAuthToken(key);
-      } catch (error) {
-        throw authFailure(error);
-      }
-    }
-    const first = await run(starting);
-    if (first.status !== 401) return first;
-    overrideTokenCache.delete(key);
-    let freshToken = '';
-    try {
-      freshToken = await mintOverrideAuthToken(key);
-    } catch (error) {
-      throw authFailure(error);
-    }
-    return run(freshToken);
+  if (!override?.clientId || !override.clientSecret) {
+    throw new RyloRequestError('No calling account is selected', 503, 'RYLO_NOT_CONFIGURED');
   }
-
-  const envToken = getVocallabsAuthToken();
-  const starting = storedAuthToken || (envTokenRejected ? '' : envToken);
+  const key = ryloCredentialKey(override);
+  let starting = overrideTokenCache.get(key) || '';
   if (!starting) {
-    // No bearer yet: mint from RYLO/VOCALLABS client credentials when available.
-    if (!envToken && !envTokenRejected && !isRyloConfigured()) {
-      throw new RyloRequestError(
-        'VOCALLABS_AUTH_TOKEN is not configured',
-        503,
-        'RYLO_NOT_CONFIGURED'
-      );
-    }
-    let minted = '';
     try {
-      minted = await mintAuthToken();
+      starting = await mintOverrideAuthToken(key);
     } catch (error) {
       throw authFailure(error);
     }
-    return run(minted);
   }
-
   const first = await run(starting);
   if (first.status !== 401) return first;
-  if (starting === envToken) envTokenRejected = true;
-  if (starting === storedAuthToken) storedAuthToken = '';
-
-  if (storedAuthToken && storedAuthToken !== starting) {
-    const retryStored = await run(storedAuthToken);
-    if (retryStored.status !== 401) return retryStored;
-    storedAuthToken = '';
-  }
-
+  overrideTokenCache.delete(key);
   let freshToken = '';
   try {
-    freshToken = await mintAuthToken();
+    freshToken = await mintOverrideAuthToken(key);
   } catch (error) {
     throw authFailure(error);
   }
@@ -254,7 +197,7 @@ export async function listRyloAiAgents(input?: {
   const body: unknown = await response.json().catch(() => null);
   if (!response.ok) {
     throw new RyloRequestError(
-      `Vocallabs could not list agents (${response.status})`,
+      `The calling provider could not list agents (${response.status})`,
       502,
       response.status === 401 ? 'RYLO_UNAUTHORIZED' : 'RYLO_ERROR'
     );
@@ -430,7 +373,7 @@ export async function getRyloAiAgent(agentId: string): Promise<RyloAiAgentDetail
   }
   if (!response.ok) {
     throw new RyloRequestError(
-      `Vocallabs could not load the agent (${response.status})`,
+      `The calling provider could not load the agent (${response.status})`,
       502,
       response.status === 401 ? 'RYLO_UNAUTHORIZED' : 'RYLO_ERROR'
     );
@@ -440,7 +383,7 @@ export async function getRyloAiAgent(agentId: string): Promise<RyloAiAgentDetail
 }
 
 /**
- * Creates a Vocallabs agent.
+ * Creates a calling provider agent.
  * A 401 mints a token, stores it for later requests, and does not update env.
  */
 export async function createRyloAiAgent(name: string): Promise<RyloCreatedAgent> {
@@ -454,7 +397,7 @@ export async function createRyloAiAgent(name: string): Promise<RyloCreatedAgent>
   const body: unknown = await response.json().catch(() => null);
   if (!response.ok) {
     throw new RyloRequestError(
-      `Vocallabs could not create the agent (${response.status})`,
+      `The calling provider could not create the agent (${response.status})`,
       502,
       response.status === 401 ? 'RYLO_UNAUTHORIZED' : 'RYLO_ERROR'
     );
@@ -555,7 +498,7 @@ export async function updateRyloAiAgent(input: RyloAiAgentUpdate): Promise<RyloC
   );
   if (!response.ok) {
     throw new RyloRequestError(
-      `Vocallabs could not update the agent (${response.status})`,
+      `The calling provider could not update the agent (${response.status})`,
       502,
       response.status === 401 ? 'RYLO_UNAUTHORIZED' : 'RYLO_ERROR'
     );
@@ -563,6 +506,63 @@ export async function updateRyloAiAgent(input: RyloAiAgentUpdate): Promise<RyloC
 
   const updated = readCreatedAgent(body, name);
   return { id: updated.id || agentId, name: updated.name || name };
+}
+
+/** Every agent in the account the current request is running against. */
+export async function listAllRyloAiAgents(): Promise<RyloAiAgent[]> {
+  const agents: RyloAiAgent[] = [];
+  const pageSize = 100;
+  for (let offset = 0; offset < 5000; offset += pageSize) {
+    const page = await listRyloAiAgents({ limit: pageSize, offset });
+    agents.push(...page.items.filter((agent) => agent.id));
+    if (page.items.length < pageSize) break;
+  }
+  return agents;
+}
+
+/** Points one agent's post-call callback at the given URL; other settings are untouched. */
+export async function setRyloAgentPostCallWebhook(agentId: string, url: string): Promise<void> {
+  const id = agentId.trim();
+  if (!id) throw new RyloRequestError('Agent id is required', 400, 'VALIDATION_ERROR');
+  const response = await withVocallabsAuth((token) =>
+    fetch(ryloUpdateAiAgentUrl(id), {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Accept: 'application/json',
+        Authorization: `Bearer ${token}`,
+      },
+      body: JSON.stringify({ agent_id: id, post_call_webhook_url: url }),
+    })
+  );
+  if (!response.ok) {
+    throw new RyloRequestError(
+      `The calling provider could not update the agent (${response.status})`,
+      502,
+      response.status === 401 ? 'RYLO_UNAUTHORIZED' : 'RYLO_ERROR'
+    );
+  }
+}
+
+/** Wallet balance of the account the current request is running against. */
+export async function getRyloWalletBalance(): Promise<number | null> {
+  const response = await withVocallabsAuth((token) =>
+    fetch(`${RYLO_API_BASE_URL}/b2b/v1/getGreenBalance`, {
+      method: 'GET',
+      headers: { Accept: 'application/json', Authorization: `Bearer ${token}` },
+    })
+  );
+  const body: unknown = await response.json().catch(() => null);
+  if (!response.ok) {
+    throw new RyloRequestError(
+      `The calling provider could not read the balance (${response.status})`,
+      502,
+      response.status === 401 ? 'RYLO_UNAUTHORIZED' : 'RYLO_ERROR'
+    );
+  }
+  const amount = asRecord(body).amount;
+  const value = typeof amount === 'string' && amount.trim() ? Number(amount) : amount;
+  return typeof value === 'number' && Number.isFinite(value) ? value : null;
 }
 
 export type RyloVoice = {
@@ -584,7 +584,7 @@ export async function listRyloVoices(): Promise<RyloVoice[]> {
   const body: unknown = await response.json().catch(() => null);
   if (!response.ok) {
     throw new RyloRequestError(
-      `Vocallabs could not list voices (${response.status})`,
+      `The calling provider could not list voices (${response.status})`,
       502,
       response.status === 401 ? 'RYLO_UNAUTHORIZED' : 'RYLO_ERROR'
     );
@@ -649,7 +649,7 @@ export async function listRyloCallTokens(): Promise<RyloCallToken[]> {
   const body: unknown = await response.json().catch(() => null);
   if (!response.ok) {
     throw new RyloRequestError(
-      `Vocallabs could not list call tokens (${response.status})`,
+      `The calling provider could not list call tokens (${response.status})`,
       502,
       response.status === 401 ? 'RYLO_UNAUTHORIZED' : 'RYLO_ERROR'
     );

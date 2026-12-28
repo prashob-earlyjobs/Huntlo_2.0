@@ -1,7 +1,8 @@
 import { config as loadDotenv } from 'dotenv';
 import { z } from 'zod';
 
-loadDotenv();
+// Tests must never pick up real credentials or databases from a local .env.
+if (!process.env.VITEST) loadDotenv();
 
 const booleanFromEnv = z
   .union([z.boolean(), z.string()])

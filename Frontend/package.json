@@ -6,7 +6,8 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "test": "vitest run --exclude \"**/*.test.mjs\" && node lib/auth-onboarding.test.mjs && node lib/product-tour.test.mjs && node lib/roshni-agent-prompt.apply.test.mjs"
   },
   "dependencies": {
     "@base-ui/react": "^1.6.0",

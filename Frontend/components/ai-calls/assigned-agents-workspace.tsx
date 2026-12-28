@@ -56,7 +56,7 @@ export function AssignedAgentsWorkspace() {
       .catch((err) => {
         if (!cancelled) {
           setAgents([]);
-          setError(getApiErrorMessage(err, "Could not load assigned agents."));
+          setError(getApiErrorMessage(err, "Could not load agents."));
         }
       })
       .finally(() => {
@@ -99,14 +99,14 @@ export function AssignedAgentsWorkspace() {
 
       {loading ? <AssignedAgentsSkeleton /> : null}
 
-      {!loading && filtered.length === 0 ? (
+      {!loading && !error && filtered.length === 0 ? (
         <EmptyState
           icon={PhoneCall}
-          title={agents.length === 0 ? "No voice agents assigned" : "No agents match this search"}
+          title={agents.length === 0 ? "No voice agents yet" : "No agents match this search"}
           description={
             agents.length === 0
-              ? "When an admin assigns a voice agent to you, it will show up here."
-              : "Try a different name, or clear the search to see every assigned agent."
+              ? "Agents on your organisation's calling account show up here."
+              : "Try a different name, or clear the search to see every agent."
           }
         />
       ) : null}

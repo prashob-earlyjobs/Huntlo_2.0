@@ -211,7 +211,10 @@ vocallabsLiveRouter.post(
       skippedInvalid: 0,
       dialed: 0,
       dialFailed: 0,
-      error: error instanceof Error ? error.message : 'Sync failed',
+      error:
+        error instanceof Error
+          ? error.message.replace(/\bVocallabs\b/gi, 'Huntlo').replace(/\bRylo\b/gi, 'Huntlo')
+          : 'Sync failed',
     }));
     // Sync updates lastSyncedAt / lastSyncError — return the refreshed doc.
     const refreshed = (await getLiveSheet(req.organizationId!, sheet.id)) ?? sheet;

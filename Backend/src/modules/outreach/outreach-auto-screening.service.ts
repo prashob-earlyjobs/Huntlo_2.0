@@ -219,7 +219,8 @@ async function queueJobNow(jobId: string) {
     claimed.status = 'pending';
     claimed.lastError = error instanceof Error ? error.message : 'queue push failed';
     await claimed.save();
-    throw error;
+    // The job is saved as pending, so the outreach cron picks it up.
+    log().warn({ err: error, jobId }, 'Screening job not queued yet; cron will retry');
   }
 }
 

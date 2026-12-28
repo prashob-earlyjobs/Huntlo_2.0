@@ -11,10 +11,14 @@ const vocallabsCampaignSchema = new mongoose.Schema(
     },
     campaignId: { type: String, required: true, trim: true, maxlength: 80 },
     name: { type: String, required: true, trim: true, maxlength: 120 },
-    agentId: { type: String, required: true, trim: true, maxlength: 80 },
+    // Empty only for campaigns imported from a client account that have no agent yet.
+    agentId: { type: String, default: '', trim: true, maxlength: 80 },
     contactGroupId: { type: String, default: '', trim: true, maxlength: 80 },
     contactGroupName: { type: String, default: '', trim: true, maxlength: 120 },
     active: { type: Boolean, default: false },
+    /** The calling account the campaign lives in. Empty means it is not attached yet. */
+    accountId: { type: String, default: '', trim: true, maxlength: 40, index: true },
+    contactsImportedAt: { type: Date, default: null },
   },
   { timestamps: true, collection: 'vocallabs_campaigns' }
 );

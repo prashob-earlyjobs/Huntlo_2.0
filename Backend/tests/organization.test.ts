@@ -66,7 +66,8 @@ describe('Organization & Team API', () => {
       .expect(200);
 
     expect(response.body.data.name).toBe('Alpha Corp');
-    expect(response.body.data.seatLimit).toBe(3);
+    // New workspaces start on Trial, which includes 2 seats.
+    expect(response.body.data.seatLimit).toBe(2);
     expect(response.body.data.occupiedSeats).toBe(1);
   });
 
@@ -109,7 +110,9 @@ describe('Organization & Team API', () => {
     ]);
     expect(created.body.data.member.permissions).toContain('sourcing:view');
     expect(created.body.data.member.permissions).toContain('outreach:launch');
-    expect(created.body.data.member.permissions).not.toContain('jobs:view');
+    // Sourcing and outreach need to read jobs, but not to change them.
+    expect(created.body.data.member.permissions).toContain('jobs:view');
+    expect(created.body.data.member.permissions).not.toContain('jobs:create');
     expect(created.body.data.credentials.email).toBe('riya@huntlo.ai');
     expect(created.body.data.credentials.temporaryPassword).toBeTruthy();
 
@@ -123,7 +126,7 @@ describe('Organization & Team API', () => {
 
     expect(login.body.data.user.email).toBe('riya@huntlo.ai');
     expect(login.body.data.permissions).toContain('sourcing:view');
-    expect(login.body.data.permissions).not.toContain('jobs:view');
+    expect(login.body.data.permissions).not.toContain('jobs:create');
 
     const me = await agentB
       .get('/api/v1/auth/me')
@@ -133,8 +136,9 @@ describe('Organization & Team API', () => {
     expect(me.body.data.permissions).toEqual(login.body.data.permissions);
 
     const denied = await agentB
-      .get('/api/v1/jobs')
+      .post('/api/v1/jobs')
       .set('Authorization', `Bearer ${login.body.data.accessToken}`)
+      .send({ title: 'Not allowed' })
       .expect(403);
 
     expect(denied.body.error.code).toBe('FORBIDDEN');

@@ -12,6 +12,7 @@ import { resolveCampaignEmailVendor } from '../conversations/campaign-email-vend
 import { emitOutreachCampaignUpdated } from '../../realtime/events.js';
 import { getLogger } from '../../config/logger.js';
 import { AppError } from '../../shared/errors/app-error.js';
+import { escapeRegex } from '../../shared/validation/regex.js';
 import { JobModel } from '../jobs/job.model.js';
 import { SavedCandidateModel } from '../candidates/saved-candidate.model.js';
 import { lookupProfilePictures } from '../candidates/pool.service.js';
@@ -634,7 +635,7 @@ export const campaignsService = {
     if (query.status) filter.status = query.status;
     if (query.sourceModule) filter.sourceModule = query.sourceModule;
     if (query.jobId) filter.jobId = query.jobId;
-    if (query.q) filter.name = { $regex: query.q, $options: 'i' };
+    if (query.q) filter.name = { $regex: escapeRegex(query.q), $options: 'i' };
     if (query.channel) {
       filter.$or = [
         { [`channelConfig.${query.channel}.enabled`]: true },

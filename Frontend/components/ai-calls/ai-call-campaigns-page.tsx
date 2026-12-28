@@ -106,8 +106,10 @@ export function AiCallCampaignsPage() {
       .then((page) => {
         if (!cancelled) setCreateAgents(page.items);
       })
-      .catch(() => {
-        if (!cancelled) setCreateAgents([]);
+      .catch((err) => {
+        if (cancelled) return;
+        setCreateAgents([]);
+        setCreateError(getApiErrorMessage(err, "Could not load agents."));
       });
     return () => {
       cancelled = true;

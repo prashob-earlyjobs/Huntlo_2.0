@@ -27,6 +27,7 @@ export * from "./admin";
 export * from "./system";
 export * from "./profile";
 export * from "./settings";
+export * from "./developer";
 export * from "./voice-defaults";
 export * from "./vocallabs";
 export * from "./product-tour";

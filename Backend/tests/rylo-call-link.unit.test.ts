@@ -105,4 +105,25 @@ describe('readRyloCallLink', () => {
     expect(link?.answers).toEqual([{ key: 'work_preference', value: 'Part-time' }]);
     expect(link?.messages.map((message) => message.content)).toEqual(['Hello', 'Yes']);
   });
+
+  it('falls back to webhook phone, status, and campaign when call details are empty', () => {
+    const link = readRyloCallLink(
+      { details: null, conversation: null, data: null, status: null, summary: null },
+      {
+        callId: 'call-from-webhook',
+        queueId: 'queue-1',
+        status: 'completed',
+        phone: '+919876543210',
+        campaignId: 'campaign-1',
+      }
+    );
+
+    expect(link).toMatchObject({
+      callId: 'call-from-webhook',
+      queueId: 'queue-1',
+      status: 'completed',
+      phone: '+919876543210',
+      campaignId: 'campaign-1',
+    });
+  });
 });

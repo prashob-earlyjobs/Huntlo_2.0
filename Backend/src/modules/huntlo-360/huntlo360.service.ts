@@ -1,6 +1,7 @@
 import mongoose from 'mongoose';
 
 import { AppError } from '../../shared/errors/app-error.js';
+import { escapeRegex } from '../../shared/validation/regex.js';
 import { UserModel } from '../auth/user.model.js';
 import { JobModel } from '../jobs/job.model.js';
 import { SavedCandidateModel } from '../candidates/saved-candidate.model.js';
@@ -382,7 +383,7 @@ export const huntlo360Service = {
     const filter: Record<string, unknown> = { organizationId, deletedAt: null };
     if (query.status) filter.status = query.status;
     if (query.jobId) filter.jobId = query.jobId;
-    if (query.q) filter.name = { $regex: query.q, $options: 'i' };
+    if (query.q) filter.name = { $regex: escapeRegex(query.q), $options: 'i' };
 
     const skip = (query.page - 1) * query.limit;
     const [docs, total] = await Promise.all([
@@ -496,6 +497,11 @@ export const huntlo360Service = {
       version: 1,
     });
     mergeConfigs(doc, input);
+    if (!input.outreachConfig?.campaignType) {
+      const { emailEnabled, whatsappEnabled, aiVoiceEnabled } = doc.outreachConfig;
+      const channelCount = [emailEnabled, whatsappEnabled, aiVoiceEnabled].filter(Boolean).length;
+      doc.outreachConfig.campaignType = channelCount > 1 ? 'multi_channel' : 'single_channel';
+    }
     await doc.save();
 
     await flowSupportService.ensure({

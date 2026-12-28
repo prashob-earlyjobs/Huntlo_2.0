@@ -58,6 +58,17 @@ function formatTimestamp(value: string): string {
   }).format(date);
 }
 
+/** The object or array held in a JSON string, or null when the text is not JSON. */
+export function parseJsonObject(value: string): object | null {
+  const trimmed = value.trim();
+  if (!trimmed.startsWith("{") && !trimmed.startsWith("[")) return null;
+  try {
+    return JSON.parse(trimmed) as object;
+  } catch {
+    return null;
+  }
+}
+
 function DetailValue({ fieldKey, value }: { fieldKey: string; value: unknown }) {
   if (value == null || value === "") {
     return <span className="text-muted-foreground">Not set</span>;
@@ -66,17 +77,8 @@ function DetailValue({ fieldKey, value }: { fieldKey: string; value: unknown }) 
     return <p className="text-sm">{formatTimestamp(value)}</p>;
   }
   if (typeof value === "string") {
-    const trimmed = value.trim();
-    if (trimmed.startsWith("{") || trimmed.startsWith("[")) {
-      try {
-        const parsed: unknown = JSON.parse(trimmed);
-        if (parsed && typeof parsed === "object") {
-          return <DetailValue fieldKey={fieldKey} value={parsed} />;
-        }
-      } catch {
-        // Keep the original text when it is not JSON.
-      }
-    }
+    const parsed = parseJsonObject(value);
+    if (parsed) return <DetailValue fieldKey={fieldKey} value={parsed} />;
     return (
       <p
         className={

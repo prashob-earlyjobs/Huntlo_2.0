@@ -242,7 +242,13 @@ export function compileCampaignPayload(workflow: Huntlo360WorkflowDocument) {
       label: workflow.candidateSource.label,
     },
     channelConfig: {
-      email: { enabled: emailOn },
+      email: {
+        enabled: emailOn,
+        // Left out when unset so a mailbox already chosen on the campaign is kept.
+        ...(workflow.outreachConfig.emailIntegrationId
+          ? { integrationId: workflow.outreachConfig.emailIntegrationId }
+          : {}),
+      },
       whatsapp: { enabled: whatsappOn },
       ai_voice: { enabled: voiceOn },
       timezone: 'Asia/Kolkata',

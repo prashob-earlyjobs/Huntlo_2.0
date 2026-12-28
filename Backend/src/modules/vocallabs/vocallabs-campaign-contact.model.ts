@@ -13,7 +13,7 @@ const vocallabsCampaignContactSchema = new mongoose.Schema(
     queueId: { type: String, default: '', trim: true, maxlength: 80 },
     callSummary: { type: String, default: '', maxlength: 8000 },
     callDurationSeconds: { type: Number, default: null },
-    callRecordingUrl: { type: String, default: '', maxlength: 500 },
+    callRecordingUrl: { type: String, default: '', maxlength: 2000 },
     callAnswers: {
       type: [
         {
@@ -33,6 +33,11 @@ const vocallabsCampaignContactSchema = new mongoose.Schema(
       ],
       default: [],
     },
+    /** 'account' when imported from the client's calling provider campaign, empty when added in Huntlo. */
+    source: { type: String, default: '', maxlength: 20 },
+    /** The call happened before the account was linked, so it is not sent to the webhook. */
+    historical: { type: Boolean, default: false },
+    enrichedAt: { type: Date, default: null },
   },
   { timestamps: true, collection: 'vocallabs_campaign_contacts' }
 );

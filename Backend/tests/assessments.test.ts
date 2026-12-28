@@ -10,6 +10,8 @@ import { UserSessionModel } from '../src/modules/auth/session.model.js';
 import { UserModel } from '../src/modules/auth/user.model.js';
 import { SavedCandidateModel } from '../src/modules/candidates/saved-candidate.model.js';
 import { OrganizationMemberModel } from '../src/modules/organizations/member.model.js';
+import { PricingPlanModel } from '../src/modules/plans/pricing-plan.model.js';
+import { WorkspaceSubscriptionModel } from '../src/modules/plans/subscription.model.js';
 import { OrganizationModel } from '../src/modules/organizations/organization.model.js';
 import {
   AssessmentCampaignModel,
@@ -32,6 +34,12 @@ async function registerAndAuth(agent: ReturnType<typeof request.agent>) {
   expect(response.status).toBe(201);
   const organizationId = response.body.data.organization.id as string;
   await OrganizationModel.findByIdAndUpdate(organizationId, { plan: 'Scale' });
+  // Signup creates a Trial subscription, which takes precedence over organization.plan.
+  const scale = await PricingPlanModel.findOne({ code: 'scale' });
+  await WorkspaceSubscriptionModel.updateMany(
+    { organizationId },
+    { $set: { planId: scale!._id, status: 'active' } }
+  );
   return {
     token: response.body.data.accessToken as string,
     organizationId,

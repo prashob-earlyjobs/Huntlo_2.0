@@ -206,6 +206,7 @@ export function builderStateFromWorkflow(
           }
         : base.audiencePreview,
     emailEnabled: outreach?.emailEnabled ?? base.emailEnabled,
+    emailIntegrationId: outreach?.emailIntegrationId ?? null,
     whatsappEnabled: outreach?.whatsappEnabled ?? base.whatsappEnabled,
     aiVoiceEnabled: outreach?.aiVoiceEnabled ?? base.aiVoiceEnabled,
     campaignType:
