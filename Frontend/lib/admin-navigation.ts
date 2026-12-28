@@ -151,7 +151,7 @@ export const ADMIN_NAV_SECTIONS: AdminNavSection[] = [
     ],
   },
   {
-    label: "Vocallabs",
+    label: "Calling",
     items: [
       {
         title: "Agents",
@@ -169,7 +169,7 @@ export const ADMIN_NAV_SECTIONS: AdminNavSection[] = [
         title: "Client accounts",
         href: ADMIN_ROUTES.vocallabsAccounts,
         icon: KeyRound,
-        description: "Per-client Vocallabs accounts",
+        description: "Per-client calling accounts",
       },
     ],
   },

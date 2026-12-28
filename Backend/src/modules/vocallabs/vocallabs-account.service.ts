@@ -240,7 +240,7 @@ export async function accountHasAgent(account: VocallabsAccount, agentId: string
   const id = agentId.trim();
   if (!id) return false;
   if ((await listAccountAgents(account)).some((agent) => agent.id === id)) return true;
-  // The agent may have just been created in the Vocallabs dashboard.
+  // The agent may have just been created in the calling provider dashboard.
   const fresh = await listAccountAgents(account, AGENT_REFRESH_AFTER_MS);
   return fresh.some((agent) => agent.id === id);
 }
@@ -283,9 +283,9 @@ async function signIn(clientId: string, clientSecret: string): Promise<string> {
   try {
     id = (await createRyloAuthToken({ clientId, clientSecret })).id.trim();
   } catch {
-    throw AppError.validation('Could not sign in to Vocallabs with this Client ID and Secret.');
+    throw AppError.validation('Could not sign in to the calling provider with this Client ID and Secret.');
   }
-  if (!id) throw AppError.validation('Vocallabs did not return an account id for these keys.');
+  if (!id) throw AppError.validation('The calling provider did not return an account id for these keys.');
   return id;
 }
 
@@ -295,7 +295,7 @@ function clientIdHint(clientId: string): string {
 
 function duplicateMessage(error: unknown): never {
   if ((error as { code?: number }).code === 11000) {
-    throw AppError.conflict('This email or Vocallabs account has already been added.');
+    throw AppError.conflict('This email or calling account has already been added.');
   }
   throw error;
 }
@@ -324,7 +324,7 @@ export async function createVocallabsAccount(input: {
     : null;
   const providerAccountId = await signIn(clientId, clientSecret);
   if (await VocallabsAccountModel.exists({ providerAccountId })) {
-    throw AppError.conflict('This Vocallabs account is already added under another email.');
+    throw AppError.conflict('This calling account is already added under another email.');
   }
 
   const account = await VocallabsAccountModel.create({
@@ -342,7 +342,7 @@ export async function createVocallabsAccount(input: {
 
 async function requireAccount(id: string): Promise<VocallabsAccount> {
   const account = await getAccountById(id);
-  if (!account) throw AppError.notFound('Vocallabs account not found');
+  if (!account) throw AppError.notFound('Calling account not found');
   return account;
 }
 
@@ -370,7 +370,7 @@ export async function linkVocallabsAccount(
   return linked;
 }
 
-/** Replaces rotated keys. The keys must belong to the same Vocallabs account. */
+/** Replaces rotated keys. The keys must belong to the same calling account. */
 export async function updateVocallabsAccountKeys(
   id: string,
   input: { clientId: string; clientSecret: string; voiceEmail?: string }
@@ -382,7 +382,7 @@ export async function updateVocallabsAccountKeys(
     throw AppError.validation('Client ID and Client Secret are required.');
   }
   if ((await signIn(clientId, clientSecret)) !== account.providerAccountId) {
-    throw AppError.validation('These keys belong to a different Vocallabs account.');
+    throw AppError.validation('These keys belong to a different calling account.');
   }
   if (input.voiceEmail) account.voiceEmail = input.voiceEmail;
   account.clientIdHint = clientIdHint(clientId);
@@ -396,7 +396,7 @@ export async function updateVocallabsAccountKeys(
 /**
  * One-time: campaigns saved before accounts existed belong to this organisation
  * only when that organisation is the one linked to this account. Campaigns that
- * are not in this Vocallabs account stay unattached, because it cannot read them.
+ * are not in this calling account stay unattached, because it cannot read them.
  */
 export async function attachUnassignedCampaigns(
   id: string

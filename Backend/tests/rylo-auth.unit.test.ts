@@ -39,7 +39,7 @@ describe('createRyloAuthToken', () => {
     });
   });
 
-  it('reads the camelCase authToken field Vocallabs returns', async () => {
+  it('reads the camelCase authToken field the calling provider returns', async () => {
     const fetchMock = vi.fn().mockResolvedValue({
       ok: true,
       status: 200,

@@ -34,7 +34,7 @@ import { AppError } from '../../shared/errors/app-error.js';
 import { asyncHandler } from '../../shared/http/async-handler.js';
 
 /**
- * Vocallabs callbacks.
+ * Calling provider callbacks.
  * Post-call results are expected at POST /api/v1/webhooks/vocallabs-post.
  *   POST /api/v1/webhooks/vocallabs
  *   POST /api/v1/webhooks/vocallabs-pre

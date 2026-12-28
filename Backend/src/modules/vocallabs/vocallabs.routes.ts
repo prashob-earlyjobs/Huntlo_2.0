@@ -285,7 +285,7 @@ async function requireLaunchCampaign(organizationId: string, campaignId: string)
   if (!campaign) throw AppError.notFound('Campaign not found');
   rejectReadOnlyCampaign(campaign);
   const { items } = await listCampaignContacts(organizationId, campaignId);
-  // Numbers imported from the Vocallabs dashboard are already queued or called there.
+  // Numbers imported from the calling provider dashboard are already queued or called there.
   const contacts = items.filter((contact) => !contact.imported);
   if (!contacts.length) {
     throw AppError.validation(
@@ -377,7 +377,7 @@ vocallabsRouter.post(
     rejectReadOnlyCampaign(campaign);
     try {
       const account = await getAccountForCampaign(campaign);
-      // Covers agents made in the Vocallabs dashboard; must be set before calls end.
+      // Covers agents made in the calling provider dashboard; must be set before calls end.
       if (account) await ensureAgentCallback(account, campaign.agentId);
       await runInAccount(account, () => activateRyloCampaign(campaign.campaignId));
       await markCampaignActive(req.organizationId!, campaign.campaignId);

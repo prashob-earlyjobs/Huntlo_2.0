@@ -20,7 +20,7 @@ export type CampaignContact = {
   data: Record<string, string>;
   callStatus: string;
   call: CampaignContactCall | null;
-  /** Set for numbers imported from the client's Vocallabs campaign. */
+  /** Set for numbers imported from the client's calling provider campaign. */
   imported?: boolean;
 };
 

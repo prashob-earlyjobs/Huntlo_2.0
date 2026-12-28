@@ -2614,15 +2614,15 @@ const mockAdminApi: AdminApi = {
   },
   async createVocallabsAccount() {
     await simulateMockLatency();
-    throw new Error("Vocallabs accounts need the live API.");
+    throw new Error("Calling accounts need the live API.");
   },
   async updateVocallabsAccountKeys() {
     await simulateMockLatency();
-    throw new Error("Vocallabs accounts need the live API.");
+    throw new Error("Calling accounts need the live API.");
   },
   async linkVocallabsAccount() {
     await simulateMockLatency();
-    throw new Error("Vocallabs accounts need the live API.");
+    throw new Error("Calling accounts need the live API.");
   },
   async removeVocallabsAccount() {
     await simulateMockLatency();
@@ -2634,7 +2634,7 @@ const mockAdminApi: AdminApi = {
   },
   async setUpVocallabsAccountCallbacks() {
     await simulateMockLatency();
-    throw new Error("Vocallabs accounts need the live API.");
+    throw new Error("Calling accounts need the live API.");
   },
   async attachVocallabsAccountCampaigns() {
     await simulateMockLatency();

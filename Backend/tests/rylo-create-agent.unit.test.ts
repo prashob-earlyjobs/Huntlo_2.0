@@ -69,7 +69,7 @@ describe('createRyloAiAgent', () => {
     expect(agentCalls).toBe(2);
   });
 
-  it('does not call Vocallabs when no account is selected', async () => {
+  it('does not call the calling provider when no account is selected', async () => {
     const fetchMock = vi.fn();
     vi.stubGlobal('fetch', fetchMock);
 
@@ -139,7 +139,7 @@ describe('createRyloAiAgent', () => {
     expect(headers.get('Authorization')).toBe('Bearer account-token');
   });
 
-  it('updates an agent with the Vocallabs field names', async () => {
+  it('updates an agent with the calling provider field names', async () => {
     const fetchMock = stubRyloFetch(() => jsonResponse(200, { id: 'agent-1', name: 'Ava' }));
 
     const updated = await withTestAccount(() =>
@@ -265,7 +265,7 @@ describe('createRyloAiAgent', () => {
     });
   });
 
-  it('lists voices from the wrapped Vocallabs payload', async () => {
+  it('lists voices from the wrapped calling provider payload', async () => {
     const fetchMock = stubRyloFetch(() =>
       jsonResponse(200, [
         {

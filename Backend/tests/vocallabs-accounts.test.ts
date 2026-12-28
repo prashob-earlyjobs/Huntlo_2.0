@@ -77,7 +77,7 @@ async function fakeProvider(input: string | URL | Request, init?: RequestInit): 
   return json({});
 }
 
-describe('Client Vocallabs accounts', () => {
+describe('Client calling accounts', () => {
   const app = createApp();
   let adminToken = '';
 
@@ -345,7 +345,7 @@ describe('Client Vocallabs accounts', () => {
       organizationId: owner.organizationId,
       userId: owner.userId,
       campaignId: 'elsewhere-campaign',
-      name: 'Made in another Vocallabs account',
+      name: 'Made in another calling account',
       agentId: 'agent-3',
     });
     await VocallabsCampaignModel.create({

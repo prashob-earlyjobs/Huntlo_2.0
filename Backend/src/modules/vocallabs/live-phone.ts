@@ -1,4 +1,4 @@
-/** Shared phone helpers for Vocallabs live-call ingest and dialing. */
+/** Shared phone helpers for calling provider live-call ingest and dialing. */
 
 export function phoneDigits(value: string): string {
   return String(value || '').replace(/\D/g, '');

@@ -97,7 +97,7 @@ export function readCreatedRyloCampaign(
   const created = records.find((record) => readText(record, ['id']) && ('name' in record || 'agent_id' in record));
   const id = readText(created ?? {}, ['id']);
   if (!id) {
-    throw new RyloRequestError('Vocallabs did not return a campaign id', 502, 'RYLO_ERROR');
+    throw new RyloRequestError('The calling provider did not return a campaign id', 502, 'RYLO_ERROR');
   }
   return {
     id,
@@ -129,7 +129,7 @@ export async function createRyloCampaign(input: {
   const body: unknown = await response.json().catch(() => null);
   if (!response.ok) {
     throw new RyloRequestError(
-      `Vocallabs could not create the campaign (${response.status})`,
+      `The calling provider could not create the campaign (${response.status})`,
       502,
       response.status === 401 ? 'RYLO_UNAUTHORIZED' : 'RYLO_ERROR'
     );
@@ -170,7 +170,7 @@ export async function listRyloCampaignQueue(campaignId: string): Promise<RyloQue
     const body: unknown = await response.json().catch(() => null);
     if (!response.ok) {
       throw new RyloRequestError(
-        `Vocallabs could not list the campaign calls (${response.status})`,
+        `The calling provider could not list the campaign calls (${response.status})`,
         502,
         response.status === 401 ? 'RYLO_UNAUTHORIZED' : 'RYLO_ERROR'
       );
@@ -196,7 +196,7 @@ export async function listRyloCampaignQueue(campaignId: string): Promise<RyloQue
 const CAMPAIGN_PAGE_SIZE = 100;
 const MAX_CAMPAIGNS = 2000;
 
-/** Vocallabs returns 30 campaigns unless asked for more, so every page is read. */
+/** The calling provider returns 30 campaigns unless asked for more, so every page is read. */
 export async function listRyloCampaigns(): Promise<RyloCampaign[]> {
   const byId = new Map<string, RyloCampaign>();
   for (let offset = 0; offset < MAX_CAMPAIGNS; offset += CAMPAIGN_PAGE_SIZE) {
@@ -216,7 +216,7 @@ export async function listRyloCampaigns(): Promise<RyloCampaign[]> {
     const body: unknown = await response.json().catch(() => null);
     if (!response.ok) {
       throw new RyloRequestError(
-        `Vocallabs could not list campaigns (${response.status})`,
+        `The calling provider could not list campaigns (${response.status})`,
         502,
         response.status === 401 ? 'RYLO_UNAUTHORIZED' : 'RYLO_ERROR'
       );

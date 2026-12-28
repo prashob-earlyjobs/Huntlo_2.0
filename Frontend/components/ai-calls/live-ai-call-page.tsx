@@ -136,7 +136,7 @@ type LiveCallRow = {
 };
 
 type LiveAgent = {
-  /** Vocallabs / live agent id used by the API. */
+  /** Calling provider / live agent id used by the API. */
   id: string;
   name: string;
   status: "Active" | "Inactive";

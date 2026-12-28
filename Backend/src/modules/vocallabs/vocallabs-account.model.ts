@@ -3,7 +3,7 @@ import mongoose from 'mongoose';
 import type { EncryptedPayload } from '../../shared/encryption/cipher.js';
 
 /**
- * A client's own Vocallabs account, created by the Huntlo team.
+ * A client's own calling account, created by the Huntlo team.
  * The email links it to a Huntlo organisation; the provider account id is what
  * identifies it afterwards. An organisation without a row cannot place calls.
  */

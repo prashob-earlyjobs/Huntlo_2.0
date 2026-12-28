@@ -134,7 +134,7 @@ describe('testRyloAiAgent', () => {
     expect(fetchMock).toHaveBeenNthCalledWith(7, ryloCallTimelineUrl('+919800000000'), expect.any(Object));
   });
 
-  it('reports when Vocallabs starts a call that fails immediately', async () => {
+  it('reports when the calling provider starts a call that fails immediately', async () => {
     const fetchMock = vi
       .fn()
       .mockResolvedValueOnce(agentResponse('agent-5', null))

@@ -35,7 +35,7 @@ describe('saveVocallabsCampaign', () => {
     findCampaigns.mockReset();
   });
 
-  it('upserts the Vocallabs campaign id for the organization', async () => {
+  it('upserts the calling provider campaign id for the organization', async () => {
     findOneAndUpdate.mockReturnValue({
       lean: async () => ({
         _id: recordId,

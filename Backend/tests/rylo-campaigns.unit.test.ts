@@ -10,7 +10,7 @@ import {
 import { stubRyloFetch, withTestAccount } from './helpers/rylo-account.js';
 
 describe('readRyloCampaigns', () => {
-  it('reads Vocallabs campaign rows and ignores other payloads', () => {
+  it('reads calling provider campaign rows and ignores other payloads', () => {
     const campaigns = readRyloCampaigns({
       data: {
         vocallabs_campaigns: [
@@ -68,7 +68,7 @@ describe('createRyloCampaign', () => {
     vi.unstubAllGlobals();
   });
 
-  it('posts the name and agent id to Vocallabs', async () => {
+  it('posts the name and agent id to the calling provider', async () => {
     const fetchMock = stubRyloFetch(() => ({
       ok: true,
       status: 200,

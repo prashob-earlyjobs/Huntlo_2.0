@@ -33,7 +33,7 @@ const vocallabsCampaignContactSchema = new mongoose.Schema(
       ],
       default: [],
     },
-    /** 'account' when imported from the client's Vocallabs campaign, empty when added in Huntlo. */
+    /** 'account' when imported from the client's calling provider campaign, empty when added in Huntlo. */
     source: { type: String, default: '', maxlength: 20 },
     /** The call happened before the account was linked, so it is not sent to the webhook. */
     historical: { type: Boolean, default: false },

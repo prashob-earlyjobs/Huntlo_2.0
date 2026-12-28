@@ -82,7 +82,7 @@ async function ryloJson(response: Response, action: string): Promise<unknown> {
   const detail = readMessage(body) || embeddedError(body);
   if (!response.ok || embeddedError(body)) {
     throw new RyloRequestError(
-      detail ? `Vocallabs could not ${action}: ${detail}` : `Vocallabs could not ${action} (${response.status})`,
+      detail ? `The calling provider could not ${action}: ${detail}` : `The calling provider could not ${action} (${response.status})`,
       response.status === 401
         ? 401
         : response.status === 400 || response.status === 404
@@ -277,7 +277,7 @@ async function createProspectInGroup(contact: LaunchContact, groupId: string): P
     placed = await insertProspect(contact, groupId);
   }
   if (!placed.prospectId || (placed.groupId && placed.groupId !== groupId)) {
-    throw new RyloRequestError('Vocallabs could not add the candidate to the contact group', 400, 'VALIDATION_ERROR');
+    throw new RyloRequestError('The calling provider could not add the candidate to the contact group', 400, 'VALIDATION_ERROR');
   }
   await saveProspectData(placed.prospectId, contact);
 }
@@ -310,7 +310,7 @@ export async function createRyloCampaignContactGroup(input: {
   const createdBody = await ryloJson(created, 'create the contact group');
   const groupId = readGroupId(createdBody, groupName);
   if (!groupId) {
-    throw new RyloRequestError('Vocallabs did not return a contact group id', 502, 'RYLO_ERROR');
+    throw new RyloRequestError('The calling provider did not return a contact group id', 502, 'RYLO_ERROR');
   }
 
   const prospects = prospectsForContactGroup({ contacts, groupId, clientId });
@@ -400,7 +400,7 @@ export async function attachRyloCampaignContactGroup(input: {
   if (!attached) {
     throw lastError instanceof Error
       ? lastError
-      : new RyloRequestError('Vocallabs could not add the contact group to the campaign', 502, 'RYLO_ERROR');
+      : new RyloRequestError('The calling provider could not add the contact group to the campaign', 502, 'RYLO_ERROR');
   }
 }
 

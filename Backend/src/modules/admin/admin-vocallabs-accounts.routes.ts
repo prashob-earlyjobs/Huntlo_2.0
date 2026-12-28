@@ -58,7 +58,7 @@ async function withProviderErrors<T>(task: Promise<T>): Promise<T> {
   }
 }
 
-/** Client Vocallabs accounts. Secrets are write-only and never returned. */
+/** Client calling accounts. Secrets are write-only and never returned. */
 export const adminVocallabsAccountsRouter = Router();
 
 adminVocallabsAccountsRouter.get(

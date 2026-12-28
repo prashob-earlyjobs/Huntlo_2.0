@@ -1237,7 +1237,7 @@ function assignedUsersFor(agentId: string): AdminUser[] {
           <DialogHeader>
             <DialogTitle>Test agent</DialogTitle>
             <DialogDescription>
-              Vocallabs calls this number using {testAgent?.name || "this agent"}. Required agent inputs are filled with test values.
+              The calling provider calls this number using {testAgent?.name || "this agent"}. Required agent inputs are filled with test values.
             </DialogDescription>
           </DialogHeader>
           <div className="grid gap-1.5">

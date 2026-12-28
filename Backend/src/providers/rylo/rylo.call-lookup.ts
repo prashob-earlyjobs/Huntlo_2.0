@@ -7,7 +7,7 @@ import {
   ryloGetVocallabsCallUrl,
 } from './rylo.config.js';
 
-/** Call reads keyed by the id Vocallabs sends on the post-call webhook. */
+/** Call reads keyed by the id the calling provider sends on the post-call webhook. */
 const CALL_READS: Array<{ label: string; url: (callId: string) => string }> = [
   { label: 'details', url: ryloGetVocallabsCallUrl },
   { label: 'conversation', url: ryloGetCallConversationUrl },
@@ -27,7 +27,7 @@ async function readJson(response: Response): Promise<unknown> {
 }
 
 /**
- * Loads the call Vocallabs already created and prints each documented read.
+ * Loads the call the calling provider already created and prints each documented read.
  * A failed read is logged and does not stop the others.
  */
 export type RyloCallReads = {
@@ -224,7 +224,7 @@ export function readRyloCallLink(
     readText(call ?? {}, ['call_status', 'status']) ||
     readText(statusRecord ?? {}, ['call_status', 'status']) ||
     fallback.status.trim();
-  // Live sheet dials often have no Vocallabs campaign_id; campaigns still send one.
+  // Live sheet dials often have no calling provider campaign_id; campaigns still send one.
   if (!phone || !status) return null;
   if (!campaignId && !fallback.callId.trim() && !readText(call ?? {}, ['id'])) return null;
 

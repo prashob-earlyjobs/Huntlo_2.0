@@ -1,6 +1,6 @@
 /**
  * Mirrors a client account into Huntlo: campaigns and calls created in the
- * Vocallabs dashboard appear here, and new results reach the client's webhook.
+ * calling provider dashboard appear here, and new results reach the client's webhook.
  */
 import { listRyloCampaignQueue, listRyloCampaigns, type RyloQueueRow } from '../../providers/rylo/rylo.campaigns.js';
 import { logRyloCall, readRyloCallLink } from '../../providers/rylo/rylo.call-lookup.js';

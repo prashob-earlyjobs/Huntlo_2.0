@@ -289,7 +289,7 @@ async function deliverPayload(options: {
 }
 
 /**
- * After a Vocallabs post-call webhook updates local call state, forward a
+ * After a calling provider post-call webhook updates local call state, forward a
  * Huntlo-branded payload to the client's configured webhook URL.
  */
 export async function forwardCallResultToClient(options: {

@@ -119,7 +119,7 @@ export async function getVocallabsClientId(): Promise<string> {
 /** A 401 mints a replacement for this account and stores it in memory. */
 function authFailure(error: unknown): RyloRequestError {
   if (error instanceof RyloRequestError) return error;
-  const message = error instanceof Error ? error.message : 'Could not create a Vocallabs token';
+  const message = error instanceof Error ? error.message : 'Could not create a calling provider token';
   return new RyloRequestError(message, 502, 'RYLO_AUTH_FAILED');
 }
 
@@ -197,7 +197,7 @@ export async function listRyloAiAgents(input?: {
   const body: unknown = await response.json().catch(() => null);
   if (!response.ok) {
     throw new RyloRequestError(
-      `Vocallabs could not list agents (${response.status})`,
+      `The calling provider could not list agents (${response.status})`,
       502,
       response.status === 401 ? 'RYLO_UNAUTHORIZED' : 'RYLO_ERROR'
     );
@@ -373,7 +373,7 @@ export async function getRyloAiAgent(agentId: string): Promise<RyloAiAgentDetail
   }
   if (!response.ok) {
     throw new RyloRequestError(
-      `Vocallabs could not load the agent (${response.status})`,
+      `The calling provider could not load the agent (${response.status})`,
       502,
       response.status === 401 ? 'RYLO_UNAUTHORIZED' : 'RYLO_ERROR'
     );
@@ -383,7 +383,7 @@ export async function getRyloAiAgent(agentId: string): Promise<RyloAiAgentDetail
 }
 
 /**
- * Creates a Vocallabs agent.
+ * Creates a calling provider agent.
  * A 401 mints a token, stores it for later requests, and does not update env.
  */
 export async function createRyloAiAgent(name: string): Promise<RyloCreatedAgent> {
@@ -397,7 +397,7 @@ export async function createRyloAiAgent(name: string): Promise<RyloCreatedAgent>
   const body: unknown = await response.json().catch(() => null);
   if (!response.ok) {
     throw new RyloRequestError(
-      `Vocallabs could not create the agent (${response.status})`,
+      `The calling provider could not create the agent (${response.status})`,
       502,
       response.status === 401 ? 'RYLO_UNAUTHORIZED' : 'RYLO_ERROR'
     );
@@ -498,7 +498,7 @@ export async function updateRyloAiAgent(input: RyloAiAgentUpdate): Promise<RyloC
   );
   if (!response.ok) {
     throw new RyloRequestError(
-      `Vocallabs could not update the agent (${response.status})`,
+      `The calling provider could not update the agent (${response.status})`,
       502,
       response.status === 401 ? 'RYLO_UNAUTHORIZED' : 'RYLO_ERROR'
     );
@@ -537,7 +537,7 @@ export async function setRyloAgentPostCallWebhook(agentId: string, url: string):
   );
   if (!response.ok) {
     throw new RyloRequestError(
-      `Vocallabs could not update the agent (${response.status})`,
+      `The calling provider could not update the agent (${response.status})`,
       502,
       response.status === 401 ? 'RYLO_UNAUTHORIZED' : 'RYLO_ERROR'
     );
@@ -555,7 +555,7 @@ export async function getRyloWalletBalance(): Promise<number | null> {
   const body: unknown = await response.json().catch(() => null);
   if (!response.ok) {
     throw new RyloRequestError(
-      `Vocallabs could not read the balance (${response.status})`,
+      `The calling provider could not read the balance (${response.status})`,
       502,
       response.status === 401 ? 'RYLO_UNAUTHORIZED' : 'RYLO_ERROR'
     );
@@ -584,7 +584,7 @@ export async function listRyloVoices(): Promise<RyloVoice[]> {
   const body: unknown = await response.json().catch(() => null);
   if (!response.ok) {
     throw new RyloRequestError(
-      `Vocallabs could not list voices (${response.status})`,
+      `The calling provider could not list voices (${response.status})`,
       502,
       response.status === 401 ? 'RYLO_UNAUTHORIZED' : 'RYLO_ERROR'
     );
@@ -649,7 +649,7 @@ export async function listRyloCallTokens(): Promise<RyloCallToken[]> {
   const body: unknown = await response.json().catch(() => null);
   if (!response.ok) {
     throw new RyloRequestError(
-      `Vocallabs could not list call tokens (${response.status})`,
+      `The calling provider could not list call tokens (${response.status})`,
       502,
       response.status === 401 ? 'RYLO_UNAUTHORIZED' : 'RYLO_ERROR'
     );

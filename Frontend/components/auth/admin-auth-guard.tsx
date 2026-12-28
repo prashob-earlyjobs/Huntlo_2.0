@@ -8,7 +8,7 @@ import { postAuthPath } from "@/lib/auth-redirect";
 import { useAuth } from "@/providers/auth-provider";
 
 /**
- * Blocks non–platform-admin users from the admin console (including Vocallabs).
+ * Blocks non–platform-admin users from the admin console (including calling accounts).
  * Session cookie alone is not enough — API already enforces requireAdmin;
  * this keeps the UI from rendering admin surfaces for client logins.
  */

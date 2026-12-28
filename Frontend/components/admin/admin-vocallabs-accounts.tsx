@@ -71,7 +71,7 @@ export function AdminVocallabsAccounts() {
       const result = await adminApi.listVocallabsAccounts();
       setRows(result.items);
     } catch (err) {
-      setError(getApiErrorMessage(err, "Unable to load Vocallabs accounts."));
+      setError(getApiErrorMessage(err, "Unable to load calling accounts."));
     } finally {
       setLoading(false);
     }
@@ -200,7 +200,7 @@ export function AdminVocallabsAccounts() {
   function handleAttach(row: VocallabsAccountRow) {
     if (
       !window.confirm(
-        `Attach ${row.organisation || row.email}'s old campaigns to this calling account? Only campaigns that exist in this Vocallabs account are attached.`
+        `Attach ${row.organisation || row.email}'s old campaigns to this calling account? Only campaigns that exist in this calling account are attached.`
       )
     ) {
       return;
@@ -211,7 +211,7 @@ export function AdminVocallabsAccounts() {
         ? `Attached ${result.attached} old campaign${result.attached === 1 ? "" : "s"} for ${row.email}.`
         : `No old campaigns to attach for ${row.email}.`;
       const skipped = result.skipped
-        ? ` ${result.skipped} left out because ${result.skipped === 1 ? "it is" : "they are"} not in this Vocallabs account.`
+        ? ` ${result.skipped} left out because ${result.skipped === 1 ? "it is" : "they are"} not in this calling account.`
         : "";
       setMessage(attached + skipped);
     });
@@ -236,7 +236,7 @@ export function AdminVocallabsAccounts() {
   }
 
   function handleRemove(row: VocallabsAccountRow) {
-    if (!window.confirm(`Remove the Vocallabs account for ${row.email}?`)) return;
+    if (!window.confirm(`Remove the calling account for ${row.email}?`)) return;
     void runFor(row.id, "Unable to remove the account.", async () => {
       await adminApi.removeVocallabsAccount(row.id);
       if (editing?.id === row.id) resetForm();
@@ -252,7 +252,7 @@ export function AdminVocallabsAccounts() {
             Client accounts
           </h1>
           <p className="mt-1 max-w-2xl text-sm text-muted-foreground">
-            Link each client to their own Vocallabs account. Calls use that account&apos;s credits.
+            Link each client to their own calling account. Calls use that account&apos;s credits.
             An organisation without an account cannot place calls.
           </p>
         </div>

@@ -1,4 +1,4 @@
-/** Rylo (Vocallabs) B2B calling API. */
+/** Rylo B2B calling API. */
 
 export const RYLO_API_BASE_URL = 'https://api.rylo.club';
 export const RYLO_CREATE_AUTH_TOKEN_URL = `${RYLO_API_BASE_URL}/b2b/createAuthToken/`;
