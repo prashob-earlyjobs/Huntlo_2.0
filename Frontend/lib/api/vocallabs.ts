@@ -154,6 +154,7 @@ export type VocallabsApi = {
     input: { phone: string; values: Record<string, string> }
   ): Promise<{ prospectId: string }>;
   listLiveAgents(): Promise<{ agents: VocallabsLiveAgent[] }>;
+  getLiveAgentFields(agentId: string): Promise<{ requiredFields: string[] }>;
   createLiveAgent(input: {
     agentId: string;
     name: string;
@@ -192,6 +193,7 @@ export type VocallabsApi = {
       active?: boolean;
     }
   ): Promise<{ sheet: VocallabsLiveSheet }>;
+  deleteLiveSheet(sheetId: string): Promise<{ deleted: true; removedRows: number }>;
   syncLiveSheet(sheetId: string): Promise<{ sync: VocallabsLiveSheetSync }>;
   listLiveCalls(params?: {
     sheetId?: string;
@@ -305,6 +307,12 @@ const liveVocallabsApi: VocallabsApi = {
     );
     return result.data;
   },
+  async getLiveAgentFields(agentId) {
+    const result = await apiClient.get<{ requiredFields: string[] }>(
+      `/ai-calls/live/agents/${encodeURIComponent(agentId)}/fields`
+    );
+    return result.data;
+  },
   async createLiveAgent(input) {
     const result = await apiClient.post<{ agent: VocallabsLiveAgent }>(
       "/ai-calls/live/agents",
@@ -349,6 +357,12 @@ const liveVocallabsApi: VocallabsApi = {
     const result = await apiClient.patch<{ sheet: VocallabsLiveSheet }>(
       `/ai-calls/live/sheets/${encodeURIComponent(sheetId)}`,
       input
+    );
+    return result.data;
+  },
+  async deleteLiveSheet(sheetId) {
+    const result = await apiClient.delete<{ deleted: true; removedRows: number }>(
+      `/ai-calls/live/sheets/${encodeURIComponent(sheetId)}`
     );
     return result.data;
   },
@@ -464,6 +478,11 @@ const mockVocallabsApi: VocallabsApi = {
   async listLiveAgents() {
     await simulateMockLatency();
     return { agents: [...mockLiveAgents] };
+  },
+  async getLiveAgentFields(agentId) {
+    await simulateMockLatency();
+    const agent = mockLiveAgents.find((item) => item.agentId === agentId);
+    return { requiredFields: agent?.requiredFields ?? ["name", "phone"] };
   },
   async createLiveAgent(input) {
     await simulateMockLatency();
@@ -582,6 +601,20 @@ const mockVocallabsApi: VocallabsApi = {
     };
     mockLiveSheets = mockLiveSheets.map((item, i) => (i === index ? sheet : item));
     return { sheet };
+  },
+  async deleteLiveSheet(sheetId) {
+    await simulateMockLatency();
+    const sheet = mockLiveSheets.find((item) => item.id === sheetId);
+    if (!sheet) throw new Error("Live sheet not found");
+    mockLiveSheets = mockLiveSheets.filter((item) => item.id !== sheetId);
+    if (sheet.active) {
+      mockLiveAgents = mockLiveAgents.map((item) =>
+        item.agentId === sheet.agentId
+          ? { ...item, sheetCount: Math.max(0, item.sheetCount - 1) }
+          : item
+      );
+    }
+    return { deleted: true as const, removedRows: 0 };
   },
   async syncLiveSheet(sheetId) {
     await simulateMockLatency();

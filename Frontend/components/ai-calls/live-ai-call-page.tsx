@@ -1,7 +1,7 @@
 "use client";
 
 import { ChevronDown, FileSpreadsheet, MoreVertical, Pencil, PhoneCall, Plus, Radio, RotateCw, Search, Trash2, X } from "lucide-react";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 
 import { EmptyState } from "@/components/shared/empty-state";
 import { PageHeader } from "@/components/shared/page-header";
@@ -26,6 +26,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import {
   getApiErrorMessage,
   vocallabsApi,
+  type AssignedVocallabsAgent,
   type VocallabsLiveAgent,
   type VocallabsLiveCall,
   type VocallabsLiveSheet,
@@ -346,7 +347,7 @@ function toUiCallRow(
     name: call.name || "—",
     phone: call.phone,
     sheetId: call.sheetId,
-    sheet: sheet ? sheetTitle(sheet) : "Unknown sheet",
+    sheet: sheet ? sheetTitle(sheet) : "Deleted sheet",
     agentId: call.agentId,
     agent: agent?.name ?? call.agentId,
     status: displayCallStatus(call.callStatus, call.dialSkippedReason),
@@ -377,6 +378,10 @@ export function LiveAiCallPage() {
   const [agents, setAgents] = useState<LiveAgent[]>([]);
   const [agentsLoading, setAgentsLoading] = useState(true);
   const [agentsError, setAgentsError] = useState<string | null>(null);
+  const [accountAgents, setAccountAgents] = useState<AssignedVocallabsAgent[]>([]);
+  const [accountAgentsLoading, setAccountAgentsLoading] = useState(true);
+  const [accountAgentsError, setAccountAgentsError] = useState<string | null>(null);
+  const accountAgentsRequest = useRef(0);
   const [sheets, setSheets] = useState<VocallabsLiveSheet[]>([]);
   const [sheetsLoading, setSheetsLoading] = useState(true);
   const [sheetsError, setSheetsError] = useState<string | null>(null);
@@ -398,10 +403,19 @@ export function LiveAiCallPage() {
   const [createAgentId, setCreateAgentId] = useState("");
   const [createAgentQuery, setCreateAgentQuery] = useState("");
   const [agentMenuOpen, setAgentMenuOpen] = useState(false);
+  const [agentFields, setAgentFields] = useState<{
+    agentId: string;
+    fields: string[];
+    error: string | null;
+  } | null>(null);
+  const [agentFieldsAttempt, setAgentFieldsAttempt] = useState(0);
   const isEditingSheet = Boolean(editingSheetId);
   const [agentPendingDelete, setAgentPendingDelete] = useState<LiveAgent | null>(null);
   const [deletingAgent, setDeletingAgent] = useState(false);
   const [deleteError, setDeleteError] = useState<string | null>(null);
+  const [sheetPendingDelete, setSheetPendingDelete] = useState<VocallabsLiveSheet | null>(null);
+  const [deletingSheet, setDeletingSheet] = useState(false);
+  const [deleteSheetError, setDeleteSheetError] = useState<string | null>(null);
   const [columnMapping, setColumnMapping] = useState<Record<string, string>>(() =>
     emptyMappingForFields([...DEFAULT_REQUIRED_FIELDS])
   );
@@ -473,6 +487,28 @@ export function LiveAiCallPage() {
     };
   }, []);
 
+  function loadAccountAgents() {
+    const request = ++accountAgentsRequest.current;
+    vocallabsApi
+      .listAssignedAgents()
+      .then((page) => {
+        if (request !== accountAgentsRequest.current) return;
+        setAccountAgents(page.items);
+        setAccountAgentsError(null);
+      })
+      .catch((err) => {
+        if (request !== accountAgentsRequest.current) return;
+        setAccountAgentsError(getApiErrorMessage(err, "Could not load agents."));
+      })
+      .finally(() => {
+        if (request === accountAgentsRequest.current) setAccountAgentsLoading(false);
+      });
+  }
+
+  useEffect(() => {
+    loadAccountAgents();
+  }, []);
+
   async function refreshLiveCalls(
     nextSheets: VocallabsLiveSheet[] = sheets,
     nextAgents: LiveAgent[] = agents
@@ -513,10 +549,35 @@ export function LiveAiCallPage() {
     }
   }
 
+  const availableAgents = useMemo<LiveAgent[]>(() => {
+    const liveById = new Map(agents.map((agent) => [agent.id, agent]));
+    return accountAgents.map((item) => {
+      const name = item.name.trim() || item.id;
+      const live = liveById.get(item.id);
+      if (live) return { ...live, name };
+      return {
+        id: item.id,
+        name,
+        status: "Active",
+        enabledForLive: true,
+        sheetCount: 0,
+        requiredFields: [...DEFAULT_REQUIRED_FIELDS],
+      };
+    });
+  }, [accountAgents, agents]);
+
   const liveAgents = useMemo(
-    () => agents.filter((agent) => agent.enabledForLive && agent.status === "Active"),
-    [agents]
+    () =>
+      (availableAgents.length === 0 && accountAgentsError ? agents : availableAgents).filter(
+        (agent) => agent.enabledForLive && agent.status === "Active"
+      ),
+    [availableAgents, accountAgentsError, agents]
   );
+
+  const filterAgents = useMemo(() => {
+    const known = new Set(availableAgents.map((agent) => agent.id));
+    return [...availableAgents, ...agents.filter((agent) => !known.has(agent.id))];
+  }, [availableAgents, agents]);
 
   const urlError =
     touched && !sheetUrl.trim()
@@ -526,28 +587,54 @@ export function LiveAiCallPage() {
         : null;
   const sheetTabError = touched && !sheetTabName.trim() ? "Choose a sheet tab name." : null;
   const agentError = touched && !createAgentId ? "Choose an agent." : null;
-  const selectedCreateAgent = agents.find((agent) => agent.id === createAgentId);
+  const selectedCreateAgent = filterAgents.find((agent) => agent.id === createAgentId);
+
+  useEffect(() => {
+    if (!open || !createAgentId) return;
+    let cancelled = false;
+    vocallabsApi
+      .getLiveAgentFields(createAgentId)
+      .then((result) => {
+        if (cancelled) return;
+        setAgentFields({ agentId: createAgentId, fields: result.requiredFields, error: null });
+      })
+      .catch((err) => {
+        if (cancelled) return;
+        setAgentFields({
+          agentId: createAgentId,
+          fields: [],
+          error: getApiErrorMessage(err, "Could not load this agent's required fields."),
+        });
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [open, createAgentId, agentFieldsAttempt]);
+
+  const currentAgentFields = agentFields?.agentId === createAgentId ? agentFields : null;
+  const agentFieldsLoading = Boolean(createAgentId) && !currentAgentFields;
+  const agentFieldsError = currentAgentFields?.error ?? null;
+  const agentFieldsReady = Boolean(currentAgentFields) && !agentFieldsError;
+
   const sheetMapFields = useMemo(() => {
     const fieldIds = orderRequiredFieldIds(
-      selectedCreateAgent?.requiredFields?.length
-        ? selectedCreateAgent.requiredFields
-        : [...DEFAULT_REQUIRED_FIELDS]
+      currentAgentFields?.fields.length ? currentAgentFields.fields : [...DEFAULT_REQUIRED_FIELDS]
     );
     return fieldIds.map((id) => ({
       id,
       label: fieldLabel(id),
       required: true as const,
     }));
-  }, [selectedCreateAgent]);
+  }, [currentAgentFields]);
   const mappingError = useMemo(() => {
-    if (!touched || !createAgentId) return null;
+    if (!touched || !createAgentId || !agentFieldsReady) return null;
     const missing = sheetMapFields.filter((field) => !columnMapping[field.id]?.trim());
     if (missing.length === 0) return null;
     if (missing.length === 1) {
       return `Map ${missing[0]!.label} to a sheet column.`;
     }
     return "Map every required field to a sheet column.";
-  }, [touched, createAgentId, sheetMapFields, columnMapping]);
+  }, [touched, createAgentId, agentFieldsReady, sheetMapFields, columnMapping]);
 
   const outcomeCounts = useMemo(() => {
     const counts: Record<string, number> = {
@@ -620,6 +707,7 @@ export function LiveAiCallPage() {
     setDisplayName("");
     setSheetTabName("");
     setCreateAgentId("");
+    setAgentFields(null);
     setCreateAgentQuery("");
     setAgentMenuOpen(false);
     setColumnMapping(emptyMappingForFields([...DEFAULT_REQUIRED_FIELDS]));
@@ -653,6 +741,7 @@ export function LiveAiCallPage() {
     setSheetUrl(sheet.sheetUrl);
     setSheetTabName(sheet.sheetTabName);
     setCreateAgentId(sheet.agentId);
+    setAgentFields(null);
     setCreateAgentQuery("");
     setAgentMenuOpen(false);
     setColumnMapping(mapping);
@@ -663,16 +752,8 @@ export function LiveAiCallPage() {
   }
 
   function selectCreateAgent(agent: LiveAgent) {
-    const fieldIds = orderRequiredFieldIds(agent.requiredFields);
     setCreateAgentId(agent.id);
     setAgentMenuOpen(false);
-    setColumnMapping((previous) => {
-      const next = emptyMappingForFields(fieldIds);
-      for (const fieldId of fieldIds) {
-        if (previous[fieldId]?.trim()) next[fieldId] = previous[fieldId]!;
-      }
-      return next;
-    });
   }
 
   function setMappedColumn(fieldId: string, column: string) {
@@ -690,6 +771,7 @@ export function LiveAiCallPage() {
       !isGoogleSheetUrl(sheetUrl) ||
       !sheetTabName.trim() ||
       !createAgentId ||
+      !agentFieldsReady ||
       mappingIncomplete
     ) {
       return;
@@ -706,15 +788,33 @@ export function LiveAiCallPage() {
         column: columnMapping[field.id]!.trim(),
       })),
     };
+    const mappedAgent = selectedCreateAgent
+      ? { ...selectedCreateAgent, requiredFields: sheetMapFields.map((field) => field.id) }
+      : null;
+    const baseAgents = !mappedAgent
+      ? agents
+      : agents.some((agent) => agent.id === mappedAgent.id)
+        ? agents.map((agent) =>
+            agent.id === mappedAgent.id
+              ? { ...agent, requiredFields: mappedAgent.requiredFields }
+              : agent
+          )
+        : [mappedAgent, ...agents];
     try {
       if (editingSheetId) {
         const result = await vocallabsApi.updateLiveSheet(editingSheetId, payload);
         const nextSheets = sheets.map((sheet) =>
           sheet.id === editingSheetId ? result.sheet : sheet
         );
+        const nextAgents = baseAgents.map((agent) => ({
+          ...agent,
+          sheetCount: nextSheets.filter((sheet) => sheet.active && sheet.agentId === agent.id)
+            .length,
+        }));
         setSheets(nextSheets);
+        setAgents(nextAgents);
         try {
-          await refreshLiveCalls(nextSheets, agents);
+          await refreshLiveCalls(nextSheets, nextAgents);
         } catch {
           // Keep the edit even if call refresh fails.
         }
@@ -724,7 +824,7 @@ export function LiveAiCallPage() {
           result.sheet,
           ...sheets.filter((sheet) => sheet.id !== result.sheet.id),
         ];
-        const nextAgents = agents.map((agent) =>
+        const nextAgents = baseAgents.map((agent) =>
           agent.id === result.sheet.agentId
             ? { ...agent, sheetCount: agent.sheetCount + 1 }
             : agent
@@ -777,6 +877,45 @@ export function LiveAiCallPage() {
       setSheetsError(getApiErrorMessage(err, "Could not sync this Google Sheet."));
     } finally {
       setSyncingSheetId(null);
+    }
+  }
+
+  function requestDeleteSheet(sheet: VocallabsLiveSheet) {
+    setDeleteSheetError(null);
+    // Defer so the dropdown can close before the confirm dialog opens.
+    window.setTimeout(() => setSheetPendingDelete(sheet), 0);
+  }
+
+  function closeDeleteSheet() {
+    if (deletingSheet) return;
+    setSheetPendingDelete(null);
+    setDeleteSheetError(null);
+  }
+
+  async function confirmDeleteSheet(sheet: VocallabsLiveSheet) {
+    setDeletingSheet(true);
+    setDeleteSheetError(null);
+    try {
+      await vocallabsApi.deleteLiveSheet(sheet.id);
+      const nextSheets = sheets.filter((item) => item.id !== sheet.id);
+      const nextAgents = agents.map((agent) =>
+        sheet.active && agent.id === sheet.agentId
+          ? { ...agent, sheetCount: Math.max(0, agent.sheetCount - 1) }
+          : agent
+      );
+      setSheets(nextSheets);
+      setAgents(nextAgents);
+      setRows((current) =>
+        current.map((row) => (row.sheetId === sheet.id ? { ...row, sheet: "Deleted sheet" } : row))
+      );
+      setSheetsError(null);
+      setSheetSyncNote(`${sheetTitle(sheet)} was deleted.`);
+      setSheetPendingDelete(null);
+      void refreshLiveCalls(nextSheets, nextAgents).catch(() => undefined);
+    } catch (err) {
+      setDeleteSheetError(getApiErrorMessage(err, "Could not delete this Google Sheet."));
+    } finally {
+      setDeletingSheet(false);
     }
   }
 
@@ -1118,7 +1257,7 @@ export function LiveAiCallPage() {
                   className="h-8 min-w-40 rounded-md border border-border bg-background px-2 text-xs text-foreground outline-none focus-visible:ring-2 focus-visible:ring-ring/50"
                 >
                   <option value="all">All agents</option>
-                  {agents.map((agent) => (
+                  {filterAgents.map((agent) => (
                     <option key={agent.id} value={agent.id}>
                       {agent.name}
                     </option>
@@ -1232,7 +1371,8 @@ export function LiveAiCallPage() {
                           {row.startedAt}
                         </td>
                         <td className="whitespace-nowrap px-4 py-3">
-                          {canRetryLiveCall(row.status) ? (
+                          {canRetryLiveCall(row.status) &&
+                          sheets.some((sheet) => sheet.id === row.sheetId) ? (
                             <Button
                               type="button"
                               variant="outline"
@@ -1370,6 +1510,14 @@ export function LiveAiCallPage() {
                               <Pencil aria-hidden />
                               Edit
                             </DropdownMenuItem>
+                            <DropdownMenuItem
+                              variant="destructive"
+                              disabled={syncingSheetId === sheet.id}
+                              onClick={() => requestDeleteSheet(sheet)}
+                            >
+                              <Trash2 aria-hidden />
+                              Delete
+                            </DropdownMenuItem>
                           </DropdownMenuContent>
                         </DropdownMenu>
                       </div>
@@ -1432,8 +1580,8 @@ export function LiveAiCallPage() {
         <>
           <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
             <p className="text-sm text-muted-foreground">
-              Turn agents on for live G-Sheet calling. Only enabled agents can be selected when
-              adding a sheet.
+              Agents on your calling account can be used for live G-Sheet calling. Turn one off
+              here to hide it when adding a sheet.
             </p>
             <div className="flex w-full flex-col gap-2 sm:w-auto sm:flex-row sm:items-center">
               <div className="relative w-full sm:w-64">
@@ -1673,7 +1821,13 @@ export function LiveAiCallPage() {
               aria-expanded={agentMenuOpen}
               aria-haspopup="listbox"
               disabled={saving}
-              onClick={() => setAgentMenuOpen((value) => !value)}
+              onClick={() => {
+                if (!agentMenuOpen && !accountAgentsLoading) {
+                  if (accountAgents.length === 0) setAccountAgentsLoading(true);
+                  loadAccountAgents();
+                }
+                setAgentMenuOpen((value) => !value);
+              }}
             >
               <span className={cn("truncate", !selectedCreateAgent && "text-muted-foreground")}>
                 {selectedCreateAgent?.name || "Select an agent"}
@@ -1703,7 +1857,15 @@ export function LiveAiCallPage() {
                 >
                   {visibleCreateAgents.length === 0 ? (
                     <li className="px-3 py-2 text-sm text-muted-foreground">
-                      No enabled live agents. Turn one on in the Agents tab.
+                      {accountAgentsLoading
+                        ? "Loading agents…"
+                        : createAgentSearch && liveAgents.length > 0
+                          ? "No agents match this search."
+                          : accountAgentsError
+                            ? accountAgentsError
+                            : availableAgents.length > 0
+                              ? "No enabled live agents. Turn one on in the Agents tab."
+                              : "No agents are available on your calling account."}
                     </li>
                   ) : (
                     visibleCreateAgents.map((agent) => {
@@ -1750,6 +1912,30 @@ export function LiveAiCallPage() {
               <p className="rounded-lg border border-dashed border-border px-3 py-4 text-sm text-muted-foreground">
                 Select an agent to see the fields you need to map.
               </p>
+            ) : agentFieldsLoading ? (
+              <p
+                className="rounded-lg border border-dashed border-border px-3 py-4 text-sm text-muted-foreground"
+                role="status"
+              >
+                Loading this agent’s required fields…
+              </p>
+            ) : agentFieldsError ? (
+              <div className="flex items-center justify-between gap-3 rounded-lg border border-border px-3 py-3">
+                <p className="text-xs text-destructive" role="alert">
+                  {agentFieldsError}
+                </p>
+                <Button
+                  type="button"
+                  variant="outline"
+                  size="sm"
+                  onClick={() => {
+                    setAgentFields(null);
+                    setAgentFieldsAttempt((value) => value + 1);
+                  }}
+                >
+                  Retry
+                </Button>
+              </div>
             ) : (
               <div className="overflow-hidden rounded-lg border border-border">
                 <div className="grid grid-cols-[1fr_1fr] gap-2 border-b border-border bg-muted/50 px-3 py-2 text-[11px] font-medium uppercase tracking-wide text-muted-foreground">
@@ -1804,7 +1990,7 @@ export function LiveAiCallPage() {
             </Button>
             <Button
               type="button"
-              disabled={saving}
+              disabled={saving || agentFieldsLoading || Boolean(agentFieldsError)}
               onClick={() => {
                 void submit();
               }}
@@ -1998,6 +2184,49 @@ export function LiveAiCallPage() {
                 : isEditingAgent
                   ? "Save changes"
                   : "Add agent"}
+            </Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
+
+      <Dialog
+        open={Boolean(sheetPendingDelete)}
+        onOpenChange={(next) => {
+          if (!next) closeDeleteSheet();
+        }}
+      >
+        <DialogContent className="sm:max-w-md">
+          <DialogHeader>
+            <DialogTitle>Delete live G-Sheet?</DialogTitle>
+            <DialogDescription>
+              {sheetPendingDelete ? sheetTitle(sheetPendingDelete) : "This sheet"} will stop
+              syncing and its queued calls will be removed. Calls already placed stay in Live
+              calls. Your Google Sheet itself is not deleted.
+            </DialogDescription>
+          </DialogHeader>
+          {deleteSheetError ? (
+            <p className="text-sm text-destructive" role="alert">
+              {deleteSheetError}
+            </p>
+          ) : null}
+          <DialogFooter>
+            <Button
+              type="button"
+              variant="outline"
+              disabled={deletingSheet}
+              onClick={closeDeleteSheet}
+            >
+              Cancel
+            </Button>
+            <Button
+              type="button"
+              variant="destructive"
+              disabled={!sheetPendingDelete || deletingSheet}
+              onClick={() => {
+                if (sheetPendingDelete) void confirmDeleteSheet(sheetPendingDelete);
+              }}
+            >
+              {deletingSheet ? "Deleting…" : "Delete sheet"}
             </Button>
           </DialogFooter>
         </DialogContent>

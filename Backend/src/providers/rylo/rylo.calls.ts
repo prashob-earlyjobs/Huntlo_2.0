@@ -267,6 +267,8 @@ export async function createRyloTestContact(input: {
   agentId: string;
   phone: string;
   values: Record<string, string>;
+  /** Match values stored under lowercased field names to the agent's keys. */
+  matchNormalizedKeys?: boolean;
 }): Promise<{ prospectId: string; callId: string; call: unknown }> {
   const agentId = input.agentId.trim();
   if (!agentId) throw new RyloRequestError('Agent id is required', 400, 'VALIDATION_ERROR');
@@ -290,6 +292,14 @@ export async function createRyloTestContact(input: {
     const text = value.trim();
     if (!name || !text) continue;
     values[name] = text.slice(0, 500);
+  }
+  if (input.matchNormalizedKeys) {
+    for (const key of required) {
+      if (values[key]) continue;
+      const normalized = key.trim().toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_+|_+$/g, '');
+      const value = normalized === 'phone' ? phone : values[normalized];
+      if (value) values[key] = value;
+    }
   }
   // Live-sheet rows often only map name/phone. Fill remaining agent prompt
   // variables the same way test calls do so dialing can proceed.

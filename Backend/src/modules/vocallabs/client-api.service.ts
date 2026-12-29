@@ -14,11 +14,20 @@ import { VocallabsCampaignModel } from './vocallabs-campaign.model.js';
 import { VocallabsLiveRowModel } from './vocallabs-live-row.model.js';
 import {
   buildClientPayloadExample,
+  transformManyToHuntloPayloads,
   transformToHuntloPayload,
   type HuntloCallSource,
 } from './client-api-transform.service.js';
 import { ClientApiTransformModel } from './client-api-transform.model.js';
-import { getAccountForOrganization, listAccountAgents } from './vocallabs-account.service.js';
+import {
+  getAccountForCampaign,
+  getAccountForOrganization,
+  listAccountAgents,
+} from './vocallabs-account.service.js';
+import {
+  refreshAccountCampaignsForView,
+  refreshCampaignCallsForView,
+} from './vocallabs-account-sync.service.js';
 
 const KEY_PREFIX = 'hlk_';
 
@@ -427,6 +436,141 @@ export async function getHuntloCallResultForOrg(
     organizationId,
     agentId: source.agentId,
   });
+}
+
+type PublicPage = { limit: number; offset: number };
+
+const HAS_CALL = { callId: { $nin: ['', null] } };
+
+type StoredCampaignRow = {
+  campaignId: string;
+  name: string;
+  agentId?: string | null;
+  active?: boolean | null;
+  accountId?: string | null;
+  createdAt?: Date;
+};
+
+async function refreshCampaignList(organizationId: string): Promise<void> {
+  const account = await getAccountForOrganization(organizationId).catch(() => null);
+  if (account) await refreshAccountCampaignsForView(account);
+}
+
+async function refreshCampaignCalls(
+  organizationId: string,
+  campaign: StoredCampaignRow
+): Promise<void> {
+  const account = await getAccountForCampaign(campaign).catch(() => null);
+  if (account && account.organizationId === organizationId) {
+    await refreshCampaignCallsForView(account, campaign.campaignId);
+  }
+}
+
+async function requirePublicCampaign(
+  organizationId: string,
+  campaignId: string
+): Promise<StoredCampaignRow> {
+  const id = campaignId.trim();
+  if (!id) throw AppError.badRequest('campaignId is required');
+  const campaign = await VocallabsCampaignModel.findOne({ organizationId, campaignId: id }).lean();
+  if (!campaign) throw AppError.notFound('Campaign not found');
+  return campaign;
+}
+
+async function toPublicCampaigns(organizationId: string, campaigns: StoredCampaignRow[]) {
+  const counts = campaigns.length
+    ? await VocallabsCampaignContactModel.aggregate<{
+        _id: string;
+        contactCount: number;
+        callCount: number;
+      }>([
+        {
+          $match: {
+            organizationId,
+            campaignId: { $in: campaigns.map((campaign) => campaign.campaignId) },
+          },
+        },
+        {
+          $group: {
+            _id: '$campaignId',
+            contactCount: { $sum: 1 },
+            callCount: {
+              $sum: { $cond: [{ $gt: [{ $ifNull: ['$callId', ''] }, ''] }, 1, 0] },
+            },
+          },
+        },
+      ])
+    : [];
+  const byId = new Map(counts.map((row) => [row._id, row]));
+
+  return campaigns.map((campaign) => ({
+    campaignId: campaign.campaignId,
+    name: String(campaign.name || '').replace(/vocallabs|rylo/gi, 'Huntlo'),
+    agentId: String(campaign.agentId || ''),
+    active: campaign.active === true,
+    contactCount: byId.get(campaign.campaignId)?.contactCount ?? 0,
+    callCount: byId.get(campaign.campaignId)?.callCount ?? 0,
+    createdAt: campaign.createdAt ? new Date(campaign.createdAt).toISOString() : null,
+  }));
+}
+
+export async function listPublicCampaignsForOrg(organizationId: string, page: PublicPage) {
+  await refreshCampaignList(organizationId);
+  const [campaigns, total] = await Promise.all([
+    VocallabsCampaignModel.find({ organizationId })
+      .sort({ createdAt: -1, _id: -1 })
+      .skip(page.offset)
+      .limit(page.limit)
+      .lean(),
+    VocallabsCampaignModel.countDocuments({ organizationId }),
+  ]);
+  return {
+    items: await toPublicCampaigns(organizationId, campaigns),
+    total,
+    limit: page.limit,
+    offset: page.offset,
+  };
+}
+
+export async function getPublicCampaignForOrg(organizationId: string, campaignId: string) {
+  const stored = await requirePublicCampaign(organizationId, campaignId);
+  await refreshCampaignList(organizationId);
+  await refreshCampaignCalls(organizationId, stored);
+  const campaign = await requirePublicCampaign(organizationId, campaignId);
+  const [result] = await toPublicCampaigns(organizationId, [campaign]);
+  return result;
+}
+
+export async function listPublicCampaignCallsForOrg(
+  organizationId: string,
+  campaignId: string,
+  page: PublicPage
+) {
+  const campaign = await requirePublicCampaign(organizationId, campaignId);
+  await refreshCampaignCalls(organizationId, campaign);
+
+  const filter = { organizationId, campaignId: campaign.campaignId, ...HAS_CALL };
+  const [contacts, total] = await Promise.all([
+    VocallabsCampaignContactModel.find(filter)
+      .sort({ createdAt: -1, _id: -1 })
+      .skip(page.offset)
+      .limit(page.limit)
+      .lean(),
+    VocallabsCampaignContactModel.countDocuments(filter),
+  ]);
+
+  const agentId = String(campaign.agentId || '');
+  const items = await transformManyToHuntloPayloads(
+    contacts.map((contact) => contactToSource({ ...contact, agentId })),
+    { organizationId, agentId }
+  );
+  return {
+    campaignId: campaign.campaignId,
+    items,
+    total,
+    limit: page.limit,
+    offset: page.offset,
+  };
 }
 
 async function resolveStoredAgentId(

@@ -1,4 +1,4 @@
-import { Router } from 'express';
+import { Router, type Request } from 'express';
 import { z } from 'zod';
 
 import {
@@ -16,6 +16,9 @@ import {
   createClientApiKey,
   getClientDeveloperConfig,
   getHuntloCallResultForOrg,
+  getPublicCampaignForOrg,
+  listPublicCampaignCallsForOrg,
+  listPublicCampaignsForOrg,
   resolveApiKeyOrganization,
   revokeClientApiKey,
   upsertClientWebhook,
@@ -92,39 +95,86 @@ clientDeveloperRouter.put(
  */
 export const clientPublicCallRouter = Router();
 
+/** Resolves the organisation behind an API key and applies the shared client rate limit. */
+async function authenticateClientApi(req: Request): Promise<string> {
+  const headerKey =
+    String(req.headers['x-api-key'] || '').trim() ||
+    (String(req.headers.authorization || '').startsWith('Bearer ')
+      ? String(req.headers.authorization).slice('Bearer '.length).trim()
+      : '');
+
+  if (!headerKey) {
+    throw AppError.unauthorized('API key required');
+  }
+
+  const resolved = await resolveApiKeyOrganization(headerKey);
+  if (!resolved) {
+    throw AppError.unauthorized('Invalid API key');
+  }
+
+  const rate = consumeRateLimit(
+    `client-api:${resolved.organizationId}`,
+    50,
+    60_000
+  );
+  if (!rate.allowed) {
+    throw new AppError(429, 'RATE_LIMITED', 'Rate limit exceeded (50 requests per minute)', {
+      meta: { retryAfterSeconds: rate.retryAfterSeconds },
+    });
+  }
+
+  return resolved.organizationId;
+}
+
 clientPublicCallRouter.get(
   '/:callId',
   asyncHandler(async (req, res) => {
-    const headerKey =
-      String(req.headers['x-api-key'] || '').trim() ||
-      (String(req.headers.authorization || '').startsWith('Bearer ')
-        ? String(req.headers.authorization).slice('Bearer '.length).trim()
-        : '');
-
-    if (!headerKey) {
-      throw AppError.unauthorized('API key required');
-    }
-
-    const resolved = await resolveApiKeyOrganization(headerKey);
-    if (!resolved) {
-      throw AppError.unauthorized('Invalid API key');
-    }
-
-    const rate = consumeRateLimit(
-      `client-api:${resolved.organizationId}`,
-      50,
-      60_000
-    );
-    if (!rate.allowed) {
-      throw new AppError(429, 'RATE_LIMITED', 'Rate limit exceeded (50 requests per minute)', {
-        meta: { retryAfterSeconds: rate.retryAfterSeconds },
-      });
-    }
-
+    const organizationId = await authenticateClientApi(req);
     const callId = String(req.params.callId || '');
-    const data = await getHuntloCallResultForOrg(resolved.organizationId, callId);
+    const data = await getHuntloCallResultForOrg(organizationId, callId);
     // Return the same payload shape that is posted to the client webhook.
     res.status(200).json(data);
+  })
+);
+
+const publicPageSchema = z.object({
+  limit: z.coerce.number().int().min(1).max(100).default(50),
+  offset: z.coerce.number().int().min(0).default(0),
+});
+
+/**
+ * Public campaign API — API key auth.
+ * GET /api/v1/public/campaigns
+ * GET /api/v1/public/campaigns/:campaignId
+ * GET /api/v1/public/campaigns/:campaignId/calls
+ */
+export const clientPublicCampaignRouter = Router();
+
+clientPublicCampaignRouter.get(
+  '/',
+  asyncHandler(async (req, res) => {
+    const organizationId = await authenticateClientApi(req);
+    const page = publicPageSchema.parse(req.query ?? {});
+    res.status(200).json(await listPublicCampaignsForOrg(organizationId, page));
+  })
+);
+
+clientPublicCampaignRouter.get(
+  '/:campaignId',
+  asyncHandler(async (req, res) => {
+    const organizationId = await authenticateClientApi(req);
+    const campaignId = String(req.params.campaignId || '');
+    res.status(200).json(await getPublicCampaignForOrg(organizationId, campaignId));
+  })
+);
+
+clientPublicCampaignRouter.get(
+  '/:campaignId/calls',
+  asyncHandler(async (req, res) => {
+    const organizationId = await authenticateClientApi(req);
+    const page = publicPageSchema.parse(req.query ?? {});
+    const campaignId = String(req.params.campaignId || '');
+    res.status(200).json(await listPublicCampaignCallsForOrg(organizationId, campaignId, page));
   })
 );
 
