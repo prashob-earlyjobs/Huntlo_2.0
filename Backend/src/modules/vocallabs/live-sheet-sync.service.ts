@@ -98,12 +98,13 @@ export async function dialPendingLiveRows(input: {
       createRyloTestContact({
         agentId: input.sheet.agentId,
         phone: row.phone,
-        values: valuesForDial(row, agent.requiredFields),
+        values: valuesForDial(row, agent.requiredFields), matchNormalizedKeys: true,
       })
     );
   };
 
   for (const row of pending) {
+    if (!(await getLiveSheet(input.organizationId, input.sheet.id))) break;
     try {
       const result = await dialRow(row);
       await markLiveRowDialInitiated({
@@ -162,7 +163,7 @@ export async function retryLiveRowDial(input: {
       createRyloTestContact({
         agentId: sheet.agentId,
         phone: row.phone,
-        values: valuesForDial(row, agent.requiredFields),
+        values: valuesForDial(row, agent.requiredFields), matchNormalizedKeys: true,
       })
     );
     const updated = await markLiveRowDialInitiated({
@@ -217,6 +218,7 @@ export async function syncLiveSheet(input: {
       spreadsheetId: input.sheet.spreadsheetId,
       sheetTabName: input.sheet.sheetTabName,
     });
+    if (!(await getLiveSheet(input.organizationId, input.sheet.id))) return base;
     const mapped = mapSheetValuesToLiveRows({
       values,
       columnMapping: input.sheet.columnMapping,

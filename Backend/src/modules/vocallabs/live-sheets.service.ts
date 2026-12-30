@@ -1,7 +1,22 @@
 import mongoose from 'mongoose';
 
+import { getRyloAiAgent, RyloRequestError } from '../../providers/rylo/index.js';
 import { AppError } from '../../shared/errors/app-error.js';
-import { getLiveAgent } from './live-agents.service.js';
+import { requiredSampleColumns } from './campaign-contacts.js';
+import {
+  createLiveAgent,
+  getLiveAgent,
+  normalizeRequiredFields,
+  updateLiveAgent,
+  type LiveAgent,
+} from './live-agents.service.js';
+import {
+  accountHasAgent,
+  getAccountForOrganization,
+  listAccountAgents,
+  runInAccount,
+  type VocallabsAccount,
+} from './vocallabs-account.service.js';
 import { VocallabsLiveSheetModel } from './vocallabs-live-sheet.model.js';
 
 export type LiveSheetColumnMapping = {
@@ -77,6 +92,128 @@ function toLiveSheet(doc: {
   };
 }
 
+type SheetAgent = { agent: LiveAgent; pending: boolean; fieldsChanged: boolean };
+
+async function callingService<T>(fn: () => Promise<T>): Promise<T> {
+  try {
+    return await fn();
+  } catch (error) {
+    if (error instanceof RyloRequestError) {
+      throw new AppError(
+        error.statusCode,
+        error.code,
+        'Could not reach the calling service. Try again.'
+      );
+    }
+    throw error;
+  }
+}
+
+/** Name, phone and every variable the agent's script needs. */
+async function agentScriptFields(account: VocallabsAccount, agentId: string): Promise<string[]> {
+  const details = await runInAccount(account, () => getRyloAiAgent(agentId));
+  return requiredSampleColumns({
+    inputsNeeded: details.record?.inputs_needed,
+    texts: [details.welcomeMessage, details.agentPrompt, details.analyticsPrompt],
+  })
+    .map((key) => key.slice(0, 80))
+    .slice(0, 40);
+}
+
+/** Existing live agent, or an agent from the organisation's calling account. */
+async function resolveSheetAgent(organizationId: string, agentId: string): Promise<SheetAgent> {
+  const existing = await getLiveAgent(organizationId, agentId);
+  const account = await getAccountForOrganization(organizationId);
+
+  if (existing) {
+    const scriptFields = account
+      ? await callingService(async () =>
+          (await accountHasAgent(account, agentId)) ? agentScriptFields(account, agentId) : []
+        )
+      : [];
+    const requiredFields = normalizeRequiredFields([
+      ...scriptFields,
+      ...existing.requiredFields,
+    ]).slice(0, 40);
+    const fieldsChanged =
+      requiredFields.length !== existing.requiredFields.length ||
+      requiredFields.some((field) => !existing.requiredFields.includes(field));
+    return { agent: { ...existing, requiredFields }, pending: false, fieldsChanged };
+  }
+
+  if (!account) throw AppError.validation('Add this agent for live calls first.');
+
+  const { name, scriptFields } = await callingService(async () => {
+    if (!(await accountHasAgent(account, agentId))) {
+      throw AppError.validation('This agent is not in your calling account.');
+    }
+    const found = (await listAccountAgents(account)).find((item) => item.id === agentId);
+    return {
+      name: (found?.name || '').trim().slice(0, 120) || agentId,
+      scriptFields: await agentScriptFields(account, agentId),
+    };
+  });
+
+  return {
+    pending: true,
+    fieldsChanged: false,
+    agent: {
+      id: '',
+      agentId,
+      name,
+      requiredFields: normalizeRequiredFields(scriptFields),
+      enabledForLive: true,
+      status: 'Active',
+      sheetCount: 0,
+      createdAt: null,
+    },
+  };
+}
+
+async function persistSheetAgent(
+  organizationId: string,
+  userId: string,
+  resolved: SheetAgent
+): Promise<void> {
+  if (!resolved.pending) {
+    if (resolved.fieldsChanged) {
+      await updateLiveAgent({
+        organizationId,
+        agentId: resolved.agent.agentId,
+        requiredFields: resolved.agent.requiredFields,
+      });
+    }
+    return;
+  }
+  try {
+    await createLiveAgent({
+      organizationId,
+      userId,
+      agentId: resolved.agent.agentId,
+      name: resolved.agent.name,
+      requiredFields: resolved.agent.requiredFields,
+    });
+  } catch (error) {
+    if (error instanceof AppError && error.statusCode === 409) {
+      const raced = await getLiveAgent(organizationId, resolved.agent.agentId);
+      if (raced) return;
+    }
+    throw error;
+  }
+}
+
+/** Fields a live sheet must map for this agent. */
+export async function getLiveSheetAgentFields(
+  organizationId: string,
+  agentId: string
+): Promise<string[]> {
+  const orgId = organizationId.trim();
+  const id = agentId.trim();
+  if (!orgId || !id) throw AppError.validation('Agent id is required');
+  const { agent } = await resolveSheetAgent(orgId, id);
+  return agent.requiredFields;
+}
+
 export async function createLiveSheet(input: {
   organizationId: string;
   userId: string;
@@ -104,8 +241,8 @@ export async function createLiveSheet(input: {
     throw AppError.validation('Enter a valid Google Sheets URL.');
   }
 
-  const agent = await getLiveAgent(organizationId, agentId);
-  if (!agent) throw AppError.validation('Add this agent for live calls first.');
+  const resolved = await resolveSheetAgent(organizationId, agentId);
+  const { agent } = resolved;
   if (!agent.enabledForLive || agent.status !== 'Active') {
     throw AppError.validation('Turn this agent on for live calls first.');
   }
@@ -126,6 +263,8 @@ export async function createLiveSheet(input: {
   if (!mappedFields.has('name') || !mappedFields.has('phone')) {
     throw AppError.validation('Map Name and Phone columns.');
   }
+
+  await persistSheetAgent(organizationId, userId, resolved);
 
   try {
     const doc = await VocallabsLiveSheetModel.create({
@@ -220,10 +359,11 @@ export async function updateLiveSheet(input: {
 
   const nextAgentId =
     typeof input.agentId === 'string' ? input.agentId.trim() : existing.agentId;
+  let resolved: SheetAgent | null = null;
   if (typeof input.agentId === 'string') {
     if (!nextAgentId) throw AppError.validation('Agent is required');
-    const agent = await getLiveAgent(organizationId, nextAgentId);
-    if (!agent) throw AppError.validation('Add this agent for live calls first.');
+    resolved = await resolveSheetAgent(organizationId, nextAgentId);
+    const { agent } = resolved;
     if (!agent.enabledForLive || agent.status !== 'Active') {
       throw AppError.validation('Turn this agent on for live calls first.');
     }
@@ -231,7 +371,7 @@ export async function updateLiveSheet(input: {
   }
 
   if (Array.isArray(input.columnMapping)) {
-    const agent = await getLiveAgent(organizationId, nextAgentId);
+    const agent = resolved?.agent ?? (await getLiveAgent(organizationId, nextAgentId));
     if (!agent) throw AppError.validation('Add this agent for live calls first.');
     const mapping = input.columnMapping
       .map((row) => ({
@@ -259,6 +399,10 @@ export async function updateLiveSheet(input: {
     return toLiveSheet(existing);
   }
 
+  if (resolved && (resolved.pending || Array.isArray(input.columnMapping))) {
+    await persistSheetAgent(organizationId, hexId(existing.userId), resolved);
+  }
+
   const previousAgentId = existing.agentId;
   try {
     existing.set($set);
@@ -284,6 +428,30 @@ export async function updateLiveSheet(input: {
   }
 
   return toLiveSheet(existing);
+}
+
+/** Disconnects a sheet. Calls already placed stay in history. */
+export async function deleteLiveSheet(input: {
+  organizationId: string;
+  sheetId: string;
+}): Promise<{ deleted: true; removedRows: number }> {
+  const organizationId = input.organizationId.trim();
+  const sheetId = input.sheetId.trim();
+  if (!organizationId || !mongoose.isValidObjectId(sheetId)) {
+    throw AppError.validation('Sheet id is required');
+  }
+
+  const doc = await VocallabsLiveSheetModel.findOneAndDelete({ _id: sheetId, organizationId });
+  if (!doc) throw AppError.notFound('Live sheet not found');
+
+  const { VocallabsLiveRowModel } = await import('./vocallabs-live-row.model.js');
+  const removed = await VocallabsLiveRowModel.deleteMany({
+    organizationId,
+    sheetId: hexId(doc._id),
+    callStatus: { $in: ['', null, 'duplicate'] },
+    callId: { $in: ['', null] },
+  });
+  return { deleted: true, removedRows: removed.deletedCount ?? 0 };
 }
 
 export async function listActiveLiveSheets(): Promise<

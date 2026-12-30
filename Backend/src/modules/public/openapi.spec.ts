@@ -1,3 +1,42 @@
+const clientApiSecurity = [{ ApiKeyAuth: [] }, { BearerAuth: [] }];
+
+const clientApiAuthNote =
+  'Authenticate with the `x-api-key` header or `Authorization: Bearer <api key>`. Shares the limit of 50 requests per minute per organisation with the other client API endpoints.';
+
+const clientApiPageParameters = [
+  {
+    name: 'limit',
+    in: 'query',
+    required: false,
+    schema: { type: 'integer', minimum: 1, maximum: 100, default: 50 },
+  },
+  {
+    name: 'offset',
+    in: 'query',
+    required: false,
+    schema: { type: 'integer', minimum: 0, default: 0 },
+  },
+];
+
+const clientApiCampaignIdParameter = {
+  name: 'campaignId',
+  in: 'path',
+  required: true,
+  schema: { type: 'string' },
+  description: 'Campaign id returned by GET /public/campaigns.',
+};
+
+const clientApiErrorResponses = {
+  '401': { description: 'API key missing or invalid' },
+  '429': { description: 'Rate limit exceeded' },
+};
+
+const clientApiPageProperties = {
+  total: { type: 'integer', example: 120 },
+  limit: { type: 'integer', example: 50 },
+  offset: { type: 'integer', example: 0 },
+};
+
 export const openApiSpec = {
   openapi: '3.1.0',
   info: {
@@ -372,6 +411,89 @@ export const openApiSpec = {
         },
       },
     },
+    '/public/campaigns': {
+      get: {
+        tags: ['Call results'],
+        summary: 'List AI calling campaigns',
+        description: `Returns the AI calling campaigns of the API key's organisation, newest first. ${clientApiAuthNote}`,
+        security: clientApiSecurity,
+        parameters: clientApiPageParameters,
+        responses: {
+          '200': {
+            description: 'Page of campaigns',
+            content: {
+              'application/json': {
+                schema: {
+                  type: 'object',
+                  properties: {
+                    items: {
+                      type: 'array',
+                      items: { $ref: '#/components/schemas/HuntloCampaign' },
+                    },
+                    ...clientApiPageProperties,
+                  },
+                },
+              },
+            },
+          },
+          '400': { description: 'Invalid limit or offset' },
+          ...clientApiErrorResponses,
+        },
+      },
+    },
+    '/public/campaigns/{campaignId}': {
+      get: {
+        tags: ['Call results'],
+        summary: 'Get an AI calling campaign',
+        description: `Returns one campaign that belongs to the API key's organisation. ${clientApiAuthNote}`,
+        security: clientApiSecurity,
+        parameters: [clientApiCampaignIdParameter],
+        responses: {
+          '200': {
+            description: 'Campaign details',
+            content: {
+              'application/json': {
+                schema: { $ref: '#/components/schemas/HuntloCampaign' },
+              },
+            },
+          },
+          '404': { description: 'Campaign not found for this organisation' },
+          ...clientApiErrorResponses,
+        },
+      },
+    },
+    '/public/campaigns/{campaignId}/calls': {
+      get: {
+        tags: ['Call results'],
+        summary: 'List the calls of an AI calling campaign',
+        description: `Returns the calls placed for a campaign. Each item has the same shape as GET /public/calls/{callId}. Contacts that have not been called yet are left out. ${clientApiAuthNote}`,
+        security: clientApiSecurity,
+        parameters: [clientApiCampaignIdParameter, ...clientApiPageParameters],
+        responses: {
+          '200': {
+            description: 'Page of call results',
+            content: {
+              'application/json': {
+                schema: {
+                  type: 'object',
+                  properties: {
+                    campaignId: { type: 'string', example: 'campaign_123' },
+                    items: {
+                      type: 'array',
+                      items: { $ref: '#/components/schemas/HuntloCallResult' },
+                    },
+                    ...clientApiPageProperties,
+                  },
+                },
+              },
+            },
+          },
+          '400': { description: 'Invalid limit or offset' },
+          '404': { description: 'Campaign not found for this organisation' },
+          ...clientApiErrorResponses,
+        },
+      },
+    },
     '/public/recordings/{callId}': {
       get: {
         tags: ['Call results'],
@@ -416,6 +538,27 @@ export const openApiSpec = {
       BearerAuth: { type: 'http', scheme: 'bearer' },
     },
     schemas: {
+      HuntloCampaign: {
+        type: 'object',
+        description: 'An AI calling campaign.',
+        properties: {
+          campaignId: { type: 'string', example: 'campaign_123' },
+          name: { type: 'string', example: 'Sales hiring drive' },
+          agentId: { type: 'string', example: 'agent_123' },
+          active: { type: 'boolean', example: true },
+          contactCount: {
+            type: 'integer',
+            example: 100,
+            description: 'Contacts stored for this campaign.',
+          },
+          callCount: {
+            type: 'integer',
+            example: 80,
+            description: 'Contacts that have a call.',
+          },
+          createdAt: { type: 'string', format: 'date-time', nullable: true },
+        },
+      },
       HuntloCallResult: {
         type: 'object',
         description:

@@ -25,7 +25,7 @@ function hexId(value: unknown): string {
   return String(value ?? '');
 }
 
-function normalizeRequiredFields(fields: string[]): string[] {
+export function normalizeRequiredFields(fields: string[]): string[] {
   const out: string[] = [];
   const seen = new Set<string>();
   for (const raw of fields) {

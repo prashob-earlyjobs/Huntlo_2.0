@@ -346,6 +346,23 @@ export async function transformToHuntloPayload(
   const organizationId = normalizeOrgId(scope.organizationId);
   const agentId = normalizeAgentId(scope.agentId) || normalizeAgentId(source.agentId);
   const { fieldMap } = await resolveClientApiTransform({ organizationId, agentId });
+  return applyClientApiFieldMap(source, fieldMap);
+}
+
+/** Same transform for many calls in one scope, resolving the field map once. */
+export async function transformManyToHuntloPayloads(
+  sources: HuntloCallSource[],
+  scope: TransformScope = {}
+): Promise<Array<Record<string, unknown>>> {
+  if (sources.length === 0) return [];
+  const { fieldMap } = await resolveClientApiTransform(scope);
+  return sources.map((source) => applyClientApiFieldMap(source, fieldMap));
+}
+
+function applyClientApiFieldMap(
+  source: HuntloCallSource,
+  fieldMap: Record<string, string>
+): Record<string, unknown> {
   const payload: Record<string, unknown> = {};
   for (const [outKey, sourcePath] of Object.entries(fieldMap)) {
     const value = readSourceValue(source, sourcePath) ?? null;

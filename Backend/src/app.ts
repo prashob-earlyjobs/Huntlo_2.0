@@ -98,6 +98,7 @@ import { vocallabsLiveRouter } from './modules/vocallabs/vocallabs-live.routes.j
 import {
   clientDeveloperRouter,
   clientPublicCallRouter,
+  clientPublicCampaignRouter,
   clientRecordingRouter,
 } from './modules/vocallabs/client-api.routes.js';
 import {
@@ -216,6 +217,7 @@ export function createApp(): Express {
   app.use('/api/v1/settings/developer', clientDeveloperRouter);
   // Huntlo-branded public poll API (clients should use this path).
   app.use('/api/v1/public/calls', clientPublicCallRouter);
+  app.use('/api/v1/public/campaigns', clientPublicCampaignRouter);
   app.use('/api/v1/public/recordings', clientRecordingRouter);
   // Legacy alias — kept for existing integrations; prefer /api/v1/public/calls.
   app.use('/api/v1/public/vocallabs/calls', clientPublicCallRouter);

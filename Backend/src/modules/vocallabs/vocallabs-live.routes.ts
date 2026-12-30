@@ -21,7 +21,9 @@ import {
 import { listLiveRows } from './live-rows.service.js';
 import {
   createLiveSheet,
+  deleteLiveSheet,
   getLiveSheet,
+  getLiveSheetAgentFields,
   listLiveSheets,
   updateLiveSheet,
 } from './live-sheets.service.js';
@@ -104,6 +106,19 @@ vocallabsLiveRouter.get(
   asyncHandler(async (req, res) => {
     const agents = await listLiveAgents(req.organizationId!);
     successResponse(res, { agents }, { meta: { requestId: getRequestId(req) } });
+  })
+);
+
+vocallabsLiveRouter.get(
+  '/agents/:agentId/fields',
+  ...orgAuth,
+  readPerm,
+  asyncHandler(async (req, res) => {
+    const requiredFields = await getLiveSheetAgentFields(
+      req.organizationId!,
+      String(req.params.agentId || '')
+    );
+    successResponse(res, { requiredFields }, { meta: { requestId: getRequestId(req) } });
   })
 );
 
@@ -243,6 +258,19 @@ vocallabsLiveRouter.patch(
       active: body.active,
     });
     successResponse(res, { sheet }, { meta: { requestId: getRequestId(req) } });
+  })
+);
+
+vocallabsLiveRouter.delete(
+  '/sheets/:sheetId',
+  ...orgAuth,
+  writePerm,
+  asyncHandler(async (req, res) => {
+    const result = await deleteLiveSheet({
+      organizationId: req.organizationId!,
+      sheetId: String(req.params.sheetId || ''),
+    });
+    successResponse(res, result, { meta: { requestId: getRequestId(req) } });
   })
 );
 
